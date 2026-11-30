@@ -1,0 +1,56 @@
+{
+ "schema": "synapsys.secretscan.allowances.v1",
+ "policy": "Exact gitleaks fingerprints only. Each entry must be a public SHA-256 content pin whose value equals sha256 of the pinned file at the same commit. No path, rule, key or 64-hex pattern allowlisting. Verified by tools/secret-scan/verify_allowances.py (fail closed).",
+ "allowances": [
+  {
+   "fingerprint": "f505bc4ed24a33f84d70547175ba2277d05a0d6a:release/rc06a_screen_architecture/tests/test_rowscope_parity.py:generic-api-key:13",
+   "commit": "f505bc4ed24a33f84d70547175ba2277d05a0d6a",
+   "path": "release/rc06a_screen_architecture/tests/test_rowscope_parity.py",
+   "rule": "generic-api-key",
+   "line": 13,
+   "kind": "py_literal",
+   "key": "security/ir.access.csv",
+   "file_blob": "474610f15af63bedb7949a14ccdb5d01806d43a7",
+   "pinned_sha256": "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a",
+   "source_path": "release/rc06a_screen_architecture/addon/synapsys/security/ir.access.csv",
+   "source_blob": "894b77b3eec72d199dfbc30dd0d94093c03cbe96",
+   "evidence": "pre-existing .gitleaksignore entry (blob a6d06ab8), now integrity-verified"
+  },
+  {
+   "fingerprint": "1554961073d27d838303d56f4594dc9f55482223:release/rc06a_screen_architecture/addon/synapsys/data/arch_master_roles.json:generic-api-key:439",
+   "commit": "1554961073d27d838303d56f4594dc9f55482223",
+   "path": "release/rc06a_screen_architecture/addon/synapsys/data/arch_master_roles.json",
+   "rule": "generic-api-key",
+   "line": 439,
+   "kind": "json_pin",
+   "key": "ir_access_csv_sha256",
+   "file_blob": "2c3d98293501f41464652d16138c04c8c41dcf23",
+   "pinned_sha256": "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a",
+   "source_path": "release/rc06a_screen_architecture/addon/synapsys/security/ir.access.csv",
+   "source_blob": "894b77b3eec72d199dfbc30dd0d94093c03cbe96",
+   "evidence": "GitHub Actions runs 46501884521, 46501709916, 46501393150; HUB_D007_GITLEAKS_ACTUAL_SCAN_FINGERPRINTS_20261201_v1.md sha256 bb7308cf75f02b8b56375e048833093aa5d247e2a8d4525291d37f8990939f25",
+   "json_path": [
+    "source_pins",
+    "ir_access_csv_sha256"
+   ]
+  },
+  {
+   "fingerprint": "e7a8341cb2298b290fc5aef6f671fefb2209c801:release/rc06a_screen_architecture/addon/synapsys/data/arch_master_roles.json:generic-api-key:594",
+   "commit": "e7a8341cb2298b290fc5aef6f671fefb2209c801",
+   "path": "release/rc06a_screen_architecture/addon/synapsys/data/arch_master_roles.json",
+   "rule": "generic-api-key",
+   "line": 594,
+   "kind": "json_pin",
+   "key": "ir_access_csv_sha256",
+   "file_blob": "3c35120aacebc6b15011ad044a6a37b894dc3094",
+   "pinned_sha256": "8f6fbb8a2ba89dc3a96f178d63a024e954cf7f33083b179779e4f75d36940080",
+   "source_path": "release/rc06a_screen_architecture/addon/synapsys/security/ir.access.csv",
+   "source_blob": "d8604dba89aca223e45eabc31134768a67f715f2",
+   "evidence": "GitHub Actions run 46501884521 (rebased copy of 66005a2d); HUB_D007_GITLEAKS_ACTUAL_SCAN_FINGERPRINTS_20261201_v1.md sha256 bb7308cf75f02b8b56375e048833093aa5d247e2a8d4525291d37f8990939f25",
+   "json_path": [
+    "source_pins",
+    "ir_access_csv_sha256"
+   ]
+  }
+ ]
+}
