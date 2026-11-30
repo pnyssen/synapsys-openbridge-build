@@ -126,7 +126,7 @@ class SourceGuards(unittest.TestCase):
     def test_no_master_menu_view_acl_or_manifest_change(self):
         for f in ("views/synapsys_menus.xml", "views/synapsys_views.xml", "views/synapsys_screens.xml", "views/synapsys_enable_peers.xml"):
             self.assertNotIn("architecture/slice", self.rd("addon/synapsys/" + f))
-        man = self.rd("addon/synapsys/__manifest__.py"); self.assertIn("20.0.2.5.3", man); self.assertNotIn("arch_slice", man)  # 2.5.2: rebase onto live 2.5.1 (slice_overlay.REBASE_CHANGED)
+        man = self.rd("addon/synapsys/__manifest__.py"); self.assertIn("20.0.2.6.0", man); self.assertNotIn("arch_slice", man)  # 2.5.2: rebase onto live 2.5.1 (slice_overlay.REBASE_CHANGED)
         self.assertNotIn("arch_slice", self.rd("addon/synapsys/security/ir.access.csv"))
     def test_acceptance_subset_equals_generator_output_from_the_61_matrix(self):
         self.assertEqual(json.load(open(os.path.join(ADDON, "data", "arch_slice_acceptance.json"))), GEN.build())

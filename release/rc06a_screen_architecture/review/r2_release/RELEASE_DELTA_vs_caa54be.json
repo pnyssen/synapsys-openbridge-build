@@ -1,0 +1,128 @@
+{
+ "acl_rows": {
+  "base": 99,
+  "delta": 0,
+  "new": 99
+ },
+ "added": [
+  "ir.actions.act_window:action_nav_kda",
+  "ir.actions.act_window:action_nav_oba",
+  "ir.actions.act_window:action_nav_uiq",
+  "ir.actions.act_window:action_op_assets",
+  "ir.actions.act_window:action_op_benefits",
+  "ir.actions.act_window:action_op_canonical",
+  "ir.actions.act_window:action_op_chains",
+  "ir.actions.act_window:action_op_contexts",
+  "ir.actions.act_window:action_op_fractal",
+  "ir.actions.act_window:action_op_governance",
+  "ir.actions.act_window:action_op_industry",
+  "ir.actions.act_window:action_op_links",
+  "ir.actions.act_window:action_op_methods",
+  "ir.actions.act_window:action_op_modes",
+  "ir.actions.act_window:action_op_offerings",
+  "ir.actions.act_window:action_op_outcomes",
+  "ir.actions.act_window:action_op_partners",
+  "ir.actions.act_window:action_op_patterns",
+  "ir.actions.act_window:action_op_portfolios",
+  "ir.actions.act_window:action_op_programmes",
+  "ir.actions.act_window:action_op_projects",
+  "ir.actions.act_window:action_op_ptw",
+  "ir.actions.act_window:action_op_purposes",
+  "ir.actions.act_window:action_op_services",
+  "ir.actions.act_window:action_op_signals_all",
+  "ir.actions.act_window:action_op_strategies",
+  "ir.actions.act_window:action_op_strategy_records",
+  "ir.actions.act_window:action_op_work_objects",
+  "ir.actions.client:action_arch_asset",
+  "ir.actions.client:action_arch_benefit",
+  "ir.actions.client:action_arch_canonical",
+  "ir.actions.client:action_arch_capability",
+  "ir.actions.client:action_arch_chain",
+  "ir.actions.client:action_arch_change",
+  "ir.actions.client:action_arch_context",
+  "ir.actions.client:action_arch_domain",
+  "ir.actions.client:action_arch_fractal",
+  "ir.actions.client:action_arch_industry",
+  "ir.actions.client:action_arch_market",
+  "ir.actions.client:action_arch_mesh_benefit_asset_links",
+  "ir.actions.client:action_arch_method",
+  "ir.actions.client:action_arch_offering",
+  "ir.actions.client:action_arch_outcome",
+  "ir.actions.client:action_arch_partner",
+  "ir.actions.client:action_arch_pattern",
+  "ir.actions.client:action_arch_portfolio",
+  "ir.actions.client:action_arch_product",
+  "ir.actions.client:action_arch_programme",
+  "ir.actions.client:action_arch_project",
+  "ir.actions.client:action_arch_purpose",
+  "ir.actions.client:action_arch_service",
+  "ir.actions.client:action_arch_shape",
+  "ir.actions.client:action_arch_signal",
+  "ir.actions.client:action_arch_strategy",
+  "ir.actions.client:action_arch_work",
+  "ir.actions.client:action_arch_workflow",
+  "ir.actions.client:action_stage_def_evolve",
+  "ir.actions.client:action_stage_def_flow",
+  "ir.actions.client:action_stage_def_form",
+  "ir.ui.menu:menu_arch_evolve_definition",
+  "ir.ui.menu:menu_arch_flow_definition",
+  "ir.ui.menu:menu_arch_form_definition",
+  "ir.ui.menu:menu_stage_evolve_strategy_fractal_records",
+  "ir.ui.view:view_navigator_search_six_lenses"
+ ],
+ "base_ref": "caa54be6dd0c49aa59ce9ec0752318e6be93d02a",
+ "base_version": "20.0.2.5.3",
+ "by_kind": {
+  "ir.access": {
+   "base": 99,
+   "delta": 0,
+   "new": 99
+  },
+  "ir.actions.act_window": {
+   "base": 51,
+   "delta": 28,
+   "new": 79
+  },
+  "ir.actions.act_window.view": {
+   "base": 4,
+   "delta": 0,
+   "new": 4
+  },
+  "ir.actions.client": {
+   "base": 6,
+   "delta": 31,
+   "new": 37
+  },
+  "ir.ui.menu": {
+   "base": 99,
+   "delta": 2,
+   "new": 101
+  },
+  "ir.ui.view": {
+   "base": 56,
+   "delta": 1,
+   "new": 57
+  },
+  "res.groups": {
+   "base": 2,
+   "delta": 0,
+   "new": 2
+  },
+  "res.groups.privilege": {
+   "base": 1,
+   "delta": 0,
+   "new": 1
+  },
+  "synapsys.strategy.group.label": {
+   "base": 6,
+   "delta": 0,
+   "new": 6
+  }
+ },
+ "new_version": "20.0.2.6.0",
+ "note": "Prediction from declared data files. Odoo deletes removed xmlids on -u (noupdate=0). Confirm on a copy before release.",
+ "removed": [
+  "ir.ui.menu:menu_arch_fractal_evidence",
+  "ir.ui.menu:menu_stage_flow_assets_gate_decisions"
+ ]
+}

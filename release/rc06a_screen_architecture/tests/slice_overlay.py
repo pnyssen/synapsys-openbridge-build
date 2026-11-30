@@ -58,11 +58,17 @@ LIVE253_CHANGED = {  # relpath: (live 2.5.3 sha256, pre-2.5.3 sha256 at 77fda3e)
     "__manifest__.py": ("643ae6cb17ac8680af11ea74ff9989986c0c42c981ce32606f6dacaadc2df93f", PRE253_MANIFEST_SHA),
     "security/ir.access.csv": ("8f6fbb8a2ba89dc3a96f178d63a024e954cf7f33083b179779e4f75d36940080", "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a"),
 }
-MANIFEST_SHA = LIVE253_CHANGED["__manifest__.py"][0]
+LIVE253_MANIFEST_SHA = LIVE253_CHANGED["__manifest__.py"][0]
+# Release 2 version bump (D007 condition 3, relayed 2026-11-30 19:56Z): live 2.5.3 manifest with only the version raised to 20.0.2.6.0.
+R2_CHANGED = {  # relpath: (Release 2 sha256, live 2.5.3 sha256)
+    "__manifest__.py": ("dad8ea219fb59ef204c49744a32b37135b2d76202f11b70ff6030794cb0f1ffc", LIVE253_MANIFEST_SHA),
+}
+MANIFEST_SHA = R2_CHANGED["__manifest__.py"][0]
 LIVE_251_MANIFEST_SHA = "5079524cf7691a4e4716f4a1a7985128aee1b3c2f71594c4de5d114f8e8b1d7f"
 
 def baseline_sha(rel, got):
     """Map a file's current sha256 back through the declared rebase, then the declared row-scope hotfix, to the historical-guard baseline."""
+    v, w = R2_CHANGED.get(rel, (None, None)); got = w if got == v else got
     l, q = LIVE253_CHANGED.get(rel, (None, None)); got = q if got == l else got
     r, b = REBASE_CHANGED.get(rel, (None, None)); got = b if got == r else got
     h, p = ROWSCOPE_CHANGED.get(rel, (None, None)); return p if got == h else got
