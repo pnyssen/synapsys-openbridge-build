@@ -83,7 +83,7 @@ def resolve_depth(screen_type, requested, stage=None, role_effective=None):
 
 def part_ppv(evidence, chips):
     """Evidence-derived P/B/V letter for one part of a screen (Steward decision C, 2026-11-30: never from lifecycle status).
-    Builder reading, for Steward confirmation: V = at least one hashed evidence item (sha256 present); B = at least one quoted source
+    Mapping confirmed by the Steward (decision card, 2026-11-30T06:21Z): V = at least one hashed evidence item (sha256 present); B = at least one quoted source
     chip but no hashed evidence; P = neither. Returns (letter, words). The letter is always shown with its words, never colour alone."""
     if any((e or {}).get("sha256") for e in (evidence or [])):
         return "V", "Verified: hashed evidence"
