@@ -21,7 +21,7 @@ class Plan(unittest.TestCase):
 
     def test_kinds(self):
         p = LS.plan(); n = lambda k: sum(1 for s in p if s["kind"] == k)
-        self.assertEqual((n("design"), n("stage"), n("stagedef"), n("lens")), (len(SEP.NOUNS), 3, 3, 3))
+        self.assertEqual((n("design"), n("stage"), n("stagedef"), n("lens")), (len(SEP.DESIGN), 3, 3, 3))
         self.assertGreaterEqual(n("records"), 20)
         for s in p:
             if (s["path"].split(" > ") + [""])[1] in ("Form", "Flow", "Evolve", "Strategies"):

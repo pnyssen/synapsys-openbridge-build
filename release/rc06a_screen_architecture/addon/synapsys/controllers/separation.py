@@ -17,7 +17,7 @@ class SynapsysArchNoun(http.Controller):
             if depth not in ('enable', 'enhance', 'enrich'):
                 return sw._refused('DEPTH_NOT_SUPPORTED')
             screen_id = str(screen_id)
-            if screen_id not in sep.NOUNS:
+            if screen_id not in sep.DESIGN:
                 return sw._refused('UNKNOWN_SCREEN')
             if not sw.actor_from_env(env)['groups']:
                 return sw._refused('NO_RECOGNISED_ROLE')
@@ -25,7 +25,7 @@ class SynapsysArchNoun(http.Controller):
             b = next((r for r in rows if r.get('screen_id') == screen_id), None)
             if not b or not sw._can_read(env, b['native']['model']):
                 return sw._refused('NO_READ_RIGHT' if b else 'MENU_NOT_BOUND')
-            ref = env.ref(sep.NOUNS[screen_id][0], raise_if_not_found=False)
+            ref = env.ref(sep.DESIGN[screen_id][0], raise_if_not_found=False)
             menu = env['ir.ui.menu'].search([('id', '=', ref.id)], limit=1) if ref else None   # visible to this caller, as menu_enable checks
             if not menu:
                 return sw._refused('MENU_NOT_VISIBLE')

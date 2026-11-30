@@ -104,7 +104,7 @@ class R4_NoNewRights(unittest.TestCase):
     def test_record_ids_of_both_menu_files_are_pinned(self):
         recs = {f: sorted(r.get("id") for r in _xml(f).iter("record")) for f in ("synapsys_enable_peers.xml", "synapsys_menus.xml")}
         sep = SEP
-        gen = ([x.split(".", 1)[1] for x in sep.OP_ACTIONS.values()] + ["action_arch_" + s.split(".")[1].lower() for s in sep.NOUNS] +
+        gen = ([x.split(".", 1)[1] for x in sep.OP_ACTIONS.values()] + ["action_arch_" + s.split(".")[1].lower() for s in sep.DESIGN] +
                ["action_nav_oba", "action_nav_uiq", "action_nav_kda", "view_navigator_search_six_lenses"])     # tools/gen_separation_xml.py
         self.assertEqual(recs["synapsys_menus.xml"], sorted(["action_architecture_map", "action_home", "action_lenses"] + gen))
         self.assertEqual(recs["synapsys_enable_peers.xml"], sorted(
@@ -120,19 +120,19 @@ class R4_NoNewRights(unittest.TestCase):
 
     # Every menu of the RC06h menus file (= live 2.5.0/2.5.1 tree), id -> (parent, action), read from commit 31f781e.
     RC06H = {'menu_root': (None, 'action_home'), 'menu_navigator': ('menu_root', None), 'menu_nav_progress': ('menu_navigator', 'action_navigator'), 'menu_nav_inbox': ('menu_navigator', 'action_nav_inbox'), 'menu_nav_learning': ('menu_navigator', 'action_nav_learning'), 'menu_strategies': ('menu_root', 'action_strategy_lens'), 'menu_config': ('menu_root', None), 'menu_arch_form': ('menu_config', None), 'menu_n_purpose': ('menu_arch_form', 'action_purposes'), 'menu_n_strategy': ('menu_arch_form', 'action_strategies'), 'menu_n_portfolio': ('menu_arch_form', 'action_portfolios'), 'menu_n_context': ('menu_arch_form', 'action_contexts'), 'menu_n_offering': ('menu_arch_form', 'action_offerings'), 'menu_n_capability': ('menu_arch_form', 'synapsys_mesh.action_noun_capability'), 'menu_n_chain': ('menu_arch_form', 'action_chains'), 'menu_n_shape': ('menu_arch_form', 'action_modes'), 'menu_n_domain': ('menu_arch_form', 'action_governance'), 'menu_n_canonical': ('menu_arch_form', 'action_canonical'), 'menu_n_industry': ('menu_arch_form', 'action_industry'), 'menu_n_partner': ('menu_arch_form', 'action_partners'), 'menu_arch_flow': ('menu_config', None), 'menu_n_programme': ('menu_arch_flow', 'action_programmes'), 'menu_n_project': ('menu_arch_flow', 'action_projects'), 'menu_n_service': ('menu_arch_flow', 'action_services'), 'menu_n_workflow': ('menu_arch_flow', 'action_workflow_gates'), 'menu_n_method': ('menu_arch_flow', 'action_methods'), 'menu_n_product': ('menu_arch_flow', 'synapsys_mesh.action_noun_product'), 'menu_n_work': ('menu_arch_flow', 'action_work_objects'), 'menu_n_outcome': ('menu_arch_flow', 'action_outcomes'), 'menu_n_benefit': ('menu_arch_flow', 'action_benefits'), 'menu_arch_evolve': ('menu_config', None), 'menu_n_asset': ('menu_arch_evolve', 'action_assets'), 'menu_n_pattern': ('menu_arch_evolve', 'action_patterns'), 'menu_n_fractal': ('menu_arch_evolve', 'action_fractal'), 'menu_n_signal': ('menu_arch_evolve', 'action_signals_all'), 'menu_n_change': ('menu_arch_evolve', 'synapsys_mesh.action_noun_change'), 'menu_n_market': ('menu_arch_evolve', 'action_ptw'), 'menu_arch_mesh': ('menu_config', None), 'menu_m_map': ('menu_arch_mesh', 'action_architecture_map'), 'menu_m_registry': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_registry'), 'menu_m_elements': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_entries'), 'menu_m_clusters': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_clusters'), 'menu_m_verbs': ('menu_arch_mesh', 'action_verbs'), 'menu_m_links': ('menu_arch_mesh', 'action_links'), 'menu_m_admits': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_admits'), 'menu_m_measures': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_measures'), 'menu_arch_lenses': ('menu_config', 'action_lenses')}
-    NEW = {"menu_arch_value", "menu_arch_kinematics", "menu_arch_fractals", "menu_arch_vkf", "menu_arch_valuations", "menu_arch_fractal_evidence"}
+    NEW = {"menu_arch_value", "menu_arch_kinematics", "menu_arch_fractals"}   # vkf / valuations moved to Evolve (enable_peers), Fractal evidence removed (v5)
     MOVED = {'menu_n_chain': 'menu_arch_value', 'menu_m_links': 'menu_arch_value', 'menu_m_measures': 'menu_arch_value',
              'menu_n_shape': 'menu_arch_kinematics', 'menu_m_verbs': 'menu_arch_kinematics',
              'menu_n_fractal': 'menu_arch_fractals', 'menu_n_pattern': 'menu_arch_fractals'}
 
     # 2026-11-30 15:04Z / 15:06Z (Phil): design versus records. Declared repoints only: each noun's Architecture menu opens its design page,
     # Strategies opens its records-only copy, and the three Navigator menus open the OBA / UIQ / KDA lenses. Ids and parents are kept.
-    REPOINTED = dict({mid.split(".", 1)[1]: "action_arch_" + sid.split(".")[1].lower() for sid, (mid, _op, _w) in SEP.NOUNS.items()},
+    REPOINTED = dict({mid.split(".", 1)[1]: "action_arch_" + sid.split(".")[1].lower() for sid, (mid, _op, _w) in SEP.DESIGN.items()},
                      menu_strategies="action_op_strategies", menu_nav_inbox="action_nav_oba", menu_nav_progress="action_nav_uiq", menu_nav_learning="action_nav_kda")
 
     def test_menus_file_keeps_every_menu_and_action_and_moves_only_the_declared_seven(self):
         now = {m.get("id"): (m.get("parent"), m.get("action")) for m in _xml("synapsys_menus.xml").iter("menuitem")}
-        self.assertEqual(len(self.REPOINTED), 31)
+        self.assertEqual(len(self.REPOINTED), 32)
         for k, (par, act) in self.RC06H.items():
             self.assertIn(k, now)
             self.assertEqual(now[k][1], self.REPOINTED.get(k, act), k)  # every action unchanged unless declared repointed
@@ -251,10 +251,10 @@ class R9_SixMenusAndArchitectureSections(unittest.TestCase):
         self.assertEqual([m[k]["name"] for k in _children(m, "menu_config")],
                          ["Form", "Flow", "Evolve", "Value", "Kinematics", "Fractals", "Mesh", "Lenses"])
         self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_value")],
-                         ["Value / Kinematics / Fractal by Context", "Chain", "Benefit–Asset links", "Measures", "Valuations and attribution"])
+                         ["Chain", "Benefit–Asset links", "Measures"])                     # records moved to Evolve (screen purpose matrix v5)
         self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_kinematics")][:2], ["Shape", "Verbs"])
         self.assertEqual(len(_children(m, "menu_arch_kinematics")), 11)
-        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_fractals")], ["Fractal", "Pattern", "Fractal evidence"])
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_fractals")], ["Fractal", "Pattern"])
 
     def test_navbar_never_needs_more_than_three_levels_under_the_app(self):
         m = _menus()
@@ -373,7 +373,7 @@ class R6_TagsAndController(unittest.TestCase):
                     if r.get("model") == "ir.actions.client":
                         tags += [x.text for x in r.iter("field") if x.get("name") == "tag"]
         self.assertEqual(len(tags), len(set(tags)))                          # one tag per noun design page too (no component props)
-        self.assertEqual(sorted(t for t in tags if t.startswith(SEP.ARCH_TAG_PREFIX)), sorted(SEP.arch_tag(s) for s in SEP.NOUNS))
+        self.assertEqual(sorted(t for t in tags if t.startswith(SEP.ARCH_TAG_PREFIX)), sorted(SEP.arch_tag(s) for s in SEP.DESIGN))
         js = open(os.path.join(F.ADDON, "static", "src", "home.js")).read()
         for st in sp.STAGE_ORDER:
             self.assertIn("synapsys_stage_%s" % st, tags)

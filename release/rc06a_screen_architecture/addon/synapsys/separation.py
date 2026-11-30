@@ -67,13 +67,20 @@ OP_ACTIONS = {
 }
 
 
+# Bound Architecture screens that are not nouns but still mixed design and records (screen purpose matrix v5, 2026-12-01).
+REGISTERS = {
+    'SCR.MESH_BENEFIT_ASSET_LINKS.MENU': ('synapsys.menu_m_links', 'synapsys.action_op_links', 'Evolve > Assets > Benefit–Asset links'),
+}
+DESIGN = {**NOUNS, **REGISTERS}   # every screen the design-only route serves
+
+
 def _e(s):
     return (str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;'))
 
 
 def records_line(screen_id):
     """What replaces the 'Records' heading on a design-only page: where the records are worked, never the records themselves."""
-    _menu, op, where = NOUNS[screen_id]
+    _menu, op, where = DESIGN[screen_id]
     if op and where.startswith('no operating menu'):
         return ('<p class="nt syn-records-link" data-slot="records-link">%s: <a href="/odoo/action-%s" data-xmlid="%s">open the definition records</a>.</p></div>'
                 % (_e(where[0].upper() + where[1:]), _e(op), _e(op)))
@@ -85,6 +92,6 @@ def records_line(screen_id):
 
 def design_only(html, screen_id):
     """Turn a bound noun page into its design-only Architecture page. Fails closed (empty) if the page does not end as expected."""
-    if screen_id not in NOUNS or not isinstance(html, str) or not html.endswith(RECORDS_SUFFIX):
+    if screen_id not in DESIGN or not isinstance(html, str) or not html.endswith(RECORDS_SUFFIX):
         return ''
     return html[: -len(RECORDS_SUFFIX)] + records_line(screen_id)
