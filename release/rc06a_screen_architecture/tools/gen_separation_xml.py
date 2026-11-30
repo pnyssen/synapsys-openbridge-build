@@ -13,11 +13,11 @@ MENUS = os.path.join(ADDON, "views", "synapsys_menus.xml")
 BEGIN = "<!-- BEGIN generated: design versus records (tools/gen_separation_xml.py) -->\n"
 END = "<!-- END generated: design versus records -->\n"
 SOURCES = ("views/synapsys_views.xml", "views/synapsys_screens.xml")
+OBA_DOMAIN = "['|', '|', ('context_id.outcome_ids', '!=', False), ('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)]"
 NAV_LENSES = (  # (xmlid, name, domain, context): the three ruled Navigator lenses (Steward 20 Nov 07:33) on the one ranked list.
     # OBA scopes each Context to its Outcomes, Benefits and Assets: work in Contexts holding any of the three, grouped by Context (O, B, A columns).
-    ("action_nav_oba", "OBA: Value scope",
-     "['|', '|', ('context_id.outcome_ids', '!=', False), ('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)]",
-     "{'search_default_by_context': 1}"),
+    # The scope is the Value (OBA) filter, switched on and removable like UIQ and KDA (review 975c419 finding 5); Outcomes are added to it below.
+    ("action_nav_oba", "OBA: Value scope", None, "{'search_default_lens_oba': 1, 'search_default_by_context': 1}"),
     ("action_nav_uiq", "UIQ: Priorities", None, "{'search_default_lens_uiq': 1}"),
     ("action_nav_kda", "KDA: Approvals", None, "{'search_default_lens_kda': 1}"),
 )
@@ -76,7 +76,8 @@ def build():
         out += copy_action(xid, name, nav, views.get("action_navigator", []), ctx, dom)
     out += ('<record id="view_navigator_search_six_lenses" model="ir.ui.view"><field name="name">synapsys.work.object.navigator.search.six</field>'
             '<field name="model">synapsys.work.object</field><field name="inherit_id" ref="view_navigator_search"/><field name="arch" type="xml">'
-            '<xpath expr="//filter[@name=\'lens_kda\']" position="after"><separator/>')
+            '<xpath expr="//filter[@name=\'lens_oba\']" position="attributes"><attribute name="domain">%s</attribute></xpath>'
+            '<xpath expr="//filter[@name=\'lens_kda\']" position="after"><separator/>') % x(OBA_DOMAIN)
     for key, label, verb in SIX:
         out += '<filter name="six_%s" string="%s" domain="[(\'controlling_verb_id.name\', \'=\', \'%s\')]"/>' % (key, x(label), verb)
     out += "</xpath></field></record>\n"

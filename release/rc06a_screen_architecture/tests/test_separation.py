@@ -230,7 +230,7 @@ class S7_NavigatorLenses(unittest.TestCase):
     def test_each_lens_is_the_ranked_navigator_list_with_its_filter_on(self):
         recs = _records()
         nav = recs["action_navigator"][1]
-        want = {"action_nav_oba": {"search_default_by_context": 1},
+        want = {"action_nav_oba": {"search_default_lens_oba": 1, "search_default_by_context": 1},
                 "action_nav_uiq": {"search_default_lens_uiq": 1}, "action_nav_kda": {"search_default_lens_kda": 1}}
         search = ET.tostring(_root("synapsys_screens.xml").find(".//record[@id='view_navigator_search']")).decode()
         for xid, ctx in want.items():
@@ -240,9 +240,12 @@ class S7_NavigatorLenses(unittest.TestCase):
             self.assertEqual(_views_of(recs, xid), _views_of(recs, "action_navigator"))   # the OBA / UIQ / KDA row list (20 Nov)
             for k in ctx:
                 self.assertIn('name="%s"' % k.replace("search_default_", ""), search, k)
-        # OBA scopes to Work Objects whose Context has an Outcome, Benefit or Asset (reviewer finding 3: Outcomes were left out).
-        self.assertEqual(ast.literal_eval(recs["action_nav_oba"][1]["domain"]), ['|', '|', ('context_id.outcome_ids', '!=', False),
-                                                                             ('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)])
+        # OBA scopes to Work Objects whose Context has an Outcome, Benefit or Asset (review f1d2ddf finding 3), as a removable filter (975c419 finding 5).
+        for xid in want:
+            self.assertIn(recs[xid][1].get("domain", "[]"), ("[]", ""), xid)
+        raw = open(os.path.join(V, "synapsys_menus.xml"), encoding="utf-8").read()
+        self.assertIn("<xpath expr=\"//filter[@name='lens_oba']\" position=\"attributes\"><attribute name=\"domain\">['|', '|', ('context_id.outcome_ids', '!=', False), "
+                      "('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)]</attribute></xpath>", raw)
 
     def test_six_operational_lenses_are_filters_by_their_governed_verbs(self):
         verbs = {v["name"] for v in json.load(open(os.path.join(F.ADDON, "data", "reference.json")))["verbs"]}
