@@ -13,10 +13,13 @@ MENUS = os.path.join(ADDON, "views", "synapsys_menus.xml")
 BEGIN = "<!-- BEGIN generated: design versus records (tools/gen_separation_xml.py) -->\n"
 END = "<!-- END generated: design versus records -->\n"
 SOURCES = ("views/synapsys_views.xml", "views/synapsys_screens.xml")
-NAV_LENSES = (  # (xmlid, name, context): the three ruled Navigator lenses (Steward 20 Nov 07:33), each a default filter of the one ranked list
-    ("action_nav_oba", "OBA: Value scope", "{'search_default_lens_oba': 1, 'search_default_by_context': 1}"),
-    ("action_nav_uiq", "UIQ: Priorities", "{'search_default_lens_uiq': 1}"),
-    ("action_nav_kda", "KDA: Approvals", "{'search_default_lens_kda': 1}"),
+NAV_LENSES = (  # (xmlid, name, domain, context): the three ruled Navigator lenses (Steward 20 Nov 07:33) on the one ranked list.
+    # OBA scopes each Context to its Outcomes, Benefits and Assets: work in Contexts holding any of the three, grouped by Context (O, B, A columns).
+    ("action_nav_oba", "OBA: Value scope",
+     "['|', '|', ('context_id.outcome_ids', '!=', False), ('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)]",
+     "{'search_default_by_context': 1}"),
+    ("action_nav_uiq", "UIQ: Priorities", None, "{'search_default_lens_uiq': 1}"),
+    ("action_nav_kda", "KDA: Approvals", None, "{'search_default_lens_kda': 1}"),
 )
 SIX = (  # Navigator Six-Lens artifact (13 Nov): lens and its verb, all six among the governed 27
     ("priorities", "Priorities (filter)", "filter"), ("delivery", "Delivery (execute)", "execute"), ("assets", "Assets (compound)", "compound"),
@@ -42,10 +45,10 @@ def x(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def copy_action(new_id, name, a, views, context=None):
+def copy_action(new_id, name, a, views, context=None, domain=None):
     out = '<record id="%s" model="ir.actions.act_window"><field name="name">%s</field><field name="res_model">%s</field>' % (new_id, x(name), a["res_model"])
     out += '<field name="view_mode">%s</field><field name="domain">%s</field><field name="context">%s</field>' % (
-        a["view_mode"], x(a.get("domain") or "[]"), x(context if context is not None else (a.get("context") or "{}")))
+        a["view_mode"], x(domain if domain is not None else (a.get("domain") or "[]")), x(context if context is not None else (a.get("context") or "{}")))
     if a.get("search_view_id"):
         out += '<field name="search_view_id" ref="%s"/>' % a["search_view_id"]
     vs = sorted(views, key=lambda v: int(v.get("sequence") or 0))
@@ -62,15 +65,15 @@ def build():
     for src, op in sorted(sep.OP_ACTIONS.items(), key=lambda kv: kv[1]):
         sid, oid = src.split(".", 1)[1], op.split(".", 1)[1]
         out += copy_action(oid, acts[sid]["name"], acts[sid], views.get(sid, []))
-    out += "<!-- Design-only Architecture pages: one client action per noun, naming its screen id. -->\n"
+    out += "<!-- Design-only Architecture pages: one client action per noun; its tag names the screen. -->\n"
     for screen_id in sorted(sep.NOUNS):
         aid = "action_arch_" + screen_id.split(".")[1].lower()
-        out += ('<record id="%s" model="ir.actions.client"><field name="name">%s: design</field><field name="tag">%s</field>'
-                '<field name="context">{\'%s\': \'%s\'}</field></record>\n' % (aid, screen_id.split(".")[1].title(), sep.ARCH_TAG, sep.CTX_KEY, screen_id))
+        out += ('<record id="%s" model="ir.actions.client"><field name="name">%s: design</field><field name="tag">%s</field></record>\n'
+                % (aid, screen_id.split(".")[1].title(), sep.arch_tag(screen_id)))
     out += "<!-- Navigator lenses (Steward 20 Nov 07:33: Value OBA, Prioritisation UIQ, Approvals KDA). UIQ orders; it never permits. -->\n"
     nav = acts["action_navigator"]
-    for xid, name, ctx in NAV_LENSES:
-        out += copy_action(xid, name, nav, views.get("action_navigator", []), ctx)
+    for xid, name, dom, ctx in NAV_LENSES:
+        out += copy_action(xid, name, nav, views.get("action_navigator", []), ctx, dom)
     out += ('<record id="view_navigator_search_six_lenses" model="ir.ui.view"><field name="name">synapsys.work.object.navigator.search.six</field>'
             '<field name="model">synapsys.work.object</field><field name="inherit_id" ref="view_navigator_search"/><field name="arch" type="xml">'
             '<xpath expr="//filter[@name=\'lens_kda\']" position="after"><separator/>')

@@ -1,5 +1,3 @@
-import ast
-
 from odoo import http
 from odoo.http import request
 from odoo.addons.synapsys import scaffold_wire as sw
@@ -10,7 +8,7 @@ from odoo.addons.synapsys import separation as sep
 class SynapsysArchNoun(http.Controller):
     """Read-only design page for one noun under Architecture (Phil, 2026-11-30 15:04Z). Caller's own environment: no elevation, no writes.
     Same order as the bound-menu route: recognised role, binding, real read right on the native model, then the anchor (the noun's Architecture
-    menu must open this client action naming this screen id), and only then the content. A refusal is a reason code only."""
+    menu, visible to the caller, must open the client action whose tag names this screen id), and only then the content. A refusal is a reason code only."""
 
     @http.route('/synapsys/arch/noun', type='jsonrpc', auth='user', methods=['POST'])
     def arch_noun(self, screen_id='', depth='enable'):
@@ -27,15 +25,12 @@ class SynapsysArchNoun(http.Controller):
             b = next((r for r in rows if r.get('screen_id') == screen_id), None)
             if not b or not sw._can_read(env, b['native']['model']):
                 return sw._refused('NO_READ_RIGHT' if b else 'MENU_NOT_BOUND')
-            menu = env.ref(sep.NOUNS[screen_id][0], raise_if_not_found=False)
-            act = menu and menu.action
-            if not act or act._name != 'ir.actions.client' or act.tag != sep.ARCH_TAG:
-                return sw._refused('ANCHOR_MISMATCH')
-            try:
-                ctx = ast.literal_eval(act.context or '{}')
-            except (ValueError, SyntaxError):
-                return sw._refused('ANCHOR_MISMATCH')
-            if not isinstance(ctx, dict) or ctx.get(sep.CTX_KEY) != screen_id:
+            ref = env.ref(sep.NOUNS[screen_id][0], raise_if_not_found=False)
+            menu = env['ir.ui.menu'].search([('id', '=', ref.id)], limit=1) if ref else None   # visible to this caller, as menu_enable checks
+            if not menu:
+                return sw._refused('MENU_NOT_VISIBLE')
+            act = menu.action
+            if not act or act._name != 'ir.actions.client' or act.tag != sep.arch_tag(screen_id):
                 return sw._refused('ANCHOR_MISMATCH')
             decl = sw.declarations()[0][screen_id]
             out = sw._project(env, decl, depth, '', need_evidence=depth != 'enable' or bool(decl.get('peers')))
