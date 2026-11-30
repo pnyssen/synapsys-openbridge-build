@@ -17,12 +17,14 @@ try:  # inside Odoo
     from . import screen_binding as sb
     from . import screen_render as sr
     from . import service_health as sh
+    from . import progress_projection as pp
 except ImportError:  # offline tests load the module by path
     import scaffold_lens as sl
     import screen_decl as sd
     import screen_binding as sb
     import screen_render as sr
     import service_health as sh
+    import progress_projection as pp
 
 GROUPS = (('synapsys.group_synapsys_steward', 'steward'), ('synapsys.group_synapsys_user', 'collaborator'))
 DEFAULT_ROLE_MAX_DEPTH = {'steward': 'enrich', 'collaborator': 'enrich'}
@@ -222,7 +224,48 @@ def scaffold_context(env, depth='enable', context_id='', version=None):
         decl = declarations()[0][NOUN_SCREEN]
     except ValueError:
         return {'result': 'REFUSED', 'reason': 'DECLARATION_INVALID'}
-    return _project(env, decl, depth, context_id, None, version)
+    out = _project(env, decl, depth, context_id, None, version)
+    if out.get('result') == 'OK':
+        prog = context_progress(env, context_id)
+        if prog:
+            out['progress'] = prog
+    return out
+
+
+PROGRESS_CONTEXT_FIELDS = tuple(f for f, _ in pp.BENEFIT_FIELDS)
+
+
+def context_progress(env, context_id):
+    """Steward decision B: the Progress projection for ONE Context, read with the caller's own rights (no sudo, no write).
+    The route's context_id is used only when it is the numeric id of a synapsys.context the caller may act in (Steward group,
+    or a member/steward of that Context, the same gate as Context evidence). Anything else returns None and the screen is
+    unchanged. A Work Object read that is refused gives 'not read', never 0."""
+    cid = str(context_id or '').strip()
+    if not cid.isdigit() or int(cid) <= 0:
+        return None
+    cid = int(cid)
+    actor = actor_from_env(env)
+    if not actor['groups'] or ('steward' not in actor['groups'] and cid not in actor['context_ids']):
+        return None
+    try:
+        rec = env['synapsys.context'].search([('id', '=', cid)], limit=1)
+    except Exception as exc:  # noqa: BLE001
+        if _is_access_error(exc) or exc.__class__.__name__ == 'MissingError':
+            return None
+        raise
+    if not rec:
+        return None
+    ctx = {'id': cid}
+    for f in PROGRESS_CONTEXT_FIELDS:
+        ctx[f] = _opt(rec, f)
+    try:
+        wos = env['synapsys.work.object'].search([('context_id', '=', cid)])
+        work = [{'context_id': _rid(_opt(w, 'context_id')), 'status': _opt(w, 'status')} for w in wos]
+    except Exception as exc:  # noqa: BLE001
+        if not _is_access_error(exc):
+            raise
+        work = None
+    return pp.progress(ctx, work)
 
 
 def scaffold_noun(env, screen_id, depth='enable', context_id=''):

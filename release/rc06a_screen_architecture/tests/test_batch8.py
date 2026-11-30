@@ -166,10 +166,12 @@ class I5_NoNewReadRouteSchemaOrMenu(unittest.TestCase):
         import slice_overlay; now = slice_overlay.strip(now, F.ADDON)   # declared slice overlay only; see test_arch_slice
         self.assertEqual((set(now) - set(base), set(base) - set(now)), (set(), set()))
         changed = {k for k in base if now[k] != base[k]}
-        self.assertEqual(changed, {"screen_render.py", "screen_decl.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A, 2026-11-30
-        for rel in ("scaffold_wire.py", "controllers/menu_binding.py", "controllers/__init__.py", "screen_binding.py", "__manifest__.py", "views/synapsys_menus.xml",
+        self.assertEqual(changed, {"screen_render.py", "screen_decl.py", "scaffold_wire.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A; scaffold_wire.py: decision B Progress read (D-C2-3), 2026-11-30
+        # scaffold_wire.py left this list on 2026-11-30: decision B adds ONE declared read (the Context's counts and its Work Object statuses,
+        # own rights, Context-gated). Its exact reads are pinned in test_progress_wire.W1_Wired.test_reads_are_own_rights_and_exactly_the_declared_ones.
+        for rel in ("controllers/menu_binding.py", "controllers/__init__.py", "screen_binding.py", "__manifest__.py", "views/synapsys_menus.xml",
                     "views/synapsys_views.xml", "security/ir.access.csv", "data/screen_bindings_batch5.json", "data/screen_declarations.json"):
-            self.assertEqual(now[rel], base[rel], rel)  # no new read (the wire is byte-identical), route, schema, menu, ACL or declaration
+            self.assertEqual(now[rel], base[rel], rel)  # no new route, schema, menu, ACL or declaration
         self.assertEqual(len(now), 69)
 
     def test_the_service_and_measures_pages_make_only_the_reads_the_rc06h_pages_made(self):
