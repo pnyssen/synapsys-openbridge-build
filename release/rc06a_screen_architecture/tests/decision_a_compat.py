@@ -15,10 +15,17 @@ NEW_NOTE = {'enable': 'Summary: what this is, and what to do next. Switch Depth 
 LABELS = (("Summary", "Enable"), ("Detail", "Enhance"), ("Evidence", "Enrich"))
 PPV_DIV = re.compile(r'<span class="tg" data-ppv="[PBV]" title="[^"]*">[PBV]</span> ')
 PPV_LEGEND = re.compile(r'<p class="sb" data-slot-note="ppv">[^<]*</p>')
+# Decision C, cycle 2: a registered status word is drawn as its register icon (status_register.py). The span carries the word in data-status,
+# so the plain pill it replaced is rebuilt exactly: class, then the escaped word.
+STATUS_ICON = re.compile(r'<span class="tg st((?: [a-z]+)?)" data-status="([^"]*)"[^>]*><span class="material-symbols-outlined" aria-hidden="true">[a-z_]+</span>(?: [^<]*)?</span>')
+
+
+def undo_status(h):
+    return STATUS_ICON.sub(lambda mo: '<span class="tg%s">%s</span>' % (mo.group(1), mo.group(2)), h)
 
 
 def undo_a(h):
-    h = PPV_LEGEND.sub('', PPV_DIV.sub('', h))
+    h = undo_status(PPV_LEGEND.sub('', PPV_DIV.sub('', h)))
     for d in OLD_NOTE:
         h = h.replace(NEW_NOTE[d], OLD_NOTE[d])
     for new, old in LABELS:

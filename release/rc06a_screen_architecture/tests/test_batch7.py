@@ -14,7 +14,10 @@ PAGE_DEPTHS = ("enable", "enhance", "enrich")
 
 
 def page(b, depth, groups=None, **kw):
-    return sw.menu_enable(E5(groups or [F0.STEW], **kw), b["action_id"], b["menu_id"], b["screen_id"], depth)
+    r = sw.menu_enable(E5(groups or [F0.STEW], **kw), b["action_id"], b["menu_id"], b["screen_id"], depth)
+    if isinstance(r, dict) and isinstance(r.get("html"), str):
+        r = dict(r, html=decision_a_compat.undo_status(r["html"]))  # legacy pill form; new form in test_status_register
+    return r
 
 
 class H1_ThreeTabsAndDepths(unittest.TestCase):

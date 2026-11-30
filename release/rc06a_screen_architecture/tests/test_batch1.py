@@ -26,7 +26,7 @@ def project(decl, depth, reg=None, actor=ACTOR_S):
 
 
 def page(decl, depth, reg=None):
-    return sr.render_screen(project(decl, depth, reg))
+    return decision_a_compat.undo_status(sr.render_screen(project(decl, depth, reg)))  # legacy pill form; new form in test_status_register
 
 
 def text(h):
@@ -132,7 +132,7 @@ class Batch_Status(unittest.TestCase):
                 o = project(d, "enrich", reg)
                 self.assertEqual(o["frame"]["trust"]["status"], status, (sid, status))
                 self.assertEqual(o["enrich"]["rows"][0]["status"], status)
-                h = sr.render_screen(o)
+                h = decision_a_compat.undo_status(sr.render_screen(o))
                 # the noun's own status: header pill, trust line and its trust-table row (roles in Made of show OTHER nouns' own statuses)
                 own = re.search(r'data-slot="header">.*?</h1>', h, re.S).group(0) + re.search(r'data-slot="trust">.*?</p>', h, re.S).group(0) \
                     + re.search(r'<tr data-claim="meaning">.*?</tr>', h, re.S).group(0)

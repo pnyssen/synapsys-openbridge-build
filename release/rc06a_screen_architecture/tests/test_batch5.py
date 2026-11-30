@@ -103,7 +103,10 @@ class E5(F0.Env):
 
 
 def ok(menu_row, **kw):
-    return sw.menu_enable(E5([F0.STEW], **kw), menu_row["action_id"])
+    r = sw.menu_enable(E5([F0.STEW], **kw), menu_row["action_id"])
+    if isinstance(r, dict) and isinstance(r.get("html"), str):
+        r = dict(r, html=decision_a_compat.undo_status(r["html"]))  # legacy pill form; new form in test_status_register
+    return r
 
 
 def text(h):

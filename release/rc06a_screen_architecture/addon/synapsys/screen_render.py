@@ -8,6 +8,13 @@ data, kind, PPV, approval or right.
 import re
 from html import escape as _e
 
+try:
+    from . import status_register as SR
+    from . import progress_projection as PP
+except ImportError:  # offline tests import the module directly
+    import status_register as SR
+    import progress_projection as PP
+
 STYLE = ('<style>.syn-sc{max-width:1100px;margin:0 auto;padding:16px 16px 48px;color:#1f2933;box-sizing:border-box}'
          '.syn-sc *{box-sizing:border-box}.syn-sc h1{font-size:24px;margin:0 0 4px}.syn-sc h2{font-size:17px;margin:20px 0 8px}'
          '.syn-sc .sb{color:#52606d;font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}'
@@ -52,6 +59,21 @@ def _pill(text, cls=''):
     return '<span class="tg%s">%s</span>' % ((' ' + cls) if cls else '', _e(str(text)))
 
 
+def _status(word, depth=None, cls=''):
+    """Decision C / screen review decision 17: one status presentation everywhere. A registered word becomes its register icon, coloured as a
+    second cue, with the word as accessible name and title; at Summary the icon stands alone, at Detail and Evidence the word follows it. A word
+    that is not in the register keeps the plain pill, unchanged. Depth None (a caller with no depth) shows the word."""
+    hit = SR.lookup(word)
+    if not hit:
+        return _pill(word, cls)
+    icon, hexc, w = hit
+    alone = depth == 'enable'
+    return ('<span class="tg st%s" data-status="%s" data-icon="%s" title="%s"%s style="color:%s">'
+            '<span class="material-symbols-outlined" aria-hidden="true">%s</span>%s</span>') % (
+        (' ' + cls) if cls else '', _e(w), _e(icon), _e(w), (' role="img" aria-label="%s"' % _e(w)) if alone else '', hexc, _e(icon),
+        '' if alone else ' ' + _e(w))
+
+
 def _plural(n, word):
     return '%d %s' % (n, word if n == 1 else word + 's')
 
@@ -72,7 +94,7 @@ def _slot_header(m):
         stage = 'Stage: %s' % (m.get('stage_reason') if m.get('stage_reason') == 'kind not set' else 'not bound')
     else:
         stage = 'Stage: %s' % STAGE_LABEL[m['stage']]
-    s = '<div data-slot="header"><h1>%s %s</h1>' % (_e(title), _pill(h.get('status') or 'UNSOURCED'))
+    s = '<div data-slot="header"><h1>%s %s</h1>' % (_e(title), _status(h.get('status') or 'UNSOURCED', m['depth_effective']))
     s += '<p class="lb"><span data-label="stage">%s</span><span data-label="depth">Depth: %s</span>' % (_e(stage), _e(LABEL[m['depth_effective']]))
     if h.get('neighbour_kind'):
         s += '<span data-label="neighbour">Neighbour: its Context is kind %s (shown, never used for stage)</span>' % _e(str(h['neighbour_kind']))
@@ -100,13 +122,13 @@ def _slot_answer(m, lead=True):
 
 def _slot_trust(m):
     t = m['frame']['trust']
-    return '<p class="tl" data-slot="trust">%s %s</p>' % (_pill(t['status'] or 'UNSOURCED'), _e(_plural(t['source_count'], 'source')))
+    return '<p class="tl" data-slot="trust">%s %s</p>' % (_status(t['status'] or 'UNSOURCED', m['depth_effective']), _e(_plural(t['source_count'], 'source')))
 
 
 def _slot_movement(m):
     mv = m['frame']['movement']
     if mv['state'] == 'HOLD':
-        return '<p class="mv" data-slot="movement">%s %s. Reason: %s.</p>' % (_pill('HOLD', 'hold'), _e(mv['text']), _e(mv['reason']))
+        return '<p class="mv" data-slot="movement">%s %s. Reason: %s.</p>' % (_status('HOLD', m['depth_effective'], 'hold'), _e(mv['text']), _e(mv['reason']))
     return '<p class="mv" data-slot="movement">%s</p>' % _e('Next: ' + mv['verbs'][0])
 
 
@@ -115,7 +137,7 @@ def _menu_items(mo):
     rows = ''
     for it in mo['items']:
         note = (' ' + _e(it['note'])) if it.get('note') else ''
-        rows += '<div class="kv"><span>%s%s</span><span>%s %s</span></div>' % (_pill(it['status']), note, _e(it['text']), _pill(_chip_text(it['chip'])))
+        rows += '<div class="kv"><span>%s%s</span><span>%s %s</span></div>' % (_status(it['status']), note, _e(it['text']), _pill(_chip_text(it['chip'])))
     body = '<div class="cd cp">%s</div>' % rows if rows else ''
     if mo.get('note'):
         body += '<p class="sb">%s</p>' % _e(mo['note'])
@@ -135,7 +157,7 @@ def _slot_made_of(m):
         for r in mo['rows']:
             req = _pill('required', 'req') if r['required'] else _pill('optional')
             many = _pill('one or more') if r['many'] else ''
-            rows += _kv(r['name'], '%s%s%s %s' % (req, many, _e(str(r['bound_label'])), _pill(r['bound_status'] or 'UNSOURCED')))
+            rows += _kv(r['name'], '%s%s%s %s' % (req, many, _e(str(r['bound_label'])), _status(r['bound_status'] or 'UNSOURCED', m['depth_effective'])))
         body = '<div class="cd cp">%s</div>' % rows
     return '<div data-slot="made_of"><h2>%s</h2>%s</div>' % (_e(mo['heading']), body)
 
@@ -153,7 +175,7 @@ def _slot_peers(m):
     rows = ''
     for p in pe['rows']:
         more = '<details><summary>what it is</summary><div>%s</div></details>' % _t(p.get('definition'))
-        rows += _kv(p['label'], '%s %s %s' % (_pill(p['status'] or 'UNSOURCED'), _peer_state(p), more))
+        rows += _kv(p['label'], '%s %s %s' % (_status(p['status'] or 'UNSOURCED', m['depth_effective']), _peer_state(p), more))
     return '<div data-slot="peers"><h2>%s</h2><div class="cd cp">%s</div></div>' % (_e(pe['heading']), rows)
 
 
@@ -178,7 +200,7 @@ def _chips_cell(r):
 def _status_cell(r):
     """One line: status pill, then the one-line qualifier. Anything longer is behind a disclosure."""
     cls = 'hold' if r['status'] == 'HOLD' else ('req' if r['status'] == 'CATALOGUE RECORD FOUND' else '')
-    line = _pill(r['status'] or 'UNSOURCED', cls)
+    line = _status(r['status'] or 'UNSOURCED', 'enrich', cls)
     q = r.get('qualifier')
     if q and q.get('first'):
         line += ' ' + _e(str(q['first']))
@@ -265,6 +287,8 @@ def render_screen(m):
     h = STYLE + '<div class="syn-sc" data-screen="%s" data-screen-type="%s" data-depth="%s">' % (_e(m['screen']), _e(m['screen_type']), _e(eff)) + BACK
     for slot in m['slots']:
         h += SLOT_BUILDERS[slot](m)
+        if slot == 'trust' and m.get('progress'):  # decision B: only when the caller projected Progress for this Context; absent, nothing changes
+            h += PP.render(m['progress'], eff, _e)
     note = DEPTH_NOTE.get(eff, '')
     if m.get('depth_clamped') and m.get('clamp_reason') == 'role':
         note += ' (Your role limits the depth to %s.)' % LABEL[eff]
@@ -394,7 +418,7 @@ def render_menu_page(m, binding_status=None):
 
 def _service_header(m):
     hd = m['frame']['header']
-    return '<div data-slot="header"><h1>%s %s</h1></div>' % (_e(hd['noun']), _pill(hd.get('status') or 'UNSOURCED'))
+    return '<div data-slot="header"><h1>%s %s</h1></div>' % (_e(hd['noun']), _status(hd.get('status') or 'UNSOURCED', m['depth_effective']))
 
 
 def _form_line(m):
@@ -406,7 +430,7 @@ def _form_line(m):
 
 def _evolve_line(m):
     t = m['frame']['trust']
-    return '<p class="sv-line" data-line="evolve">Trust: %s %s.</p>' % (_pill(t['status'] or 'UNSOURCED'), _e(_plural(t['source_count'], 'source')))
+    return '<p class="sv-line" data-line="evolve">Trust: %s %s.</p>' % (_status(t['status'] or 'UNSOURCED', m['depth_effective']), _e(_plural(t['source_count'], 'source')))
 
 
 def render_service_page(m, binding_status=None):

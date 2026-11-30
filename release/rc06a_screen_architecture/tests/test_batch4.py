@@ -37,7 +37,7 @@ def project(decl, depth, actor=ACTOR, sources=None):
 
 
 def page(decl, depth, sources=None):
-    return sr.render_screen(project(decl, depth, sources=sources))
+    return decision_a_compat.undo_status(sr.render_screen(project(decl, depth, sources=sources)))  # legacy pill form; new form in test_status_register
 
 
 def text(h):
@@ -229,7 +229,7 @@ class B4_NoVerbsNoInventedText(unittest.TestCase):
         for sid, d in ACTIONS.items():
             for depth in sl.DEPTHS:
                 o = project(d, depth)
-                t = text(sr.render_screen(o))
+                t = text(decision_a_compat.undo_status(sr.render_screen(o)))  # icon names are register wording, checked in test_status_register
                 allowed = [d["title"], sid, o["declaration_sha"][:12], o["sources_sha"][:12], d["movement"]["hold_reason"]] + contract_text
                 for x in SRC.values():
                     allowed += [x["display"], x["quote"], x["file"], x["when"], x["status"], x["status_word"], x["source_name"], "“%s” (%s)" % (x["display"], x["when"])] + ([x["status_note"]] if x["status_note"] else [])

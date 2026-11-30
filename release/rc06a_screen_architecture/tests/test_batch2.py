@@ -29,7 +29,7 @@ def project(decl, depth, reg=None, actor=ACTOR_S):
 
 
 def page(decl, depth, reg=None):
-    return sr.render_screen(project(decl, depth, reg))
+    return decision_a_compat.undo_status(sr.render_screen(project(decl, depth, reg)))  # legacy pill form; new form in test_status_register
 
 
 def text(h):

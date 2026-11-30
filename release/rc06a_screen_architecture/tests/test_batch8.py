@@ -4,6 +4,7 @@ import hashlib, html, json, os, re, unittest
 import fakes as F
 import fakes_core as F0
 from fakes import sd, sr, sw
+import decision_a_compat  # Steward decision C, cycle 2: legacy pill form for the assertions below
 from test_batch5 import E5, BOUND, UNBOUND, BY_MENU, DECLS, text
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,10 @@ FIXED = {  # every fixed UI chrome string of RC06i (contract: list them all in t
 
 
 def page(b, d, **kw):
-    return sw.menu_enable(E5([F0.STEW], **kw), b["action_id"], b["menu_id"], b["screen_id"], d)
+    r = sw.menu_enable(E5([F0.STEW], **kw), b["action_id"], b["menu_id"], b["screen_id"], d)
+    if isinstance(r, dict) and isinstance(r.get("html"), str):
+        r = dict(r, html=decision_a_compat.undo_status(r["html"]))  # legacy pill form; new form in test_status_register
+    return r
 
 
 class I1_DetailControl(unittest.TestCase):

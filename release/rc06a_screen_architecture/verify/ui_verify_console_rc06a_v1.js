@@ -8,6 +8,7 @@
   };
   const text = (h) => String(h).replace(/<style>.*?<\/style>/gs, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
   const crumb = (h) => { const m = /<div class="cr">(.*?)<\/div>/s.exec(h); return m ? text(m[1]).trim() : null; };
+  const unst = (h) => String(h).replace(/<span class="tg st((?: [a-z]+)?)" data-status="([^"]*)"[^>]*><span class="material-symbols-outlined" aria-hidden="true">[a-z_]+<\/span>(?: [^<]*)?<\/span>/g, '<span class="tg$1">$2</span>');  // decision 17: status icon back to its word
   const count = (h, s) => String(h).split(s).length - 1;
   const checks = [];
   const add = (id, pass, detail) => checks.push({ id, pass: !!pass, detail: detail === undefined ? "" : String(detail).slice(0, 160) });
@@ -64,10 +65,10 @@
     if (hs.enable && hs.enhance && hs.enrich) {
       const frameOk = Object.values(hs).every((h) => JSON.stringify(slots(h).filter((x) => ["header", "answer", "trust", "movement"].includes(x))) === '["header","answer","trust","movement"]');
       add("NEW_frame_order_same_at_all_depths", frameOk, "");
-      const same = ["answer", "trust", "movement"].every((n) => slotHtml(hs.enable, n) === slotHtml(hs.enhance, n) && slotHtml(hs.enhance, n) === slotHtml(hs.enrich, n));
+      const same = ["answer", "trust", "movement"].every((n) => unst(slotHtml(hs.enable, n)) === unst(slotHtml(hs.enhance, n)) && unst(slotHtml(hs.enhance, n)) === unst(slotHtml(hs.enrich, n)));
       add("NEW_frame_not_reworded_by_depth", same, "");
       add("NEW_stage_and_depth_are_two_labels", [["enable", "Summary"], ["enhance", "Detail"], ["enrich", "Evidence"]].every(([k, v]) => (hs[k].match(/data-label="stage">([^<]*)</) || [])[1] === "Stage: none (a noun screen has no stage)" && (hs[k].match(/data-label="depth">([^<]*)</) || [])[1] === "Depth: " + v), "");
-      add("NEW_one_trust_line_and_one_movement", Object.values(hs).every((h) => count(h, 'data-slot="trust"') === 1 && count(h, 'data-slot="movement"') === 1 && /HOLD[^]*verbs not yet bound/.test(text(slotHtml(h, "movement")))), "");
+      add("NEW_one_trust_line_and_one_movement", Object.values(hs).every((h) => count(h, 'data-slot="trust"') === 1 && count(h, 'data-slot="movement"') === 1 && /HOLD[^]*verbs not yet bound/.test(text(unst(slotHtml(h, "movement"))))), "");
       const th = [...String(hs.enrich).matchAll(/<th>(.*?)<\/th>/g)].map((m) => m[1]);
       add("NEW_trust_table_has_four_columns", JSON.stringify(th) === '["Claim","Status","Source","Open question"]' && [...String(hs.enrich).matchAll(/<tr data-claim=.*?<\/tr>/gs)].every((m) => count(m[0], "<td>") === 4), JSON.stringify(th));
       const oq = text(slotHtml(hs.enrich, "open_questions"));

@@ -7,6 +7,7 @@ import ast, copy, html, json, os, re, unittest
 
 import fakes as F
 from fakes import sl, sd, sr, sw, sv
+import decision_a_compat  # Steward decision C, cycle 2
 
 DECLS, META = sd.load_declarations()
 CTX_NOUN, CTX_REC, ASSET_REC = DECLS["SCR.CONTEXT.NOUN"], DECLS["SCR.CONTEXT.RECORD"], DECLS["SCR.ASSET.RECORD"]
@@ -171,7 +172,8 @@ class C1_to_C6_Frame(unittest.TestCase):
                 for s in set(slots[earlier]):
                     a, b = slot(hs[earlier], s), slot(hs[later], s)
                     # the Depth label is the one deliberately different string; everything else must be identical
-                    strip = lambda x: re.sub(r'<span data-label="depth">.*?</span>', "", x)
+                    # decision 17 (2026-11-30): the status icon drops its word at Summary only; that and the Depth label are the deliberate differences
+                    strip = lambda x: re.sub(r'<span data-label="depth">.*?</span>', "", decision_a_compat.undo_status(x))
                     self.assertEqual(strip(a), strip(b), (decl["id"], earlier, later, s))
 
     def test_check3_enrich_rows_have_exactly_four_columns(self):
@@ -234,7 +236,7 @@ class C1_to_C6_Frame(unittest.TestCase):
 
     def test_trust_line_is_status_plus_source_count_at_every_depth(self):
         for d in sl.DEPTHS:
-            self.assertIn('<span class="tg">RULED</span> 3 sources</p>', page(CTX_NOUN, d))
+            self.assertIn('<span class="tg">RULED</span> 3 sources</p>', decision_a_compat.undo_status(page(CTX_NOUN, d)))
         o = proj(CTX_NOUN, "enable")
         self.assertEqual(o["frame"]["trust"], {"status": "RULED", "source_count": 3})
 
@@ -460,7 +462,8 @@ class D3_ContextContent(unittest.TestCase):
     """D3: only content the installed RC05e screen already holds; nothing invented; where there is nothing, say so."""
 
     def test_every_fact_the_installed_screen_held_is_still_shown_at_the_same_depth(self):
-        def toks(h):
+        def toks(h):  # decision 17: a status shown as an icon keeps its word as the accessible name; the legacy view puts it back as text
+            h = decision_a_compat.undo_status(h)
             return [html.unescape(t.strip()) for t in re.split(r"<[^>]+>", re.sub(r"<style>.*?</style>", "", h, flags=re.S)) if t.strip()]
         changed_labels = {"Operating source", "Qualification", "Open questions", "Provenance"}  # see the mapping in the return: CHANGED, rulings 3 to 5
         for d in sl.DEPTHS:
