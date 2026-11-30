@@ -105,11 +105,10 @@ export class SynapsysStage extends Component {
         this.state = proxy({ html: "" });
         this.lm = useService("synapsys_lens_mode");
         this.action = useService("action");
-        const tag = (this.props.action && this.props.action.tag) || "";
-        // synapsys_stage_<stage>: the operating page (records). synapsys_stage_def_<stage>: the stage's design, under Architecture (2026-11-30 15:04Z).
-        this.view = tag.startsWith("synapsys_stage_def_") ? "architecture" : "operate";
-        const st = tag.replace("synapsys_stage_def_", "").replace("synapsys_stage_", "");
-        this.stage = ["form", "flow", "evolve"].includes(st) ? st : "form";
+        // No component props: on live V20 they are undefined in setup (2026-11-30 15:15Z), and no live-proven SynapSys component reads
+        // them. Each tag registers its own subclass with the stage and view fixed on the class.
+        this.view = this.constructor.synapsysView === "architecture" ? "architecture" : "operate";
+        this.stage = ["form", "flow", "evolve"].includes(this.constructor.synapsysStage) ? this.constructor.synapsysStage : "form";
         const off = this.lm.subscribe(() => this.load());
         onWillDestroy(off);
         onWillStart(async () => {
@@ -150,21 +149,28 @@ export class SynapsysStage extends Component {
         }
     }
 }
+// synapsys_stage_<stage>: the operating page (records). synapsys_stage_def_<stage>: the stage's design, under Architecture (2026-11-30 15:04Z).
 for (const st of ["form", "flow", "evolve"]) {
-    registry.category("actions").add("synapsys_stage_" + st, SynapsysStage);
-    registry.category("actions").add("synapsys_stage_def_" + st, SynapsysStage);
+    registry.category("actions").add("synapsys_stage_" + st, class extends SynapsysStage {
+        static synapsysStage = st;
+        static synapsysView = "operate";
+    });
+    registry.category("actions").add("synapsys_stage_def_" + st, class extends SynapsysStage {
+        static synapsysStage = st;
+        static synapsysView = "architecture";
+    });
 }
 
 // Architecture > noun: the noun's design only (definition, format, relationships), never its records (Phil, 2026-11-30 15:04Z).
-// The screen id comes from the client action's own context; the server checks that the noun's Architecture menu opens exactly this action.
+// The screen id is fixed on the registered subclass (one tag per noun, no component props); the server checks that the noun's Architecture
+// menu opens exactly the client action with this tag.
 export class SynapsysArchNoun extends Component {
     static template = "synapsys.ArchNoun";
     setup() {
         this.state = proxy({ html: "" });
         this.lm = useService("synapsys_lens_mode");
         this.action = useService("action");
-        const ctx = (this.props.action && this.props.action.context) || {};
-        this.screenId = typeof ctx.synapsys_screen_id === "string" ? ctx.synapsys_screen_id : "";
+        this.screenId = typeof this.constructor.synapsysScreenId === "string" ? this.constructor.synapsysScreenId : "";
         const off = this.lm.subscribe(() => this.load());
         onWillDestroy(off);
         onWillStart(async () => {
@@ -197,4 +203,38 @@ export class SynapsysArchNoun extends Component {
         }
     }
 }
-registry.category("actions").add("synapsys_arch_noun", SynapsysArchNoun);
+// The 27 noun screens, in step with separation.NOUNS (pinned by test). Tag: synapsys_arch_noun_<noun>, e.g. synapsys_arch_noun_service.
+export const ARCH_NOUN_SCREENS = [
+    "SCR.ASSET.NOUN",
+    "SCR.BENEFIT.NOUN",
+    "SCR.CANONICAL.NOUN",
+    "SCR.CAPABILITY.NOUN",
+    "SCR.CHAIN.NOUN",
+    "SCR.CHANGE.NOUN",
+    "SCR.CONTEXT.NOUN",
+    "SCR.DOMAIN.NOUN",
+    "SCR.FRACTAL.NOUN",
+    "SCR.INDUSTRY.NOUN",
+    "SCR.MARKET.NOUN",
+    "SCR.METHOD.NOUN",
+    "SCR.OFFERING.NOUN",
+    "SCR.OUTCOME.NOUN",
+    "SCR.PARTNER.NOUN",
+    "SCR.PATTERN.NOUN",
+    "SCR.PORTFOLIO.NOUN",
+    "SCR.PRODUCT.NOUN",
+    "SCR.PROGRAMME.NOUN",
+    "SCR.PROJECT.NOUN",
+    "SCR.PURPOSE.NOUN",
+    "SCR.SERVICE.NOUN",
+    "SCR.SHAPE.NOUN",
+    "SCR.SIGNAL.NOUN",
+    "SCR.STRATEGY.NOUN",
+    "SCR.WORK.NOUN",
+    "SCR.WORKFLOW.NOUN",
+];
+for (const sid of ARCH_NOUN_SCREENS) {
+    registry.category("actions").add("synapsys_arch_noun_" + sid.split(".")[1].toLowerCase(), class extends SynapsysArchNoun {
+        static synapsysScreenId = sid;
+    });
+}
