@@ -1,0 +1,1349 @@
+{
+ "authority": "PROPOSAL ONLY. Applying is a protected V20 write: CHG + D007 release, RUN_LOCK, prestate, readback.",
+ "services": [
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/2",
+   "method_coherent_patterns": [],
+   "method_id": 13,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    81,
+    83
+   ],
+   "service": "GV-GOV-004",
+   "service_id": 35,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    112,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/3",
+   "method_coherent_patterns": [],
+   "method_id": 10,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    45,
+    81,
+    85
+   ],
+   "service": "GV-NAV-002",
+   "service_id": 39,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    76,
+    112,
+    117
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/2",
+   "method_coherent_patterns": [],
+   "method_id": 11,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    59,
+    68
+   ],
+   "service": "GV-TEC-001",
+   "service_id": 32,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    90,
+    99
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "4/4",
+   "method_coherent_patterns": [
+    "PAT-BEN-014",
+    "PAT-BEN-021",
+    "PAT-BEN-022",
+    "PAT-BEN-023"
+   ],
+   "method_id": 7,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    59,
+    66,
+    67,
+    68
+   ],
+   "service": "GV-TEC-002",
+   "service_id": 33,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    90,
+    97,
+    98,
+    99
+   ]
+  },
+  {
+   "flags": [
+    "L14_NO_METHOD",
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "0/5",
+   "method_coherent_patterns": [],
+   "method_id": null,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    59,
+    67,
+    81,
+    83,
+    85
+   ],
+   "service": "PPP-DI-001",
+   "service_id": 34,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    90,
+    98,
+    112,
+    114,
+    117
+   ]
+  },
+  {
+   "flags": [
+    "UNRESOLVED_V19_CODES",
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "3/9",
+   "method_coherent_patterns": [
+    "PAT-BEN-001",
+    "PAT-BEN-008",
+    "PAT-BEN-014"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    53,
+    59,
+    60,
+    63,
+    64,
+    79,
+    80,
+    83
+   ],
+   "service": "SA-01",
+   "service_id": 8,
+   "unresolved_v19_codes": [
+    116
+   ],
+   "v19_codes": [
+    77,
+    84,
+    90,
+    91,
+    94,
+    95,
+    110,
+    111,
+    114,
+    116
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "5/8",
+   "method_coherent_patterns": [
+    "PAT-BEN-019",
+    "PAT-BEN-030",
+    "PAT-BEN-031",
+    "PAT-BEN-034",
+    "PAT-BEN-037"
+   ],
+   "method_id": 6,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    59,
+    60,
+    64,
+    75,
+    76,
+    79,
+    82,
+    83
+   ],
+   "service": "SA-02",
+   "service_id": 9,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    90,
+    91,
+    95,
+    106,
+    107,
+    110,
+    113,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "4/12",
+   "method_coherent_patterns": [
+    "PAT-BEN-007",
+    "PAT-BEN-008",
+    "PAT-BEN-014",
+    "PAT-BEN-021"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    52,
+    53,
+    55,
+    56,
+    58,
+    59,
+    60,
+    63,
+    66,
+    80,
+    82,
+    83
+   ],
+   "service": "SA-03",
+   "service_id": 12,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    83,
+    84,
+    86,
+    87,
+    89,
+    90,
+    91,
+    94,
+    97,
+    111,
+    113,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "4/13",
+   "method_coherent_patterns": [
+    "PAT-BEN-014",
+    "PAT-BEN-030",
+    "PAT-BEN-031",
+    "PAT-BEN-034"
+   ],
+   "method_id": 9,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    48,
+    59,
+    60,
+    64,
+    66,
+    72,
+    74,
+    75,
+    76,
+    77,
+    79,
+    83,
+    85
+   ],
+   "service": "SA-04",
+   "service_id": 49,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    79,
+    90,
+    91,
+    95,
+    97,
+    103,
+    105,
+    106,
+    107,
+    108,
+    110,
+    114,
+    117
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "2/11",
+   "method_coherent_patterns": [
+    "PAT-BEN-001",
+    "PAT-BEN-014"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    59,
+    60,
+    72,
+    74,
+    83
+   ],
+   "service": "SA-05",
+   "service_id": 13,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    90,
+    91,
+    103,
+    105,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "3/18",
+   "method_coherent_patterns": [
+    "PAT-BEN-001",
+    "PAT-BEN-007",
+    "PAT-BEN-008"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    47,
+    51,
+    52,
+    53,
+    55,
+    58,
+    60,
+    61,
+    62,
+    63,
+    64,
+    76,
+    78,
+    79,
+    80,
+    82,
+    83
+   ],
+   "service": "SA-06",
+   "service_id": 14,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    78,
+    82,
+    83,
+    84,
+    86,
+    89,
+    91,
+    92,
+    93,
+    94,
+    95,
+    107,
+    109,
+    110,
+    111,
+    113,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "6/7",
+   "method_coherent_patterns": [
+    "PAT-BEN-009",
+    "PAT-BEN-012",
+    "PAT-BEN-014",
+    "PAT-BEN-022",
+    "PAT-BEN-026",
+    "PAT-BEN-037"
+   ],
+   "method_id": 4,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    54,
+    57,
+    59,
+    67,
+    71,
+    82,
+    83
+   ],
+   "service": "SB-01",
+   "service_id": 4,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    85,
+    88,
+    90,
+    98,
+    102,
+    113,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "1/17",
+   "method_coherent_patterns": [
+    "PAT-BEN-027"
+   ],
+   "method_id": 5,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    30,
+    32,
+    36,
+    42,
+    52,
+    54,
+    57,
+    59,
+    62,
+    64,
+    65,
+    69,
+    70,
+    71,
+    72,
+    73,
+    83
+   ],
+   "service": "SB-02",
+   "service_id": 5,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    61,
+    63,
+    67,
+    73,
+    83,
+    85,
+    88,
+    90,
+    93,
+    95,
+    96,
+    100,
+    101,
+    102,
+    103,
+    104,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "3/11",
+   "method_coherent_patterns": [
+    "PAT-BEN-007",
+    "PAT-BEN-009",
+    "PAT-BEN-014"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    52,
+    54,
+    57,
+    59,
+    62,
+    65,
+    69,
+    70,
+    71,
+    78,
+    83
+   ],
+   "service": "SB-03",
+   "service_id": 6,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    83,
+    85,
+    88,
+    90,
+    93,
+    96,
+    100,
+    101,
+    102,
+    109,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "2/3",
+   "method_coherent_patterns": [
+    "PAT-BEN-001",
+    "PAT-BEN-015"
+   ],
+   "method_id": 2,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    60,
+    83
+   ],
+   "service": "SB-04",
+   "service_id": 7,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    91,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "10/14",
+   "method_coherent_patterns": [
+    "PAT-BEN-011",
+    "PAT-BEN-012",
+    "PAT-BEN-013",
+    "PAT-BEN-015",
+    "PAT-BEN-016",
+    "PAT-BEN-017",
+    "PAT-BEN-026",
+    "PAT-BEN-033",
+    "PAT-BEN-035",
+    "PAT-BEN-037"
+   ],
+   "method_id": 8,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    54,
+    56,
+    57,
+    58,
+    60,
+    61,
+    62,
+    71,
+    78,
+    80,
+    82,
+    83,
+    84,
+    88
+   ],
+   "service": "SB-05",
+   "service_id": 11,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    85,
+    87,
+    88,
+    89,
+    91,
+    92,
+    93,
+    102,
+    109,
+    111,
+    113,
+    114,
+    115,
+    120
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "1/5",
+   "method_coherent_patterns": [
+    "PAT-BEN-001"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    75,
+    81,
+    83,
+    84
+   ],
+   "service": "SC-01",
+   "service_id": 1,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    106,
+    112,
+    114,
+    115
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "4/15",
+   "method_coherent_patterns": [
+    "PAT-BEN-007",
+    "PAT-BEN-014",
+    "PAT-BEN-021",
+    "PAT-BEN-023"
+   ],
+   "method_id": 1,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    29,
+    35,
+    41,
+    52,
+    56,
+    59,
+    65,
+    66,
+    68,
+    82,
+    83,
+    85,
+    86,
+    87,
+    88
+   ],
+   "service": "SC-02",
+   "service_id": 2,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    60,
+    66,
+    72,
+    83,
+    87,
+    90,
+    96,
+    97,
+    99,
+    113,
+    114,
+    117,
+    118,
+    119,
+    120
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "1/11",
+   "method_coherent_patterns": [
+    "PAT-BEN-019"
+   ],
+   "method_id": 3,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    30,
+    36,
+    42,
+    64,
+    65,
+    69,
+    70,
+    71,
+    83,
+    85,
+    86
+   ],
+   "service": "SC-03",
+   "service_id": 48,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    61,
+    67,
+    73,
+    95,
+    96,
+    100,
+    101,
+    102,
+    114,
+    117,
+    118
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/19",
+   "method_coherent_patterns": [],
+   "method_id": 11,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    30,
+    36,
+    41,
+    42,
+    52,
+    57,
+    59,
+    64,
+    65,
+    66,
+    69,
+    70,
+    72,
+    73,
+    77,
+    83,
+    84,
+    85,
+    86
+   ],
+   "service": "SC-04",
+   "service_id": 3,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    61,
+    67,
+    72,
+    73,
+    83,
+    88,
+    90,
+    95,
+    96,
+    97,
+    100,
+    101,
+    103,
+    104,
+    108,
+    114,
+    115,
+    117,
+    118
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "7/10",
+   "method_coherent_patterns": [
+    "PAT-BEN-003",
+    "PAT-BEN-012",
+    "PAT-BEN-016",
+    "PAT-BEN-022",
+    "PAT-BEN-023",
+    "PAT-BEN-032",
+    "PAT-BEN-036"
+   ],
+   "method_id": 7,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    48,
+    57,
+    61,
+    67,
+    68,
+    77,
+    81,
+    83,
+    84,
+    85
+   ],
+   "service": "SC-05",
+   "service_id": 10,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    79,
+    88,
+    92,
+    98,
+    99,
+    108,
+    112,
+    114,
+    115,
+    117
+   ]
+  },
+  {
+   "flags": [
+    "UNRESOLVED_V19_CODES",
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "9/58",
+   "method_coherent_patterns": [
+    "PAT-BEN-014",
+    "PAT-BEN-020",
+    "PAT-BEN-024",
+    "PAT-BEN-025",
+    "PAT-BEN-026",
+    "PAT-BEN-030",
+    "PAT-BEN-031",
+    "PAT-BEN-034",
+    "PAT-BEN-036"
+   ],
+   "method_id": 9,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    86,
+    87
+   ],
+   "service": "SC-07",
+   "service_id": 37,
+   "unresolved_v19_codes": [
+    116
+   ],
+   "v19_codes": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    116,
+    118,
+    119
+   ]
+  },
+  {
+   "flags": [
+    "L14_NO_METHOD",
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "0/12",
+   "method_coherent_patterns": [],
+   "method_id": null,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    47,
+    51,
+    59,
+    61,
+    64,
+    65,
+    68,
+    72,
+    73,
+    74,
+    83
+   ],
+   "service": "SC-08",
+   "service_id": 38,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    78,
+    82,
+    90,
+    92,
+    95,
+    96,
+    99,
+    103,
+    104,
+    105,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/4",
+   "method_coherent_patterns": [],
+   "method_id": 9,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    83,
+    84,
+    85,
+    86
+   ],
+   "service": "SC-09",
+   "service_id": 40,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    114,
+    115,
+    117,
+    118
+   ]
+  },
+  {
+   "flags": [],
+   "method_coherence": "1/7",
+   "method_coherent_patterns": [
+    "PAT-BEN-036"
+   ],
+   "method_id": 9,
+   "propose_canon_ids_add": [
+    51
+   ],
+   "propose_pattern_ids_add": [
+    21,
+    22,
+    26,
+    35,
+    36,
+    42,
+    81
+   ],
+   "service": "SC-10",
+   "service_id": 42,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    52,
+    53,
+    57,
+    66,
+    67,
+    73,
+    112
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "9/37",
+   "method_coherent_patterns": [
+    "PAT-BEN-014",
+    "PAT-BEN-020",
+    "PAT-BEN-024",
+    "PAT-BEN-025",
+    "PAT-BEN-026",
+    "PAT-BEN-030",
+    "PAT-BEN-031",
+    "PAT-BEN-034",
+    "PAT-BEN-036"
+   ],
+   "method_id": 9,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82
+   ],
+   "service": "SM-01",
+   "service_id": 36,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
+  },
+  {
+   "flags": [
+    "L14_NO_METHOD",
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "0/1",
+   "method_coherent_patterns": [],
+   "method_id": null,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    83
+   ],
+   "service": "SM-02",
+   "service_id": 41,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    114
+   ]
+  },
+  {
+   "flags": [
+    "L14_NO_METHOD",
+    "NO_V19_PATTERN_CODES"
+   ],
+   "method_coherence": "0/0",
+   "method_coherent_patterns": [],
+   "method_id": null,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [],
+   "service": "SM-03",
+   "service_id": 45,
+   "unresolved_v19_codes": [],
+   "v19_codes": []
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/1",
+   "method_coherent_patterns": [],
+   "method_id": 5,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    86
+   ],
+   "service": "SP-01",
+   "service_id": 44,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    118
+   ]
+  }
+ ],
+ "snapshot": {
+  "path": "snapshot_20261130T1630Z.json",
+  "sha256": "9f5dadb4fd9099b2b1871b3d5aac13b04f14a65c4b78e4d45c84090b0b31221c"
+ },
+ "specimens": [
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE"
+   ],
+   "method_coherence": "1/17",
+   "method_coherent_patterns": [
+    "PAT-BEN-027"
+   ],
+   "method_id": 5,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    30,
+    32,
+    36,
+    42,
+    52,
+    54,
+    57,
+    59,
+    62,
+    64,
+    65,
+    69,
+    70,
+    71,
+    72,
+    73,
+    83
+   ],
+   "service": "SB-02",
+   "service_id": 5,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    61,
+    63,
+    67,
+    73,
+    83,
+    85,
+    88,
+    90,
+    93,
+    95,
+    96,
+    100,
+    101,
+    102,
+    103,
+    104,
+    114
+   ]
+  },
+  {
+   "flags": [
+    "NO_CANON_DERIVABLE",
+    "METHOD_NOT_IN_ANY_PATTERN"
+   ],
+   "method_coherence": "0/19",
+   "method_coherent_patterns": [],
+   "method_id": 11,
+   "propose_canon_ids_add": [],
+   "propose_pattern_ids_add": [
+    30,
+    36,
+    41,
+    42,
+    52,
+    57,
+    59,
+    64,
+    65,
+    66,
+    69,
+    70,
+    72,
+    73,
+    77,
+    83,
+    84,
+    85,
+    86
+   ],
+   "service": "SC-04",
+   "service_id": 3,
+   "unresolved_v19_codes": [],
+   "v19_codes": [
+    61,
+    67,
+    72,
+    73,
+    83,
+    88,
+    90,
+    95,
+    96,
+    97,
+    100,
+    101,
+    103,
+    104,
+    108,
+    114,
+    115,
+    117,
+    118
+   ]
+  }
+ ],
+ "summary": {
+  "active_services": 29,
+  "l14_no_method": [
+   "PPP-DI-001",
+   "SC-08",
+   "SM-02",
+   "SM-03"
+  ],
+  "unresolved_codes": [
+   116
+  ],
+  "with_canon_proposal": 1,
+  "with_pattern_proposal": 28
+ },
+ "writes": []
+}
