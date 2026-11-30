@@ -1,6 +1,6 @@
 {
     'name': 'SynapSys',
-    'version': '20.0.2.5.3',
+    'version': '20.0.2.6.0',
     'summary': 'SynapSys kinematic Mesh: Contexts, value thread, Services, FFE lens, fractal evidence',
     'category': 'Services/SynapSys',
     'author': 'SynapSys Pty Ltd',
