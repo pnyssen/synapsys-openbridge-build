@@ -1,0 +1,1980 @@
+{
+ "schema": "synapsys.all61.reconciliation.v3",
+ "supersedes_for_reconciliation": "ALL61_MENU_IMPLEMENTATION_QA_MATRIX_20261128_v2.json (kept immutable)",
+ "live_observed (as read, not computed)": "V20 synapsys 20.0.2.5.1, 61 menus ids 177-237, top-level seq Navigator1 Strategies2 Architecture3 Form4 Flow5 Evolve6 (read 2026-11-30 ~13:40Z, user 5)",
+ "candidate": {
+  "branch": "claude/arch-depth-presentation-20261130",
+  "commit": "0770a65"
+ },
+ "summary": {
+  "rows_28nov": 61,
+  "matched": 59,
+  "not_in_this_module": [
+   "SynapSys/Architecture/Form/Architecture register",
+   "SynapSys/Architecture/Form/Lexicon"
+  ],
+  "changes": {
+   "UNCHANGED": 39,
+   "RESEQUENCED": 4,
+   "REPARENTED": 16,
+   "REMOVED": 0,
+   "NOT_IN_THIS_MODULE": 2
+  },
+  "new_menus": 40,
+  "verb_rows_moved_to_architecture": 9,
+  "supersedes_keep_rows": 16
+ },
+ "rows": [
+  {
+   "menu_id": 177,
+   "path_28nov": "SynapSys",
+   "model": null,
+   "status_28nov": "NOT_TESTED",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "System entry; projection/navigation only",
+   "xmlid": "synapsys.menu_root",
+   "path_candidate": "SynapSys",
+   "action": "action_home",
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": null,
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 178,
+   "path_28nov": "SynapSys/Navigator",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Work Object operating navigation; Progress, Inbox, Learning (not a second architecture)",
+   "xmlid": "synapsys.menu_navigator",
+   "path_candidate": "SynapSys/Navigator",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Goals, priorities, Work Objects, decisions and actual value movement",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 179,
+   "path_28nov": "SynapSys/Navigator/Progress",
+   "model": "synapsys.work.object",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Work Objects in scope; legitimate actor's actual current next and Gate/Outcome state",
+   "xmlid": "synapsys.menu_nav_progress",
+   "path_candidate": "SynapSys/Navigator/Progress",
+   "action": "action_navigator",
+   "contract_placement_28nov": "KEEP Navigator > Progress exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Goals, priorities, Work Objects, decisions and actual value movement",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 180,
+   "path_28nov": "SynapSys/Navigator/Inbox",
+   "model": "synapsys.signal",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Only actual Signal records filtered state=new; classify source and rights",
+   "xmlid": "synapsys.menu_nav_inbox",
+   "path_candidate": "SynapSys/Navigator/Inbox",
+   "action": "action_nav_inbox",
+   "contract_placement_28nov": "KEEP Navigator > Inbox (Signals intake), do not relabel as Approvals",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Goals, priorities, Work Objects, decisions and actual value movement",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 181,
+   "path_28nov": "SynapSys/Navigator/Learning",
+   "model": "synapsys.fractal",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Fractal records with admission=steward_gate; reflect observed learning, not invented",
+   "xmlid": "synapsys.menu_nav_learning",
+   "path_candidate": "SynapSys/Navigator/Learning",
+   "action": "action_nav_learning",
+   "contract_placement_28nov": "KEEP Navigator > Learning (later recorded placement), Pattern under Architecture > Evolve remains separate",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Goals, priorities, Work Objects, decisions and actual value movement",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 182,
+   "path_28nov": "SynapSys/Strategies",
+   "model": "synapsys.strategy",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Real Strategy records and Live/Build/Adapt grouping; reuse Architecture Strategy definition, do not create duplicate",
+   "xmlid": "synapsys.menu_strategies",
+   "path_candidate": "SynapSys/Strategies",
+   "action": "action_strategy_lens",
+   "contract_placement_28nov": "KEEP Strategies exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Actual strategies, choices, programmes and results",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 183,
+   "path_28nov": "SynapSys/Architecture",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Design, metamodel and source/relationship lenses over actual records; Master not yet installed",
+   "xmlid": "synapsys.menu_config",
+   "path_candidate": "SynapSys/Architecture",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "RESEQUENCED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 184,
+   "path_28nov": "SynapSys/Architecture/Form",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Noun filing/structural lens, not kinematic Cut B Enable",
+   "xmlid": "synapsys.menu_arch_form",
+   "path_candidate": "SynapSys/Architecture/Form",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 185,
+   "path_28nov": "SynapSys/Architecture/Form/Purpose",
+   "model": "synapsys.purpose",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_purpose",
+   "path_candidate": "SynapSys/Architecture/Form/Purpose",
+   "action": "action_purposes",
+   "contract_placement_28nov": "KEEP Architecture > Form > Purpose exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Purpose/Purposes"
+   ],
+   "journey_step": "Purpose",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Purpose/Purposes"
+   ]
+  },
+  {
+   "menu_id": 186,
+   "path_28nov": "SynapSys/Architecture/Form/Strategy",
+   "model": "synapsys.strategy",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Structural Strategy definition and same actual strategy model as top-level Strategies",
+   "xmlid": "synapsys.menu_n_strategy",
+   "path_candidate": "SynapSys/Architecture/Form/Strategy",
+   "action": "action_strategies",
+   "contract_placement_28nov": "KEEP Architecture > Form > Strategy exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "journey_step": "Strategy",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 187,
+   "path_28nov": "SynapSys/Architecture/Form/Portfolio",
+   "model": "synapsys.portfolio",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_portfolio",
+   "path_candidate": "SynapSys/Architecture/Form/Portfolio",
+   "action": "action_portfolios",
+   "contract_placement_28nov": "KEEP Architecture > Form > Portfolio exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Strategy/Portfolios"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Strategy/Portfolios"
+   ]
+  },
+  {
+   "menu_id": 188,
+   "path_28nov": "SynapSys/Architecture/Form/Context",
+   "model": "synapsys.context",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Governed Context boundaries, owner/rights/kind/Purpose and real permitted relationships",
+   "xmlid": "synapsys.menu_n_context",
+   "path_candidate": "SynapSys/Architecture/Form/Context",
+   "action": "action_contexts",
+   "contract_placement_28nov": "KEEP Architecture > Form > Context exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Purpose/Contexts"
+   ],
+   "journey_step": "Context",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Purpose/Contexts"
+   ]
+  },
+  {
+   "menu_id": 189,
+   "path_28nov": "SynapSys/Architecture/Form/Offering",
+   "model": "synapsys.context",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "K-6 Context projection only; no K-6 -> every Context leakage",
+   "xmlid": "synapsys.menu_n_offering",
+   "path_candidate": "SynapSys/Architecture/Form/Offering",
+   "action": "action_offerings",
+   "contract_placement_28nov": "KEEP Architecture > Form > Offering exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Strategy/Offerings"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Strategy/Offerings"
+   ]
+  },
+  {
+   "menu_id": 190,
+   "path_28nov": "SynapSys/Architecture/Form/Capability",
+   "model": "synapsys.mesh.entry",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Mesh-entry N.CAPABILITY references; not proof of operating capability records",
+   "xmlid": "synapsys.menu_n_capability",
+   "path_candidate": "SynapSys/Architecture/Form/Capability",
+   "action": "synapsys_mesh.action_noun_capability",
+   "contract_placement_28nov": "KEEP Architecture > Form > Capability exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 191,
+   "path_28nov": "SynapSys/Architecture/Form/Chain",
+   "model": "synapsys.value.chain",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_chain",
+   "path_candidate": "SynapSys/Architecture/Value/Chain",
+   "action": "action_chains",
+   "contract_placement_28nov": "KEEP Architecture > Form > Chain exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 192,
+   "path_28nov": "SynapSys/Architecture/Form/Shape",
+   "model": "synapsys.mode",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Kinematic Mode taxonomy and derived classification; screen stage independent",
+   "xmlid": "synapsys.menu_n_shape",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Shape",
+   "action": "action_modes",
+   "contract_placement_28nov": "KEEP Architecture > Form > Shape exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 193,
+   "path_28nov": "SynapSys/Architecture/Form/Domain",
+   "model": "synapsys.domain",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_domain",
+   "path_candidate": "SynapSys/Architecture/Form/Domain",
+   "action": "action_governance",
+   "contract_placement_28nov": "KEEP Architecture > Form > Domain exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 194,
+   "path_28nov": "SynapSys/Architecture/Form/Canonical",
+   "model": "synapsys.canon",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_canonical",
+   "path_candidate": "SynapSys/Architecture/Form/Canonical",
+   "action": "action_canonical",
+   "contract_placement_28nov": "KEEP Architecture > Form > Canonical exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Assets/Canonical library"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Assets/Canonical library"
+   ]
+  },
+  {
+   "menu_id": 195,
+   "path_28nov": "SynapSys/Architecture/Form/Industry",
+   "model": "synapsys.industry.offering",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "SOURCE_OPEN_NOT_INVENTED",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_industry",
+   "path_candidate": "SynapSys/Architecture/Form/Industry",
+   "action": "action_industry",
+   "contract_placement_28nov": "KEEP Architecture > Form > Industry exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 196,
+   "path_28nov": "SynapSys/Architecture/Form/Partner",
+   "model": "res.partner",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_partner",
+   "path_candidate": "SynapSys/Architecture/Form/Partner",
+   "action": "action_partners",
+   "contract_placement_28nov": "KEEP Architecture > Form > Partner exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Form/Assets/Partners"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Form/Assets/Partners"
+   ]
+  },
+  {
+   "menu_id": 197,
+   "path_28nov": "SynapSys/Architecture/Flow",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Noun filing/operational lens, not physical execution authority",
+   "xmlid": "synapsys.menu_arch_flow",
+   "path_candidate": "SynapSys/Architecture/Flow",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 198,
+   "path_28nov": "SynapSys/Architecture/Flow/Programme",
+   "model": "synapsys.programme",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_programme",
+   "path_candidate": "SynapSys/Architecture/Flow/Programme",
+   "action": "action_programmes",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Programme exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Strategy/Programmes"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Strategy/Programmes"
+   ]
+  },
+  {
+   "menu_id": 199,
+   "path_28nov": "SynapSys/Architecture/Flow/Project",
+   "model": "project.project",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_project",
+   "path_candidate": "SynapSys/Architecture/Flow/Project",
+   "action": "action_projects",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Project exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Assets/Projects"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Assets/Projects"
+   ]
+  },
+  {
+   "menu_id": 200,
+   "path_28nov": "SynapSys/Architecture/Flow/Service",
+   "model": "synapsys.service",
+   "status_28nov": "RELEASE_BLOCKED",
+   "record_state_28nov": "REAL_ACTOR_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Service design + 49 staged records; Context/Method bind only from evidenced records",
+   "xmlid": "synapsys.menu_n_service",
+   "path_candidate": "SynapSys/Architecture/Flow/Service",
+   "action": "action_services",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Service exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Purpose/Services"
+   ],
+   "journey_step": "Service",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Purpose/Services"
+   ]
+  },
+  {
+   "menu_id": 201,
+   "path_28nov": "SynapSys/Architecture/Flow/Workflow",
+   "model": "synapsys.gate.decision",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Native gate.decision view; not an independently implemented workflow model",
+   "xmlid": "synapsys.menu_n_workflow",
+   "path_candidate": "SynapSys/Architecture/Flow/Workflow",
+   "action": "action_workflow_gates",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Workflow exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Assets/Gate decisions"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Assets/Gate decisions"
+   ]
+  },
+  {
+   "menu_id": 202,
+   "path_28nov": "SynapSys/Architecture/Flow/Method",
+   "model": "synapsys.method",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_method",
+   "path_candidate": "SynapSys/Architecture/Flow/Method",
+   "action": "action_methods",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Method exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Strategy/Methods"
+   ],
+   "journey_step": "Method",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Strategy/Methods"
+   ]
+  },
+  {
+   "menu_id": 203,
+   "path_28nov": "SynapSys/Architecture/Flow/Product",
+   "model": "synapsys.mesh.entry",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "SOURCE_OPEN_NOT_INVENTED",
+   "operational_role_28nov": "Mesh-entry N.PRODUCT references; Product meaning remains OPEN in registry",
+   "xmlid": "synapsys.menu_n_product",
+   "path_candidate": "SynapSys/Architecture/Flow/Product",
+   "action": "synapsys_mesh.action_noun_product",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Product exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 204,
+   "path_28nov": "SynapSys/Architecture/Flow/Work",
+   "model": "synapsys.work.object",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Work Objects: governed execution; not accepted Outcome just by presence",
+   "xmlid": "synapsys.menu_n_work",
+   "path_candidate": "SynapSys/Architecture/Flow/Work",
+   "action": "action_work_objects",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Work exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Flow/Assets/Work Objects"
+   ],
+   "journey_step": "Work Object",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Flow/Assets/Work Objects"
+   ]
+  },
+  {
+   "menu_id": 205,
+   "path_28nov": "SynapSys/Architecture/Flow/Outcome",
+   "model": "synapsys.outcome",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Outcome definition versus actual observed and accepted Outcome records",
+   "xmlid": "synapsys.menu_n_outcome",
+   "path_candidate": "SynapSys/Architecture/Flow/Outcome",
+   "action": "action_outcomes",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Outcome exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Purpose/Outcomes"
+   ],
+   "journey_step": "Outcome",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Purpose/Outcomes"
+   ]
+  },
+  {
+   "menu_id": 206,
+   "path_28nov": "SynapSys/Architecture/Flow/Benefit",
+   "model": "synapsys.benefit",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Beneficiary accepted net Benefit, independent of record presence",
+   "xmlid": "synapsys.menu_n_benefit",
+   "path_candidate": "SynapSys/Architecture/Flow/Benefit",
+   "action": "action_benefits",
+   "contract_placement_28nov": "KEEP Architecture > Flow > Benefit exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Assets/Benefits"
+   ],
+   "journey_step": "Benefit",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Assets/Benefits"
+   ]
+  },
+  {
+   "menu_id": 207,
+   "path_28nov": "SynapSys/Architecture/Evolve",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Noun filing/learning lens, not a default Asset qualification",
+   "xmlid": "synapsys.menu_arch_evolve",
+   "path_candidate": "SynapSys/Architecture/Evolve",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 208,
+   "path_28nov": "SynapSys/Architecture/Evolve/Asset",
+   "model": "synapsys.asset",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Actual Asset instances and their rights/evidence; no auto qualification",
+   "xmlid": "synapsys.menu_n_asset",
+   "path_candidate": "SynapSys/Architecture/Evolve/Asset",
+   "action": "action_assets",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Asset exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Assets/Assets"
+   ],
+   "journey_step": "Asset",
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Assets/Assets"
+   ]
+  },
+  {
+   "menu_id": 209,
+   "path_28nov": "SynapSys/Architecture/Evolve/Pattern",
+   "model": "synapsys.pattern",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_pattern",
+   "path_candidate": "SynapSys/Architecture/Fractals/Pattern",
+   "action": "action_patterns",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Pattern exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Strategy/Patterns"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Strategy/Patterns"
+   ]
+  },
+  {
+   "menu_id": 210,
+   "path_28nov": "SynapSys/Architecture/Evolve/Fractal",
+   "model": "synapsys.fractal",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "RULED_DEFINITION",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_fractal",
+   "path_candidate": "SynapSys/Architecture/Fractals/Fractal",
+   "action": "action_fractal",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Fractal exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 211,
+   "path_28nov": "SynapSys/Architecture/Evolve/Signal",
+   "model": "synapsys.signal",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_n_signal",
+   "path_candidate": "SynapSys/Architecture/Evolve/Signal",
+   "action": "action_signals_all",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Signal exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Purpose/Signals"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Purpose/Signals"
+   ]
+  },
+  {
+   "menu_id": 212,
+   "path_28nov": "SynapSys/Architecture/Evolve/Change",
+   "model": "synapsys.mesh.entry",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Mesh-entry N.CHANGE references; not an authorised change request",
+   "xmlid": "synapsys.menu_n_change",
+   "path_candidate": "SynapSys/Architecture/Evolve/Change",
+   "action": "synapsys_mesh.action_noun_change",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Change exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 213,
+   "path_28nov": "SynapSys/Architecture/Evolve/Market",
+   "model": "synapsys.ptw.event",
+   "status_28nov": "HONEST_HOLD",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "ptw.event projection; Market definition remains candidate",
+   "xmlid": "synapsys.menu_n_market",
+   "path_candidate": "SynapSys/Architecture/Evolve/Market",
+   "action": "action_ptw",
+   "contract_placement_28nov": "KEEP Architecture > Evolve > Market exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Strategy/Playing to Win events"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Strategy/Playing to Win events"
+   ]
+  },
+  {
+   "menu_id": 214,
+   "path_28nov": "SynapSys/Architecture/Mesh",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Source-backed registry and evidence/relationship projections, never its own competing ontology",
+   "xmlid": "synapsys.menu_arch_mesh",
+   "path_candidate": "SynapSys/Architecture/Mesh",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 215,
+   "path_28nov": "SynapSys/Architecture/Mesh/Map",
+   "model": null,
+   "status_28nov": "NOT_TESTED",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Client map projection from one graph; no invented edges and no static snapshot pretending runtime",
+   "xmlid": "synapsys.menu_m_map",
+   "path_candidate": "SynapSys/Architecture/Mesh/Map",
+   "action": "action_architecture_map",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Map exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 216,
+   "path_28nov": "SynapSys/Architecture/Mesh/Registry",
+   "model": "synapsys.mesh.registry",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Registry versions and status, with candidate/canonical distinction",
+   "xmlid": "synapsys.menu_m_registry",
+   "path_candidate": "SynapSys/Architecture/Mesh/Registry",
+   "action": "synapsys_mesh.action_mesh_registry",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Registry exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 217,
+   "path_28nov": "SynapSys/Architecture/Mesh/Elements",
+   "model": "synapsys.mesh.entry",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Element instances of registry; typed identities and source status",
+   "xmlid": "synapsys.menu_m_elements",
+   "path_candidate": "SynapSys/Architecture/Mesh/Elements",
+   "action": "synapsys_mesh.action_mesh_entries",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Elements exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 218,
+   "path_28nov": "SynapSys/Architecture/Mesh/Clusters",
+   "model": "synapsys.mesh.cluster",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Cluster relationships with explicit membership source",
+   "xmlid": "synapsys.menu_m_clusters",
+   "path_candidate": "SynapSys/Architecture/Mesh/Clusters",
+   "action": "synapsys_mesh.action_mesh_clusters",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Clusters exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 219,
+   "path_28nov": "SynapSys/Architecture/Mesh/Verbs",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "All 27 verbal grammar records, status and actionable rights separate",
+   "xmlid": "synapsys.menu_m_verbs",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Verbs",
+   "action": "action_verbs",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Verbs exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 220,
+   "path_28nov": "SynapSys/Architecture/Mesh/Benefit–Asset links",
+   "model": "synapsys.oba.link",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Only actual Benefit–Asset join records; reject automatic benefit/asset promotion",
+   "xmlid": "synapsys.menu_m_links",
+   "path_candidate": "SynapSys/Architecture/Value/Benefit–Asset links",
+   "action": "action_links",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Benefit–Asset links exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [
+    "Evolve/Assets/Benefit–Asset links"
+   ],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-05 reachable from operational doorway(s): Evolve/Assets/Benefit–Asset links"
+   ]
+  },
+  {
+   "menu_id": 221,
+   "path_28nov": "SynapSys/Architecture/Mesh/Door receipts",
+   "model": "synapsys.mesh.admit",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Actual Mesh admission receipts and proof status",
+   "xmlid": "synapsys.menu_m_admits",
+   "path_candidate": "SynapSys/Architecture/Mesh/Door receipts",
+   "action": "synapsys_mesh.action_mesh_admits",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Door receipts exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 222,
+   "path_28nov": "SynapSys/Architecture/Mesh/Measures",
+   "model": "synapsys.mesh.measure",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "UNOBSERVED_ZERO_VISIBLE",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Actual evidence-backed measures, not fictitious totals",
+   "xmlid": "synapsys.menu_m_measures",
+   "path_candidate": "SynapSys/Architecture/Value/Measures",
+   "action": "synapsys_mesh.action_mesh_measures",
+   "contract_placement_28nov": "KEEP Architecture > Mesh > Measures exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API"
+   ]
+  },
+  {
+   "menu_id": 223,
+   "path_28nov": "SynapSys/Form",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Action grammar: Orient / Canonicalise / Structure; not Architecture Form noun container",
+   "xmlid": "synapsys.menu_peer_form_enable",
+   "path_candidate": "SynapSys/Form",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "RESEQUENCED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Establish and manage operating structures and resources",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 224,
+   "path_28nov": "SynapSys/Form/Orient",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_form_orient_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Form · Orient",
+   "action": "action_peer_orient_enable",
+   "contract_placement_28nov": "KEEP Form > Orient exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 225,
+   "path_28nov": "SynapSys/Form/Canonicalise",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_form_canonicalise_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Form · Canonicalise",
+   "action": "action_peer_canonicalise_enable",
+   "contract_placement_28nov": "KEEP Form > Canonicalise exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 226,
+   "path_28nov": "SynapSys/Form/Structure",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_form_structure_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Form · Structure",
+   "action": "action_peer_structure_enable",
+   "contract_placement_28nov": "KEEP Form > Structure exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 227,
+   "path_28nov": "SynapSys/Flow",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Action grammar: Assure / Navigate / Compose",
+   "xmlid": "synapsys.menu_peer_flow_enable",
+   "path_candidate": "SynapSys/Flow",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "RESEQUENCED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Execute Services, Methods, workflows and delivery",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 228,
+   "path_28nov": "SynapSys/Flow/Assure",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_flow_assure_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Flow · Assure",
+   "action": "action_peer_assure_enable",
+   "contract_placement_28nov": "KEEP Flow > Assure exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 229,
+   "path_28nov": "SynapSys/Flow/Navigate",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_flow_navigate_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Flow · Navigate",
+   "action": "action_peer_navigate_enable",
+   "contract_placement_28nov": "KEEP Flow > Navigate exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 230,
+   "path_28nov": "SynapSys/Flow/Compose",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_flow_compose_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Flow · Compose",
+   "action": "action_peer_compose_enable",
+   "contract_placement_28nov": "KEEP Flow > Compose exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 231,
+   "path_28nov": "SynapSys/Evolve",
+   "model": null,
+   "status_28nov": "PASS",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Action grammar: Activate / Transform / Project",
+   "xmlid": "synapsys.menu_peer_evolve_enable",
+   "path_candidate": "SynapSys/Evolve",
+   "action": null,
+   "contract_placement_28nov": null,
+   "change": "RESEQUENCED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Learn, adapt, improve and develop enduring Assets",
+   "operational_doorways": [],
+   "layer": "OPERATION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "menu_id": 232,
+   "path_28nov": "SynapSys/Evolve/Activate",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_evolve_activate_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Evolve · Activate",
+   "action": "action_peer_activate_enable",
+   "contract_placement_28nov": "KEEP Evolve > Activate exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 233,
+   "path_28nov": "SynapSys/Evolve/Transform",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_evolve_transform_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Evolve · Transform",
+   "action": "action_peer_transform_enable",
+   "contract_placement_28nov": "KEEP Evolve > Transform exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 234,
+   "path_28nov": "SynapSys/Evolve/Project",
+   "model": "synapsys.verb",
+   "status_28nov": "REUSED_PASS",
+   "record_state_28nov": "REFERENCE_ONLY",
+   "definition_state": "CANDIDATE_OR_PROPOSAL",
+   "operational_role_28nov": "Architecture design noun plus governed live instance projection; do not confuse definition with row.",
+   "xmlid": "synapsys.menu_peer_evolve_project_enable",
+   "path_candidate": "SynapSys/Architecture/Kinematics/Evolve · Project",
+   "action": "action_peer_project_enable",
+   "contract_placement_28nov": "KEEP Evolve > Project exactly",
+   "change": "REPARENTED",
+   "supersedes_keep": true,
+   "supersedes_keep_authority": "Steward 2026-11-30 13:33Z six-menu ruling and 13:39Z approval of two staged releases (cited in thread); CANDIDATE allocation",
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-03 Steward sees records; Collaborator sees only own-Context records (count via own rights)",
+    "LA-04 non-member cannot reach a foreign record by URL/API",
+    "LA-06 verb view lives under Architecture/Kinematics; no Form/Flow/Evolve operational menu filters synapsys.verb"
+   ]
+  },
+  {
+   "menu_id": 235,
+   "path_28nov": "SynapSys/Architecture/Form/Architecture register",
+   "model": "synapsys.architecture",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "RESTRICTED",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Steward-restricted historical Architecture register; not the adopted Master",
+   "xmlid": null,
+   "change": "NOT_IN_THIS_MODULE"
+  },
+  {
+   "menu_id": 236,
+   "path_28nov": "SynapSys/Architecture/Form/Lexicon",
+   "model": "synapsys.lexicon",
+   "status_28nov": "RESTRICTED",
+   "record_state_28nov": "RESTRICTED",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Steward/restricted lexicon; distinct from authoritative library rule",
+   "xmlid": null,
+   "change": "NOT_IN_THIS_MODULE"
+  },
+  {
+   "menu_id": 237,
+   "path_28nov": "SynapSys/Architecture/Lenses",
+   "model": null,
+   "status_28nov": "NOT_TESTED",
+   "record_state_28nov": "NOT_APPLICABLE",
+   "definition_state": "NAVIGATION_OR_NATIVE",
+   "operational_role_28nov": "Client lens; selections must alter source-backed relationships/data, not only captions",
+   "xmlid": "synapsys.menu_arch_lenses",
+   "path_candidate": "SynapSys/Architecture/Lenses",
+   "action": "action_lenses",
+   "contract_placement_28nov": "KEEP Architecture > Lenses exactly",
+   "change": "UNCHANGED",
+   "supersedes_keep": false,
+   "top_menu_purpose": "Definitions, design, relationships, constraints and enforcement of the entire system",
+   "operational_doorways": [],
+   "layer": "ARCHITECTURE_DEFINITION",
+   "live_acceptance": [
+    "LA-01 menu present at candidate path with same action",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  }
+ ],
+ "new_menus": [
+  {
+   "xmlid": "synapsys.menu_arch_value",
+   "path_candidate": "SynapSys/Architecture/Value",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_arch_vkf",
+   "path_candidate": "SynapSys/Architecture/Value/Value / Kinematics / Fractal by Context",
+   "action": "action_vkf",
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_arch_valuations",
+   "path_candidate": "SynapSys/Architecture/Value/Valuations and attribution",
+   "action": "action_valuations",
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_arch_kinematics",
+   "path_candidate": "SynapSys/Architecture/Kinematics",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_arch_fractals",
+   "path_candidate": "SynapSys/Architecture/Fractals",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_arch_fractal_evidence",
+   "path_candidate": "SynapSys/Architecture/Fractals/Fractal evidence",
+   "action": "action_vkf_fractal",
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_nav_decisions",
+   "path_candidate": "SynapSys/Navigator/Decisions",
+   "action": "action_gate_decisions",
+   "change": "NEW",
+   "operational_doorway": false,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_overview",
+   "path_candidate": "SynapSys/Form/Form overview",
+   "action": "action_stage_form",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-07 stage page shows operating definition, own-rights record states, no verb-design text"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_purpose",
+   "path_candidate": "SynapSys/Form/Purpose",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_purpose_contexts",
+   "path_candidate": "SynapSys/Form/Purpose/Contexts",
+   "action": "action_contexts",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_purpose_purposes",
+   "path_candidate": "SynapSys/Form/Purpose/Purposes",
+   "action": "action_purposes",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_strategy",
+   "path_candidate": "SynapSys/Form/Strategy",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_strategy_portfolios",
+   "path_candidate": "SynapSys/Form/Strategy/Portfolios",
+   "action": "action_portfolios",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_strategy_offerings",
+   "path_candidate": "SynapSys/Form/Strategy/Offerings",
+   "action": "action_offerings",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_assets",
+   "path_candidate": "SynapSys/Form/Assets",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_assets_partners",
+   "path_candidate": "SynapSys/Form/Assets/Partners",
+   "action": "action_partners",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_form_assets_canonical_library",
+   "path_candidate": "SynapSys/Form/Assets/Canonical library",
+   "action": "action_canonical",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_overview",
+   "path_candidate": "SynapSys/Flow/Flow overview",
+   "action": "action_stage_flow",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-07 stage page shows operating definition, own-rights record states, no verb-design text"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_purpose",
+   "path_candidate": "SynapSys/Flow/Purpose",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_purpose_services",
+   "path_candidate": "SynapSys/Flow/Purpose/Services",
+   "action": "action_services",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_strategy",
+   "path_candidate": "SynapSys/Flow/Strategy",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_strategy_methods",
+   "path_candidate": "SynapSys/Flow/Strategy/Methods",
+   "action": "action_methods",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_strategy_programmes",
+   "path_candidate": "SynapSys/Flow/Strategy/Programmes",
+   "action": "action_programmes",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_assets",
+   "path_candidate": "SynapSys/Flow/Assets",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_assets_projects",
+   "path_candidate": "SynapSys/Flow/Assets/Projects",
+   "action": "action_projects",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_assets_work_objects",
+   "path_candidate": "SynapSys/Flow/Assets/Work Objects",
+   "action": "action_work_objects",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_flow_assets_gate_decisions",
+   "path_candidate": "SynapSys/Flow/Assets/Gate decisions",
+   "action": "action_workflow_gates",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_overview",
+   "path_candidate": "SynapSys/Evolve/Evolve overview",
+   "action": "action_stage_evolve",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px",
+    "LA-07 stage page shows operating definition, own-rights record states, no verb-design text"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_purpose",
+   "path_candidate": "SynapSys/Evolve/Purpose",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_purpose_outcomes",
+   "path_candidate": "SynapSys/Evolve/Purpose/Outcomes",
+   "action": "action_outcomes",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_purpose_signals",
+   "path_candidate": "SynapSys/Evolve/Purpose/Signals",
+   "action": "action_signals_all",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_strategy",
+   "path_candidate": "SynapSys/Evolve/Strategy",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_strategy_method_learning",
+   "path_candidate": "SynapSys/Evolve/Strategy/Method learning",
+   "action": "action_method_learning",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_strategy_learning_evolve_fractals",
+   "path_candidate": "SynapSys/Evolve/Strategy/Learning (Evolve fractals)",
+   "action": "action_learning",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_strategy_patterns",
+   "path_candidate": "SynapSys/Evolve/Strategy/Patterns",
+   "action": "action_patterns",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_strategy_playing_to_win_events",
+   "path_candidate": "SynapSys/Evolve/Strategy/Playing to Win events",
+   "action": "action_ptw",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_assets",
+   "path_candidate": "SynapSys/Evolve/Assets",
+   "action": null,
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_assets_benefits",
+   "path_candidate": "SynapSys/Evolve/Assets/Benefits",
+   "action": "action_benefits",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_assets_assets",
+   "path_candidate": "SynapSys/Evolve/Assets/Assets",
+   "action": "action_assets",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  },
+  {
+   "xmlid": "synapsys.menu_stage_evolve_assets_benefit_asset_links",
+   "path_candidate": "SynapSys/Evolve/Assets/Benefit–Asset links",
+   "action": "action_links",
+   "change": "NEW",
+   "operational_doorway": true,
+   "live_acceptance": [
+    "LA-01 menu present at candidate path",
+    "LA-02 opens without error at 390/1024/1440 px"
+   ]
+  }
+ ]
+}
