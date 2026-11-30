@@ -83,7 +83,7 @@ class S1_TableMatchesBindings(unittest.TestCase):
         for r in BINDINGS:
             if r.get("screen_id") in SEP.NOUNS and SEP.NOUNS[r["screen_id"]][1]:
                 # Strategy: the full list (grouped and ungrouped), reviewer finding 4; the grouped lens is the Strategies top menu.
-                self.assertEqual(SEP.OP_ACTIONS[r["action_xmlid"]], SEP.NOUNS[r["screen_id"]][1], r["screen_id"])
+                self.assertEqual(SEP.RECORDS_FOR[r["action_xmlid"]], SEP.NOUNS[r["screen_id"]][1], r["screen_id"])
         self.assertEqual(SEP.NOUNS["SCR.STRATEGY.NOUN"][1], "synapsys.action_op_strategy_records")
         self.assertEqual(SEP.OP_ACTIONS["synapsys.action_strategy_lens"], "synapsys.action_op_strategies")
 
@@ -143,7 +143,7 @@ class S3_ArchitectureIsDesignOnly(unittest.TestCase):
 class S4_CopiesAreTheSameList(unittest.TestCase):
     def test_model_mode_domain_context_views_and_search_view_match_the_source(self):
         recs = _records()
-        for src, op in SEP.OP_ACTIONS.items():
+        for src, op in SEP.RECORDS_FOR.items():
             s, o = recs[src.split(".", 1)[1]][1], recs[op.split(".", 1)[1]]
             self.assertEqual(o[0], "ir.actions.act_window", op)
             o = o[1]
@@ -275,3 +275,66 @@ class S8_ClientAndGenerator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class G6_DuplicateGateActionRetired(unittest.TestCase):
+    """Original failure (matrix v5 G6): action_op_workflow_gates was a second act_window on synapsys.gate.decision with the same
+    domain and context as action_gate_decisions (Navigator > KDA: Gate decisions) and no menu."""
+
+    def test_duplicate_action_is_gone_and_workflow_reuses_the_navigator_action(self):
+        self.assertNotIn("action_op_workflow_gates", _records())
+        self.assertNotIn("synapsys.action_op_workflow_gates", set(SEP.RECORDS_FOR.values()))
+        self.assertEqual(SEP.NOUNS["SCR.WORKFLOW.NOUN"][1], "synapsys.action_gate_decisions")
+        self.assertEqual(_menus()["menu_nav_decisions"]["action"], "action_gate_decisions")
+
+    def test_reused_actions_are_never_generated_copies_or_bound(self):
+        self.assertFalse(set(SEP.REUSED) & set(SEP.OP_ACTIONS))
+        self.assertFalse(set(SEP.REUSED.values()) & set(SEP.OP_ACTIONS.values()))
+        self.assertFalse(set(SEP.REUSED.values()) & BOUND_ACTIONS)
+
+    def test_no_two_act_windows_share_model_domain_context_and_views_without_a_menu(self):
+        """Negative guard: an un-menued act_window that duplicates another act_window's model, domain, context, views is a duplicate."""
+        recs = _records()
+        used = {m.get("action") for m in _menus().values()}
+        def key(r):
+            norm = lambda v, d: re.sub(r"\s+", "", v or d)
+            return (r.get("res_model"), norm(r.get("domain"), "[]"), norm(r.get("context"), "{}"),
+                    r.get("view_mode"), r.get("search_view_id"), r.get("view_id"))
+        bound = {b.split(".", 1)[1] for b in BOUND_ACTIONS}   # bound actions are the design source a copy/reuse is pinned to
+        wins = {i: f for i, (m, f) in recs.items() if m == "ir.actions.act_window" and i not in bound}
+        seen = {}
+        for i, f in sorted(wins.items()):
+            seen.setdefault(key(f), []).append(i)
+        dup = [ids for ids in seen.values() if len(ids) > 1 and any(i not in used for i in ids) and "action_gate_decisions" in ids]
+        self.assertEqual(dup, [], dup)
+
+
+class G6_StaleNavigatorBindingRowsAreDeclaredDrift(unittest.TestCase):
+    """Matrix v5 G6 (low): three batch-5 binding rows still describe the pre-lens Navigator (Progress / Inbox / Learning) with live
+    ids from the 2026-11-27 snapshot. The menus now open the OBA / UIQ / KDA lenses. The rows cannot be rebound offline: the native
+    ids of the lens actions exist only after release, so the rows are re-captured from live after D007 installs Release 2.
+    This guard pins the drift to exactly these three rows, so any NEW stale binding fails."""
+    DRIFT = {"SCR.NAVIGATOR_PROGRESS.MENU": ("menu_nav_progress", "action_navigator", "action_nav_uiq"),
+             "SCR.NAVIGATOR_INBOX.MENU": ("menu_nav_inbox", "action_nav_inbox", "action_nav_oba"),
+             "SCR.NAVIGATOR_LEARNING.MENU": ("menu_nav_learning", "action_nav_learning", "action_nav_kda")}
+
+    def test_only_the_declared_rows_disagree_with_the_menu_tree(self):
+        m = _menus()
+        by_name = {}
+        for mid, a in m.items():
+            by_name.setdefault(a.get("name"), []).append(mid)
+        stale = {}
+        for r in BINDINGS:
+            sid, act = r.get("screen_id"), (r.get("action_xmlid") or "").split(".", 1)[-1]
+            if not sid or not sid.startswith("SCR.NAVIGATOR"):
+                continue
+            leaf = r["current_menu_path"].split(" > ")[-1]
+            if not any(m[i].get("action") == act for i in by_name.get(leaf, [])):
+                stale[sid] = act
+        self.assertEqual(stale, {k: v[1] for k, v in self.DRIFT.items()})
+
+    def test_the_menus_those_rows_name_now_open_the_lenses(self):
+        m = _menus()
+        for sid, (menu, old, lens) in self.DRIFT.items():
+            self.assertEqual(m[menu]["action"], lens, sid)
+            self.assertNotEqual(m[menu]["action"], old, sid)

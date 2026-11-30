@@ -16,8 +16,7 @@
   "synapsys.menu_m_clusters",
   "synapsys.menu_m_elements",
   "synapsys.menu_m_measures",
-  "synapsys.menu_m_registry",
-  "synapsys.menu_nav_decisions"
+  "synapsys.menu_m_registry"
  ],
  "removed_menus": [
   {
@@ -1023,9 +1022,9 @@
    "kind": "records",
    "target": "synapsys.gate.decision",
    "label": "LEGITIMATE_SHARED_VIEW",
-   "evidence": "Navigator > KDA: Gate decisions lists synapsys.gate.decision; Architecture > Workflow is design-only and points here. action_op_workflow_gates is a second action on the same model, same domain and context, with no menu (action-level duplicate).",
-   "corrective": "Point SCR.WORKFLOW.NOUN's records link at action_gate_decisions and retire action_op_workflow_gates.",
-   "corrective_status": "OPEN",
+   "evidence": "Navigator > KDA: Gate decisions lists synapsys.gate.decision; Architecture > Workflow is design-only and points here. BEFORE: action_op_workflow_gates was a second action on the same model, domain and context, with no menu (action-level duplicate). AFTER: retired; SCR.WORKFLOW.NOUN's records link reuses action_gate_decisions (separation.REUSED).",
+   "corrective": "Done: one operating action for Gate decisions.",
+   "corrective_status": "DONE",
    "regression": "tools/live_screen_sweep.py (kind records) + tests/test_live_sweep_plan.py"
   },
   {

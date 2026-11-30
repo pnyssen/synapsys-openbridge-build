@@ -34,7 +34,7 @@ NOUNS = {
     'SCR.PROGRAMME.NOUN': ('synapsys.menu_n_programme', 'synapsys.action_op_programmes', 'Flow > Strategy > Programmes'),
     'SCR.PROJECT.NOUN': ('synapsys.menu_n_project', 'synapsys.action_op_projects', 'Flow > Assets > Projects'),
     'SCR.SERVICE.NOUN': ('synapsys.menu_n_service', 'synapsys.action_op_services', 'Flow > Purpose > Services'),
-    'SCR.WORKFLOW.NOUN': ('synapsys.menu_n_workflow', 'synapsys.action_op_workflow_gates', 'Navigator > KDA: Gate decisions'),
+    'SCR.WORKFLOW.NOUN': ('synapsys.menu_n_workflow', 'synapsys.action_gate_decisions', 'Navigator > KDA: Gate decisions'),
     'SCR.METHOD.NOUN': ('synapsys.menu_n_method', 'synapsys.action_op_methods', 'Flow > Strategy > Methods'),
     'SCR.PRODUCT.NOUN': ('synapsys.menu_n_product', None, 'no record model yet: the Mesh registry entry carries the gap'),
     'SCR.WORK.NOUN': ('synapsys.menu_n_work', 'synapsys.action_op_work_objects', 'Flow > Assets > Work Objects'),
@@ -58,13 +58,21 @@ OP_ACTIONS = {
     'synapsys.action_canonical': 'synapsys.action_op_canonical', 'synapsys.action_industry': 'synapsys.action_op_industry',
     'synapsys.action_partners': 'synapsys.action_op_partners', 'synapsys.action_programmes': 'synapsys.action_op_programmes',
     'synapsys.action_projects': 'synapsys.action_op_projects', 'synapsys.action_services': 'synapsys.action_op_services',
-    'synapsys.action_workflow_gates': 'synapsys.action_op_workflow_gates', 'synapsys.action_methods': 'synapsys.action_op_methods',
+    'synapsys.action_methods': 'synapsys.action_op_methods',
     'synapsys.action_work_objects': 'synapsys.action_op_work_objects', 'synapsys.action_outcomes': 'synapsys.action_op_outcomes',
     'synapsys.action_benefits': 'synapsys.action_op_benefits', 'synapsys.action_assets': 'synapsys.action_op_assets',
     'synapsys.action_patterns': 'synapsys.action_op_patterns', 'synapsys.action_fractal': 'synapsys.action_op_fractal',
     'synapsys.action_signals_all': 'synapsys.action_op_signals_all', 'synapsys.action_ptw': 'synapsys.action_op_ptw',
     'synapsys.action_links': 'synapsys.action_op_links',
 }
+
+
+# Bound action xmlid -> an EXISTING operating action reused as its records action (no generated copy). Same res_model, view_mode,
+# domain and context (pinned by test). Retires the duplicate action_op_workflow_gates (screen purpose matrix v5, G6, 2026-12-01).
+REUSED = {
+    'synapsys.action_workflow_gates': 'synapsys.action_gate_decisions',
+}
+RECORDS_FOR = {**OP_ACTIONS, **REUSED}
 
 
 # Bound Architecture screens that are not nouns but still mixed design and records (screen purpose matrix v5, 2026-12-01).
