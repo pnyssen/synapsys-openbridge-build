@@ -1,6 +1,6 @@
 {
     'name': 'SynapSys',
-    'version': '20.0.2.4.9',
+    'version': '20.0.2.5.2',
     'summary': 'SynapSys kinematic Mesh: Contexts, value thread, Services, FFE lens, fractal evidence',
     'category': 'Services/SynapSys',
     'author': 'SynapSys Pty Ltd',
@@ -14,7 +14,7 @@
         'views/synapsys_menus.xml',
         'views/synapsys_enable_peers.xml',
     ],
-    'assets': {'web.assets_backend': ['synapsys/static/src/home.js', 'synapsys/static/src/home.xml', 'synapsys/static/src/navbar_dropdown.js', 'synapsys/static/src/lens_mode.js', 'synapsys/static/src/enable_panel.js', 'synapsys/static/src/enable_panel.xml']},
+    'assets': {'web.assets_backend': ['synapsys/static/src/injected_error_filter.js', 'synapsys/static/src/home.js', 'synapsys/static/src/home.xml', 'synapsys/static/src/navbar_dropdown.js', 'synapsys/static/src/lens_mode.js', 'synapsys/static/src/enable_panel.js', 'synapsys/static/src/enable_panel.xml']},
     'post_init_hook': 'post_init_hook',
     'application': True,
     'installable': True,

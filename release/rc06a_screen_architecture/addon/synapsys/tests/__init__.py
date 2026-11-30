@@ -8,3 +8,4 @@ from . import test_home
 from . import test_lens_contract
 from . import test_screen_record
 from . import test_context_row_scope
+from . import test_p10_gate

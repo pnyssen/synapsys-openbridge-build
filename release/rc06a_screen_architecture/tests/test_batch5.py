@@ -240,9 +240,9 @@ class G2_NativeUntouched(unittest.TestCase):
             got = hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest()
             self.assertEqual(pre if got == hot else got, MANIFEST[rel], rel)  # byte-identical: no menuitem, action, ACL, group or rule added
         for rel in [r for r in MANIFEST if r.startswith(("models/", "migrations/"))] + ["hooks.py", "__init__.py"]:
-            import slice_overlay; hot, pre = slice_overlay.ROWSCOPE_CHANGED.get(rel, (None, None))  # declared hotfix: one inverse One2many on the existing Purpose, no new model (see test_rowscope_parity)
+            import slice_overlay  # declared hotfix (one inverse One2many, see test_rowscope_parity) and declared 2.5.1 rebase (models/__init__ imports the live RC05 Method gate)
             got = hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest()
-            self.assertEqual(pre if got == hot else got, MANIFEST[rel], rel)  # no new model or hook
+            self.assertEqual(slice_overlay.baseline_sha(rel, got), MANIFEST[rel], rel)  # no new model or hook beyond the declared overlays
         for rel in NEW_FILES - {"data/screen_bindings_batch5.json"}:
             code = re.sub(r'""".*?"""', "", open(os.path.join(F.ADDON, rel), encoding="utf-8").read(), flags=re.S)
             for bad in ("<menuitem", "res.groups", "ir.model.access", "ir.rule", "_inherit =", "models.Model", "fields.", "ir.actions.client"):

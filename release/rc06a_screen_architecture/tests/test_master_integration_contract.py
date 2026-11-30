@@ -39,7 +39,7 @@ class ManifestDelta(unittest.TestCase):
         self.assertEqual(len(new["data"]), len(set(new["data"]))); self.assertEqual(len(new["assets"]["web.assets_backend"]), len(set(new["assets"]["web.assets_backend"])))
 
     def test_manifest_itself_is_untouched_in_this_candidate(self):
-        self.assertEqual(hashlib.sha256(open(os.path.join(ADDON, "__manifest__.py"), "rb").read()).hexdigest(), "d845bc081eed4423ecaa5f91647c868d003a21e5087f0b56a0d11bac2973ba3b")
+        self.assertEqual(hashlib.sha256(open(os.path.join(ADDON, "__manifest__.py"), "rb").read()).hexdigest(), __import__("slice_overlay").MANIFEST_SHA)  # live 2.5.1 bytes, version 2.5.2 only
 
     def test_menu_xml_dependencies_exist_in_data_loaded_before_it(self):
         _, _, new, _ = apply_delta(); order = new["data"]; idx = order.index("candidates/synapsys_master_menu_candidate.xml")

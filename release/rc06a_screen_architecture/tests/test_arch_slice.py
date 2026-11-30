@@ -126,7 +126,7 @@ class SourceGuards(unittest.TestCase):
     def test_no_master_menu_view_acl_or_manifest_change(self):
         for f in ("views/synapsys_menus.xml", "views/synapsys_views.xml", "views/synapsys_screens.xml", "views/synapsys_enable_peers.xml"):
             self.assertNotIn("architecture/slice", self.rd("addon/synapsys/" + f))
-        man = self.rd("addon/synapsys/__manifest__.py"); self.assertIn("20.0.2.4.9", man); self.assertNotIn("arch_slice", man)
+        man = self.rd("addon/synapsys/__manifest__.py"); self.assertIn("20.0.2.5.2", man); self.assertNotIn("arch_slice", man)  # 2.5.2: rebase onto live 2.5.1 (slice_overlay.REBASE_CHANGED)
         self.assertNotIn("arch_slice", self.rd("addon/synapsys/security/ir.access.csv"))
     def test_acceptance_subset_equals_generator_output_from_the_61_matrix(self):
         self.assertEqual(json.load(open(os.path.join(ADDON, "data", "arch_slice_acceptance.json"))), GEN.build())
@@ -143,7 +143,7 @@ class SourceGuards(unittest.TestCase):
             for f in fs:
                 if "__pycache__" in root or f.endswith(".pyc"): continue
                 now[os.path.relpath(os.path.join(root, f), ADDON)] = hashlib.sha256(open(os.path.join(root, f), "rb").read()).hexdigest()
-        self.assertEqual(set(now) - set(base), O.SLICE_ADDED | O.ROWSCOPE_ADDED | O.DECISION_ADDED | O.RESTRUCTURE_ADDED)
+        self.assertEqual(set(now) - set(base), O.SLICE_ADDED | O.ROWSCOPE_ADDED | O.DECISION_ADDED | O.RESTRUCTURE_ADDED | O.REBASE_ADDED)
         stripped = O.strip(now, ADDON)
         self.assertEqual(stripped[O.CTRL_INIT], base[O.CTRL_INIT])           # the only controllers/__init__.py difference is the one import line
     def test_a_stray_extra_file_is_not_discounted_by_the_overlay(self):

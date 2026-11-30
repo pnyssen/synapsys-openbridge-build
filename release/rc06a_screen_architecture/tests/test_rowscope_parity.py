@@ -12,7 +12,7 @@ BASELINE = os.path.join(HERE, "fixtures", "ROWSCOPE_BASELINE_ir.access.csv_8ecd9
 INSTALLED = {  # sha256 read-only from /opt/odoo20/addons/synapsys on srv1536619, 28 Nov 2026
     "security/ir.access.csv": "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a",
     "models/work.py": "12ce345d340ee5894d1553be277c48a3dbd3b18ed9369966c78b7264789e1afa",
-    "tests/__init__.py": "9831a3d9233db89423d338f7b139386154ab98cec7860f616337bea6944555ff",
+    "tests/__init__.py": "b3588f4938cb5b49f06be129820a224f225887555d862d6061ce64126f42584d",  # live 2.5.0/2.5.1: hotfix bytes + test_p10_gate (was 9831a3d9 at 2.4.9; slice_overlay.REBASE_CHANGED)
     "tests/test_context_row_scope.py": "595e73837363b3c5ef3df7dd718bcd7d82475c68ca1f5654dc73d40621f9a609",
 }
 BASELINE_SHA = "2da94277b2601f5c1af8f95b255c152eda5db720b4d061897ac577195d0d50f8"

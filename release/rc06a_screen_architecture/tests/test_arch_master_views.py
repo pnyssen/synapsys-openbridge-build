@@ -257,7 +257,7 @@ class Candidates(unittest.TestCase):
     MAN = open(os.path.join(ADDON, "__manifest__.py"), encoding="utf-8").read()
 
     def test_manifest_is_unchanged_so_nothing_is_installed(self):
-        self.assertEqual(hashlib.sha256(self.MAN.encode()).hexdigest(), "d845bc081eed4423ecaa5f91647c868d003a21e5087f0b56a0d11bac2973ba3b")   # byte-identical to remote HEAD 1a00dce
+        self.assertEqual(hashlib.sha256(self.MAN.encode()).hexdigest(), __import__("slice_overlay").MANIFEST_SHA)   # live 2.5.1 bytes, version 2.5.2 only (was d845bc08, 2.4.9 at 1a00dce)
         for needle in ("master", "candidates", "arch_master"): self.assertNotIn(needle, self.MAN.lower().replace("synapsys_mesh", ""))
 
     def test_candidate_menu_xml_is_one_client_action_and_one_menu(self):

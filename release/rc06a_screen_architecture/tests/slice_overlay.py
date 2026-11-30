@@ -31,15 +31,31 @@ DECISION_ADDED = {"status_register.py", "progress_projection.py"}  # Steward dec
 RESTRUCTURE_ADDED = {"stage_pages.py", "controllers/stage.py"}
 STAGE_IMPORT_LINE = "from . import stage\n"
 ROWSCOPE_ADDED.add("service_health.py")                                                   # v2: pure Service Health projection (no Odoo import)
+# Rebase onto live V20 synapsys 20.0.2.5.1 (2026-11-30, Release 1). Live = 2.4.9 + RC05 v2.1 (2.5.0: Method gate) + CHG-2027-132 (2.5.1: injected-error
+# filter). Bytes taken from WM .../CANDIDATES/RC03_RC04_PLAIN_TEXT_20261130/RC05_V2_* and S2_EVIDENCE_20261130/SOURCE_DELTA_..._CHG132_..., hash-verified.
+# strip() discounts these ONLY at exactly the rebased bytes, mapping each back to its 2.4.9 hash; any other edit is still caught by the historical guards.
+REBASE_ADDED = {"models/p10_gate.py", "tests/test_p10_gate.py", "static/src/injected_error_filter.js"}
+REBASE_CHANGED = {  # relpath: (rebased sha256, 2.4.9 sha256)
+    "models/__init__.py": ("df19fefcc2a94802bea182b2c98383c10694549c62197d59edd9e9859d6ed757", "86f70f03b00dfb93d05b468628ac9ca90a1d7b9ab47db447568ad374a35e031b"),
+    "tests/__init__.py": ("b3588f4938cb5b49f06be129820a224f225887555d862d6061ce64126f42584d", "9831a3d9233db89423d338f7b139386154ab98cec7860f616337bea6944555ff"),
+    # live 2.5.1 manifest (5079524c...) with only the version raised to 20.0.2.5.2; D007 sequences the bump against the Collaborator-isolation ACL candidate
+    "__manifest__.py": ("ed6bf5953128e162ede99f7b11dae157c2b151f257e23fa9417b7c816ab4e5c1", "d845bc081eed4423ecaa5f91647c868d003a21e5087f0b56a0d11bac2973ba3b"),
+}
+MANIFEST_SHA = REBASE_CHANGED["__manifest__.py"][0]
+LIVE_251_MANIFEST_SHA = "5079524cf7691a4e4716f4a1a7985128aee1b3c2f71594c4de5d114f8e8b1d7f"
+
+def baseline_sha(rel, got):
+    """Map a file's current sha256 back through the declared rebase, then the declared row-scope hotfix, to the historical-guard baseline."""
+    r, b = REBASE_CHANGED.get(rel, (None, None)); got = b if got == r else got
+    h, p = ROWSCOPE_CHANGED.get(rel, (None, None)); return p if got == h else got
 
 def _sha(b): return hashlib.sha256(b).hexdigest()
 
 def strip(now, addon_dir):
     """Return a copy of {relpath: sha256} with the declared overlay removed and controllers/__init__.py restored to its pre-slice bytes."""
-    out = {k: v for k, v in now.items() if k not in SLICE_ADDED and k not in ROWSCOPE_ADDED and k not in DECISION_ADDED and k not in RESTRUCTURE_ADDED}
-    for k, (hot, pre) in ROWSCOPE_CHANGED.items():
-        if out.get(k) == hot:
-            out[k] = pre
+    out = {k: v for k, v in now.items() if k not in SLICE_ADDED and k not in ROWSCOPE_ADDED and k not in DECISION_ADDED and k not in RESTRUCTURE_ADDED and k not in REBASE_ADDED}
+    for k in list(out):
+        out[k] = baseline_sha(k, out[k])
     p = os.path.join(addon_dir, CTRL_INIT)
     raw = open(p, "rb").read().decode("utf-8")
     if raw.endswith(STAGE_IMPORT_LINE) and raw.count(STAGE_IMPORT_LINE) == 1:        # the stage import is the LAST line, after the Master import
