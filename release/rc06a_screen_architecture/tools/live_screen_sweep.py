@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 VIEWS = os.path.join(ROOT, "addon", "synapsys", "views")
 FILES = ("synapsys_views.xml", "synapsys_screens.xml", "synapsys_menus.xml", "synapsys_enable_peers.xml")   # manifest load order
-NAV_LENSES = {"action_nav_oba": "Context", "action_nav_uiq": "UIQ", "action_nav_kda": "KDA"}               # facet text expected on
+NAV_LENSES = {"action_nav_oba": "Value (OBA)", "action_nav_uiq": "Prioritisation (UIQ)", "action_nav_kda": "Approvals (KDA)"}   # facet on
 
 
 def _load():
@@ -74,11 +74,12 @@ def plan():
             kind = "records"
         else:
             kind = "other"
-        out.append({"menu": "synapsys." + k, "path": _path(menus, k), "action": xid, "kind": kind, "tag": tag})
+        out.append({"menu": "synapsys." + k, "path": _path(menus, k), "action": xid, "kind": kind, "tag": tag, "facet": NAV_LENSES.get(a, "")})
     return sorted(out, key=lambda s: s["path"])
 
 
-CHECK_JS = r"""(kind) => {
+CHECK_JS = r"""(arg) => {
+  const kind = arg.kind;
   const q = (s) => document.querySelector(s);
   const err = q('.o_error_dialog, .o_dialog .modal-title');
   const dlg = err ? (err.closest('.modal') || err).innerText.slice(0, 300) : '';
@@ -107,7 +108,7 @@ CHECK_JS = r"""(kind) => {
     if (has('.syn-enable-panel')) return {ok: false, why: 'design panel shown over operating records'};
     if (kind === 'lens') {
       const facets = [...document.querySelectorAll('.o_searchview_facet')].map((e) => e.innerText).join(' | ');
-      return {ok: facets.length > 0, why: 'facets: ' + facets};
+      return {ok: !!arg.facet && facets.includes(arg.facet), why: 'want facet ' + arg.facet + '; facets: ' + facets};
     }
     return {ok: true, why: ''};
   }
@@ -135,7 +136,7 @@ def sweep(screens, out_path, settle_ms):
             try:
                 page.goto(url + "/odoo/action-" + s["action"], wait_until="networkidle", timeout=60000)
                 page.wait_for_timeout(settle_ms)
-                chk = page.evaluate(CHECK_JS, s["kind"])
+                chk = page.evaluate(CHECK_JS, {"kind": s["kind"], "facet": s["facet"]})
             except Exception as e:                                # a timeout or navigation failure is a fail, never a skip
                 chk = {"ok": False, "why": "navigation: " + str(e)[:200]}
             bad = [e for e in errs if "favicon" not in e]

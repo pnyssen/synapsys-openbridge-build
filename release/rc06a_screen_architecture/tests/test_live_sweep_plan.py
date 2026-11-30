@@ -33,12 +33,12 @@ class Plan(unittest.TestCase):
 
 class CheckLogic(unittest.TestCase):
     """Runs LS.CHECK_JS in real Chromium through Node Playwright (the browser pre-installed here); skips only if node/playwright is absent."""
-    def check(self, body, kind):
+    def check(self, body, kind, facet=""):
         import json, shutil, subprocess
         node = shutil.which("node")
         if not node:
             self.skipTest("node not installed")
-        r = subprocess.run([node, os.path.join(HERE, "client_harness", "check_pages.cjs")], input=json.dumps({"fn": LS.CHECK_JS, "cases": [{"html": body, "kind": kind}]}),
+        r = subprocess.run([node, os.path.join(HERE, "client_harness", "check_pages.cjs")], input=json.dumps({"fn": LS.CHECK_JS, "cases": [{"html": body, "kind": {"kind": kind, "facet": facet}}]}),
                            capture_output=True, text=True, timeout=120)
         if r.returncode == 2 and "Cannot find module 'playwright'" in r.stderr:
             self.skipTest("playwright not installed for node")
@@ -65,6 +65,12 @@ class CheckLogic(unittest.TestCase):
         self.assertFalse(self.check("<div class='syn-enable-panel'>design</div><div class='o_list_view'></div>", "records")["ok"])
         oops = "<div class='modal'><div class='o_error_dialog'>Oops! this.props.action is undefined</div></div><div class='o_list_view'></div>"
         self.assertIn("error dialog", self.check(oops, "records")["why"])
+
+    def test_lens_needs_its_own_facet(self):
+        lst = "<div class='o_searchview_facet'>%s</div><div class='o_list_view'></div>"
+        self.assertTrue(self.check(lst % "Value (OBA) > Context", "lens", "Value (OBA)")["ok"])
+        self.assertFalse(self.check(lst % "My Work", "lens", "Value (OBA)")["ok"])        # a wrong filter fails (review finding 2)
+        self.assertEqual({s["facet"] for s in LS.plan() if s["kind"] == "lens"}, {"Value (OBA)", "Prioritisation (UIQ)", "Approvals (KDA)"})
 
 
 if __name__ == "__main__":
