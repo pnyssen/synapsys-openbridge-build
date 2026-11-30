@@ -71,19 +71,22 @@ class TestSynapsysCore(TransactionCase):
         self.assertIn('GAP', b.gap_html)
 
     def test_08_menu_one_tree_design_d(self):
-        """Steward 20 Nov 07:35: one tree, no duplicates. Top bar Navigator, Strategies, Architecture;
-        Architecture = Form 12, Flow 9, Evolve 6, Mesh (Design D, 20 Nov 00:00)."""
+        """Six-menu tree (Phil, 2026-11-30 13:12Z and 13:33Z), superseding the Design D top bar of 20 Nov: Navigator, Strategies, Form, Flow,
+        Evolve, Architecture. Architecture holds the Form / Flow / Evolve definitions (the Design D noun lists, less the nouns that moved to
+        Value, Kinematics and Fractals), plus Value, Kinematics, Fractals, Mesh and Lenses. Still one tree with no duplicate noun actions."""
         Menu = self.env['ir.ui.menu']
         root = self.env.ref('synapsys.menu_root')
         top = Menu.search([('parent_id', '=', root.id)])
-        self.assertEqual(top.mapped('name'), ['Navigator', 'Strategies', 'Architecture'])
+        self.assertEqual(top.mapped('name'), ['Navigator', 'Strategies', 'Form', 'Flow', 'Evolve', 'Architecture'])
         arch = self.env.ref('synapsys.menu_config')
-        self.assertEqual(Menu.search([('parent_id', '=', arch.id)]).mapped('name'), ['Form', 'Flow', 'Evolve', 'Mesh'])
+        self.assertEqual(Menu.search([('parent_id', '=', arch.id)]).mapped('name'),
+                         ['Form', 'Flow', 'Evolve', 'Value', 'Kinematics', 'Fractals', 'Mesh', 'Lenses'])
+        self.assertEqual(Menu.search([('parent_id', '=', self.env.ref('synapsys.menu_navigator').id)]).mapped('name'),
+                         ['Progress', 'Inbox', 'Learning', 'Decisions'])
         design_d = {
-            'menu_arch_form': ['Purpose', 'Strategy', 'Portfolio', 'Context', 'Offering', 'Capability', 'Chain', 'Shape',
-                               'Domain', 'Canonical', 'Industry', 'Partner'],
+            'menu_arch_form': ['Purpose', 'Strategy', 'Portfolio', 'Context', 'Offering', 'Capability', 'Domain', 'Canonical', 'Industry', 'Partner'],
             'menu_arch_flow': ['Programme', 'Project', 'Service', 'Workflow', 'Method', 'Product', 'Work', 'Outcome', 'Benefit'],
-            'menu_arch_evolve': ['Asset', 'Pattern', 'Fractal', 'Signal', 'Change', 'Market'],
+            'menu_arch_evolve': ['Asset', 'Signal', 'Change', 'Market'],
         }
         actions = []
         for xid, nouns in design_d.items():
@@ -93,8 +96,9 @@ class TestSynapsysCore(TransactionCase):
             actions += [str(a) for a in items.mapped('action')]
         self.assertEqual(len(actions), len(set(actions)), 'no two nouns open the same action (no duplicates)')
         everything = Menu.search([('id', 'child_of', root.id)])
+        # 'Fractal evidence' left this list: it is back, deliberately, under Architecture > Fractals (13:33Z "Architecture holds Fractals").
         for gone in ('Value / Kinematics / Fractal', 'Value / Kinematics / Fractals', 'Strategy group labels',
-                     'Fractal evidence', 'All Fractal Records', 'My Work', 'Gates', 'Regulatory'):
+                     'All Fractal Records', 'My Work', 'Gates', 'Regulatory'):
             self.assertNotIn(gone, everything.mapped('name'), gone)
         self.assertFalse(Menu.search_count([('parent_id', '=', self.env.ref('synapsys.menu_strategies').id)]))
         nav = Menu.search([('parent_id', '=', self.env.ref('synapsys.menu_navigator').id)])

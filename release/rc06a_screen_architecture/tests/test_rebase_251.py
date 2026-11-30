@@ -9,6 +9,9 @@ PINS = {  # sha256 of the live-installed bytes, from WM RC05_V2_* (RC05 v2.1, 2.
     "static/src/injected_error_filter.js": "5dc78a1b5339497eb0013c839f1fcae70ea4eb3908017c7937bc47e9e103d4da",
     "models/__init__.py": "df19fefcc2a94802bea182b2c98383c10694549c62197d59edd9e9859d6ed757",
     "tests/__init__.py": "b3588f4938cb5b49f06be129820a224f225887555d862d6061ce64126f42584d",
+    # stale Odoo tests corrected after the scratch rehearsal of 45bb838 (decision A; six-menu tree)
+    "tests/test_screen_record.py": "90020ab076ab5d5e9a2200954f3a47116c29189ad2299c856bb4c825419dabe9",
+    "tests/test_synapsys.py": "fa755b06885805a0878ad9675a4ff88d8eb29a717bef62c5dbd105c6786f99b2",
 }
 def sha(b): return hashlib.sha256(b).hexdigest()
 def rd(rel): return open(os.path.join(ADDON, rel), "rb").read()

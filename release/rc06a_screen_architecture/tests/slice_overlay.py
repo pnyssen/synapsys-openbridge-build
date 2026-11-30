@@ -41,6 +41,12 @@ REBASE_CHANGED = {  # relpath: (rebased sha256, 2.4.9 sha256)
     # live 2.5.1 manifest (5079524c...) with only the version raised to 20.0.2.5.2; D007 sequences the bump against the Collaborator-isolation ACL candidate
     "__manifest__.py": ("ed6bf5953128e162ede99f7b11dae157c2b151f257e23fa9417b7c816ab4e5c1", "d845bc081eed4423ecaa5f91647c868d003a21e5087f0b56a0d11bac2973ba3b"),
 }
+# Scratch rehearsal of 45bb838 (release lane, 2026-11-30 ~14:14Z) found two Odoo-side tests stale: test_screen_record still expected the stage
+# ceiling that Steward decision A removed (88368ea), and test_08 still expected the 20 Nov top bar. Updated to the ruled behaviour; exact bytes only.
+REBASE_CHANGED.update({
+    "tests/test_screen_record.py": ("90020ab076ab5d5e9a2200954f3a47116c29189ad2299c856bb4c825419dabe9", "309cfb5cb218c1b4edc4e444ec1e9714d7b59ccf34e00a1ec7697848dce07eb8"),
+    "tests/test_synapsys.py": ("fa755b06885805a0878ad9675a4ff88d8eb29a717bef62c5dbd105c6786f99b2", "64f692155bb41d4bbb5d4793d0198ec7e16a35d5bd71b54917a2f9eb1ca66433"),
+})
 MANIFEST_SHA = REBASE_CHANGED["__manifest__.py"][0]
 LIVE_251_MANIFEST_SHA = "5079524cf7691a4e4716f4a1a7985128aee1b3c2f71594c4de5d114f8e8b1d7f"
 

@@ -23,25 +23,26 @@ class TestScreenRecord(TransactionCase):
     def _context(self, kind, code):
         return self.env['synapsys.context'].create({'code': code, 'name': 'Fixture ' + code, 'kind': kind})
 
-    def test_context_record_ceiling_follows_its_own_kind(self):
-        for kind, eff in (('K-1', 'enable'), ('K-6', 'enhance'), ('K-12', 'enrich')):
+    def test_context_record_stage_follows_its_own_kind(self):
+        # Was test_context_record_ceiling_follows_its_own_kind. Steward decision A (2026-11-30, commit 88368ea): the stage still derives from the
+        # Context's own kind (Cut B), but it no longer caps the display depth; only the role does. Offline twin: test_decision_a.py.
+        for kind, stage in (('K-1', 'enable'), ('K-6', 'enhance'), ('K-12', 'enrich')):
             ctx = self._context(kind, 'CTX-RC06-' + kind)
             out = sw.screen_record(self.env_s, 'SCR.CONTEXT.RECORD', ctx.id, 'enrich')
             self.assertEqual(out['result'], 'OK')
-            self.assertEqual((out['stage'], out['depth_effective']), (eff, eff), kind)
-            self.assertEqual(out['depth_clamped'], eff != 'enrich')
+            self.assertEqual((out['stage'], out['depth_effective'], out['depth_clamped']), (stage, 'enrich', False), kind)
             self.assertIn('Fixture CTX-RC06-' + kind, sr.render_screen(out))
 
     def test_context_record_without_a_kind_is_stage_not_bound(self):
         ctx = self.env['synapsys.context'].create({'code': 'CTX-RC06-NOKIND', 'name': 'No kind'})
         out = sw.screen_record(self.env_s, 'SCR.CONTEXT.RECORD', ctx.id, 'enrich')
-        self.assertEqual((out['stage'], out['depth_effective']), ('not bound', 'enable'))
+        self.assertEqual((out['stage'], out['depth_effective']), ('not bound', 'enrich'))  # decision A: unbound stays unbound; depth is not capped by stage
 
     def test_asset_record_stage_is_its_own_noun_kind_k4_with_its_context_kind_as_neighbour(self):
         ctx = self._context('K-12', 'CTX-RC06-A')
         asset = self.env['synapsys.asset'].create({'name': 'Fixture asset', 'context_id': ctx.id})
         out = sw.screen_record(self.env_s, 'SCR.ASSET.RECORD', asset.id, 'enrich')
-        self.assertEqual((out['stage'], out['depth_effective'], out['depth_clamped']), ('enable', 'enable', True))
+        self.assertEqual((out['stage'], out['depth_effective'], out['depth_clamped']), ('enable', 'enrich', False))  # K-4 -> enable; decision A: no stage cap
         self.assertIn('Neighbour: its Context is kind K-12', sr.render_screen(out))
 
     def test_a_missing_record_is_refused_not_an_error(self):
