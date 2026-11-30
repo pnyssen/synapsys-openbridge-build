@@ -1,7 +1,6 @@
 import { registry } from "@web/core/registry";
 import { rpc } from "@web/core/network/rpc";
-import { Component, onWillStart, onWillDestroy, proxy, markup, useProps } from "@odoo/owl";
-import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+import { Component, onWillStart, onWillDestroy, proxy, markup } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
 export class SynapsysHome extends Component {
@@ -102,7 +101,6 @@ registry.category("actions").add("synapsys_lenses", SynapsysLenses);
 // Form / Flow / Evolve stage page (2026-11-30): one server-rendered page per stage; the small Detail tab at the top right is the shared lens mode.
 export class SynapsysStage extends Component {
     static template = "synapsys.Stage";
-    props = useProps({ ...standardActionServiceProps });
     setup() {
         this.state = proxy({ html: "" });
         this.lm = useService("synapsys_lens_mode");
