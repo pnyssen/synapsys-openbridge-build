@@ -1,2 +1,5 @@
 # Verified false positive: SHA-256 of security/ir.access.csv (public content hash, not a credential) in the offline row-scope parity test. Single exact fingerprint; no rule or path is disabled.
 f505bc4ed24a33f84d70547175ba2277d05a0d6a:release/rc06a_screen_architecture/tests/test_rowscope_parity.py:generic-api-key:13
+# Verified false positives (D007 Gitleaks correction): SHA-256 pins of security/ir.access.csv in source_pins of arch_master_roles.json.
+# Each value equals sha256 of ir.access.csv at the same commit; proven by tools/secret-scan/verify_allowances.py. Exact fingerprints only.
+1554961073d27d838303d56f4594dc9f55482223:release/rc06a_screen_architecture/addon/synapsys/data/arch_master_roles.json:generic-api-key:439
