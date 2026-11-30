@@ -1,7 +1,7 @@
 import json, subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).parent; ROOT = HERE.parents[1]
-BASE = "caa54be6dd0c49aa59ce9ec0752318e6be93d02a"
+BASE = "caa54be6dd0c49aa59ce9ec0752318e6be93d02a"  # live HF1; live HF2 = 94caec1 (claude/live-v20-253-hf2-base)
 
 
 def test_release_delta_is_current():
@@ -56,3 +56,18 @@ def test_base_is_the_live_tree_hf1_exactly_and_hf2_by_one_file(tmp_path):
 def test_digest_tool_detects_any_other_drift(tmp_path):
     t = _tree(BASE, tmp_path)
     assert TD.digest(t, {"static/src/home.js": HF2_HOME_JS, "__manifest__.py": "0" * 64})[1] != LIVE_HF2_DIGEST
+
+
+HF2_BASE = "94caec1489104200f6cbeefd1e5bb29076078a79"   # release lane: caa54be + live HF2 home.js, byte-for-byte from the host
+
+
+def test_hf2_base_commit_is_the_live_hf2_tree(tmp_path):
+    assert TD.digest(_tree(HF2_BASE, tmp_path)) == (96, LIVE_HF2_DIGEST)
+
+
+def test_release2_sits_on_hf2_and_replaces_only_its_client(tmp_path):
+    subprocess.run(["git", "-C", str(GIT), "merge-base", "--is-ancestor", HF2_BASE, "HEAD"], check=True)
+    hf2 = TD.lines(_tree(HF2_BASE, tmp_path / "a"))
+    assert any(l.startswith(HF2_HOME_JS) for l in hf2)
+    js = (ROOT / "addon" / "synapsys" / "static" / "src" / "home.js").read_text()
+    assert "useProps" not in js and "standardActionServiceProps" not in js   # HF2's hunk must not leak in through a merge
