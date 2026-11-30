@@ -81,17 +81,22 @@ class TestSynapsysCore(TransactionCase):
         arch = self.env.ref('synapsys.menu_config')
         self.assertEqual(Menu.search([('parent_id', '=', arch.id)]).mapped('name'),
                          ['Form', 'Flow', 'Evolve', 'Value', 'Kinematics', 'Fractals', 'Mesh', 'Lenses'])
+        # 2026-11-30 15:06Z (Phil): the Navigator is its lenses OBA, UIQ and KDA (ruled 20 Nov 07:33), not Progress / Inbox / Learning.
         self.assertEqual(Menu.search([('parent_id', '=', self.env.ref('synapsys.menu_navigator').id)]).mapped('name'),
-                         ['Progress', 'Inbox', 'Learning', 'Decisions'])
+                         ['OBA: Value scope', 'UIQ: Priorities', 'KDA: Approvals', 'KDA: Gate decisions'])
         design_d = {
-            'menu_arch_form': ['Purpose', 'Strategy', 'Portfolio', 'Context', 'Offering', 'Capability', 'Domain', 'Canonical', 'Industry', 'Partner'],
-            'menu_arch_flow': ['Programme', 'Project', 'Service', 'Workflow', 'Method', 'Product', 'Work', 'Outcome', 'Benefit'],
-            'menu_arch_evolve': ['Asset', 'Signal', 'Change', 'Market'],
+            'menu_arch_form': ['Form definition', 'Purpose', 'Strategy', 'Portfolio', 'Context', 'Offering', 'Capability', 'Domain', 'Canonical', 'Industry', 'Partner'],
+            'menu_arch_flow': ['Flow definition', 'Programme', 'Project', 'Service', 'Workflow', 'Method', 'Product', 'Work', 'Outcome', 'Benefit'],
+            'menu_arch_evolve': ['Evolve definition', 'Asset', 'Signal', 'Change', 'Market'],
         }
         actions = []
         for xid, nouns in design_d.items():
             items = Menu.search([('parent_id', '=', self.env.ref('synapsys.' + xid).id)])
+            xids = items.get_external_id()
+            items = items.filtered(lambda m: (xids.get(m.id) or '').startswith('synapsys.'))   # other installed modules may add entries here
             self.assertEqual(items.mapped('name'), nouns, xid)
+            # 2026-11-30 15:04Z (Phil): under Architecture a noun opens its design only (a client action), never its record list.
+            self.assertEqual({m.action._name for m in items}, {'ir.actions.client'}, xid)
             self.assertTrue(all(items.mapped('action')), 'every noun opens something: %s' % xid)
             actions += [str(a) for a in items.mapped('action')]
         self.assertEqual(len(actions), len(set(actions)), 'no two nouns open the same action (no duplicates)')
@@ -102,9 +107,13 @@ class TestSynapsysCore(TransactionCase):
             self.assertNotIn(gone, everything.mapped('name'), gone)
         self.assertFalse(Menu.search_count([('parent_id', '=', self.env.ref('synapsys.menu_strategies').id)]))
         nav = Menu.search([('parent_id', '=', self.env.ref('synapsys.menu_navigator').id)])
-        self.assertEqual(nav.mapped('name'), ['Progress', 'Inbox', 'Learning'])
-        self.assertEqual(everything.mapped('name').count('Inbox'), 1)
-        self.assertEqual(everything.mapped('name').count('Learning'), 1)
+        for gone in ('Progress', 'Inbox', 'Learning', 'Decisions'):
+            self.assertNotIn(gone, nav.mapped('name'), gone)
+        # the operating menus open records without the design panel: none of them opens a bound noun action
+        for st in ('form', 'flow', 'evolve'):
+            ops = Menu.search([('id', 'child_of', self.env.ref('synapsys.menu_peer_%s_enable' % st).id), ('action', '!=', False)])
+            self.assertFalse([a for a in (m.action for m in ops) if a._name == 'ir.actions.act_window' and a.get_external_id().get(a.id, '') in (
+                'synapsys.action_services', 'synapsys.action_contexts', 'synapsys.action_outcomes', 'synapsys.action_canonical', 'synapsys.action_portfolios')], st)
 
     def test_08c_navigator_ppv_inbox_learning(self):
         """Steward 20 Nov 10:03-10:05: Navigator around PPV steps; Inbox proposes, a person routes;

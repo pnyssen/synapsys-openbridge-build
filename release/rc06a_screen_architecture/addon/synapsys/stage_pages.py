@@ -41,44 +41,45 @@ STAGES = {
 # stage -> area -> [(label, V20 action xmlid, V20 model, V19 lineage)]. PROPOSAL: the Steward accepts or moves rows; each row names its V19 source.
 LINKS = {
     'form': {
-        'purpose': [('Contexts', 'synapsys.action_contexts', 'synapsys.context', 'V19 Form/Contexts (menu 1229, x_ss_context_master)'),
-                    ('Purposes', 'synapsys.action_purposes', 'synapsys.purpose', 'no V19 menu; V20 Purpose model')],
-        'strategy': [('Portfolios', 'synapsys.action_portfolios', 'synapsys.portfolio', 'V19 Project · Assets/Benefits/Portfolios (menu 1220, x_portfolio)'),
-                     ('Offerings', 'synapsys.action_offerings', 'synapsys.context', 'V19 Form/Offerings (menu 1176, x_offering_master)')],
-        'assets': [('Partners', 'synapsys.action_partners', 'res.partner', 'V19 ECD/CIC partners (under archived cells 1270-1278)'),
-                   ('Canonical library', 'synapsys.action_canonical', 'synapsys.canon', 'V19 Form/Canonical (menu 1237, x_ss_canonical_library)')],
+        'purpose': [('Contexts', 'synapsys.action_op_contexts', 'synapsys.context', 'V19 Form/Contexts (menu 1229, x_ss_context_master)'),
+                    ('Purposes', 'synapsys.action_op_purposes', 'synapsys.purpose', 'no V19 menu; V20 Purpose model')],
+        'strategy': [('Portfolios', 'synapsys.action_op_portfolios', 'synapsys.portfolio', 'V19 Project · Assets/Benefits/Portfolios (menu 1220, x_portfolio)'),
+                     ('Offerings', 'synapsys.action_op_offerings', 'synapsys.context', 'V19 Form/Offerings (menu 1176, x_offering_master)')],
+        'assets': [('Partners', 'synapsys.action_op_partners', 'res.partner', 'V19 ECD/CIC partners (under archived cells 1270-1278)'),
+                   ('Canonical library', 'synapsys.action_op_canonical', 'synapsys.canon', 'V19 Form/Canonical (menu 1237, x_ss_canonical_library)')],
     },
     'flow': {
-        'purpose': [('Services', 'synapsys.action_services', 'synapsys.service', 'V19 Form/Services (menu 1234, x_service_catalogue)')],
-        'strategy': [('Methods', 'synapsys.action_methods', 'synapsys.method', 'V19 Flow/Methods (menu 1236, x_ss_method_registry)'),
-                     ('Programmes', 'synapsys.action_programmes', 'synapsys.programme', 'V19 Flow/Programmes (menu 1221, x_itc_program)')],
-        'assets': [('Projects', 'synapsys.action_projects', 'project.project', 'V19 Flow/Projects (menu 1222, project.project)'),
-                   ('Work Objects', 'synapsys.action_work_objects', 'synapsys.work.object', 'V19 Flow/Work (menu 1192, x_ss_work_object_register)'),
-                   ('Gate decisions', 'synapsys.action_workflow_gates', 'synapsys.gate.decision', 'no V19 menu; V20 Workflow gates')],
+        'purpose': [('Services', 'synapsys.action_op_services', 'synapsys.service', 'V19 Form/Services (menu 1234, x_service_catalogue)')],
+        'strategy': [('Methods', 'synapsys.action_op_methods', 'synapsys.method', 'V19 Flow/Methods (menu 1236, x_ss_method_registry)'),
+                     ('Programmes', 'synapsys.action_op_programmes', 'synapsys.programme', 'V19 Flow/Programmes (menu 1221, x_itc_program)')],
+        'assets': [('Projects', 'synapsys.action_op_projects', 'project.project', 'V19 Flow/Projects (menu 1222, project.project)'),
+                   ('Work Objects', 'synapsys.action_op_work_objects', 'synapsys.work.object', 'V19 Flow/Work (menu 1192, x_ss_work_object_register)'),
+                   ('Gate decisions', 'synapsys.action_op_workflow_gates', 'synapsys.gate.decision', 'no V19 menu; V20 Workflow gates')],
     },
     'evolve': {
-        'purpose': [('Outcomes', 'synapsys.action_outcomes', 'synapsys.outcome', 'V19 Flow/Outcomes (menu 1227, x_portfolio_outcome)'),
-                    ('Signals', 'synapsys.action_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)')],
+        'purpose': [('Outcomes', 'synapsys.action_op_outcomes', 'synapsys.outcome', 'V19 Flow/Outcomes (menu 1227, x_portfolio_outcome)'),
+                    ('Signals', 'synapsys.action_op_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)')],
         'strategy': [('Method learning', 'synapsys.action_method_learning', 'synapsys.learning', 'V19 Evolve/Learning (menu 1170, x_ss_method_learning) = V20 synapsys.learning'),
                      ('Learning (Evolve fractals)', 'synapsys.action_learning', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at the Evolve position'),
-                     ('Patterns', 'synapsys.action_patterns', 'synapsys.pattern', 'V19 Form/Patterns (menu 1235, x_ss_pattern_register)'),
-                     ('Playing to Win events', 'synapsys.action_ptw', 'synapsys.ptw.event', 'V19 Flow/Playing to Win Events (menu 1429)')],
-        'assets': [('Benefits', 'synapsys.action_benefits', 'synapsys.benefit', 'V19 Evolve/Benefits (menu 1243, x_ss_benefit_register)'),
-                   ('Assets', 'synapsys.action_assets', 'synapsys.asset', 'V19 Evolve/Assets (menu 514, x_ss_asset_register)'),
-                   ('Benefit–Asset links', 'synapsys.action_links', 'synapsys.oba.link', 'no V19 menu; V20 OBA link')],
+                     ('Patterns', 'synapsys.action_op_patterns', 'synapsys.pattern', 'V19 Form/Patterns (menu 1235, x_ss_pattern_register)'),
+                     ('Playing to Win events', 'synapsys.action_op_ptw', 'synapsys.ptw.event', 'V19 Flow/Playing to Win Events (menu 1429)')],
+        'assets': [('Benefits', 'synapsys.action_op_benefits', 'synapsys.benefit', 'V19 Evolve/Benefits (menu 1243, x_ss_benefit_register)'),
+                   ('Assets', 'synapsys.action_op_assets', 'synapsys.asset', 'V19 Evolve/Assets (menu 514, x_ss_asset_register)'),
+                   ('Benefit–Asset links', 'synapsys.action_op_links', 'synapsys.oba.link', 'no V19 menu; V20 OBA link')],
     },
 }
 
 # Each link's own action domain, copied from the action record (pinned against the XML by test R11), so a count matches what the link opens.
-DOMAINS = {'synapsys.action_offerings': [('kind', '=', 'K-6')], 'synapsys.action_partners': [('is_company', '=', True)],
-           'synapsys.action_projects': [('synapsys_context_id', '!=', False)], 'synapsys.action_learning': [('ffe_position', '=', 'evolve')]}
+DOMAINS = {'synapsys.action_op_offerings': [('kind', '=', 'K-6')], 'synapsys.action_op_partners': [('is_company', '=', True)],
+           'synapsys.action_op_projects': [('synapsys_context_id', '!=', False)], 'synapsys.action_learning': [('ffe_position', '=', 'evolve')],
+           'synapsys.action_op_strategies': [('group', '!=', False)]}
 
 # The operating journey (Steward, 2026-11-30): the resolver's own chain, each step opening the screen where its records are worked.
-JOURNEY_ACTION = {'synapsys.context': 'synapsys.action_contexts', 'synapsys.purpose': 'synapsys.action_purposes',
-                  'synapsys.strategy': 'synapsys.action_strategies', 'synapsys.service': 'synapsys.action_services',
-                  'synapsys.method': 'synapsys.action_methods', 'synapsys.work.object': 'synapsys.action_work_objects',
-                  'synapsys.outcome': 'synapsys.action_outcomes', 'synapsys.benefit': 'synapsys.action_benefits',
-                  'synapsys.asset': 'synapsys.action_assets'}
+JOURNEY_ACTION = {'synapsys.context': 'synapsys.action_op_contexts', 'synapsys.purpose': 'synapsys.action_op_purposes',
+                  'synapsys.strategy': 'synapsys.action_op_strategies', 'synapsys.service': 'synapsys.action_op_services',
+                  'synapsys.method': 'synapsys.action_op_methods', 'synapsys.work.object': 'synapsys.action_op_work_objects',
+                  'synapsys.outcome': 'synapsys.action_op_outcomes', 'synapsys.benefit': 'synapsys.action_op_benefits',
+                  'synapsys.asset': 'synapsys.action_op_assets'}
 
 OPEN_ITEMS = (
     'Three usages of Form / Flow / Evolve exist (one-page model s8 item 1): the cube reading, the nine-action reading and the Govern / Deliver / '
@@ -119,15 +120,27 @@ def _state(count, model, xmlid=None):
     return G.record_state(model, {model: n} if n is not None else {}, set()), n
 
 
-def page_model(stage, depth, can_read, count=None):
-    """The stage page as data. REFUSED for an unknown stage or depth. Links whose model the caller cannot read are left out and counted.
+VIEWS = ('operate', 'architecture')  # Phil 2026-11-30 15:04Z: operating screens show records; the design of the stage lives only under Architecture
+
+
+def page_model(stage, depth, can_read, count=None, view='operate'):
+    """The stage page as data. view 'operate' (Form / Flow / Evolve menus): the stage's operating definition and the records to work, no design.
+    view 'architecture' (Architecture > Form / Flow / Evolve > Definition): the design of the stage, no record links or counts. REFUSED for an unknown stage or depth. Links whose model the caller cannot read are left out and counted.
     count(model, domain) -> int or None is the caller's own-rights record count (None: not shown). The controller passes a counter only to
     the Steward until Collaborator row scope is complete (F-5), so no cross-Context total reaches a Collaborator."""
     if stage not in STAGES:
         return {'result': 'REFUSED', 'reason': 'UNKNOWN_STAGE'}
     if depth not in DEPTHS:
         return {'result': 'REFUSED', 'reason': 'UNKNOWN_DEPTH'}
+    if view not in VIEWS:
+        return {'result': 'REFUSED', 'reason': 'UNKNOWN_VIEW'}
     st = STAGES[stage]
+    if view == 'architecture':
+        acts = ', '.join(st['actions'][a] for a in AREA_ORDER)
+        return {'result': 'OK', 'view': view, 'stage': stage, 'depth': depth, 'title': st['title'], 'operate': st['operate'], 'caption': st['caption'],
+                'definition': '%s. Applied to Purpose, Strategy and Assets through %s.' % (st['caption'], acts),
+                'areas': [{'area': a, 'label': AREA_LABEL[a], 'action': st['actions'][a], 'links': []} for a in AREA_ORDER],
+                'journey': [], 'hidden_links': 0, 'writes': 0}
     areas, hidden = [], 0
     for a in AREA_ORDER:
         rows = []
@@ -148,7 +161,7 @@ def page_model(stage, depth, can_read, count=None):
                 journey.append({'step': name, 'model': model, 'xmlid': None, 'state': 'RESTRICTED', 'count': None})
     acts = ', '.join(st['actions'][a] for a in AREA_ORDER)
     definition = '%s. Applied to Purpose, Strategy and Assets through %s.' % (st['caption'], acts)  # both parts sourced: SRC_SCM and SRC_V19 / SRC_ONEPAGE
-    return {'result': 'OK', 'stage': stage, 'depth': depth, 'title': st['title'], 'operate': st['operate'], 'caption': st['caption'],
+    return {'result': 'OK', 'view': view, 'stage': stage, 'depth': depth, 'title': st['title'], 'operate': st['operate'], 'caption': st['caption'],
             'definition': definition, 'areas': areas, 'journey': journey, 'hidden_links': hidden, 'writes': 0}
 
 
@@ -164,13 +177,15 @@ def render(m):
     if not isinstance(m, dict) or m.get('result') != 'OK':
         why = (m or {}).get('reason', 'UNKNOWN') if isinstance(m, dict) else 'UNKNOWN'
         return STYLE + '<div class="syn-st"><p>Not available: %s.</p></div>' % _e(str(why))
-    st, d = STAGES[m['stage']], m['depth']
-    h = STYLE + '<div class="syn-st" data-page="stage" data-stage="%s" data-depth="%s">' % (_e(m['stage']), _e(d)) + detail_tabs(d)
+    return render_architecture(m) if m.get('view') == 'architecture' else render_operate(m)
+
+
+def render_operate(m):
+    """Operating page: records only. Summary and Detail: the registers to work, with counts, and the operating journey (Flow).
+    Evidence: adds where each register's records came from (V19 lineage). No architecture definition, readings or design status here."""
+    d = m['depth']
+    h = STYLE + '<div class="syn-st" data-page="stage" data-view="operate" data-stage="%s" data-depth="%s">' % (_e(m['stage']), _e(d)) + detail_tabs(d)
     h += '<h1>%s</h1><p class="def" data-slot="operate">%s.</p>' % (_e(m['title']), _e(m['operate']))
-    if d in ('enhance', 'enrich'):
-        h += '<p class="cap" data-slot="definition">Architecture: %s</p>' % _e(m['definition'])
-        h += '<p class="cap" data-slot="readings">Architecture reading: %s. The control actions of this stage are %s.</p>' % (
-            _e(st['overarch']), _e(', '.join(st['actions'][a] for a in AREA_ORDER)))
     if m.get('journey'):
         h += '<ol class="jr" data-slot="journey" aria-label="Operating journey">'
         for j in m['journey']:
@@ -183,10 +198,9 @@ def render(m):
         h += '</ol>'
     h += '<div class="areas" data-slot="areas">'
     for a in m['areas']:
-        act = ('<p class="act">Action: %s (CANDIDATE reading of V19 cells)</p>' % _e(a['action'])) if d in ('enhance', 'enrich') else ''
-        h += '<section class="area" data-area="%s"><h2>%s</h2>%s<ul>' % (_e(a['area']), _e(a['label']), act)
+        h += '<section class="area" data-area="%s"><h2>%s</h2><ul>' % (_e(a['area']), _e(a['label']))
         for r in a['links']:
-            lin = '<span class="lin">%s</span>' % _e(r['lineage']) if d in ('enhance', 'enrich') else ''
+            lin = '<span class="lin">%s</span>' % _e(r['lineage']) if d == 'enrich' else ''
             c = _count_text(r.get('state'), r.get('count'))
             c = ' <span class="ct" data-state="%s">%s</span>' % (_e(r.get('state')), _e(c)) if c else ''
             h += '<li><a href="%s" data-xmlid="%s">%s</a>%s%s</li>' % (_e(href(r['xmlid'])), _e(r['xmlid']), _e(r['label']), c, lin)
@@ -194,13 +208,30 @@ def render(m):
             h += '<li class="lin">No records here that you can open.</li>'
         h += '</ul></section>'
     h += '</div>'
+    if m['hidden_links']:
+        h += '<p class="nt">%d link(s) left out: your role cannot read those records.</p>' % m['hidden_links']
+    return h + '</div>'
+
+
+def render_architecture(m):
+    """Architecture page: the design of the stage, no records. Summary: definition. Detail: adds the reading and each area's control action.
+    Evidence: adds sources, V19 cells, what is still open and the design status."""
+    st, d = STAGES[m['stage']], m['depth']
+    h = STYLE + '<div class="syn-st" data-page="stage" data-view="architecture" data-stage="%s" data-depth="%s">' % (_e(m['stage']), _e(d)) + detail_tabs(d)
+    h += '<h1>%s: definition</h1><p class="def" data-slot="definition">%s</p>' % (_e(m['title']), _e(m['definition']))
+    h += '<p class="cap" data-slot="operate">In operation: %s.</p>' % _e(m['operate'])
+    if d in ('enhance', 'enrich'):
+        h += '<p class="cap" data-slot="readings">Architecture reading: %s. The control actions of this stage are %s.</p>' % (
+            _e(st['overarch']), _e(', '.join(st['actions'][a] for a in AREA_ORDER)))
+        h += '<div class="areas" data-slot="areas">'
+        for a in m['areas']:
+            h += '<section class="area" data-area="%s"><h2>%s</h2><p class="act">Action: %s (CANDIDATE reading of V19 cells)</p></section>' % (
+                _e(a['area']), _e(a['label']), _e(a['action']))
+        h += '</div>'
     if d == 'enrich':
         h += '<div data-slot="sources"><p class="src">Sources: %s; %s; %s (%s); %s; %s (cells %s).</p>' % (
             _e(SRC_STEWARD), _e(SRC_SCM), _e(SRC_OVERARCH), _e(st['overarch']), _e(SRC_ONEPAGE), _e(SRC_V19), _e(', '.join(str(x) for x in st['v19_cells'])))
         h += '<p class="src">What is still open:</p><ul>%s</ul></div>' % ''.join('<li>%s</li>' % _e(x) for x in OPEN_ITEMS)
-    if m['hidden_links']:
-        h += '<p class="nt">%d link(s) left out: your role cannot read those records.</p>' % m['hidden_links']
-    if d in ('enhance', 'enrich'):
         h += '<p class="nt">CANDIDATE structure. Presentation only: this page changes no data, kind, PPV, approval or right.</p>'
     return h + '</div>'
 

@@ -51,7 +51,8 @@ class ManifestDelta(unittest.TestCase):
 
     def test_candidate_action_tag_is_new_and_unique(self):
         used = [t for f in os.listdir(os.path.join(ADDON, "views")) for t in re.findall(r'name="tag">([^<]+)<', open(os.path.join(ADDON, "views", f), encoding="utf-8").read())]
-        self.assertNotIn("synapsys_master_architecture", used); self.assertEqual(len(used), len(set(used)))
+        once = [t for t in used if t != "synapsys_arch_noun"]   # one design-page tag serves every noun (separation.py, 2026-11-30)
+        self.assertNotIn("synapsys_master_architecture", used); self.assertEqual(len(once), len(set(once)))
 
 
 class ClientContract(unittest.TestCase):

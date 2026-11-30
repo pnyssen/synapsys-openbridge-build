@@ -15,6 +15,7 @@ import fakes as F
 
 sp = F.load("stage_pages")
 V = os.path.join(F.ADDON, "views")
+SEP = F.load("separation")  # design versus records (2026-11-30 15:04Z)
 
 
 def _xml(name):
@@ -102,9 +103,13 @@ class R4_NoNewRights(unittest.TestCase):
 
     def test_record_ids_of_both_menu_files_are_pinned(self):
         recs = {f: sorted(r.get("id") for r in _xml(f).iter("record")) for f in ("synapsys_enable_peers.xml", "synapsys_menus.xml")}
-        self.assertEqual(recs["synapsys_menus.xml"], ["action_architecture_map", "action_home", "action_lenses"])
+        sep = SEP
+        gen = ([x.split(".", 1)[1] for x in sep.OP_ACTIONS.values()] + ["action_arch_" + s.split(".")[1].lower() for s in sep.NOUNS] +
+               ["action_nav_oba", "action_nav_uiq", "action_nav_kda", "view_navigator_search_six_lenses"])     # tools/gen_separation_xml.py
+        self.assertEqual(recs["synapsys_menus.xml"], sorted(["action_architecture_map", "action_home", "action_lenses"] + gen))
         self.assertEqual(recs["synapsys_enable_peers.xml"], sorted(
-            ["view_peer_verb_list_enable", "action_method_learning", "action_stage_form", "action_stage_flow", "action_stage_evolve"] +
+            ["view_peer_verb_list_enable", "action_method_learning", "action_stage_form", "action_stage_flow", "action_stage_evolve",
+             "action_stage_def_form", "action_stage_def_flow", "action_stage_def_evolve"] +
             ["action_peer_%s_enable" % v for v in ("orient", "canonicalise", "structure", "assure", "navigate", "compose", "activate", "transform", "project")]))
 
     def test_exactly_one_new_route_and_it_is_read_only(self):
@@ -120,11 +125,17 @@ class R4_NoNewRights(unittest.TestCase):
              'menu_n_shape': 'menu_arch_kinematics', 'menu_m_verbs': 'menu_arch_kinematics',
              'menu_n_fractal': 'menu_arch_fractals', 'menu_n_pattern': 'menu_arch_fractals'}
 
+    # 2026-11-30 15:04Z / 15:06Z (Phil): design versus records. Declared repoints only: each noun's Architecture menu opens its design page,
+    # Strategies opens its records-only copy, and the three Navigator menus open the OBA / UIQ / KDA lenses. Ids and parents are kept.
+    REPOINTED = dict({mid.split(".", 1)[1]: "action_arch_" + sid.split(".")[1].lower() for sid, (mid, _op, _w) in SEP.NOUNS.items()},
+                     menu_strategies="action_op_strategies", menu_nav_inbox="action_nav_oba", menu_nav_progress="action_nav_uiq", menu_nav_learning="action_nav_kda")
+
     def test_menus_file_keeps_every_menu_and_action_and_moves_only_the_declared_seven(self):
         now = {m.get("id"): (m.get("parent"), m.get("action")) for m in _xml("synapsys_menus.xml").iter("menuitem")}
+        self.assertEqual(len(self.REPOINTED), 31)
         for k, (par, act) in self.RC06H.items():
             self.assertIn(k, now)
-            self.assertEqual(now[k][1], act, k)                       # every action unchanged
+            self.assertEqual(now[k][1], self.REPOINTED.get(k, act), k)  # every action unchanged unless declared repointed
             self.assertEqual(now[k][0], self.MOVED.get(k, par), k)    # parent unchanged unless declared moved
         self.assertEqual(set(now) - set(self.RC06H), self.NEW)
 
@@ -165,16 +176,20 @@ class R5_StagePages(unittest.TestCase):
             self.assertEqual([a["label"] for a in m["areas"]], ["Purpose", "Strategy", "Assets"])
 
     def test_depth_adds_readings_lineage_and_sources(self):
-        s = sp.render(sp.page_model("form", "enable", self.ALL))
-        d = sp.render(sp.page_model("form", "enhance", self.ALL))
-        e = sp.render(sp.page_model("form", "enrich", self.ALL))
+        # 2026-11-30 15:04Z (Phil): design and records separated. The operating page never carries the architecture reading or sources; its
+        # Evidence level adds where each register's records came from. The architecture view (Architecture > Form definition) carries the design.
+        s, d, e = (sp.render(sp.page_model("form", x, self.ALL)) for x in ("enable", "enhance", "enrich"))
+        for h in (s, d, e):
+            self.assertNotIn('data-slot="readings"', h); self.assertNotIn('data-slot="sources"', h); self.assertNotIn('data-slot="definition"', h)
+        self.assertNotIn('class="lin"', s); self.assertNotIn('class="lin"', d); self.assertIn('class="lin"', e)
+        s, d, e = (sp.render(sp.page_model("form", x, self.ALL, view="architecture")) for x in ("enable", "enhance", "enrich"))
         self.assertNotIn('data-slot="readings"', s)
-        self.assertNotIn('class="lin"', s)
         self.assertIn('data-slot="readings"', d)
-        self.assertIn('class="lin"', d)
         self.assertNotIn('data-slot="sources"', d)
         self.assertIn('data-slot="sources"', e)
         self.assertIn("still open", e)
+        for h in (s, d, e):
+            self.assertNotIn("data-xmlid", h)    # the design page links to no records
 
     def test_unreadable_links_are_left_out_and_counted(self):
         m = sp.page_model("evolve", "enable", lambda model: model != "synapsys.benefit")
@@ -249,8 +264,9 @@ class R9_SixMenusAndArchitectureSections(unittest.TestCase):
         self.assertEqual(deep, [])
 
     def test_navigator_holds_decisions(self):
+        # 2026-11-30 15:06Z (Phil): the Navigator is its lenses OBA, UIQ, KDA (ruled 20 Nov 07:33), not Progress / Inbox / Learning.
         m = _menus()
-        self.assertEqual([m[k]["name"] for k in _children(m, "menu_navigator")], ["Progress", "Inbox", "Learning", "Decisions"])
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_navigator")], ["OBA: Value scope", "UIQ: Priorities", "KDA: Approvals", "KDA: Gate decisions"])
         self.assertEqual(m["menu_nav_decisions"]["action"], "action_gate_decisions")
 
     def test_operational_stage_menus_hold_no_verb_view_and_only_operating_records(self):
@@ -277,8 +293,9 @@ class R10_OperationalStagePages(unittest.TestCase):
         for st, w in want.items():
             h = sp.render(sp.page_model(st, "enable", self.ALL))
             self.assertIn('<p class="def" data-slot="operate">%s.</p>' % w, h)
-            self.assertNotIn('data-slot="definition"', h)                  # architecture reading one click away
-            self.assertIn('data-slot="definition"', sp.render(sp.page_model(st, "enhance", self.ALL)))
+            for d in sp.DEPTHS:                                              # the design of the stage is under Architecture only (15:04Z)
+                self.assertNotIn('data-slot="definition"', sp.render(sp.page_model(st, d, self.ALL)))
+            self.assertIn('data-slot="definition"', sp.render(sp.page_model(st, "enable", self.ALL, view="architecture")))
 
     def test_flow_shows_the_resolver_journey_in_chain_order(self):
         G = F.load("arch_graph")
@@ -336,7 +353,10 @@ class R10_OperationalStagePages(unittest.TestCase):
             h = sp.render(sp.page_model(st, "enable", self.ALL))
             self.assertNotIn('class="act"', h)
             self.assertNotIn("CANDIDATE structure", h)
-            d = sp.render(sp.page_model(st, "enhance", self.ALL))
+            for x in sp.DEPTHS:                                              # never on the operating page (15:04Z)
+                o = sp.render(sp.page_model(st, x, self.ALL))
+                self.assertNotIn('class="act"', o); self.assertNotIn("CANDIDATE", o)
+            d = sp.render(sp.page_model(st, "enhance", self.ALL, view="architecture"))
             self.assertIn("(CANDIDATE reading of V19 cells)", d)
             self.assertNotIn(" it = ", d)
 
@@ -349,7 +369,9 @@ class R6_TagsAndController(unittest.TestCase):
                 for r in _xml(f).iter("record"):
                     if r.get("model") == "ir.actions.client":
                         tags += [x.text for x in r.iter("field") if x.get("name") == "tag"]
-        self.assertEqual(len(tags), len(set(tags)))
+        once = [t for t in tags if t != "synapsys_arch_noun"]               # one design-page component serves every noun, keyed by context (separation.py)
+        self.assertEqual(len(once), len(set(once)))
+        self.assertEqual(tags.count("synapsys_arch_noun"), len(SEP.NOUNS))
         js = open(os.path.join(F.ADDON, "static", "src", "home.js")).read()
         for st in sp.STAGE_ORDER:
             self.assertIn("synapsys_stage_%s" % st, tags)
