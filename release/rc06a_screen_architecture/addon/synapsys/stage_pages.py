@@ -53,14 +53,15 @@ LINKS = {
         'strategy': [('Methods', 'synapsys.action_op_methods', 'synapsys.method', 'V19 Flow/Methods (menu 1236, x_ss_method_registry)'),
                      ('Programmes', 'synapsys.action_op_programmes', 'synapsys.programme', 'V19 Flow/Programmes (menu 1221, x_itc_program)')],
         'assets': [('Projects', 'synapsys.action_op_projects', 'project.project', 'V19 Flow/Projects (menu 1222, project.project)'),
-                   ('Work Objects', 'synapsys.action_op_work_objects', 'synapsys.work.object', 'V19 Flow/Work (menu 1192, x_ss_work_object_register)'),
-                   ('Gate decisions', 'synapsys.action_op_workflow_gates', 'synapsys.gate.decision', 'no V19 menu; V20 Workflow gates')],
+                   ('Work Objects', 'synapsys.action_op_work_objects', 'synapsys.work.object', 'V19 Flow/Work (menu 1192, x_ss_work_object_register)')],
+        # Gate decisions are approvals: worked once, in Navigator > KDA (Phil 13:33Z / 15:06Z), not repeated here.
     },
     'evolve': {
         'purpose': [('Outcomes', 'synapsys.action_op_outcomes', 'synapsys.outcome', 'V19 Flow/Outcomes (menu 1227, x_portfolio_outcome)'),
                     ('Signals', 'synapsys.action_op_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)')],
         'strategy': [('Method learning', 'synapsys.action_method_learning', 'synapsys.learning', 'V19 Evolve/Learning (menu 1170, x_ss_method_learning) = V20 synapsys.learning'),
                      ('Learning (Evolve fractals)', 'synapsys.action_learning', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at the Evolve position'),
+                     ('Fractal records', 'synapsys.action_op_fractal', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at every position'),
                      ('Patterns', 'synapsys.action_op_patterns', 'synapsys.pattern', 'V19 Form/Patterns (menu 1235, x_ss_pattern_register)'),
                      ('Playing to Win events', 'synapsys.action_op_ptw', 'synapsys.ptw.event', 'V19 Flow/Playing to Win Events (menu 1429)')],
         'assets': [('Benefits', 'synapsys.action_op_benefits', 'synapsys.benefit', 'V19 Evolve/Benefits (menu 1243, x_ss_benefit_register)'),
@@ -72,11 +73,11 @@ LINKS = {
 # Each link's own action domain, copied from the action record (pinned against the XML by test R11), so a count matches what the link opens.
 DOMAINS = {'synapsys.action_op_offerings': [('kind', '=', 'K-6')], 'synapsys.action_op_partners': [('is_company', '=', True)],
            'synapsys.action_op_projects': [('synapsys_context_id', '!=', False)], 'synapsys.action_learning': [('ffe_position', '=', 'evolve')],
-           'synapsys.action_op_strategies': [('group', '!=', False)]}
+}
 
 # The operating journey (Steward, 2026-11-30): the resolver's own chain, each step opening the screen where its records are worked.
 JOURNEY_ACTION = {'synapsys.context': 'synapsys.action_op_contexts', 'synapsys.purpose': 'synapsys.action_op_purposes',
-                  'synapsys.strategy': 'synapsys.action_op_strategies', 'synapsys.service': 'synapsys.action_op_services',
+                  'synapsys.strategy': 'synapsys.action_op_strategy_records', 'synapsys.service': 'synapsys.action_op_services',
                   'synapsys.method': 'synapsys.action_op_methods', 'synapsys.work.object': 'synapsys.action_op_work_objects',
                   'synapsys.outcome': 'synapsys.action_op_outcomes', 'synapsys.benefit': 'synapsys.action_op_benefits',
                   'synapsys.asset': 'synapsys.action_op_assets'}
@@ -181,8 +182,9 @@ def render(m):
 
 
 def render_operate(m):
-    """Operating page: records only. Summary and Detail: the registers to work, with counts, and the operating journey (Flow).
-    Evidence: adds where each register's records came from (V19 lineage). No architecture definition, readings or design status here."""
+    """Operating page: records only. Summary: the registers to work, with counts, and the operating journey (Flow). Detail: adds where each
+    register's records came from (V19 lineage). Evidence: adds the source of the operating definition. No architecture definition, readings or
+    design status here."""
     d = m['depth']
     h = STYLE + '<div class="syn-st" data-page="stage" data-view="operate" data-stage="%s" data-depth="%s">' % (_e(m['stage']), _e(d)) + detail_tabs(d)
     h += '<h1>%s</h1><p class="def" data-slot="operate">%s.</p>' % (_e(m['title']), _e(m['operate']))
@@ -200,7 +202,7 @@ def render_operate(m):
     for a in m['areas']:
         h += '<section class="area" data-area="%s"><h2>%s</h2><ul>' % (_e(a['area']), _e(a['label']))
         for r in a['links']:
-            lin = '<span class="lin">%s</span>' % _e(r['lineage']) if d == 'enrich' else ''
+            lin = '<span class="lin">%s</span>' % _e(r['lineage']) if d in ('enhance', 'enrich') else ''
             c = _count_text(r.get('state'), r.get('count'))
             c = ' <span class="ct" data-state="%s">%s</span>' % (_e(r.get('state')), _e(c)) if c else ''
             h += '<li><a href="%s" data-xmlid="%s">%s</a>%s%s</li>' % (_e(href(r['xmlid'])), _e(r['xmlid']), _e(r['label']), c, lin)
@@ -208,6 +210,8 @@ def render_operate(m):
             h += '<li class="lin">No records here that you can open.</li>'
         h += '</ul></section>'
     h += '</div>'
+    if d == 'enrich':
+        h += '<p class="src" data-slot="operate-source">Operating definition: %s.</p>' % _e(SRC_STEWARD)
     if m['hidden_links']:
         h += '<p class="nt">%d link(s) left out: your role cannot read those records.</p>' % m['hidden_links']
     return h + '</div>'

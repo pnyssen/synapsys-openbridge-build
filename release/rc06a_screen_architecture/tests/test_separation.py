@@ -82,10 +82,10 @@ class S1_TableMatchesBindings(unittest.TestCase):
     def test_each_records_action_is_the_copy_of_the_nouns_bound_action(self):
         for r in BINDINGS:
             if r.get("screen_id") in SEP.NOUNS and SEP.NOUNS[r["screen_id"]][1]:
-                src = "synapsys.action_strategy_lens" if r["screen_id"] == "SCR.STRATEGY.NOUN" else r["action_xmlid"]
-                if r["screen_id"] == "SCR.STRATEGY.NOUN":   # Strategy's Architecture menu used the full list; its records are worked in the Strategies lens
-                    self.assertEqual(r["action_xmlid"], "synapsys.action_strategies")
-                self.assertEqual(SEP.OP_ACTIONS[src], SEP.NOUNS[r["screen_id"]][1], r["screen_id"])
+                # Strategy: the full list (grouped and ungrouped), reviewer finding 4; the grouped lens is the Strategies top menu.
+                self.assertEqual(SEP.OP_ACTIONS[r["action_xmlid"]], SEP.NOUNS[r["screen_id"]][1], r["screen_id"])
+        self.assertEqual(SEP.NOUNS["SCR.STRATEGY.NOUN"][1], "synapsys.action_op_strategy_records")
+        self.assertEqual(SEP.OP_ACTIONS["synapsys.action_strategy_lens"], "synapsys.action_op_strategies")
 
     def test_nouns_without_a_records_action_are_the_three_mesh_registry_nouns(self):
         self.assertEqual(sorted(s for s, (_m, op, _w) in SEP.NOUNS.items() if not op), ["SCR.CAPABILITY.NOUN", "SCR.CHANGE.NOUN", "SCR.PRODUCT.NOUN"])
@@ -120,8 +120,9 @@ class S3_ArchitectureIsDesignOnly(unittest.TestCase):
             act = m[menu.split(".", 1)[1]]["action"]
             model, f = recs[act]
             self.assertEqual(model, "ir.actions.client", sid)
-            self.assertEqual(f["tag"], SEP.ARCH_TAG, sid)
-            self.assertEqual(ast.literal_eval(f["context"]), {SEP.CTX_KEY: sid})
+            self.assertEqual(f["tag"], SEP.arch_tag(sid), sid)             # one tag per noun: no component props needed (live 15:15Z error)
+            self.assertNotIn("context", f, sid)
+        self.assertEqual(len({SEP.arch_tag(s) for s in SEP.NOUNS}), len(SEP.NOUNS))
 
     def test_no_architecture_noun_section_opens_a_record_list_of_a_noun(self):
         m, recs = _menus(), _records()
@@ -207,8 +208,8 @@ class S6_DesignRoute(unittest.TestCase):
 
     def test_checks_come_before_content(self):
         s = self.SRC
-        order = [s.index(k) for k in ("sep.NOUNS:", "actor_from_env(env)['groups']", "sw._can_read(env", "act.tag != sep.ARCH_TAG",
-                                      "ctx.get(sep.CTX_KEY) != screen_id", "sw._project(")]
+        order = [s.index(k) for k in ("sep.NOUNS:", "actor_from_env(env)['groups']", "sw._can_read(env", "MENU_NOT_VISIBLE",
+                                      "act.tag != sep.arch_tag(screen_id)", "sw._project(")]
         self.assertEqual(order, sorted(order))
         self.assertIn("except Exception:", s)                           # fail closed
 
@@ -229,7 +230,7 @@ class S7_NavigatorLenses(unittest.TestCase):
     def test_each_lens_is_the_ranked_navigator_list_with_its_filter_on(self):
         recs = _records()
         nav = recs["action_navigator"][1]
-        want = {"action_nav_oba": {"search_default_lens_oba": 1, "search_default_by_context": 1},
+        want = {"action_nav_oba": {"search_default_by_context": 1},
                 "action_nav_uiq": {"search_default_lens_uiq": 1}, "action_nav_kda": {"search_default_lens_kda": 1}}
         search = ET.tostring(_root("synapsys_screens.xml").find(".//record[@id='view_navigator_search']")).decode()
         for xid, ctx in want.items():
@@ -239,6 +240,9 @@ class S7_NavigatorLenses(unittest.TestCase):
             self.assertEqual(_views_of(recs, xid), _views_of(recs, "action_navigator"))   # the OBA / UIQ / KDA row list (20 Nov)
             for k in ctx:
                 self.assertIn('name="%s"' % k.replace("search_default_", ""), search, k)
+        # OBA scopes to Work Objects whose Context has an Outcome, Benefit or Asset (reviewer finding 3: Outcomes were left out).
+        self.assertEqual(ast.literal_eval(recs["action_nav_oba"][1]["domain"]), ['|', '|', ('context_id.outcome_ids', '!=', False),
+                                                                             ('context_id.benefit_ids', '!=', False), ('context_id.asset_ids', '!=', False)])
 
     def test_six_operational_lenses_are_filters_by_their_governed_verbs(self):
         verbs = {v["name"] for v in json.load(open(os.path.join(F.ADDON, "data", "reference.json")))["verbs"]}
@@ -254,8 +258,10 @@ class S7_NavigatorLenses(unittest.TestCase):
 class S8_ClientAndGenerator(unittest.TestCase):
     def test_design_component_and_definition_tags_registered(self):
         js = open(os.path.join(F.ADDON, "static", "src", "home.js"), encoding="utf-8").read()
-        self.assertIn('registry.category("actions").add("synapsys_arch_noun", SynapsysArchNoun);', js)
-        self.assertIn('registry.category("actions").add("synapsys_stage_def_" + st, SynapsysStage);', js)
+        self.assertIn('registry.category("actions").add("synapsys_arch_noun_" + sid.split(".")[1].toLowerCase(), class extends SynapsysArchNoun {', js)
+        self.assertIn('registry.category("actions").add("synapsys_stage_def_" + st, class extends SynapsysStage {', js)
+        arr = re.search(r"export const ARCH_NOUN_SCREENS = \[([^\]]*)\]", js).group(1)
+        self.assertEqual(re.findall(r'"(SCR\.\w+\.NOUN)"', arr), sorted(SEP.NOUNS))   # JS list in step with separation.NOUNS
         self.assertIn('rpc("/synapsys/arch/noun", { screen_id: this.screenId, depth: this.lm.mode })', js)
         self.assertIn("view: this.view", js)
 

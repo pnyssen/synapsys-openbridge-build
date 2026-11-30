@@ -19,6 +19,14 @@ class OwlApiLive(unittest.TestCase):
         for p in glob.glob(os.path.join(SRC, "**", "*.xml"), recursive=True):
             self.assertNotIn("t-ref=", open(p, encoding="utf-8").read(), p)
 
+    def test_no_component_props(self):
+        # Live 15:15Z: "this.props.action" undefined in setup. No SynapSys component or template reads props (comments excluded).
+        for p in glob.glob(os.path.join(SRC, "**", "*.js"), recursive=True):
+            code = re.sub(r"//[^\n]*", "", open(p, encoding="utf-8").read())
+            self.assertIsNone(re.search(r"\bprops\b", code), p)
+        for p in glob.glob(os.path.join(SRC, "**", "*.xml"), recursive=True):
+            self.assertIsNone(re.search(r"\bprops\b", open(p, encoding="utf-8").read()), p)
+
     def test_stage_root_is_found_by_its_data_attribute(self):
         js = open(os.path.join(SRC, "home.js"), encoding="utf-8").read(); xml = open(os.path.join(SRC, "home.xml"), encoding="utf-8").read()
         self.assertIn("data-synapsys-stage='\" + this.stage + \"']", js)

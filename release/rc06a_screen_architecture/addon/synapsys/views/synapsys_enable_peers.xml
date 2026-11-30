@@ -102,7 +102,6 @@
   <menuitem id="menu_stage_flow_assets" name="Assets" parent="menu_peer_flow_enable" sequence="30"/>
   <menuitem id="menu_stage_flow_assets_projects" name="Projects" parent="menu_stage_flow_assets" sequence="1" action="action_op_projects"/>
   <menuitem id="menu_stage_flow_assets_work_objects" name="Work Objects" parent="menu_stage_flow_assets" sequence="2" action="action_op_work_objects"/>
-  <menuitem id="menu_stage_flow_assets_gate_decisions" name="Gate decisions" parent="menu_stage_flow_assets" sequence="3" action="action_op_workflow_gates"/>
   <record id="action_stage_evolve" model="ir.actions.client"><field name="name">Evolve</field><field name="tag">synapsys_stage_evolve</field></record>
   <menuitem id="menu_stage_evolve_overview" name="Evolve overview" parent="menu_peer_evolve_enable" sequence="0" action="action_stage_evolve"/>
   <menuitem id="menu_stage_evolve_purpose" name="Purpose" parent="menu_peer_evolve_enable" sequence="10"/>
@@ -111,6 +110,7 @@
   <menuitem id="menu_stage_evolve_strategy" name="Strategy" parent="menu_peer_evolve_enable" sequence="20"/>
   <menuitem id="menu_stage_evolve_strategy_method_learning" name="Method learning" parent="menu_stage_evolve_strategy" sequence="1" action="action_method_learning"/>
   <menuitem id="menu_stage_evolve_strategy_learning_evolve_fractals" name="Learning (Evolve fractals)" parent="menu_stage_evolve_strategy" sequence="2" action="action_learning"/>
+  <menuitem id="menu_stage_evolve_strategy_fractal_records" name="Fractal records" parent="menu_stage_evolve_strategy" sequence="3" action="action_op_fractal"/>
   <menuitem id="menu_stage_evolve_strategy_patterns" name="Patterns" parent="menu_stage_evolve_strategy" sequence="3" action="action_op_patterns"/>
   <menuitem id="menu_stage_evolve_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_evolve_strategy" sequence="4" action="action_op_ptw"/>
   <menuitem id="menu_stage_evolve_assets" name="Assets" parent="menu_peer_evolve_enable" sequence="30"/>

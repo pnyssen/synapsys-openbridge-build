@@ -181,7 +181,10 @@ class R5_StagePages(unittest.TestCase):
         s, d, e = (sp.render(sp.page_model("form", x, self.ALL)) for x in ("enable", "enhance", "enrich"))
         for h in (s, d, e):
             self.assertNotIn('data-slot="readings"', h); self.assertNotIn('data-slot="sources"', h); self.assertNotIn('data-slot="definition"', h)
-        self.assertNotIn('class="lin"', s); self.assertNotIn('class="lin"', d); self.assertIn('class="lin"', e)
+        # Summary = links and counts; Detail adds lineage; Evidence adds the operate source (reviewer finding 6: Detail must differ from Summary).
+        self.assertNotIn('class="lin"', s); self.assertIn('class="lin"', d); self.assertIn('class="lin"', e)
+        self.assertNotEqual(s, d); self.assertNotEqual(d, e)
+        self.assertNotIn('data-slot="operate-source"', d); self.assertIn('data-slot="operate-source"', e)
         s, d, e = (sp.render(sp.page_model("form", x, self.ALL, view="architecture")) for x in ("enable", "enhance", "enrich"))
         self.assertNotIn('data-slot="readings"', s)
         self.assertIn('data-slot="readings"', d)
@@ -369,9 +372,8 @@ class R6_TagsAndController(unittest.TestCase):
                 for r in _xml(f).iter("record"):
                     if r.get("model") == "ir.actions.client":
                         tags += [x.text for x in r.iter("field") if x.get("name") == "tag"]
-        once = [t for t in tags if t != "synapsys_arch_noun"]               # one design-page component serves every noun, keyed by context (separation.py)
-        self.assertEqual(len(once), len(set(once)))
-        self.assertEqual(tags.count("synapsys_arch_noun"), len(SEP.NOUNS))
+        self.assertEqual(len(tags), len(set(tags)))                          # one tag per noun design page too (no component props)
+        self.assertEqual(sorted(t for t in tags if t.startswith(SEP.ARCH_TAG_PREFIX)), sorted(SEP.arch_tag(s) for s in SEP.NOUNS))
         js = open(os.path.join(F.ADDON, "static", "src", "home.js")).read()
         for st in sp.STAGE_ORDER:
             self.assertIn("synapsys_stage_%s" % st, tags)
