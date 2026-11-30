@@ -106,7 +106,9 @@ export class SynapsysStage extends Component {
         this.lm = useService("synapsys_lens_mode");
         this.action = useService("action");
         const tag = (this.props.action && this.props.action.tag) || "";
-        const st = tag.replace("synapsys_stage_", "");
+        // synapsys_stage_<stage>: the operating page (records). synapsys_stage_def_<stage>: the stage's design, under Architecture (2026-11-30 15:04Z).
+        this.view = tag.startsWith("synapsys_stage_def_") ? "architecture" : "operate";
+        const st = tag.replace("synapsys_stage_def_", "").replace("synapsys_stage_", "");
         this.stage = ["form", "flow", "evolve"].includes(st) ? st : "form";
         const off = this.lm.subscribe(() => this.load());
         onWillDestroy(off);
@@ -116,12 +118,12 @@ export class SynapsysStage extends Component {
     }
     rootEl() {
         // No Owl ref hook here: the Owl shipped with live V20 does not export one (live Release 1 error, 2026-11-30 15:04Z).
-        return document.querySelector(".o_action[data-synapsys-stage='" + this.stage + "']");
+        return document.querySelector(".o_action[data-synapsys-stage='" + this.stage + "'][data-synapsys-view='" + this.view + "']");
     }
     async load() {
         const el = this.rootEl();
         const hadFocus = !!(el && document.activeElement && el.contains(document.activeElement) && document.activeElement.closest("[data-control='detail']"));
-        this.state.html = markup(await rpc("/synapsys/stage/page", { stage: this.stage, depth: this.lm.mode }));
+        this.state.html = markup(await rpc("/synapsys/stage/page", { stage: this.stage, depth: this.lm.mode, view: this.view }));
         if (hadFocus) {
             // Keyboard users keep their place: focus returns to the pressed tab once the page is redrawn.
             setTimeout(() => {
@@ -150,4 +152,49 @@ export class SynapsysStage extends Component {
 }
 for (const st of ["form", "flow", "evolve"]) {
     registry.category("actions").add("synapsys_stage_" + st, SynapsysStage);
+    registry.category("actions").add("synapsys_stage_def_" + st, SynapsysStage);
 }
+
+// Architecture > noun: the noun's design only (definition, format, relationships), never its records (Phil, 2026-11-30 15:04Z).
+// The screen id comes from the client action's own context; the server checks that the noun's Architecture menu opens exactly this action.
+export class SynapsysArchNoun extends Component {
+    static template = "synapsys.ArchNoun";
+    setup() {
+        this.state = proxy({ html: "" });
+        this.lm = useService("synapsys_lens_mode");
+        this.action = useService("action");
+        const ctx = (this.props.action && this.props.action.context) || {};
+        this.screenId = typeof ctx.synapsys_screen_id === "string" ? ctx.synapsys_screen_id : "";
+        const off = this.lm.subscribe(() => this.load());
+        onWillDestroy(off);
+        onWillStart(async () => {
+            await this.load();
+        });
+    }
+    async load() {
+        let html = "";
+        try {
+            const res = await rpc("/synapsys/arch/noun", { screen_id: this.screenId, depth: this.lm.mode });
+            if (res && res.result === "OK" && typeof res.html === "string") {
+                html = res.html;
+            }
+        } catch (e) {
+            html = "";
+        }
+        this.state.html = markup(html || "<p class='p-3 text-muted'>This design page is not available to you.</p>");
+    }
+    onClick(ev) {
+        const t = ev.target && ev.target.closest ? ev.target : null;
+        const b = t ? t.closest("[data-control='detail'] [data-mode]") : null;
+        if (b) {
+            this.lm.setMode(b.dataset.mode);
+            return;
+        }
+        const a = t ? t.closest("a[data-xmlid]") : null;
+        if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0) {
+            ev.preventDefault();
+            this.action.doAction(a.dataset.xmlid);
+        }
+    }
+}
+registry.category("actions").add("synapsys_arch_noun", SynapsysArchNoun);

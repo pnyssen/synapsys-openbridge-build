@@ -28,8 +28,10 @@ ROWSCOPE_CHANGED.update({  # SB-02 source correction (declared): shared lens inh
 })
 DECISION_ADDED = {"status_register.py", "progress_projection.py"}  # Steward decisions C and B, cycle 2 (2026-11-30): shared status register; Progress projection. Pure, no Odoo import
 # Form / Flow / Evolve restructure (Phil, 2026-11-30 13:12Z): pure stage-page module, its read-only route, and one import line (last line)
-RESTRUCTURE_ADDED = {"stage_pages.py", "controllers/stage.py"}
+RESTRUCTURE_ADDED = {"stage_pages.py", "controllers/stage.py",
+                     "separation.py", "controllers/separation.py"}  # design versus records (Phil, 2026-11-30 15:04Z): pure table and one read-only route
 STAGE_IMPORT_LINE = "from . import stage\n"
+SEPARATION_IMPORT_LINE = "from . import separation\n"
 ROWSCOPE_ADDED.add("service_health.py")                                                   # v2: pure Service Health projection (no Odoo import)
 # Rebase onto live V20 synapsys 20.0.2.5.1 (2026-11-30, Release 1). Live = 2.4.9 + RC05 v2.1 (2.5.0: Method gate) + CHG-2027-132 (2.5.1: injected-error
 # filter). Bytes taken from WM .../CANDIDATES/RC03_RC04_PLAIN_TEXT_20261130/RC05_V2_* and S2_EVIDENCE_20261130/SOURCE_DELTA_..._CHG132_..., hash-verified.
@@ -45,7 +47,7 @@ REBASE_CHANGED = {  # relpath: (rebased sha256, 2.4.9 sha256)
 # ceiling that Steward decision A removed (88368ea), and test_08 still expected the 20 Nov top bar. Updated to the ruled behaviour; exact bytes only.
 REBASE_CHANGED.update({
     "tests/test_screen_record.py": ("90020ab076ab5d5e9a2200954f3a47116c29189ad2299c856bb4c825419dabe9", "309cfb5cb218c1b4edc4e444ec1e9714d7b59ccf34e00a1ec7697848dce07eb8"),
-    "tests/test_synapsys.py": ("fa755b06885805a0878ad9675a4ff88d8eb29a717bef62c5dbd105c6786f99b2", "64f692155bb41d4bbb5d4793d0198ec7e16a35d5bd71b54917a2f9eb1ca66433"),
+    "tests/test_synapsys.py": ("a05b111bb924c009a086a0db112f0782429580821c4898f05382904d76e5bd24", "64f692155bb41d4bbb5d4793d0198ec7e16a35d5bd71b54917a2f9eb1ca66433"),
 })
 MANIFEST_SHA = REBASE_CHANGED["__manifest__.py"][0]
 LIVE_251_MANIFEST_SHA = "5079524cf7691a4e4716f4a1a7985128aee1b3c2f71594c4de5d114f8e8b1d7f"
@@ -64,6 +66,8 @@ def strip(now, addon_dir):
         out[k] = baseline_sha(k, out[k])
     p = os.path.join(addon_dir, CTRL_INIT)
     raw = open(p, "rb").read().decode("utf-8")
+    if raw.endswith(SEPARATION_IMPORT_LINE) and raw.count(SEPARATION_IMPORT_LINE) == 1:  # the separation import is the LAST line, after the stage import
+        raw = raw[: -len(SEPARATION_IMPORT_LINE)]
     if raw.endswith(STAGE_IMPORT_LINE) and raw.count(STAGE_IMPORT_LINE) == 1:        # the stage import is the LAST line, after the Master import
         raw = raw[: -len(STAGE_IMPORT_LINE)]
     if raw.endswith(MASTER_IMPORT_LINE) and raw.count(MASTER_IMPORT_LINE) == 1:      # the Master import is the LAST line, after the slice import
