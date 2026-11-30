@@ -116,14 +116,19 @@ export class SynapsysStage extends Component {
             await this.load();
         });
     }
+    rootEl() {
+        // No Owl ref hook here: the Owl shipped with live V20 does not export one (live Release 1 error, 2026-11-30 15:04Z).
+        return document.querySelector(".o_action[data-synapsys-stage='" + this.stage + "']");
+    }
     async load() {
-        const el = document.querySelector(".o_synapsys_stage_root");
+        const el = this.rootEl();
         const hadFocus = !!(el && document.activeElement && el.contains(document.activeElement) && document.activeElement.closest("[data-control='detail']"));
         this.state.html = markup(await rpc("/synapsys/stage/page", { stage: this.stage, depth: this.lm.mode }));
         if (hadFocus) {
             // Keyboard users keep their place: focus returns to the pressed tab once the page is redrawn.
             setTimeout(() => {
-                const r = document.querySelector(".o_synapsys_stage_root"); const b = r && r.querySelector("[data-control='detail'] [aria-pressed='true']");
+                const r = this.rootEl();
+                const b = r && r.querySelector("[data-control='detail'] [aria-pressed='true']");
                 if (b) {
                     b.focus();
                 }
