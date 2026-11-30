@@ -42,6 +42,8 @@
 <!-- 2026-11-30 (Steward, six-menu architecture recovered from 28 Nov): Architecture holds Value, Kinematics and Fractals. Existing menu ids keep
      their ids and actions; only their parent changes. Allocation of existing entries into the three sections is a CANDIDATE for Steward acceptance. -->
 <menuitem id="menu_arch_value" name="Value" parent="menu_config" sequence="33"/>
+<menuitem id="menu_arch_vkf" name="Value / Kinematics / Fractal by Context" parent="menu_arch_value" sequence="0" action="action_vkf"/>
+<menuitem id="menu_arch_valuations" name="Valuations and attribution" parent="menu_arch_value" sequence="4" action="action_valuations"/>
 <menuitem id="menu_n_chain" name="Chain" parent="menu_arch_value" sequence="1" action="action_chains"/>
 <menuitem id="menu_m_links" name="Benefit–Asset links" parent="menu_arch_value" sequence="2" action="action_links"/>
 <menuitem id="menu_m_measures" name="Measures" parent="menu_arch_value" sequence="3" action="synapsys_mesh.action_mesh_measures"/>
@@ -51,6 +53,7 @@
 <menuitem id="menu_arch_fractals" name="Fractals" parent="menu_config" sequence="38"/>
 <menuitem id="menu_n_fractal" name="Fractal" parent="menu_arch_fractals" sequence="1" action="action_fractal"/>
 <menuitem id="menu_n_pattern" name="Pattern" parent="menu_arch_fractals" sequence="2" action="action_patterns"/>
+<menuitem id="menu_arch_fractal_evidence" name="Fractal evidence" parent="menu_arch_fractals" sequence="3" action="action_vkf_fractal"/>
 
 <menuitem id="menu_arch_mesh" name="Mesh" parent="menu_config" sequence="40"/>
 <record id="action_architecture_map" model="ir.actions.client"><field name="name">Architecture map</field><field name="tag">synapsys_architecture_map</field></record>

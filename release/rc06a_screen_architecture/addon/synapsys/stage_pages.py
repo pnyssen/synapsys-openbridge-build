@@ -59,7 +59,8 @@ LINKS = {
     'evolve': {
         'purpose': [('Outcomes', 'synapsys.action_outcomes', 'synapsys.outcome', 'V19 Flow/Outcomes (menu 1227, x_portfolio_outcome)'),
                     ('Signals', 'synapsys.action_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)')],
-        'strategy': [('Learning', 'synapsys.action_learning', 'synapsys.fractal', 'V19 Evolve/Learning (menu 1170, x_ss_method_learning)'),
+        'strategy': [('Method learning', 'synapsys.action_method_learning', 'synapsys.learning', 'V19 Evolve/Learning (menu 1170, x_ss_method_learning) = V20 synapsys.learning'),
+                     ('Learning (Evolve fractals)', 'synapsys.action_learning', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at the Evolve position'),
                      ('Patterns', 'synapsys.action_patterns', 'synapsys.pattern', 'V19 Form/Patterns (menu 1235, x_ss_pattern_register)'),
                      ('Playing to Win events', 'synapsys.action_ptw', 'synapsys.ptw.event', 'V19 Flow/Playing to Win Events (menu 1429)')],
         'assets': [('Benefits', 'synapsys.action_benefits', 'synapsys.benefit', 'V19 Evolve/Benefits (menu 1243, x_ss_benefit_register)'),
@@ -67,6 +68,10 @@ LINKS = {
                    ('Benefit–Asset links', 'synapsys.action_links', 'synapsys.oba.link', 'no V19 menu; V20 OBA link')],
     },
 }
+
+# Each link's own action domain, copied from the action record (pinned against the XML by test R11), so a count matches what the link opens.
+DOMAINS = {'synapsys.action_offerings': [('kind', '=', 'K-6')], 'synapsys.action_partners': [('is_company', '=', True)],
+           'synapsys.action_projects': [('synapsys_context_id', '!=', False)], 'synapsys.action_learning': [('ffe_position', '=', 'evolve')]}
 
 # The operating journey (Steward, 2026-11-30): the resolver's own chain, each step opening the screen where its records are worked.
 JOURNEY_ACTION = {'synapsys.context': 'synapsys.action_contexts', 'synapsys.purpose': 'synapsys.action_purposes',
@@ -107,15 +112,17 @@ def href(xmlid):
     return '/odoo/action-%s' % xmlid
 
 
-def _state(count, model):
-    """The resolver's record states (arch_graph.record_state): a zero is never called EMPTY, because it may be restriction."""
-    n = count(model) if count else None
+def _state(count, model, xmlid=None):
+    """The resolver's record states (arch_graph.record_state): a zero is never called EMPTY, because it may be restriction.
+    count(model, domain) is called with the link's own action domain, so the number matches the list the link opens."""
+    n = count(model, DOMAINS.get(xmlid, [])) if count else None
     return G.record_state(model, {model: n} if n is not None else {}, set()), n
 
 
 def page_model(stage, depth, can_read, count=None):
     """The stage page as data. REFUSED for an unknown stage or depth. Links whose model the caller cannot read are left out and counted.
-    count(model) -> int or None is the caller's own-rights record count (None: not read). It never reads another actor's records."""
+    count(model, domain) -> int or None is the caller's own-rights record count (None: not shown). The controller passes a counter only to
+    the Steward until Collaborator row scope is complete (F-5), so no cross-Context total reaches a Collaborator."""
     if stage not in STAGES:
         return {'result': 'REFUSED', 'reason': 'UNKNOWN_STAGE'}
     if depth not in DEPTHS:
@@ -126,7 +133,7 @@ def page_model(stage, depth, can_read, count=None):
         rows = []
         for label, xmlid, model, lineage in LINKS[stage][a]:
             if can_read(model):
-                state, n = _state(count, model)
+                state, n = _state(count, model, xmlid)
                 rows.append({'label': label, 'xmlid': xmlid, 'model': model, 'lineage': lineage, 'state': state, 'count': n})
             else:
                 hidden += 1
@@ -135,7 +142,7 @@ def page_model(stage, depth, can_read, count=None):
     if stage == 'flow':
         for name, model, _how in G.CHAIN:
             if can_read(model):
-                state, n = _state(count, model)
+                state, n = _state(count, model, JOURNEY_ACTION[model])
                 journey.append({'step': name, 'model': model, 'xmlid': JOURNEY_ACTION[model], 'state': state, 'count': n})
             else:
                 journey.append({'step': name, 'model': model, 'xmlid': None, 'state': 'RESTRICTED', 'count': None})
@@ -162,8 +169,8 @@ def render(m):
     h += '<h1>%s</h1><p class="def" data-slot="operate">%s.</p>' % (_e(m['title']), _e(m['operate']))
     if d in ('enhance', 'enrich'):
         h += '<p class="cap" data-slot="definition">Architecture: %s</p>' % _e(m['definition'])
-        h += '<p class="cap" data-slot="readings">Architecture reading: %s. Control actions: %s it = %s.</p>' % (
-            _e(st['overarch']), _e(st['title']), _e(', '.join(st['actions'][a] for a in AREA_ORDER)))
+        h += '<p class="cap" data-slot="readings">Architecture reading: %s. The control actions of this stage are %s.</p>' % (
+            _e(st['overarch']), _e(', '.join(st['actions'][a] for a in AREA_ORDER)))
     if m.get('journey'):
         h += '<ol class="jr" data-slot="journey" aria-label="Operating journey">'
         for j in m['journey']:
@@ -176,8 +183,8 @@ def render(m):
         h += '</ol>'
     h += '<div class="areas" data-slot="areas">'
     for a in m['areas']:
-        h += '<section class="area" data-area="%s"><h2>%s</h2><p class="act">Action: %s</p><ul>' % (
-            _e(a['area']), _e(a['label']), _e(a['action']))
+        act = ('<p class="act">Action: %s (CANDIDATE reading of V19 cells)</p>' % _e(a['action'])) if d in ('enhance', 'enrich') else ''
+        h += '<section class="area" data-area="%s"><h2>%s</h2>%s<ul>' % (_e(a['area']), _e(a['label']), act)
         for r in a['links']:
             lin = '<span class="lin">%s</span>' % _e(r['lineage']) if d in ('enhance', 'enrich') else ''
             c = _count_text(r.get('state'), r.get('count'))
@@ -193,7 +200,9 @@ def render(m):
         h += '<p class="src">What is still open:</p><ul>%s</ul></div>' % ''.join('<li>%s</li>' % _e(x) for x in OPEN_ITEMS)
     if m['hidden_links']:
         h += '<p class="nt">%d link(s) left out: your role cannot read those records.</p>' % m['hidden_links']
-    return h + '<p class="nt">CANDIDATE structure. Presentation only: this page changes no data, kind, PPV, approval or right.</p></div>'
+    if d in ('enhance', 'enrich'):
+        h += '<p class="nt">CANDIDATE structure. Presentation only: this page changes no data, kind, PPV, approval or right.</p>'
+    return h + '</div>'
 
 
 def check_links(action_xmlids):

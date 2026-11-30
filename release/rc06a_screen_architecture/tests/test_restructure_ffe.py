@@ -77,27 +77,45 @@ class R2_StageMenus(unittest.TestCase):
 
 
 class R3_VerbsUnderArchitecture(unittest.TestCase):
-    def test_verb_menus_live_under_architecture_verbs_by_stage_with_ids_and_actions_unchanged(self):
+    def test_verb_menus_live_directly_in_architecture_kinematics_named_by_stage_with_ids_and_actions_unchanged(self):
         m = _menus()
-        self.assertEqual(m["menu_arch_verbs_stage"]["parent"], "menu_arch_kinematics")
         want = {"form": ["orient", "canonicalise", "structure"], "flow": ["assure", "navigate", "compose"],
                 "evolve": ["activate", "transform", "project"]}
+        ids = ["menu_peer_%s_%s_enable" % (st, v) for st, vs in want.items() for v in vs]
+        kids = _children(m, "menu_arch_kinematics")
+        self.assertEqual([k for k in kids if k in ids], ids)
         for st, vs in want.items():
-            self.assertEqual(m["menu_arch_verbs_%s" % st]["parent"], "menu_arch_verbs_stage")
-            kids = _children(m, "menu_arch_verbs_%s" % st)
-            self.assertEqual(kids, ["menu_peer_%s_%s_enable" % (st, v) for v in vs])
-            self.assertEqual([m[k]["action"] for k in kids], ["action_peer_%s_enable" % v for v in vs])
+            for v in vs:
+                k = "menu_peer_%s_%s_enable" % (st, v)
+                self.assertEqual(m[k]["action"], "action_peer_%s_enable" % v)
+                self.assertEqual(m[k]["name"], "%s · %s" % (st.capitalize(), v.capitalize()))
+        self.assertFalse([k for k in m if k.startswith("menu_arch_verbs_")])   # no extra level the navbar cannot show
 
 
 class R4_NoNewRights(unittest.TestCase):
-    def test_no_access_group_or_rule_records_and_no_groups_on_new_menus(self):
-        f = "synapsys_enable_peers.xml"
-        models = {r.get("model") for r in _xml(f).iter("record")}
-        self.assertFalse(models & {"ir.model.access", "res.groups", "ir.rule", "ir.model", "ir.model.fields"}, f)
-        self.assertFalse([m for m in _xml(f).iter("menuitem") if m.get("groups")], f)
+    def test_no_access_group_or_rule_records_and_no_groups_on_menus_in_either_file(self):
+        for f in ("synapsys_enable_peers.xml", "synapsys_menus.xml"):
+            models = {r.get("model") for r in _xml(f).iter("record")}
+            self.assertFalse(models & {"ir.model.access", "res.groups", "ir.rule", "ir.model", "ir.model.fields"}, f)
+            grp = [m.get("id") for m in _xml(f).iter("menuitem") if m.get("groups")]
+            self.assertEqual(grp, ["menu_root"] if f == "synapsys_menus.xml" else [], f)   # only the app root's existing group
+
+    def test_record_ids_of_both_menu_files_are_pinned(self):
+        recs = {f: sorted(r.get("id") for r in _xml(f).iter("record")) for f in ("synapsys_enable_peers.xml", "synapsys_menus.xml")}
+        self.assertEqual(recs["synapsys_menus.xml"], ["action_architecture_map", "action_home", "action_lenses"])
+        self.assertEqual(recs["synapsys_enable_peers.xml"], sorted(
+            ["view_peer_verb_list_enable", "action_method_learning", "action_stage_form", "action_stage_flow", "action_stage_evolve"] +
+            ["action_peer_%s_enable" % v for v in ("orient", "canonicalise", "structure", "assure", "navigate", "compose", "activate", "transform", "project")]))
+
+    def test_exactly_one_new_route_and_it_is_read_only(self):
+        with open(os.path.join(F.ADDON, "controllers", "stage.py")) as fh:
+            src = fh.read()
+        self.assertEqual(re.findall(r"@http\.route\('([^']+)'", src), ["/synapsys/stage/page"])
+        self.assertIn("methods=['POST']", src)
 
     # Every menu of the RC06h menus file (= live 2.5.0/2.5.1 tree), id -> (parent, action), read from commit 31f781e.
     RC06H = {'menu_root': (None, 'action_home'), 'menu_navigator': ('menu_root', None), 'menu_nav_progress': ('menu_navigator', 'action_navigator'), 'menu_nav_inbox': ('menu_navigator', 'action_nav_inbox'), 'menu_nav_learning': ('menu_navigator', 'action_nav_learning'), 'menu_strategies': ('menu_root', 'action_strategy_lens'), 'menu_config': ('menu_root', None), 'menu_arch_form': ('menu_config', None), 'menu_n_purpose': ('menu_arch_form', 'action_purposes'), 'menu_n_strategy': ('menu_arch_form', 'action_strategies'), 'menu_n_portfolio': ('menu_arch_form', 'action_portfolios'), 'menu_n_context': ('menu_arch_form', 'action_contexts'), 'menu_n_offering': ('menu_arch_form', 'action_offerings'), 'menu_n_capability': ('menu_arch_form', 'synapsys_mesh.action_noun_capability'), 'menu_n_chain': ('menu_arch_form', 'action_chains'), 'menu_n_shape': ('menu_arch_form', 'action_modes'), 'menu_n_domain': ('menu_arch_form', 'action_governance'), 'menu_n_canonical': ('menu_arch_form', 'action_canonical'), 'menu_n_industry': ('menu_arch_form', 'action_industry'), 'menu_n_partner': ('menu_arch_form', 'action_partners'), 'menu_arch_flow': ('menu_config', None), 'menu_n_programme': ('menu_arch_flow', 'action_programmes'), 'menu_n_project': ('menu_arch_flow', 'action_projects'), 'menu_n_service': ('menu_arch_flow', 'action_services'), 'menu_n_workflow': ('menu_arch_flow', 'action_workflow_gates'), 'menu_n_method': ('menu_arch_flow', 'action_methods'), 'menu_n_product': ('menu_arch_flow', 'synapsys_mesh.action_noun_product'), 'menu_n_work': ('menu_arch_flow', 'action_work_objects'), 'menu_n_outcome': ('menu_arch_flow', 'action_outcomes'), 'menu_n_benefit': ('menu_arch_flow', 'action_benefits'), 'menu_arch_evolve': ('menu_config', None), 'menu_n_asset': ('menu_arch_evolve', 'action_assets'), 'menu_n_pattern': ('menu_arch_evolve', 'action_patterns'), 'menu_n_fractal': ('menu_arch_evolve', 'action_fractal'), 'menu_n_signal': ('menu_arch_evolve', 'action_signals_all'), 'menu_n_change': ('menu_arch_evolve', 'synapsys_mesh.action_noun_change'), 'menu_n_market': ('menu_arch_evolve', 'action_ptw'), 'menu_arch_mesh': ('menu_config', None), 'menu_m_map': ('menu_arch_mesh', 'action_architecture_map'), 'menu_m_registry': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_registry'), 'menu_m_elements': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_entries'), 'menu_m_clusters': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_clusters'), 'menu_m_verbs': ('menu_arch_mesh', 'action_verbs'), 'menu_m_links': ('menu_arch_mesh', 'action_links'), 'menu_m_admits': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_admits'), 'menu_m_measures': ('menu_arch_mesh', 'synapsys_mesh.action_mesh_measures'), 'menu_arch_lenses': ('menu_config', 'action_lenses')}
+    NEW = {"menu_arch_value", "menu_arch_kinematics", "menu_arch_fractals", "menu_arch_vkf", "menu_arch_valuations", "menu_arch_fractal_evidence"}
     MOVED = {'menu_n_chain': 'menu_arch_value', 'menu_m_links': 'menu_arch_value', 'menu_m_measures': 'menu_arch_value',
              'menu_n_shape': 'menu_arch_kinematics', 'menu_m_verbs': 'menu_arch_kinematics',
              'menu_n_fractal': 'menu_arch_fractals', 'menu_n_pattern': 'menu_arch_fractals'}
@@ -108,7 +126,7 @@ class R4_NoNewRights(unittest.TestCase):
             self.assertIn(k, now)
             self.assertEqual(now[k][1], act, k)                       # every action unchanged
             self.assertEqual(now[k][0], self.MOVED.get(k, par), k)    # parent unchanged unless declared moved
-        self.assertEqual(set(now) - set(self.RC06H), {"menu_arch_value", "menu_arch_kinematics", "menu_arch_fractals"})
+        self.assertEqual(set(now) - set(self.RC06H), self.NEW)
 
     def test_stage_module_and_controller_define_no_model(self):
         for p in ("stage_pages.py", "controllers/stage.py"):
@@ -214,9 +232,26 @@ class R9_SixMenusAndArchitectureSections(unittest.TestCase):
         m = _menus()
         self.assertEqual([m[k]["name"] for k in _children(m, "menu_config")],
                          ["Form", "Flow", "Evolve", "Value", "Kinematics", "Fractals", "Mesh", "Lenses"])
-        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_value")], ["Chain", "Benefit–Asset links", "Measures"])
-        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_kinematics")], ["Shape", "Verbs", "Verbs by stage"])
-        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_fractals")], ["Fractal", "Pattern"])
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_value")],
+                         ["Value / Kinematics / Fractal by Context", "Chain", "Benefit–Asset links", "Measures", "Valuations and attribution"])
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_kinematics")][:2], ["Shape", "Verbs"])
+        self.assertEqual(len(_children(m, "menu_arch_kinematics")), 11)
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_arch_fractals")], ["Fractal", "Pattern", "Fractal evidence"])
+
+    def test_navbar_never_needs_more_than_three_levels_under_the_app(self):
+        m = _menus()
+        def depth(k):
+            d = 0
+            while m[k]["parent"] and m[k]["parent"] != "menu_root":
+                k = m[k]["parent"]; d += 1
+            return d
+        deep = [k for k in m if m[k]["action"] and m[k]["parent"] and depth(k) > 2]
+        self.assertEqual(deep, [])
+
+    def test_navigator_holds_decisions(self):
+        m = _menus()
+        self.assertEqual([m[k]["name"] for k in _children(m, "menu_navigator")], ["Progress", "Inbox", "Learning", "Decisions"])
+        self.assertEqual(m["menu_nav_decisions"]["action"], "action_gate_decisions")
 
     def test_operational_stage_menus_hold_no_verb_view_and_only_operating_records(self):
         m = _menus()
@@ -247,7 +282,7 @@ class R10_OperationalStagePages(unittest.TestCase):
 
     def test_flow_shows_the_resolver_journey_in_chain_order(self):
         G = F.load("arch_graph")
-        m = sp.page_model("flow", "enable", self.ALL, count=lambda model: 2)
+        m = sp.page_model("flow", "enable", self.ALL, count=lambda model, domain: 2)
         self.assertEqual([j["step"] for j in m["journey"]], [c[0] for c in G.CHAIN])
         self.assertEqual([j["step"] for j in m["journey"]],
                          ["Context", "Purpose", "Strategy", "Service", "Method", "Work Object", "Outcome", "Benefit", "Asset"])
@@ -255,7 +290,7 @@ class R10_OperationalStagePages(unittest.TestCase):
 
     def test_counts_use_resolver_states_and_never_say_empty(self):
         counts = {"synapsys.service": 49, "synapsys.method": 0}
-        m = sp.page_model("flow", "enable", lambda model: model != "synapsys.asset", count=lambda model: counts.get(model))
+        m = sp.page_model("flow", "enable", lambda model: model != "synapsys.asset", count=lambda model, domain: counts.get(model))
         h = sp.render(m)
         self.assertIn('data-state="REAL_ACTOR_VISIBLE">49<', h)
         self.assertIn('data-state="UNOBSERVED_ZERO_VISIBLE">none visible to you<', h)
@@ -269,8 +304,41 @@ class R10_OperationalStagePages(unittest.TestCase):
     def test_controller_counts_with_the_callers_own_rights(self):
         with open(os.path.join(F.ADDON, "controllers", "stage.py")) as fh:
             src = fh.read()
-        self.assertIn("env[model].search_count([])", src)
-        self.assertNotIn("sudo", src.split('"""')[2] if src.count('"""') >= 2 else src)
+        self.assertIn("env[model].search_count(domain)", src)
+        self.assertIn("if env.user.has_group(STEWARD):", src)          # Collaborators get no totals until F-5 row scope is complete
+        self.assertIn("if not sw.actor_from_env(env)['groups']:", src)  # fail closed for non-SynapSys users
+        self.assertIn("sw._can_read(env, model)", src)
+
+    def test_counts_use_each_links_own_action_domain(self):
+        seen = {}
+        sp.page_model("form", "enable", self.ALL, count=lambda model, domain: seen.setdefault((model, str(domain)), 1))
+        self.assertIn(("synapsys.context", "[('kind', '=', 'K-6')]"), seen)   # Offerings
+        self.assertIn(("synapsys.context", "[]"), seen)                       # Contexts
+        self.assertIn(("res.partner", "[('is_company', '=', True)]"), seen)
+
+    def test_domains_match_the_action_records(self):
+        acts = {}
+        for f in os.listdir(V):
+            if f.endswith(".xml"):
+                for r in _xml(f).iter("record"):
+                    if r.get("model") == "ir.actions.act_window":
+                        d = [x.text for x in r.iter("field") if x.get("name") == "domain"]
+                        acts["synapsys." + r.get("id")] = d[0] if d and d[0] else "[]"
+        for st in sp.STAGE_ORDER:
+            for a in sp.AREA_ORDER:
+                for _l, x, _m, _li in sp.LINKS[st][a]:
+                    self.assertEqual(sp.DOMAINS.get(x, []), [tuple(t) for t in ast.literal_eval(acts[x])], x)   # a non-literal domain fails loudly
+        for x in sp.JOURNEY_ACTION.values():
+            self.assertEqual(sp.DOMAINS.get(x, []), [tuple(t) for t in ast.literal_eval(acts[x])], x)
+
+    def test_summary_shows_no_verb_action_line_and_no_candidate_footer(self):
+        for st in sp.STAGE_ORDER:
+            h = sp.render(sp.page_model(st, "enable", self.ALL))
+            self.assertNotIn('class="act"', h)
+            self.assertNotIn("CANDIDATE structure", h)
+            d = sp.render(sp.page_model(st, "enhance", self.ALL))
+            self.assertIn("(CANDIDATE reading of V19 cells)", d)
+            self.assertNotIn(" it = ", d)
 
 
 class R6_TagsAndController(unittest.TestCase):
@@ -298,7 +366,7 @@ class R6_TagsAndController(unittest.TestCase):
         code = ast.unparse(tree)
         for bad in ("sudo", ".write(", ".create(", ".unlink(", "auth='public'", "auth='none'"):
             self.assertNotIn(bad, code)
-        self.assertIn("has_access('read')", code)
+        self.assertIn("sw._can_read(env, model)", code)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 import { registry } from "@web/core/registry";
 import { rpc } from "@web/core/network/rpc";
-import { Component, onWillStart, onWillDestroy, proxy, markup } from "@odoo/owl";
+import { Component, onWillStart, onWillDestroy, proxy, markup, useRef } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
 export class SynapsysHome extends Component {
@@ -104,6 +104,8 @@ export class SynapsysStage extends Component {
     setup() {
         this.state = proxy({ html: "" });
         this.lm = useService("synapsys_lens_mode");
+        this.action = useService("action");
+        this.root = useRef("root");
         const tag = (this.props.action && this.props.action.tag) || "";
         const st = tag.replace("synapsys_stage_", "");
         this.stage = ["form", "flow", "evolve"].includes(st) ? st : "form";
@@ -114,12 +116,31 @@ export class SynapsysStage extends Component {
         });
     }
     async load() {
+        const el = this.root.el;
+        const hadFocus = !!(el && document.activeElement && el.contains(document.activeElement) && document.activeElement.closest("[data-control='detail']"));
         this.state.html = markup(await rpc("/synapsys/stage/page", { stage: this.stage, depth: this.lm.mode }));
+        if (hadFocus) {
+            // Keyboard users keep their place: focus returns to the pressed tab once the page is redrawn.
+            setTimeout(() => {
+                const b = this.root.el && this.root.el.querySelector("[data-control='detail'] [aria-pressed='true']");
+                if (b) {
+                    b.focus();
+                }
+            });
+        }
     }
     onClick(ev) {
-        const b = ev.target && ev.target.closest ? ev.target.closest("[data-control='detail'] [data-mode]") : null;
+        const t = ev.target && ev.target.closest ? ev.target : null;
+        const b = t ? t.closest("[data-control='detail'] [data-mode]") : null;
         if (b) {
             this.lm.setMode(b.dataset.mode);
+            return;
+        }
+        const a = t ? t.closest("a[data-xmlid]") : null;
+        if (a && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0) {
+            // Open the operating screen inside the client (breadcrumbs kept); a modified click still opens the href in a new tab.
+            ev.preventDefault();
+            this.action.doAction(a.dataset.xmlid);
         }
     }
 }

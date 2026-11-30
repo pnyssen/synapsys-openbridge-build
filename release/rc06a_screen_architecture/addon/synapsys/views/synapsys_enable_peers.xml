@@ -8,10 +8,7 @@
     <field name="arch" type="xml"><list create="0" edit="0" delete="0" import="0"><field name="name"/><field name="plane"/><field name="action"/><field name="direction"/><field name="authority_requirement"/><field name="human_only"/><field name="grammar_status"/></list></field>
   </record>
   <!-- 2026-11-30 (Phil): the verbs are the design of the stages, so their screens live under Architecture, not in the Form / Flow / Evolve menus. -->
-  <menuitem id="menu_arch_verbs_stage" name="Verbs by stage" parent="menu_arch_kinematics" sequence="3"/>
-  <menuitem id="menu_arch_verbs_form" name="Form" parent="menu_arch_verbs_stage" sequence="1"/>
-  <menuitem id="menu_arch_verbs_flow" name="Flow" parent="menu_arch_verbs_stage" sequence="2"/>
-  <menuitem id="menu_arch_verbs_evolve" name="Evolve" parent="menu_arch_verbs_stage" sequence="3"/>
+  <!-- The Odoo navbar shows three levels under an app, so the nine verb views sit directly in Architecture > Kinematics, named by stage. -->
   <menuitem id="menu_peer_form_enable" name="Form" parent="menu_root" sequence="3"/>
   <record id="action_peer_orient_enable" model="ir.actions.act_window">
     <field name="name">Orient</field><field name="res_model">synapsys.verb</field>
@@ -19,21 +16,21 @@
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_form_orient_enable" name="Orient" parent="menu_arch_verbs_form" sequence="1" action="action_peer_orient_enable"/>
+  <menuitem id="menu_peer_form_orient_enable" name="Form · Orient" parent="menu_arch_kinematics" sequence="10" action="action_peer_orient_enable"/>
   <record id="action_peer_canonicalise_enable" model="ir.actions.act_window">
     <field name="name">Canonicalise</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Canonicalise')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_form_canonicalise_enable" name="Canonicalise" parent="menu_arch_verbs_form" sequence="2" action="action_peer_canonicalise_enable"/>
+  <menuitem id="menu_peer_form_canonicalise_enable" name="Form · Canonicalise" parent="menu_arch_kinematics" sequence="11" action="action_peer_canonicalise_enable"/>
   <record id="action_peer_structure_enable" model="ir.actions.act_window">
     <field name="name">Structure</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Structure')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_form_structure_enable" name="Structure" parent="menu_arch_verbs_form" sequence="3" action="action_peer_structure_enable"/>
+  <menuitem id="menu_peer_form_structure_enable" name="Form · Structure" parent="menu_arch_kinematics" sequence="12" action="action_peer_structure_enable"/>
   <menuitem id="menu_peer_flow_enable" name="Flow" parent="menu_root" sequence="4"/>
   <record id="action_peer_assure_enable" model="ir.actions.act_window">
     <field name="name">Assure</field><field name="res_model">synapsys.verb</field>
@@ -41,21 +38,21 @@
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_flow_assure_enable" name="Assure" parent="menu_arch_verbs_flow" sequence="1" action="action_peer_assure_enable"/>
+  <menuitem id="menu_peer_flow_assure_enable" name="Flow · Assure" parent="menu_arch_kinematics" sequence="13" action="action_peer_assure_enable"/>
   <record id="action_peer_navigate_enable" model="ir.actions.act_window">
     <field name="name">Navigate</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Navigate')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_flow_navigate_enable" name="Navigate" parent="menu_arch_verbs_flow" sequence="2" action="action_peer_navigate_enable"/>
+  <menuitem id="menu_peer_flow_navigate_enable" name="Flow · Navigate" parent="menu_arch_kinematics" sequence="14" action="action_peer_navigate_enable"/>
   <record id="action_peer_compose_enable" model="ir.actions.act_window">
     <field name="name">Compose</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Compose')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_flow_compose_enable" name="Compose" parent="menu_arch_verbs_flow" sequence="3" action="action_peer_compose_enable"/>
+  <menuitem id="menu_peer_flow_compose_enable" name="Flow · Compose" parent="menu_arch_kinematics" sequence="15" action="action_peer_compose_enable"/>
   <menuitem id="menu_peer_evolve_enable" name="Evolve" parent="menu_root" sequence="5"/>
   <record id="action_peer_activate_enable" model="ir.actions.act_window">
     <field name="name">Activate</field><field name="res_model">synapsys.verb</field>
@@ -63,23 +60,27 @@
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_evolve_activate_enable" name="Activate" parent="menu_arch_verbs_evolve" sequence="1" action="action_peer_activate_enable"/>
+  <menuitem id="menu_peer_evolve_activate_enable" name="Evolve · Activate" parent="menu_arch_kinematics" sequence="16" action="action_peer_activate_enable"/>
   <record id="action_peer_transform_enable" model="ir.actions.act_window">
     <field name="name">Transform</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Transform')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_evolve_transform_enable" name="Transform" parent="menu_arch_verbs_evolve" sequence="2" action="action_peer_transform_enable"/>
+  <menuitem id="menu_peer_evolve_transform_enable" name="Evolve · Transform" parent="menu_arch_kinematics" sequence="17" action="action_peer_transform_enable"/>
   <record id="action_peer_project_enable" model="ir.actions.act_window">
     <field name="name">Project</field><field name="res_model">synapsys.verb</field>
     <field name="view_mode">list</field><field name="domain">[('action', '=', 'Project')]</field>
     <field name="context">{}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_peer_verb_list_enable')})]"/>
   </record>
-  <menuitem id="menu_peer_evolve_project_enable" name="Project" parent="menu_arch_verbs_evolve" sequence="3" action="action_peer_project_enable"/>
+  <menuitem id="menu_peer_evolve_project_enable" name="Evolve · Project" parent="menu_arch_kinematics" sequence="18" action="action_peer_project_enable"/>
   <!-- 2026-11-30 (Phil): each of Form / Flow / Evolve opens with a page that defines the stage, then one section per area (Purpose, Strategy, Assets)
        holding links to the records where the work happens. Generated from stage_pages.LINKS; CANDIDATE mapping for Steward acceptance. -->
+  <!-- V19 method learning (x_ss_method_learning) has its V20 model synapsys.learning; this is its first screen. Existing ACL rows 68-69 apply. -->
+  <record id="action_method_learning" model="ir.actions.act_window"><field name="name">Method learning</field><field name="res_model">synapsys.learning</field><field name="view_mode">list,form</field></record>
+  <!-- Navigator owns decisions (Steward 13:33Z): the existing Gate decisions action, which had no menu. -->
+  <menuitem id="menu_nav_decisions" name="Decisions" parent="menu_navigator" sequence="4" action="action_gate_decisions"/>
   <record id="action_stage_form" model="ir.actions.client"><field name="name">Form</field><field name="tag">synapsys_stage_form</field></record>
   <menuitem id="menu_stage_form_overview" name="Form overview" parent="menu_peer_form_enable" sequence="0" action="action_stage_form"/>
   <menuitem id="menu_stage_form_purpose" name="Purpose" parent="menu_peer_form_enable" sequence="10"/>
@@ -108,9 +109,10 @@
   <menuitem id="menu_stage_evolve_purpose_outcomes" name="Outcomes" parent="menu_stage_evolve_purpose" sequence="1" action="action_outcomes"/>
   <menuitem id="menu_stage_evolve_purpose_signals" name="Signals" parent="menu_stage_evolve_purpose" sequence="2" action="action_signals_all"/>
   <menuitem id="menu_stage_evolve_strategy" name="Strategy" parent="menu_peer_evolve_enable" sequence="20"/>
-  <menuitem id="menu_stage_evolve_strategy_learning" name="Learning" parent="menu_stage_evolve_strategy" sequence="1" action="action_learning"/>
-  <menuitem id="menu_stage_evolve_strategy_patterns" name="Patterns" parent="menu_stage_evolve_strategy" sequence="2" action="action_patterns"/>
-  <menuitem id="menu_stage_evolve_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_evolve_strategy" sequence="3" action="action_ptw"/>
+  <menuitem id="menu_stage_evolve_strategy_method_learning" name="Method learning" parent="menu_stage_evolve_strategy" sequence="1" action="action_method_learning"/>
+  <menuitem id="menu_stage_evolve_strategy_learning_evolve_fractals" name="Learning (Evolve fractals)" parent="menu_stage_evolve_strategy" sequence="2" action="action_learning"/>
+  <menuitem id="menu_stage_evolve_strategy_patterns" name="Patterns" parent="menu_stage_evolve_strategy" sequence="3" action="action_patterns"/>
+  <menuitem id="menu_stage_evolve_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_evolve_strategy" sequence="4" action="action_ptw"/>
   <menuitem id="menu_stage_evolve_assets" name="Assets" parent="menu_peer_evolve_enable" sequence="30"/>
   <menuitem id="menu_stage_evolve_assets_benefits" name="Benefits" parent="menu_stage_evolve_assets" sequence="1" action="action_benefits"/>
   <menuitem id="menu_stage_evolve_assets_assets" name="Assets" parent="menu_stage_evolve_assets" sequence="2" action="action_assets"/>

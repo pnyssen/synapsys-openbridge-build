@@ -461,7 +461,8 @@ def render_service_page(m, binding_status=None):
     h += detail_control(eff) + '<section class="sv-band sv-answer" data-band="answer">' + _service_header(m) + _slot_answer(m, lead=False) + SLOT_BUILDERS['trust'](m) + '</section>'
     wide = ' sv-wide' if ix == 2 else ''
     form = '<section class="sv-ap" data-aperture="form"><h2>Form</h2><p class="sv-cap">SynapSys: definition and alignment</p>' + _form_line(m)
-    flow = '<section class="sv-ap" data-aperture="flow"><h2>Flow</h2><p class="sv-cap">Disciplines: operation and movement</p>' + _movement_for_page(m)
+    mv = _movement_for_page(m) or '<p class="sv-line" data-line="flow-quiet">Open Detail to see how this Service moves.</p>'
+    flow = '<section class="sv-ap" data-aperture="flow"><h2>Flow</h2><p class="sv-cap">Disciplines: operation and movement</p>' + mv
     evolve = '<section class="sv-ap%s" data-aperture="evolve"><h2>Evolve</h2><p class="sv-cap">Mesh: evidence, learning and value realisation</p>' % wide + _evolve_line(m)
     if ix >= 1:
         form += SLOT_BUILDERS['made_of'](m)
