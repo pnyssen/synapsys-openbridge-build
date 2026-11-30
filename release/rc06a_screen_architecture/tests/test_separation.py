@@ -208,7 +208,7 @@ class S6_DesignRoute(unittest.TestCase):
 
     def test_checks_come_before_content(self):
         s = self.SRC
-        order = [s.index(k) for k in ("sep.NOUNS:", "actor_from_env(env)['groups']", "sw._can_read(env", "MENU_NOT_VISIBLE",
+        order = [s.index(k) for k in ("sep.DESIGN:", "actor_from_env(env)['groups']", "sw._can_read(env", "MENU_NOT_VISIBLE",
                                       "act.tag != sep.arch_tag(screen_id)", "sw._project(")]
         self.assertEqual(order, sorted(order))
         self.assertIn("except Exception:", s)                           # fail closed
@@ -264,7 +264,7 @@ class S8_ClientAndGenerator(unittest.TestCase):
         self.assertIn('registry.category("actions").add("synapsys_arch_noun_" + sid.split(".")[1].toLowerCase(), class extends SynapsysArchNoun {', js)
         self.assertIn('registry.category("actions").add("synapsys_stage_def_" + st, class extends SynapsysStage {', js)
         arr = re.search(r"export const ARCH_NOUN_SCREENS = \[([^\]]*)\]", js).group(1)
-        self.assertEqual(re.findall(r'"(SCR\.\w+\.NOUN)"', arr), sorted(SEP.NOUNS))   # JS list in step with separation.NOUNS
+        self.assertEqual(re.findall(r'"(SCR\.\w+\.(?:NOUN|MENU))"', arr), sorted(SEP.DESIGN))   # JS list in step with separation.DESIGN
         self.assertIn('rpc("/synapsys/arch/noun", { screen_id: this.screenId, depth: this.lm.mode })', js)
         self.assertIn("view: this.view", js)
 

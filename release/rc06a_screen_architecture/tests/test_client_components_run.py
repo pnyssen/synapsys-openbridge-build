@@ -35,12 +35,12 @@ class ClientComponentsRun(unittest.TestCase):
             if f.endswith(".xml"):
                 tags |= set(re.findall(r'name="tag">([^<]+)<', open(os.path.join(SRC, "..", "..", "views", f), encoding="utf-8").read()))
         mine = {t for t in tags if t.startswith(("synapsys_stage_", sep.ARCH_TAG_PREFIX))}
-        self.assertEqual(len(mine), 6 + len(sep.NOUNS))
+        self.assertEqual(len(mine), 6 + len(sep.DESIGN))
         missing = sorted(t for t in tags if t.startswith("synapsys_") and t not in self.rep["actions"])
         self.assertEqual(missing, [], "client action tags with no registered component")
 
     def test_each_noun_page_asks_for_its_own_screen(self):
-        for sid in sep.NOUNS:
+        for sid in sep.DESIGN:
             a = self.rep["actions"][sep.arch_tag(sid)]
             self.assertEqual(a["rpcs"], [["/synapsys/arch/noun", {"screen_id": sid, "depth": "enable"}]])
             self.assertEqual(a["html"], "<p>design</p>")

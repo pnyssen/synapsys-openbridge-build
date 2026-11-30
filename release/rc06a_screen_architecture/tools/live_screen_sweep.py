@@ -70,7 +70,7 @@ def plan():
             kind = "stage"
         elif a in NAV_LENSES:
             kind = "lens"
-        elif model == "ir.actions.act_window" and a.startswith("action_op_"):
+        elif model == "ir.actions.act_window" and (a.startswith("action_op_") or not _path(menus, k).startswith("SynapSys > Architecture")):
             kind = "records"
         else:
             kind = "other"
