@@ -1,0 +1,15 @@
+{
+ "l17_structural_note": "INFERRED from field labels (slots_filled of 15, plug_in_ready): readiness looks like it needs 15/15 slots; max observed is 9/15, so Pattern binding alone is unlikely to make L17 pass. Unverified: the compute rule was not read.",
+ "live_observed": {
+  "L14": "FAIL",
+  "L16": "FAIL",
+  "L17": "FAIL"
+ },
+ "max_slots_filled": 9,
+ "out_of_scope_rows": "L01-L13, L15, L18-L20: no facts supplied here -> HOLD by the Hub's own missing-field rule",
+ "simulated_after_proposal": {
+  "L14": "FAIL",
+  "L16": "PASS_SCOPED",
+  "L17": "FAIL"
+ }
+}

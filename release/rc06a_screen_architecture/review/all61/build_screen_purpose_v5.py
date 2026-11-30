@@ -38,9 +38,10 @@ JUDGEMENT = {
     "menu_m_measures": ("DEFINITION", "Architecture > Value > Measures lists synapsys_mesh measure definitions (what is measured and how).",
                         "None. Verify on scratch that rows are definitions, not readings.", "OPEN-VERIFY"),
     "menu_nav_decisions": ("LEGITIMATE_SHARED_VIEW", "Navigator > KDA: Gate decisions lists synapsys.gate.decision; Architecture > Workflow is "
-                           "design-only and points here. action_op_workflow_gates is a second action on the same model, same domain and "
-                           "context, with no menu (action-level duplicate).",
-                           "Point SCR.WORKFLOW.NOUN's records link at action_gate_decisions and retire action_op_workflow_gates.", "OPEN"),
+                           "design-only and points here. BEFORE: action_op_workflow_gates was a second action on the same model, domain and "
+                           "context, with no menu (action-level duplicate). AFTER: retired; SCR.WORKFLOW.NOUN's records link reuses "
+                           "action_gate_decisions (separation.REUSED).",
+                           "Done: one operating action for Gate decisions.", "DONE"),
     "menu_stage_evolve_strategy_learning_evolve_fractals": ("LEGITIMATE_SHARED_VIEW", "Learning (Evolve fractals) is synapsys.fractal filtered to "
                                             "ffe_position = evolve; Fractal records is the unfiltered list. Different purpose, one model.",
                                             "None.", "DONE"),

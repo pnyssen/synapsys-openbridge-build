@@ -1,0 +1,14 @@
+{"source_identity": "V20 Hostinger, read-only odoo20_search_read as the connector identity, synapsys.service lifecycle=active (29), fields code, plug_in_ready, slots_filled, standard_id, method_id, pattern_ids, canon_ids, gap_count; 2026-11-30 ~17:20Z; no writes",
+ "facts": {
+  "L14": {"active_services": 29, "bound_active_services": 25, "approved_method_exceptions": 0},
+  "L16": {"priority_pattern_link_count": 0},
+  "L17": {"active_services": 29, "active_ready": 0, "active_standard_bound": 15}
+ },
+ "observations": {
+  "L14": "Unbound active: PPP-DI-001, SC-08, SM-02, SM-03. No governed exception record observed.",
+  "L16": "SC-04 (id 3) pattern_ids = [] and canon_ids = []; all 29 active Services have empty native Pattern and Canon links.",
+  "L17": "plug_in_ready false on 29/29; slots_filled 6..9 of 15 on every active Service; standard_id set on 15/29."
+ },
+ "slots_filled": {"GV-GOV-004": 9, "GV-NAV-002": 8, "GV-TEC-001": 8, "GV-TEC-002": 9, "PPP-DI-001": 7, "SA-01": 8, "SA-02": 8, "SA-03": 8, "SA-04": 8, "SA-05": 8, "SA-06": 8, "SB-01": 8, "SB-02": 8, "SB-03": 8, "SB-04": 8, "SB-05": 8, "SC-01": 8, "SC-02": 8, "SC-03": 8, "SC-04": 8, "SC-05": 8, "SC-07": 9, "SC-08": 7, "SC-09": 9, "SC-10": 8, "SM-01": 9, "SM-02": 6, "SM-03": 7, "SP-01": 7},
+ "standard_bound": ["GV-TEC-001", "PPP-DI-001", "SA-01", "SA-02", "SA-03", "SA-04", "SA-06", "SB-01", "SB-02", "SB-03", "SB-04", "SB-05", "SC-01", "SC-03", "SM-01"]
+}
