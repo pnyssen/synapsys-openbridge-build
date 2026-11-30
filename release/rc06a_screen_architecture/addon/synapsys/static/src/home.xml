@@ -18,6 +18,6 @@
             </div><t t-out="this.state.html"/></div>
     </t>
     <t t-name="synapsys.Stage">
-        <div class="o_action h-100 overflow-auto bg-view" t-ref="root" t-on-click="this.onClick"><t t-out="this.state.html"/></div>
+        <div class="o_action h-100 overflow-auto bg-view" t-att-data-synapsys-stage="this.stage" t-on-click="this.onClick"><t t-out="this.state.html"/></div>
     </t>
 </templates>
