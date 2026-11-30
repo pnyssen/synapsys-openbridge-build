@@ -8,7 +8,7 @@
     <field name="arch" type="xml"><list create="0" edit="0" delete="0" import="0"><field name="name"/><field name="plane"/><field name="action"/><field name="direction"/><field name="authority_requirement"/><field name="human_only"/><field name="grammar_status"/></list></field>
   </record>
   <!-- 2026-11-30 (Phil): the verbs are the design of the stages, so their screens live under Architecture, not in the Form / Flow / Evolve menus. -->
-  <menuitem id="menu_arch_verbs_stage" name="Verbs by stage" parent="menu_config" sequence="45"/>
+  <menuitem id="menu_arch_verbs_stage" name="Verbs by stage" parent="menu_arch_kinematics" sequence="3"/>
   <menuitem id="menu_arch_verbs_form" name="Form" parent="menu_arch_verbs_stage" sequence="1"/>
   <menuitem id="menu_arch_verbs_flow" name="Flow" parent="menu_arch_verbs_stage" sequence="2"/>
   <menuitem id="menu_arch_verbs_evolve" name="Evolve" parent="menu_arch_verbs_stage" sequence="3"/>
@@ -86,36 +86,33 @@
   <menuitem id="menu_stage_form_purpose_contexts" name="Contexts" parent="menu_stage_form_purpose" sequence="1" action="action_contexts"/>
   <menuitem id="menu_stage_form_purpose_purposes" name="Purposes" parent="menu_stage_form_purpose" sequence="2" action="action_purposes"/>
   <menuitem id="menu_stage_form_strategy" name="Strategy" parent="menu_peer_form_enable" sequence="20"/>
-  <menuitem id="menu_stage_form_strategy_strategies" name="Strategies" parent="menu_stage_form_strategy" sequence="1" action="action_strategies"/>
-  <menuitem id="menu_stage_form_strategy_patterns" name="Patterns" parent="menu_stage_form_strategy" sequence="2" action="action_patterns"/>
-  <menuitem id="menu_stage_form_strategy_canonical_library" name="Canonical library" parent="menu_stage_form_strategy" sequence="3" action="action_canonical"/>
+  <menuitem id="menu_stage_form_strategy_portfolios" name="Portfolios" parent="menu_stage_form_strategy" sequence="1" action="action_portfolios"/>
+  <menuitem id="menu_stage_form_strategy_offerings" name="Offerings" parent="menu_stage_form_strategy" sequence="2" action="action_offerings"/>
   <menuitem id="menu_stage_form_assets" name="Assets" parent="menu_peer_form_enable" sequence="30"/>
-  <menuitem id="menu_stage_form_assets_offerings" name="Offerings" parent="menu_stage_form_assets" sequence="1" action="action_offerings"/>
-  <menuitem id="menu_stage_form_assets_services" name="Services" parent="menu_stage_form_assets" sequence="2" action="action_services"/>
+  <menuitem id="menu_stage_form_assets_partners" name="Partners" parent="menu_stage_form_assets" sequence="1" action="action_partners"/>
+  <menuitem id="menu_stage_form_assets_canonical_library" name="Canonical library" parent="menu_stage_form_assets" sequence="2" action="action_canonical"/>
   <record id="action_stage_flow" model="ir.actions.client"><field name="name">Flow</field><field name="tag">synapsys_stage_flow</field></record>
   <menuitem id="menu_stage_flow_overview" name="Flow overview" parent="menu_peer_flow_enable" sequence="0" action="action_stage_flow"/>
   <menuitem id="menu_stage_flow_purpose" name="Purpose" parent="menu_peer_flow_enable" sequence="10"/>
-  <menuitem id="menu_stage_flow_purpose_inbox" name="Inbox" parent="menu_stage_flow_purpose" sequence="1" action="action_nav_inbox"/>
-  <menuitem id="menu_stage_flow_purpose_work_objects" name="Work Objects" parent="menu_stage_flow_purpose" sequence="2" action="action_work_objects"/>
+  <menuitem id="menu_stage_flow_purpose_services" name="Services" parent="menu_stage_flow_purpose" sequence="1" action="action_services"/>
   <menuitem id="menu_stage_flow_strategy" name="Strategy" parent="menu_peer_flow_enable" sequence="20"/>
-  <menuitem id="menu_stage_flow_strategy_programmes" name="Programmes" parent="menu_stage_flow_strategy" sequence="1" action="action_programmes"/>
-  <menuitem id="menu_stage_flow_strategy_methods" name="Methods" parent="menu_stage_flow_strategy" sequence="2" action="action_methods"/>
-  <menuitem id="menu_stage_flow_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_flow_strategy" sequence="3" action="action_ptw"/>
+  <menuitem id="menu_stage_flow_strategy_methods" name="Methods" parent="menu_stage_flow_strategy" sequence="1" action="action_methods"/>
+  <menuitem id="menu_stage_flow_strategy_programmes" name="Programmes" parent="menu_stage_flow_strategy" sequence="2" action="action_programmes"/>
   <menuitem id="menu_stage_flow_assets" name="Assets" parent="menu_peer_flow_enable" sequence="30"/>
   <menuitem id="menu_stage_flow_assets_projects" name="Projects" parent="menu_stage_flow_assets" sequence="1" action="action_projects"/>
-  <menuitem id="menu_stage_flow_assets_outcomes" name="Outcomes" parent="menu_stage_flow_assets" sequence="2" action="action_outcomes"/>
+  <menuitem id="menu_stage_flow_assets_work_objects" name="Work Objects" parent="menu_stage_flow_assets" sequence="2" action="action_work_objects"/>
   <menuitem id="menu_stage_flow_assets_gate_decisions" name="Gate decisions" parent="menu_stage_flow_assets" sequence="3" action="action_workflow_gates"/>
   <record id="action_stage_evolve" model="ir.actions.client"><field name="name">Evolve</field><field name="tag">synapsys_stage_evolve</field></record>
   <menuitem id="menu_stage_evolve_overview" name="Evolve overview" parent="menu_peer_evolve_enable" sequence="0" action="action_stage_evolve"/>
   <menuitem id="menu_stage_evolve_purpose" name="Purpose" parent="menu_peer_evolve_enable" sequence="10"/>
-  <menuitem id="menu_stage_evolve_purpose_governance" name="Governance" parent="menu_stage_evolve_purpose" sequence="1" action="action_governance"/>
-  <menuitem id="menu_stage_evolve_purpose_regulatory" name="Regulatory" parent="menu_stage_evolve_purpose" sequence="2" action="action_regulatory"/>
+  <menuitem id="menu_stage_evolve_purpose_outcomes" name="Outcomes" parent="menu_stage_evolve_purpose" sequence="1" action="action_outcomes"/>
+  <menuitem id="menu_stage_evolve_purpose_signals" name="Signals" parent="menu_stage_evolve_purpose" sequence="2" action="action_signals_all"/>
   <menuitem id="menu_stage_evolve_strategy" name="Strategy" parent="menu_peer_evolve_enable" sequence="20"/>
   <menuitem id="menu_stage_evolve_strategy_learning" name="Learning" parent="menu_stage_evolve_strategy" sequence="1" action="action_learning"/>
-  <menuitem id="menu_stage_evolve_strategy_fractals" name="Fractals" parent="menu_stage_evolve_strategy" sequence="2" action="action_fractal"/>
+  <menuitem id="menu_stage_evolve_strategy_patterns" name="Patterns" parent="menu_stage_evolve_strategy" sequence="2" action="action_patterns"/>
+  <menuitem id="menu_stage_evolve_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_evolve_strategy" sequence="3" action="action_ptw"/>
   <menuitem id="menu_stage_evolve_assets" name="Assets" parent="menu_peer_evolve_enable" sequence="30"/>
   <menuitem id="menu_stage_evolve_assets_benefits" name="Benefits" parent="menu_stage_evolve_assets" sequence="1" action="action_benefits"/>
   <menuitem id="menu_stage_evolve_assets_assets" name="Assets" parent="menu_stage_evolve_assets" sequence="2" action="action_assets"/>
-  <menuitem id="menu_stage_evolve_assets_portfolios" name="Portfolios" parent="menu_stage_evolve_assets" sequence="3" action="action_portfolios"/>
-  <menuitem id="menu_stage_evolve_assets_benefit_asset_links" name="Benefit–Asset links" parent="menu_stage_evolve_assets" sequence="4" action="action_links"/>
+  <menuitem id="menu_stage_evolve_assets_benefit_asset_links" name="Benefit–Asset links" parent="menu_stage_evolve_assets" sequence="3" action="action_links"/>
 </odoo>

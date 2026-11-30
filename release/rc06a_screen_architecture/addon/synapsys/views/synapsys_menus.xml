@@ -17,8 +17,6 @@
 <menuitem id="menu_n_context" name="Context" parent="menu_arch_form" sequence="4" action="action_contexts"/>
 <menuitem id="menu_n_offering" name="Offering" parent="menu_arch_form" sequence="5" action="action_offerings"/>
 <menuitem id="menu_n_capability" name="Capability" parent="menu_arch_form" sequence="6" action="synapsys_mesh.action_noun_capability"/>
-<menuitem id="menu_n_chain" name="Chain" parent="menu_arch_form" sequence="7" action="action_chains"/>
-<menuitem id="menu_n_shape" name="Shape" parent="menu_arch_form" sequence="8" action="action_modes"/>
 <menuitem id="menu_n_domain" name="Domain" parent="menu_arch_form" sequence="9" action="action_governance"/>
 <menuitem id="menu_n_canonical" name="Canonical" parent="menu_arch_form" sequence="10" action="action_canonical"/>
 <menuitem id="menu_n_industry" name="Industry" parent="menu_arch_form" sequence="11" action="action_industry"/>
@@ -37,11 +35,22 @@
 
 <menuitem id="menu_arch_evolve" name="Evolve" parent="menu_config" sequence="30"/>
 <menuitem id="menu_n_asset" name="Asset" parent="menu_arch_evolve" sequence="1" action="action_assets"/>
-<menuitem id="menu_n_pattern" name="Pattern" parent="menu_arch_evolve" sequence="2" action="action_patterns"/>
-<menuitem id="menu_n_fractal" name="Fractal" parent="menu_arch_evolve" sequence="3" action="action_fractal"/>
 <menuitem id="menu_n_signal" name="Signal" parent="menu_arch_evolve" sequence="4" action="action_signals_all"/>
 <menuitem id="menu_n_change" name="Change" parent="menu_arch_evolve" sequence="5" action="synapsys_mesh.action_noun_change"/>
 <menuitem id="menu_n_market" name="Market" parent="menu_arch_evolve" sequence="6" action="action_ptw"/>
+
+<!-- 2026-11-30 (Steward, six-menu architecture recovered from 28 Nov): Architecture holds Value, Kinematics and Fractals. Existing menu ids keep
+     their ids and actions; only their parent changes. Allocation of existing entries into the three sections is a CANDIDATE for Steward acceptance. -->
+<menuitem id="menu_arch_value" name="Value" parent="menu_config" sequence="33"/>
+<menuitem id="menu_n_chain" name="Chain" parent="menu_arch_value" sequence="1" action="action_chains"/>
+<menuitem id="menu_m_links" name="Benefit–Asset links" parent="menu_arch_value" sequence="2" action="action_links"/>
+<menuitem id="menu_m_measures" name="Measures" parent="menu_arch_value" sequence="3" action="synapsys_mesh.action_mesh_measures"/>
+<menuitem id="menu_arch_kinematics" name="Kinematics" parent="menu_config" sequence="36"/>
+<menuitem id="menu_n_shape" name="Shape" parent="menu_arch_kinematics" sequence="1" action="action_modes"/>
+<menuitem id="menu_m_verbs" name="Verbs" parent="menu_arch_kinematics" sequence="2" action="action_verbs"/>
+<menuitem id="menu_arch_fractals" name="Fractals" parent="menu_config" sequence="38"/>
+<menuitem id="menu_n_fractal" name="Fractal" parent="menu_arch_fractals" sequence="1" action="action_fractal"/>
+<menuitem id="menu_n_pattern" name="Pattern" parent="menu_arch_fractals" sequence="2" action="action_patterns"/>
 
 <menuitem id="menu_arch_mesh" name="Mesh" parent="menu_config" sequence="40"/>
 <record id="action_architecture_map" model="ir.actions.client"><field name="name">Architecture map</field><field name="tag">synapsys_architecture_map</field></record>
@@ -49,10 +58,7 @@
 <menuitem id="menu_m_registry" name="Registry" parent="menu_arch_mesh" sequence="1" action="synapsys_mesh.action_mesh_registry"/>
 <menuitem id="menu_m_elements" name="Elements" parent="menu_arch_mesh" sequence="2" action="synapsys_mesh.action_mesh_entries"/>
 <menuitem id="menu_m_clusters" name="Clusters" parent="menu_arch_mesh" sequence="3" action="synapsys_mesh.action_mesh_clusters"/>
-<menuitem id="menu_m_verbs" name="Verbs" parent="menu_arch_mesh" sequence="4" action="action_verbs"/>
-<menuitem id="menu_m_links" name="Benefit–Asset links" parent="menu_arch_mesh" sequence="5" action="action_links"/>
 <menuitem id="menu_m_admits" name="Door receipts" parent="menu_arch_mesh" sequence="6" action="synapsys_mesh.action_mesh_admits"/>
-<menuitem id="menu_m_measures" name="Measures" parent="menu_arch_mesh" sequence="7" action="synapsys_mesh.action_mesh_measures"/>
 <record id="action_lenses" model="ir.actions.client"><field name="name">Lenses</field><field name="tag">synapsys_lenses</field></record>
 <menuitem id="menu_arch_lenses" name="Lenses" parent="menu_config" sequence="50" action="action_lenses"/>
 </odoo>
