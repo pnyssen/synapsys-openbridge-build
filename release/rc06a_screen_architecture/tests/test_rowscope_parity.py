@@ -15,6 +15,7 @@ INSTALLED = {  # sha256 read-only from /opt/odoo20/addons/synapsys on srv1536619
     "tests/__init__.py": "b3588f4938cb5b49f06be129820a224f225887555d862d6061ce64126f42584d",  # live 2.5.0/2.5.1: hotfix bytes + test_p10_gate (was 9831a3d9 at 2.4.9; slice_overlay.REBASE_CHANGED)
     "tests/test_context_row_scope.py": "595e73837363b3c5ef3df7dd718bcd7d82475c68ca1f5654dc73d40621f9a609",
 }
+PRE253 = os.path.join(HERE, "fixtures", "PRE253_ir.access.csv_77fda3e")   # = installed hotfix bytes (937eb388...), git show 77fda3e
 BASELINE_SHA = "2da94277b2601f5c1af8f95b255c152eda5db720b4d061897ac577195d0d50f8"
 SCOPED = ["synapsys.context", "synapsys.purpose", "synapsys.strategy", "synapsys.asset"]
 USER = "synapsys.group_synapsys_user"
@@ -80,8 +81,29 @@ class RowScopeParity(unittest.TestCase):
     csv_path = os.path.join(ADDON, "security", "ir.access.csv")
 
     def test_branch_source_equals_installed_hotfix(self):
+        # The ACL is now live 2.5.3 (CHG-135/137), mapped back through the declared overlay to the 28 Nov installed hotfix bytes.
+        import slice_overlay as O
         for rel, want in INSTALLED.items():
-            self.assertEqual(sha(os.path.join(ADDON, rel)), want, rel)
+            got = sha(os.path.join(ADDON, rel)); l, q = O.LIVE253_CHANGED.get(rel, (None, None))
+            self.assertEqual(q if got == l else got, want, rel)
+        self.assertEqual(sha(PRE253), INSTALLED["security/ir.access.csv"])
+
+    def test_live_253_adds_only_the_declared_acl_delta(self):
+        """2.5.3 over the hotfix: 7 more collaborator rows scoped to own Contexts (same model, group, operation) and 31 new
+        base.group_system admin rows with no domain. Nothing else; no synapsys group gains a row, none loses one."""
+        a, b = {r["id"]: r for r in rows(PRE253)}, {r["id"]: r for r in rows(self.csv_path)}
+        self.assertLessEqual(set(a), set(b))
+        new = sorted(set(b) - set(a))
+        self.assertEqual(len(new), 31)
+        for i in new:
+            self.assertEqual((b[i]["group_id/id"], b[i]["domain"].strip()), ("base.group_system", ""), i)
+            self.assertTrue(i.endswith("_admin"), i)
+        changed = sorted(i for i in a if a[i] != b[i])
+        self.assertEqual(changed, sorted("access_synapsys_%s_user" % m for m in ("portfolio", "programme", "outcome", "benefit", "oba_link", "signal", "ptw_event")))
+        for i in changed:
+            for k in ("model_id", "group_id/id", "operation"):
+                self.assertEqual(a[i][k], b[i][k])
+            self.assertTrue(b[i]["domain"].strip() and not a[i]["domain"].strip(), i)
 
     def test_baseline_fixture_is_the_original_branch_file(self):
         self.assertEqual(sha(BASELINE), BASELINE_SHA)
@@ -116,7 +138,7 @@ class RowScopeParity(unittest.TestCase):
             self.assertTrue(st and all(not r["domain"].strip() and r["operation"] == "crud" for r in st), m)
 
     def test_only_the_four_collaborator_rows_changed(self):
-        a, b = {r["id"]: r for r in rows(BASELINE)}, {r["id"]: r for r in rows(self.csv_path)}
+        a, b = {r["id"]: r for r in rows(BASELINE)}, {r["id"]: r for r in rows(PRE253)}   # the hotfix alone; 2.5.3 is pinned above
         self.assertEqual(set(a), set(b))
         changed = sorted(i for i in a if a[i] != b[i])
         self.assertEqual(changed, sorted("access_synapsys_%s_user" % m.split(".")[1] for m in SCOPED))

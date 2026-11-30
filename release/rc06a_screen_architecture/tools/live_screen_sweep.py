@@ -17,6 +17,7 @@ It clicks nothing, writes nothing and creates nothing. Credentials come from the
 
   python tools/live_screen_sweep.py --plan                      # offline: print the screen plan as JSON (no browser, no network)
   SWEEP_URL=https://scratch... SWEEP_DB=... SWEEP_LOGIN=... SWEEP_PASSWORD=... python tools/live_screen_sweep.py --out sweep.json
+  SWEEP_URL=... SWEEP_SESSION_ID=<session cookie minted for the run> python tools/live_screen_sweep.py --out sweep.json   # no password
 Exit code 0 only if every screen passes. Needs Playwright with Chromium."""
 import argparse, json, os, sys, time
 import xml.etree.ElementTree as ET
@@ -119,7 +120,6 @@ CHECK_JS = r"""(arg) => {
 def sweep(screens, out_path, settle_ms):
     from playwright.sync_api import sync_playwright
     url, db = os.environ["SWEEP_URL"].rstrip("/"), os.environ.get("SWEEP_DB", "")
-    login, pw = os.environ["SWEEP_LOGIN"], os.environ["SWEEP_PASSWORD"]
     results = []
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -127,9 +127,16 @@ def sweep(screens, out_path, settle_ms):
         errs = []
         page.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
         page.on("console", lambda m: errs.append("console: " + m.text[:300]) if m.type == "error" else None)
-        page.goto(url + "/web/login" + ("?db=" + db if db else ""))
-        page.fill("input[name=login]", login); page.fill("input[name=password]", pw)
-        page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
+        sid = os.environ.get("SWEEP_SESSION_ID", "")
+        if sid:                                                   # a session minted for this run (approved by the Steward); never printed
+            page.context.add_cookies([{"name": "session_id", "value": sid, "url": url}])
+            page.goto(url + "/odoo", wait_until="networkidle", timeout=60000)
+            if "/web/login" in page.url:
+                raise SystemExit("SWEEP_SESSION_ID was not accepted (redirected to login)")
+        else:
+            page.goto(url + "/web/login" + ("?db=" + db if db else ""))
+            page.fill("input[name=login]", os.environ["SWEEP_LOGIN"]); page.fill("input[name=password]", os.environ["SWEEP_PASSWORD"])
+            page.click("button[type=submit]"); page.wait_for_url("**/odoo**", timeout=60000)
         for s in screens:
             errs.clear()
             t0 = time.time()

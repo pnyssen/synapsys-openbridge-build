@@ -49,11 +49,21 @@ REBASE_CHANGED.update({
     "tests/test_screen_record.py": ("90020ab076ab5d5e9a2200954f3a47116c29189ad2299c856bb4c825419dabe9", "309cfb5cb218c1b4edc4e444ec1e9714d7b59ccf34e00a1ec7697848dce07eb8"),
     "tests/test_synapsys.py": ("a05b111bb924c009a086a0db112f0782429580821c4898f05382904d76e5bd24", "64f692155bb41d4bbb5d4793d0198ec7e16a35d5bd71b54917a2f9eb1ca66433"),
 })
-MANIFEST_SHA = REBASE_CHANGED["__manifest__.py"][0]
+PRE253_MANIFEST_SHA = REBASE_CHANGED["__manifest__.py"][0]
+# Rebase onto the exact live V20 synapsys 20.0.2.5.3 + HF1 (2026-11-30 ~15:50Z; source of record for Release 2). Bytes from the release lane's filed
+# patch S2_EVIDENCE_20261130/LIVE_V20_SOURCE_DELTA_VS_R1_77FDA3E_AND_OWL3_EXPORTS_20261130_v1.md (patch sha256 223fa6b2..., recomputed), commit caa54be.
+# Manifest: version 2.5.2 -> 2.5.3 only. ACL (CHG-135/137): 7 collaborator rows scoped to own Contexts + 31 base.group_system admin rows.
+# HF1's home.js/home.xml are replaced by this branch's client (no props, no ref hook), so they need no overlay entry.
+LIVE253_CHANGED = {  # relpath: (live 2.5.3 sha256, pre-2.5.3 sha256 at 77fda3e)
+    "__manifest__.py": ("643ae6cb17ac8680af11ea74ff9989986c0c42c981ce32606f6dacaadc2df93f", PRE253_MANIFEST_SHA),
+    "security/ir.access.csv": ("8f6fbb8a2ba89dc3a96f178d63a024e954cf7f33083b179779e4f75d36940080", "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a"),
+}
+MANIFEST_SHA = LIVE253_CHANGED["__manifest__.py"][0]
 LIVE_251_MANIFEST_SHA = "5079524cf7691a4e4716f4a1a7985128aee1b3c2f71594c4de5d114f8e8b1d7f"
 
 def baseline_sha(rel, got):
     """Map a file's current sha256 back through the declared rebase, then the declared row-scope hotfix, to the historical-guard baseline."""
+    l, q = LIVE253_CHANGED.get(rel, (None, None)); got = q if got == l else got
     r, b = REBASE_CHANGED.get(rel, (None, None)); got = b if got == r else got
     h, p = ROWSCOPE_CHANGED.get(rel, (None, None)); return p if got == h else got
 

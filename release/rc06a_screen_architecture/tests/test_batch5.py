@@ -236,9 +236,9 @@ class G2_NativeUntouched(unittest.TestCase):
         # 2026-11-30: synapsys_menus.xml and synapsys_enable_peers.xml left this list for the declared Form / Flow / Evolve restructure; their exact
         # menu tree, the three client actions and the absence of any new model, ACL, group or rule are pinned in test_restructure_ffe.
         for rel in ("views/synapsys_views.xml", "views/synapsys_screens.xml", "security/synapsys_security.xml", "security/ir.access.csv"):
-            import slice_overlay; hot, pre = slice_overlay.ROWSCOPE_CHANGED.get(rel, (None, None))  # declared Wave 1 row-scope hotfix: exactly the installed bytes, no other ACL change
+            import slice_overlay  # declared overlays only: live 2.5.3 ACL (CHG-135/137) -> Wave 1 row-scope hotfix -> RC06f bytes; no other ACL change
             got = hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest()
-            self.assertEqual(pre if got == hot else got, MANIFEST[rel], rel)  # byte-identical: no menuitem, action, ACL, group or rule added
+            self.assertEqual(slice_overlay.baseline_sha(rel, got), MANIFEST[rel], rel)  # byte-identical: no menuitem, action, ACL, group or rule added
         for rel in [r for r in MANIFEST if r.startswith(("models/", "migrations/"))] + ["hooks.py", "__init__.py"]:
             import slice_overlay  # declared hotfix (one inverse One2many, see test_rowscope_parity) and declared 2.5.1 rebase (models/__init__ imports the live RC05 Method gate)
             got = hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest()
