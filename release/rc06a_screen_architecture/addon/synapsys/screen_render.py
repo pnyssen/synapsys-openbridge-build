@@ -380,8 +380,20 @@ def _page_open(m, extra_cls=''):
         extra_cls, _e(str(m['screen'])), _e(str(m['screen_type'])), _e(m['depth_effective']))
 
 
+def _quiet(m):
+    """Summary is a clean reading (Phil, 2026-11-30): a HOLD movement line and the binding status are shown at Detail and Evidence, not at Summary.
+    Presentation only: the state is unchanged and one click on the tab shows it."""
+    return m.get('depth_effective') == 'enable'
+
+
+def _movement_for_page(m):
+    return '' if _quiet(m) and m['frame']['movement']['state'] == 'HOLD' else SLOT_BUILDERS['movement'](m)
+
+
 def _page_foot(m, binding_status, compact=False):
     eff = m['depth_effective']
+    if _quiet(m):
+        binding_status = None
     note = ''  # 2026-11-30 (Phil): the how-to sentence is dropped on every menu page; the tab at the top right names the levels
     if m.get('depth_clamped') and m.get('clamp_reason') == 'role':
         note += ' (Your role limits the depth to %s.)' % LABEL[eff]
@@ -413,6 +425,8 @@ def render_menu_page(m, binding_status=None):
     for slot in m['slots']:
         if slot == 'answer':
             h += _slot_answer(m, lead=False)  # the chip beside the title carries the status: no lead
+        elif slot == 'movement':
+            h += _movement_for_page(m)
         else:
             h += SLOT_BUILDERS[slot](m)
         if slot == 'movement' and m.get('screen') == MEASURES_SCREEN:
@@ -447,7 +461,7 @@ def render_service_page(m, binding_status=None):
     h += detail_control(eff) + '<section class="sv-band sv-answer" data-band="answer">' + _service_header(m) + _slot_answer(m, lead=False) + SLOT_BUILDERS['trust'](m) + '</section>'
     wide = ' sv-wide' if ix == 2 else ''
     form = '<section class="sv-ap" data-aperture="form"><h2>Form</h2><p class="sv-cap">SynapSys: definition and alignment</p>' + _form_line(m)
-    flow = '<section class="sv-ap" data-aperture="flow"><h2>Flow</h2><p class="sv-cap">Disciplines: operation and movement</p>' + SLOT_BUILDERS['movement'](m)
+    flow = '<section class="sv-ap" data-aperture="flow"><h2>Flow</h2><p class="sv-cap">Disciplines: operation and movement</p>' + _movement_for_page(m)
     evolve = '<section class="sv-ap%s" data-aperture="evolve"><h2>Evolve</h2><p class="sv-cap">Mesh: evidence, learning and value realisation</p>' % wide + _evolve_line(m)
     if ix >= 1:
         form += SLOT_BUILDERS['made_of'](m)

@@ -29,7 +29,7 @@ class H1_ThreeTabsAndDepths(unittest.TestCase):
                 self.assertEqual(r["result"], "OK", (b["menu_name"], d))
                 self.assertEqual(r["depth"], d)
                 h = r["html"]
-                self.assertEqual(re.findall(r'data-slot="(header|answer|trust|movement)"', h), ["header", "answer", "trust", "movement"], (b["menu_name"], d))
+                self.assertEqual(re.findall(r'data-slot="(header|answer|trust|movement)"', h), ["header", "answer", "trust"] + ([] if d == "enable" else ["movement"]), (b["menu_name"], d))  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
                 self.assertIn('data-depth="%s"' % d, h)
                 if b["screen_id"] != "SCR.SERVICE.NOUN":  # RC06i: the Service projection states depth in its Detail control only
                     self.assertIn("Depth: %s" % sr.LABEL[d], h)  # decision A labels
@@ -40,12 +40,12 @@ class H1_ThreeTabsAndDepths(unittest.TestCase):
         for b in BOUND:
             got = {d: re.findall(r'data-slot="(\w+)"', page(b, d)["html"]) for d in PAGE_DEPTHS}
             if b["screen_id"] == "SCR.SERVICE.NOUN":  # RC06i: Form holds made_of, Flow holds movement and peers, Evolve holds the trust material, the Value band always
-                self.assertEqual(got["enable"], ["header", "answer", "trust", "movement", "value_definition", "value_records", "binding", "records"])
+                self.assertEqual(got["enable"], ["header", "answer", "trust", "value_definition", "value_records", "binding", "records"])  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
                 self.assertEqual(got["enhance"], ["header", "answer", "trust", "made_of", "movement", "peers", "value_definition", "value_records", "binding", "records"])
                 self.assertEqual(got["enrich"], ["header", "answer", "trust", "made_of", "movement", "peers", "open_questions", "trust_table", "technical", "value_definition", "value_records", "binding", "records"])
                 continue
             extra = ["measures_scope"] if b["screen_id"] == "SCR.MESH_MEASURES.MENU" else []
-            self.assertEqual(got["enable"], ["header", "answer", "trust", "movement"] + extra + ["binding", "records"], b["menu_name"])
+            self.assertEqual(got["enable"], ["header", "answer", "trust"] + extra + ["records"], b["menu_name"])  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
             self.assertEqual(got["enhance"], ["header", "answer", "trust", "movement"] + extra + ["made_of", "peers", "binding", "records"], b["menu_name"])
             self.assertEqual(got["enrich"], ["header", "answer", "trust", "movement"] + extra + ["made_of", "peers", "trust_table", "open_questions", "technical", "binding", "records"], b["menu_name"])
 

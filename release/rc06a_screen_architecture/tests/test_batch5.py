@@ -291,11 +291,11 @@ class G3_Route(unittest.TestCase):
             h = ok(b)["html"]
             slots = re.findall(r'data-slot="(\w+)"', h)
             if b["screen_id"] == "SCR.SERVICE.NOUN":  # RC06i: the Service 1-3-1 projection
-                self.assertEqual(slots, ["header", "answer", "trust", "movement", "value_definition", "value_records", "binding", "records"], b["menu_name"])
+                self.assertEqual(slots, ["header", "answer", "trust", "value_definition", "value_records", "binding", "records"], b["menu_name"])  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
             elif b["screen_id"] == "SCR.MESH_MEASURES.MENU":  # RC06i R7: what the page does not know
-                self.assertEqual(slots, ["header", "answer", "trust", "movement", "measures_scope", "binding", "records"], b["menu_name"])
+                self.assertEqual(slots, ["header", "answer", "trust", "measures_scope", "records"], b["menu_name"])  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
             else:
-                self.assertEqual(slots, ["header", "answer", "trust", "movement", "binding", "records"], b["menu_name"])
+                self.assertEqual(slots, ["header", "answer", "trust", "records"], b["menu_name"])  # 2026-11-30 (Phil): Summary is quiet; HOLD movement and Binding show at Detail and Evidence (pinned in test_restructure_ffe R8)
             self.assertEqual(h.count('data-control="detail"'), 1, b["menu_name"])  # exactly one depth control, rendered by the server
             self.assertIn("Depth: Summary", h) if b["screen_id"] != "SCR.SERVICE.NOUN" else None  # decision A labels
             self.assertNotIn("Depth: Detail", h); self.assertNotIn("Depth: Evidence", h)

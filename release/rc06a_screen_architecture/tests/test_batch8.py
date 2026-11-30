@@ -146,7 +146,10 @@ class I4_Measures(unittest.TestCase):
             self.assertIn("A measure stored by Mesh address", t)                      # technical purpose: the source row's own words
             self.assertIn("Observations: not available on this screen.", t)
             self.assertIn("Owner: none declared on this screen.", t)
-            self.assertIn("HOLD", t); self.assertIn("noun-to-verb governance waits on the Architecture tab", t)  # the declared route
+            if d == "enable":  # 2026-11-30 (Phil): Summary is quiet; the HOLD and its route show one click away
+                self.assertNotIn("HOLD", t)
+            else:
+                self.assertIn("HOLD", t); self.assertIn("noun-to-verb governance waits on the Architecture tab", t)  # the declared route
             self.assertIn('<span class="tg">CANDIDATE</span>', h); self.assertNotIn('class="lead"', h)
             self.assertNotRegex(re.sub(r"v1\.3", "", re.sub(r"<style>.*?</style>", "", h, flags=re.S)).split('data-slot="measures_scope"')[1].split("</div>")[0], r"\d")  # no count, no figure
             self.assertNotIn("<svg", h); self.assertNotIn("<canvas", h)                # no chart

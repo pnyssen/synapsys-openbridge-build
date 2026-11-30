@@ -183,6 +183,26 @@ class R7_DetailTabOnEveryPage(unittest.TestCase):
         self.assertEqual(re.findall(r'data-mode="(\w+)"', h), ["enable", "enhance", "enrich"])
 
 
+class R8_QuietSummary(unittest.TestCase):
+    def test_summary_hides_hold_and_binding_detail_and_evidence_show_them(self):
+        import test_batch7 as T
+        for b in T.BOUND:
+            s = T.page(b, "enable")["html"]
+            self.assertNotIn('class="tg hold"', s, b["menu_name"])
+            self.assertNotIn("Binding:", s, b["menu_name"])
+            self.assertNotIn("verbs not yet bound", s, b["menu_name"])
+            for d in ("enhance", "enrich"):
+                h = T.page(b, d)["html"]
+                self.assertIn('data-slot="movement"', h, (b["menu_name"], d))
+                self.assertIn("Binding:", h, (b["menu_name"], d))
+
+    def test_quiet_summary_is_presentation_only(self):
+        sr = F.load("screen_render")
+        self.assertTrue(sr._quiet({"depth_effective": "enable"}))
+        self.assertFalse(sr._quiet({"depth_effective": "enhance"}))
+        self.assertFalse(sr._quiet({"depth_effective": "enrich"}))
+
+
 class R6_TagsAndController(unittest.TestCase):
     def test_client_action_tags_unique_and_registered(self):
         tags = []
