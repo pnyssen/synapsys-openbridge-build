@@ -3,6 +3,7 @@ Acceptance checks 1 to 17 already run over EVERY declaration in test_screen_arch
 status-honesty tests (a PROPOSAL or OPEN noun says so, in the same positions and form as a RULED noun, and its answer never reads as
 settled), per-noun provenance, the made-of rule, the wire and the Context consistency evidence (item 3 of the contract)."""
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 import copy, hashlib, html, json, os, re, subprocess, sys, unittest
 
 import fakes as F
@@ -100,7 +101,7 @@ class B2_Provenance(unittest.TestCase):
                     e["definition_source"] = "unrelated text"
             o = project(d, "enrich", reg)
             self.assertEqual((o["frame"]["trust"]["source_count"], len(o["notes"])), (0, len(d["claims"][0]["sources"])), sid)
-            self.assertIn("None recorded", text(sr.render_screen(o)))
+            self.assertIn("Not yet evidenced", text(sr.render_screen(o)))  # F03 Addendum 2 wording
 
     def test_answer_citation_and_open_questions_are_the_registry_text_verbatim(self):
         for sid, d in B2.items():
@@ -205,8 +206,8 @@ class B2_StatusHonesty(unittest.TestCase):
             self.assertNotIn("answer_lead", project(d, "enable")["frame"], sid)
         for depth in sl.DEPTHS:
             o = sw.scaffold_context(F.Env([F.STEW]), depth, "1")
-            self.assertEqual(rc06h_compat.undo_r5(sv.render(o, depth)), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read())
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
+            self.assertEqual(decision_a_compat.undo_a(rc06h_compat.undo_r5(sv.render(o, depth))), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read())
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
 
 
 class B2_Sections(unittest.TestCase):

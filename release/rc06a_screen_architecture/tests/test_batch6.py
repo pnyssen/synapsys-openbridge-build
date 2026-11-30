@@ -5,12 +5,13 @@ import ast, copy, hashlib, html, json, os, re, subprocess, sys, unittest
 import fakes as F
 import pages_all
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 from fakes import sl, sd, sr, sw, sv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DECLS, META = sd.load_declarations()
 BASE = json.load(open(os.path.join(HERE, "golden", "rc06e_baseline.json"), encoding="utf-8"))["screens"]
-PAGES = {_s: {_d: rc06h_compat.undo(_s, _h) for _d, _h in _ds.items()} for _s, _ds in pages_all.all_pages(sd, sw, sv, DECLS).items()}  # RC06h: modulo R5 (one CSS rule) and R6 (SCR.PRODUCT.NOUN answer prefix)
+PAGES = {_s: {_d: rc06h_compat.undo(_s, decision_a_compat.undo_a(_h)) for _d, _h in _ds.items()} for _s, _ds in pages_all.all_pages(sd, sw, sv, DECLS).items()}  # RC06h: modulo R5 (one CSS rule) and R6 (SCR.PRODUCT.NOUN answer prefix)
 SRC, SRC_SHA = sd.load_sources(sd.DEFAULT_SOURCES_PATH)
 OLD_SRC = json.load(open(os.path.join(HERE, "golden", "screen_sources_batch3_rc06e.json"), encoding="utf-8"))
 NOTE = "placeholder compiled by the chat lane; replace with sourced text"
@@ -19,6 +20,9 @@ CONTRACT_SHA = "f874250aa16a9ceef2c2dd9c3f89deef9baa6b10a6430db5da65797105f23ce8
 SHOW_S12 = {"SCR.STRATEGIES.MENU"}
 SHOW_S13 = {"SCR.NAVIGATOR_PROGRESS.MENU", "SCR.NAVIGATOR_INBOX.MENU", "SCR.NAVIGATOR_LEARNING.MENU"}
 STYLE_BLOCK = re.compile(r"<style>.*?</style>", re.S)
+# Steward decision A (2026-11-30): the RC06e pins for these two pages captured a Kinematic-stage clamp (an Asset is K-4, so Detail and Evidence
+# used to fall back to Summary). That clamp is removed by ruling, so their content legitimately grows; test_decision_a pins what they show now.
+STAGE_RELEASED = {("SCR.ASSET.RECORD", "enhance"), ("SCR.ASSET.RECORD", "enrich")}
 
 
 def visible(h):
@@ -49,8 +53,10 @@ class F1_TextUnchanged(unittest.TestCase):
         n = 0
         for sid, ds in PAGES.items():
             for depth, h in ds.items():
-                self.assertEqual(sha(visible(h)), BASE[sid][depth]["text_sha"], (sid, depth))
                 n += 1
+                if (sid, depth) in STAGE_RELEASED:
+                    continue
+                self.assertEqual(sha(visible(h)), BASE[sid][depth]["text_sha"], (sid, depth))
         self.assertEqual(n, 138)
 
     def test_the_markup_differs_only_by_the_compact_class_on_the_two_lists_for_every_screen_not_showing_s12_or_s13(self):
@@ -58,6 +64,8 @@ class F1_TextUnchanged(unittest.TestCase):
             if sid in SHOW_S12 | SHOW_S13:
                 continue
             for depth, h in ds.items():
+                if (sid, depth) in STAGE_RELEASED:
+                    continue
                 if SRC_SHA and sid in META["sources_of"]:
                     continue  # batch 3 and 4 menu pages print their source-table fingerprint: covered by the text test above
                 m = markup(h).replace('class="cd cp"', 'class="cd"')
@@ -75,7 +83,7 @@ class F1_TextUnchanged(unittest.TestCase):
             self.assertEqual(visible(new), visible(old), depth)
             self.assertEqual(new, PAGES["SCR.CONTEXT.NOUN"][depth])
             o = sw.scaffold_context(F.Env([F.STEW]), depth, "1")
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
             self.assertEqual(o["declaration_sha"], "2aa425778fe3a7e2f20d242440c907161484318d3ea91a51120b5a8e31144fe0")  # declaration_sha unchanged
 
     def test_context_golden_diff_is_the_style_block_and_two_class_names_only(self):

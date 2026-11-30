@@ -88,10 +88,8 @@ class ReuseContract(unittest.TestCase):
                                  {"N.CONTEXT": "enrich"})
         self.assertIn('data-mode="enable"', html)
 
-    # HELD (SB-02 handoff item 5): screen_decl.resolve_depth caps record depth by K-stage under a non-canonical 27-Nov chat rationale;
-    # the latest Integration contract separates presentation depth from K-kind. The assertion below is UNCHANGED and still runs; it is
-    # expected to fail until an attributable D001/D002 source ruling exists. An unexpected PASS means the rule changed: re-review.
-    @unittest.expectedFailure
+    # Was HELD (SB-02 handoff item 5) as an expected failure. Released by Steward decision A, 2026-11-30 ("Remove Kinematic-stage-based
+    # presentation restrictions while preserving Context and role access controls"). The assertion is UNCHANGED; it now passes.
     def test_presentation_depth_is_not_a_kinematic_kind_stage(self):
         actual, clamped, reason = sd.resolve_depth(
             "record", "enrich", stage="enable", role_effective="enrich")

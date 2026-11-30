@@ -32,7 +32,12 @@ KNOWN_SLOTS = {
     "enrich": ("trust_table", "open_questions", "technical"),
 }
 FRAME = KNOWN_SLOTS["enable"]
-NOT_APPLICABLE = "Not applicable for this kind"
+NOT_APPLICABLE = "Not applicable for this kind"  # retained for lineage; no longer emitted (Steward decision A, 2026-11-30)
+# Steward decision A (2026-11-30): presentation depth is separate from the Kinematic stage. The internal keys stay enable/enhance/enrich;
+# what the person reads is Summary / Detail / Evidence. The stage keeps its own Enable / Enhance / Enrich names and appears once, in the header.
+DEPTH_LABELS = {"enable": "Summary", "enhance": "Detail", "enrich": "Evidence"}
+NOT_YET_EVIDENCED = "not yet evidenced"
+KIND_NOT_SET = "kind not set"
 _DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 DEFAULT_PATH = os.path.join(_DATA, "screen_declarations.json")
 # Declarations may be split over sibling files (RC06b batch 1 sits in its own file so RC06a's file, and the fingerprint reported for
@@ -51,9 +56,13 @@ def stage_for_kind(kind):
     return STAGE_BY_KIND.get(k, NOT_BOUND)
 
 
-def ceiling_for_stage(stage):
-    """Deepest depth a record screen may show. An unbound stage is Enable depth only."""
+def default_depth_for_stage(stage):
+    """Shape default only (F03 Addendum 2/4): the depth a record screen opens at when the person has not chosen one. It never limits
+    the depth the person may choose. An unbound stage opens at Summary."""
     return stage if stage in DEPTHS else "enable"
+
+
+ceiling_for_stage = default_depth_for_stage  # old name kept for callers; it is a default now, never a ceiling
 
 
 def _ix(depth):
@@ -61,19 +70,26 @@ def _ix(depth):
 
 
 def resolve_depth(screen_type, requested, stage=None, role_effective=None):
-    """Returns (effective, clamped, reason). Noun screens never clamp for stage; role clamping still applies.
-
-    role_effective is the depth the actor's role allows (already <= requested). A record screen then also applies the
-    stage ceiling. depth_clamped is True whenever effective != requested, with the reason named."""
+    """Returns (effective, clamped, reason). Only the role limits depth (Steward decision A, 2026-11-30): the Kinematic stage never
+    blocks a depth on any screen type. role_effective is the depth the actor's role allows (already <= requested). depth_clamped is
+    True whenever effective != requested, and the only reason it can carry is "role". stage and screen_type are accepted for call
+    compatibility and deliberately unused here."""
     if requested not in DEPTHS:
         raise ValueError("unknown depth %r" % (requested,))
     eff = role_effective if role_effective in DEPTHS else requested
     reason = "role" if eff != requested else None
-    if screen_type == "record":
-        ceil = ceiling_for_stage(stage)
-        if _ix(ceil) < _ix(eff):
-            eff, reason = ceil, "stage"
     return eff, eff != requested, reason
+
+
+def part_ppv(evidence, chips):
+    """Evidence-derived P/B/V letter for one part of a screen (Steward decision C, 2026-11-30: never from lifecycle status).
+    Builder reading, for Steward confirmation: V = at least one hashed evidence item (sha256 present); B = at least one quoted source
+    chip but no hashed evidence; P = neither. Returns (letter, words). The letter is always shown with its words, never colour alone."""
+    if any((e or {}).get("sha256") for e in (evidence or [])):
+        return "V", "Verified: hashed evidence"
+    if chips:
+        return "B", "Backed: quoted source, no hashed evidence"
+    return "P", "Proposed: %s" % NOT_YET_EVIDENCED
 
 
 # ----------------------------------------------------------------------------------------------------- declaration
@@ -311,7 +327,7 @@ def _kind_of(decl, record):
         return kd["fixed"], None, nb
     k = (record or {}).get("kind")
     if not k:
-        return None, "this record has no resolved kind", nb
+        return None, KIND_NOT_SET, nb
     if k not in STAGE_BY_KIND:
         return None, "kind %s is not one of K-1, K-3, K-4, K-6, K-8, K-12" % k, nb
     return k, None, nb
@@ -371,6 +387,7 @@ def project(decl, reg, requested_depth, actor, evidence, library_index, context_
         "registry_version": reg.get("version"),
         "stage": stage, "stage_reason": stage_reason, "stage_computed_not_stored": True,
         "depth_requested": requested_depth, "depth_effective": eff, "depth_clamped": clamped, "clamp_reason": clamp_reason,
+        "depth_label": DEPTH_LABELS[eff], "depth_default": default_depth_for_stage(stage) if stype == "record" else "enable",
         "context_id": context_id, "writes": 0,
         "slots": _slots_for(eff),
         "frame": {
@@ -386,9 +403,6 @@ def project(decl, reg, requested_depth, actor, evidence, library_index, context_
     lead = answer_lead(el.get("status"), el.get("definition"))
     if lead:  # only for a status other than RULED; a RULED screen's model is byte-identical to RC06b
         out["frame"]["answer_lead"] = lead
-    if eff != requested_depth and clamp_reason == "stage":
-        out["not_applicable"] = {"requested": requested_depth, "text": NOT_APPLICABLE if stage != NOT_BOUND else "Stage not bound: Enable depth only",
-                                 "reason": stage_reason if stage == NOT_BOUND else "stage %s sets the ceiling" % stage}
     peers = []
     if _ix(eff) >= 1:
         mo = decl.get("made_of")
@@ -438,6 +452,7 @@ def project(decl, reg, requested_depth, actor, evidence, library_index, context_
             for q in oqs:
                 s, trunc = stem_of(q)
                 row["open"].append({"text": q, "stem": s, "truncated": trunc})
+            row["ppv"], row["ppv_words"] = part_ppv(row["evidence"], row["chips"])
             rows.append(row)
         out["enrich"] = {
             "rows": rows,
@@ -494,6 +509,7 @@ def project_menu(decl, requested_depth, actor, role_max_depth=None, sources=None
         "status": status, "definition": answer, "registry_version": None,
         "stage": None, "stage_reason": None, "stage_computed_not_stored": True,
         "depth_requested": requested_depth, "depth_effective": eff, "depth_clamped": clamped, "clamp_reason": clamp_reason,
+        "depth_label": DEPTH_LABELS[eff], "depth_default": "enable",
         "context_id": "", "writes": 0, "slots": _slots_for(eff),
         "frame": {"header": {"noun": decl["title"], "status": status, "record_name": None, "neighbour_kind": None}, "answer": answer,
                   "trust": {"status": status, "source_count": len(tc["rows"])},
@@ -522,6 +538,7 @@ def project_menu(decl, requested_depth, actor, role_max_depth=None, sources=None
                     text = _open_text(o, src)
                     st, trunc = stem_of(text)
                     row["open"].append({"text": text, "stem": st, "truncated": trunc})
+            row["ppv"], row["ppv_words"] = part_ppv(row["evidence"], row["chips"])
             rows.append(row)
         used = []
         for c in decl["claims"]:

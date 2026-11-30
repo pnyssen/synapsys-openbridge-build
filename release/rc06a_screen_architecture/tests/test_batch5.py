@@ -2,6 +2,7 @@
 What offline tests CANNOT show: the effective read right on a real database, how the panel is placed and looks in a browser at 390 and 1024 px, whether the
 web client mounts the panel as intended, and Collaborator or Client behaviour. Those need the Steward-gated dev install and live tests."""
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 import copy, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, unittest
 
 import fakes as F
@@ -21,7 +22,7 @@ ROWS, BY_ACTION, BY_MENU = sw.bindings()
 MANIFEST = json.load(open(os.path.join(HERE, "golden", "rc06f_tree_manifest.json"), encoding="utf-8"))["files"]
 NONE_NOS = [17, 18, 34, 35, 36, 37, 38, 42]
 NEW_FILES = {"data/screen_bindings_batch5.json", "screen_binding.py", "controllers/menu_binding.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"}
-CHANGED_FILES = {"__manifest__.py", "controllers/__init__.py", "scaffold_wire.py", "screen_render.py"}
+CHANGED_FILES = {"__manifest__.py", "controllers/__init__.py", "scaffold_wire.py", "screen_render.py", "screen_decl.py"}  # screen_decl.py: Steward decision A, 2026-11-30
 
 
 class Access(Exception):
@@ -251,8 +252,8 @@ class G2_NativeUntouched(unittest.TestCase):
             self.assertEqual(hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest(), MANIFEST[rel], rel)
         for d in sl.DEPTHS:
             o = sw.scaffold_context(F.Env([F.STEW]), d, "1")
-            self.assertEqual(rc06h_compat.undo_r5(sv.render(o, d)), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % d), encoding="utf-8").read())
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % d), encoding="utf-8").read())
+            self.assertEqual(decision_a_compat.undo_a(rc06h_compat.undo_r5(sv.render(o, d))), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % d), encoding="utf-8").read())
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % d), encoding="utf-8").read())
         golden = {"rc06a_context_noun_view_enable.html": "2517b7891df4b19f9be715d812f37bd98408686f5f7bf137a7d428b39067fc34",
                   "rc06a_context_noun_view_enhance.html": "0e5b1c5f48d9fa6285a541568d0cc297aa080a3fd0169acf70cd8ace7dd05c45",
                   "rc06a_context_noun_view_enrich.html": "aa2501cbf357d432ee2953699c9dfaa408882d283ddc4d9beae4ab0bf08991e3"}
@@ -290,8 +291,8 @@ class G3_Route(unittest.TestCase):
             else:
                 self.assertEqual(slots, ["header", "answer", "trust", "movement", "binding", "records"], b["menu_name"])
             self.assertEqual(h.count('data-control="detail"'), 1, b["menu_name"])  # exactly one depth control, rendered by the server
-            self.assertIn("Depth: Enable", h) if b["screen_id"] != "SCR.SERVICE.NOUN" else None
-            self.assertNotIn("Depth: Enhance", h); self.assertNotIn("Depth: Enrich", h)
+            self.assertIn("Depth: Summary", h) if b["screen_id"] != "SCR.SERVICE.NOUN" else None  # decision A labels
+            self.assertNotIn("Depth: Detail", h); self.assertNotIn("Depth: Evidence", h)
             self.assertNotIn('data-slot="trust_table"', h)
 
     def test_context_menu_188_is_served_by_its_noun_screen_and_the_goldens_are_not_involved(self):

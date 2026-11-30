@@ -29,11 +29,15 @@ STYLE = ('<style>.syn-sc{max-width:1100px;margin:0 auto;padding:16px 16px 48px;c
          '.syn-sc .cp .kv{gap:2px}.syn-sc .cp .kv span:first-child,.syn-sc .cp .kv span:last-child{flex:0 1 auto}}</style>')
 
 BACK = '<a class="bk" data-lv="1" data-g="">&larr; Lenses</a>'
-DEPTH_NOTE = {'enable': 'Enable: what this is, and what to do next. Switch Depth to Enhance for what it is made of and connects to, Enrich for trust and what is open.',
-              'enhance': 'Enhance: what it is made of, and what it connects to.',
-              'enrich': 'Enrich: why to trust it, and what is still open.'}
-LABEL = {'enable': 'Enable', 'enhance': 'Enhance', 'enrich': 'Enrich'}
+DEPTH_NOTE = {'enable': 'Summary: what this is, and what to do next. Switch Depth to Detail for what it is made of and connects to, Evidence for trust and what is open.',
+              'enhance': 'Detail: what it is made of, and what it connects to.',
+              'enrich': 'Evidence: why to trust it, and what is still open.'}
+# Steward decision A (2026-11-30): presentation depth reads Summary / Detail / Evidence; the Kinematic stage keeps Enable / Enhance / Enrich.
+LABEL = {'enable': 'Summary', 'enhance': 'Detail', 'enrich': 'Evidence'}
+STAGE_LABEL = {'enable': 'Enable', 'enhance': 'Enhance', 'enrich': 'Enrich'}
 NO_ROLES = 'No roles are declared for this screen.'
+PPV_LEGEND = ('<p class="sb" data-slot-note="ppv">Letter before each claim: P Proposed, not yet evidenced; B Backed by a quoted source, no hashed evidence; '
+              'V Verified by hashed evidence. Worked out from the evidence shown, never from status or lifecycle.</p>')
 
 
 def _t(v):
@@ -65,15 +69,15 @@ def _slot_header(m):
     elif m['screen_type'] == 'menu':
         stage = 'Stage: none (a menu screen has no stage)'
     elif m['stage'] == 'not bound':
-        stage = 'Stage: not bound'
+        stage = 'Stage: %s' % (m.get('stage_reason') if m.get('stage_reason') == 'kind not set' else 'not bound')
     else:
-        stage = 'Stage: %s' % LABEL[m['stage']]
+        stage = 'Stage: %s' % STAGE_LABEL[m['stage']]
     s = '<div data-slot="header"><h1>%s %s</h1>' % (_e(title), _pill(h.get('status') or 'UNSOURCED'))
     s += '<p class="lb"><span data-label="stage">%s</span><span data-label="depth">Depth: %s</span>' % (_e(stage), _e(LABEL[m['depth_effective']]))
     if h.get('neighbour_kind'):
         s += '<span data-label="neighbour">Neighbour: its Context is kind %s (shown, never used for stage)</span>' % _e(str(h['neighbour_kind']))
     s += '</p>'
-    if m['screen_type'] == 'record' and m['stage'] == 'not bound':
+    if m['screen_type'] == 'record' and m['stage'] == 'not bound' and m.get('stage_reason') != 'kind not set':
         s += '<p class="sb" data-slot-note="stage">Stage not bound: %s.</p>' % _e(str(m.get('stage_reason') or 'kind not bound'))
     return s + '</div>'
 
@@ -157,7 +161,7 @@ def _slot_peers(m):
 def _chips_cell(r):
     shown, rest = r['chips'][:3], r['chips'][3:]
     if not r['chips']:
-        line = 'None recorded'
+        line = 'Not yet evidenced'
     else:
         line = ' '.join(_pill(_chip_text(c)) for c in shown)
         if rest:
@@ -203,11 +207,13 @@ def _open_cell(r):
 def _slot_trust_table(m):
     def claim_cell(r):  # one line; a long claim (a document quotation) keeps its full text behind a disclosure
         more = '<details><summary>full text</summary><div>%s</div></details>' % _e(r['label']) if len(r['label']) > 60 else ''
-        return '<div>%s</div>%s' % (_e(r['label']), more)
+        # decision C: evidence-derived letter, first so it survives the one-line clip; its words are in the title and in the legend under the table
+        ppv = ('<span class="tg" data-ppv="%s" title="%s">%s</span> ' % (_e(r['ppv']), _e(r.get('ppv_words') or ''), _e(r['ppv']))) if r.get('ppv') else ''
+        return '<div>%s%s</div>%s' % (ppv, _e(r['label']), more)
     rows = ''.join('<tr data-claim="%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
         _e(r['id']), claim_cell(r), _status_cell(r), _chips_cell(r), _open_cell(r)) for r in m['enrich']['rows'])
     return ('<div data-slot="trust_table"><h2>Why to trust it</h2><div class="cd"><table class="tt"><thead><tr><th>Claim</th><th>Status</th>'
-            '<th>Source</th><th>Open question</th></tr></thead><tbody>%s</tbody></table></div></div>' % rows)
+            '<th>Source</th><th>Open question</th></tr></thead><tbody>%s</tbody></table>%s</div></div>' % (rows, PPV_LEGEND if any(r.get('ppv') for r in m['enrich']['rows']) else ''))
 
 
 def _slot_open_questions(m):
@@ -259,9 +265,6 @@ def render_screen(m):
     h = STYLE + '<div class="syn-sc" data-screen="%s" data-screen-type="%s" data-depth="%s">' % (_e(m['screen']), _e(m['screen_type']), _e(eff)) + BACK
     for slot in m['slots']:
         h += SLOT_BUILDERS[slot](m)
-    na = m.get('not_applicable')
-    if na:
-        h += '<div class="cd" data-slot="not_applicable">%s: %s (%s).</div>' % (_e(LABEL[na['requested']]), _e(na['text']), _e(na['reason']))
     note = DEPTH_NOTE.get(eff, '')
     if m.get('depth_clamped') and m.get('clamp_reason') == 'role':
         note += ' (Your role limits the depth to %s.)' % LABEL[eff]
@@ -386,9 +389,6 @@ def render_menu_page(m, binding_status=None):
             h += SLOT_BUILDERS[slot](m)
         if slot == 'movement' and m.get('screen') == MEASURES_SCREEN:
             h += _measures_scope(m)
-    na = m.get('not_applicable')
-    if na:
-        h += '<div class="cd" data-slot="not_applicable">%s: %s (%s).</div>' % (_e(LABEL[na['requested']]), _e(na['text']), _e(na['reason']))
     return h + _page_foot(m, binding_status)
 
 
@@ -431,7 +431,4 @@ def render_service_page(m, binding_status=None):
           '<p class="sv-cap" data-slot="value_definition">Definition of the value chain, from the Service Catalogue Master Reference v1.3. It is not a record of this Service.</p>'
           '<ol class="sv-chain">%s</ol>'
           '<p data-slot="value_records">Benefits and Assets recorded against this Service are not read on this screen.</p></section>') % ''.join('<li>%s</li>' % _e(v) for v in VALUE_CHAIN)
-    na = m.get('not_applicable')
-    if na:
-        h += '<div class="cd" data-slot="not_applicable">%s: %s (%s).</div>' % (_e(LABEL[na['requested']]), _e(na['text']), _e(na['reason']))
     return h + _page_foot(m, binding_status, compact=True)

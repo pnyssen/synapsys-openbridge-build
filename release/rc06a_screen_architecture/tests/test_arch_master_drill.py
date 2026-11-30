@@ -253,7 +253,7 @@ class ReusedRenderers(unittest.TestCase):
         """Reuse, not a fork: the five existing modules this interface embeds are pinned to their sha256 at remote HEAD 1a00dce."""
         pins = {"scaffold_wire.py": "b8f3dd01ef3bbf0322aa7a82151f464765f46e477bcf6289e6b1382ecdada25d", "scaffold_view.py": "ad15b1620a7df39572ff1e96bf35705489c22557e3a949a1b53684dae8182c2a",
                 "lens_contract.py": "ec6557ec203f5ea423f6fba3882a52c92401cc1f408629cb34aa76ba47ebbd05", "lens_render.py": "70b4c9e9c76862a629d37f769520e2f1f6af9fecee54aa6f15a886dd8f57334f",
-                "screen_render.py": "60312b8624a77da99a97fafbbee84e87bfee8bcf789c70d308fb6b8cb3fc4252"}
+                "screen_render.py": "b5b3e9853af282411f9dd7c27b66e95627d395447acb5b87eacc59b29b3d461e"}  # re-pinned: Steward decisions A and C, 2026-11-30 (was 60312b86...4252)
         import hashlib
         for f, h in pins.items(): self.assertEqual(hashlib.sha256(open(os.path.join(ADDON, f), "rb").read()).hexdigest(), h, f)
 

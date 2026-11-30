@@ -162,7 +162,7 @@ class I5_NoNewReadRouteSchemaOrMenu(unittest.TestCase):
         import slice_overlay; now = slice_overlay.strip(now, F.ADDON)   # declared slice overlay only; see test_arch_slice
         self.assertEqual((set(now) - set(base), set(base) - set(now)), (set(), set()))
         changed = {k for k in base if now[k] != base[k]}
-        self.assertEqual(changed, {"screen_render.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})
+        self.assertEqual(changed, {"screen_render.py", "screen_decl.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A, 2026-11-30
         for rel in ("scaffold_wire.py", "controllers/menu_binding.py", "controllers/__init__.py", "screen_binding.py", "__manifest__.py", "views/synapsys_menus.xml",
                     "views/synapsys_views.xml", "security/ir.access.csv", "data/screen_bindings_batch5.json", "data/screen_declarations.json"):
             self.assertEqual(now[rel], base[rel], rel)  # no new read (the wire is byte-identical), route, schema, menu, ACL or declaration

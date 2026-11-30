@@ -6,6 +6,7 @@ import copy, html, json, os, re, unittest
 import fakes as F
 import fakes_core as F0
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 from fakes import sl, sd, sr, sw
 from test_batch5 import E5, BOUND, UNBOUND, BY_MENU, DECLS, text
 
@@ -27,7 +28,7 @@ class H1_ThreeTabsAndDepths(unittest.TestCase):
                 self.assertEqual(re.findall(r'data-slot="(header|answer|trust|movement)"', h), ["header", "answer", "trust", "movement"], (b["menu_name"], d))
                 self.assertIn('data-depth="%s"' % d, h)
                 if b["screen_id"] != "SCR.SERVICE.NOUN":  # RC06i: the Service projection states depth in its Detail control only
-                    self.assertIn("Depth: %s" % d.capitalize(), h)
+                    self.assertIn("Depth: %s" % sr.LABEL[d], h)  # decision A labels
                 self.assertEqual(h.count('data-slot="records"'), 1); self.assertTrue(h.rstrip().endswith('Records</h2></div>'))
                 self.assertNotIn("<script", h); self.assertNotIn('class="bk"', h)
 
@@ -117,7 +118,7 @@ class H2_Entitlement(unittest.TestCase):
             sw.DEFAULT_ROLE_MAX_DEPTH['collaborator'] = 'enable'
             r = page(b, "enrich", [F0.COLL])
             self.assertEqual(r["depth"], "enable")
-            self.assertIn("Your role limits the depth to Enable.", r["html"]); self.assertNotIn('data-slot="trust_table"', r["html"])
+            self.assertIn("Your role limits the depth to Summary.", r["html"]); self.assertNotIn('data-slot="trust_table"', r["html"])
             r = page(b, "enrich", [F0.STEW]); self.assertEqual(r["depth"], "enrich")  # the steward cap is untouched
         finally:
             sw.DEFAULT_ROLE_MAX_DEPTH.clear(); sw.DEFAULT_ROLE_MAX_DEPTH.update(old)
@@ -231,8 +232,8 @@ class H5_ContextFrozen(unittest.TestCase):
             o = sw.scaffold_context(F.Env([F.STEW]), d, "1")
             new = sv.render(o, d)
             old = open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % d), encoding="utf-8").read()
-            self.assertEqual(rc06h_compat.undo_r5(new), old, d)
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % d), encoding="utf-8").read(), d)
+            self.assertEqual(decision_a_compat.undo_a(rc06h_compat.undo_r5(new)), old, d)
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % d), encoding="utf-8").read(), d)
             diff = [i for i in range(min(len(new), len(old))) if new[i] != old[i]]
             self.assertTrue(diff and new.count(rc06h_compat.NEW_RULE) == 1)
         golden = json.load(open(os.path.join(HERE, "golden", "rc06f_tree_manifest.json")))["files"]
@@ -258,7 +259,7 @@ class H6_FileLevelDiffAgainstRc06g(unittest.TestCase):
         import slice_overlay; now = slice_overlay.strip(now, F.ADDON)   # declared slice overlay only; see test_arch_slice
         self.assertEqual((set(now) - set(base), set(base) - set(now)), (set(), set()))  # no file added or removed: still 69
         changed = {k for k in base if now[k] != base[k]}
-        self.assertEqual(changed, {"scaffold_wire.py", "screen_render.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})
+        self.assertEqual(changed, {"scaffold_wire.py", "screen_render.py", "screen_decl.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A, 2026-11-30
         for rel in base:  # views, security, models, migrations, hooks, controllers, every data file: byte-identical
             if rel not in changed:
                 self.assertEqual(now[rel], base[rel], rel)

@@ -118,9 +118,11 @@ class D4_Stage(unittest.TestCase):
             exp = "enrich" if k == "K-12 " else "not bound"
             self.assertEqual(sd.stage_for_kind(k), exp, repr(k))  # surrounding space tolerated, nothing else is guessed
 
-    def test_ceiling(self):
-        self.assertEqual([sd.ceiling_for_stage(s) for s in ("enable", "enhance", "enrich", "not bound", None)],
+    def test_shape_default_depth(self):
+        # Was test_ceiling. Decision A: the same table is now only the depth a record screen opens at (F03 Addendum 4), never a limit.
+        self.assertEqual([sd.default_depth_for_stage(s) for s in ("enable", "enhance", "enrich", "not bound", None)],
                          ["enable", "enhance", "enrich", "enable", "enable"])
+        self.assertIs(sd.ceiling_for_stage, sd.default_depth_for_stage)
 
     def test_noun_screens_never_clamp_for_stage(self):
         for st in (None, "enable", "not bound"):
@@ -130,14 +132,14 @@ class D4_Stage(unittest.TestCase):
             o = proj(CTX_NOUN, d)
             self.assertEqual((o["depth_effective"], o["depth_clamped"], o["stage"]), (d, False, None))
 
-    def test_depth_clamped_is_real_for_record_screens(self):
-        cases = [("K-1", "enrich", "enable", True), ("K-1", "enhance", "enable", True), ("K-4", "enable", "enable", False),
-                 ("K-6", "enrich", "enhance", True), ("K-8", "enhance", "enhance", False), ("K-12", "enrich", "enrich", False),
-                 (None, "enrich", "enable", True), ("K-99", "enhance", "enable", True)]
-        for kind, req, eff, clamped in cases:
+    def test_record_screens_never_clamp_for_stage(self):
+        # Was test_depth_clamped_is_real_for_record_screens. Decision A: same eight cases, now none clamps; only the role may (next test).
+        cases = [("K-1", "enrich"), ("K-1", "enhance"), ("K-4", "enable"), ("K-6", "enrich"), ("K-8", "enhance"), ("K-12", "enrich"),
+                 (None, "enrich"), ("K-99", "enhance")]
+        for kind, req in cases:
             o = proj(CTX_REC, req, record=rec(kind))
-            self.assertEqual((o["depth_effective"], o["depth_clamped"]), (eff, clamped), (kind, req))
-            self.assertEqual(o["clamp_reason"], "stage" if clamped else None)
+            self.assertEqual((o["depth_effective"], o["depth_clamped"], o["clamp_reason"]), (req, False, None), (kind, req))
+            self.assertEqual(o["depth_default"], sd.default_depth_for_stage(sd.stage_for_kind(kind)), kind)
 
     def test_role_clamp_still_works_and_is_named(self):
         o = proj(CTX_NOUN, "enrich", actor=ACTOR_CLIENT, role_max=None)
@@ -253,8 +255,9 @@ def sl_count(h):
 
 
 def ceiling_ok(decl, r):
-    """True where the screen can show Enrich (so the trust table exists): noun screens, and record screens whose kind reaches Enrich."""
-    return decl["screen_type"] in ("noun", "menu") or sd.stage_for_kind(r["kind"] if "field" in decl["record"]["kind"] else decl["record"]["kind"]["fixed"]) == "enrich"
+    """True where the screen can show Enrich (so the trust table exists). Steward decision A (2026-11-30): the Kinematic stage no longer
+    limits depth, so every screen type reaches it; only the role can stop it (tested in D4 and the decision A tests)."""
+    return True
 
 
 class C7_Verbs(unittest.TestCase):
@@ -360,7 +363,8 @@ class C11_to_C14_Stage(unittest.TestCase):
                 labels.add(st[0])
             self.assertEqual(len(labels), 1, (kind, labels))
         self.assertIn("Stage: none", page(CTX_NOUN, "enrich"))
-        self.assertEqual(re.findall(r'data-label="depth">(.*?)<', page(CTX_NOUN, "enhance")), ["Depth: Enhance"])
+        self.assertEqual(re.findall(r'data-label="depth">(.*?)<', page(CTX_NOUN, "enhance")), ["Depth: Detail"])  # decision A label
+        self.assertEqual(re.findall(r'data-label="stage">(.*?)<', page(CTX_REC, "enable", record=rec("K-6"))), ["Stage: Enhance"])  # stage keeps its own name
 
     def test_check12_stage_is_computed_at_render_time_and_stored_nowhere(self):
         self.assertTrue(proj(CTX_REC, "enable", record=rec("K-6"))["stage_computed_not_stored"])
@@ -371,24 +375,29 @@ class C11_to_C14_Stage(unittest.TestCase):
         for f in ("models/synapsys.py", "models/navigator.py", "models/work.py"):
             self.assertNotIn("stage_for_kind", open(os.path.join(F.ADDON, f), encoding="utf-8").read())  # no stored field, no model hook
 
-    def test_check13_depth_above_the_ceiling_shows_not_applicable_never_empty(self):
-        for kind, req, shown in (("K-1", "enhance", "enable"), ("K-4", "enrich", "enable"), ("K-6", "enrich", "enhance"), ("K-8", "enrich", "enhance")):
+    def test_check13_a_depth_above_the_old_stage_ceiling_is_served_in_full(self):
+        # Steward decision A (2026-11-30) inverts the RC06a check: the stage never blocks a depth. Same cases, same strength.
+        for kind, req in (("K-1", "enhance"), ("K-4", "enrich"), ("K-6", "enrich"), ("K-8", "enrich")):
             h = page(CTX_REC, req, record=rec(kind))
-            self.assertIn("Not applicable for this kind", h)
-            self.assertIn('data-depth="%s"' % shown, h)
-            self.assertIn(sr.LABEL[req] + ": Not applicable for this kind", text(h))
-            self.assertGreater(len(text(h)), 200)
+            self.assertNotIn("Not applicable", h)
+            self.assertIn('data-depth="%s"' % req, h)
+            self.assertIn("Depth: " + sr.LABEL[req], text(h))
+            if req == "enrich":
+                self.assertEqual(re.findall(r"<th>(.*?)</th>", h), ["Claim", "Status", "Source", "Open question"])
             self.assertNotIn("error", text(h).lower())
         self.assertNotIn("Not applicable", page(CTX_REC, "enrich", record=rec("K-12")))
         self.assertNotIn("Not applicable", page(CTX_NOUN, "enrich"))
 
-    def test_check14_no_bound_kind_is_enable_only_with_the_reason(self):
-        for kind, why in ((None, "this record has no resolved kind"), ("K-2", "kind K-2 is not one of")):
-            h = page(CTX_REC, "enrich", record=rec(kind))
-            self.assertIn("Stage: not bound", h); self.assertIn('data-depth="enable"', h)
-            self.assertIn(why, text(h)); self.assertIn("Stage not bound", text(h))
-            self.assertEqual(sl_count(h), 0)
-            self.assertIn("Enrich: Stage not bound: Enable depth only", text(h))
+    def test_check14_no_bound_kind_says_so_and_still_serves_every_depth(self):
+        # F03 Addendum 2: a record with no kind shows "kind not set"; a kind outside Cut B keeps its reason. Neither limits depth (decision A).
+        h = page(CTX_REC, "enrich", record=rec(None))
+        self.assertIn("Stage: kind not set", h); self.assertIn('data-depth="enrich"', h)
+        self.assertNotIn("Stage not bound", text(h)); self.assertNotIn("Not applicable", h)
+        h = page(CTX_REC, "enrich", record=rec("K-2"))
+        self.assertIn("Stage: not bound", h); self.assertIn('data-depth="enrich"', h)
+        self.assertIn("kind K-2 is not one of", text(h)); self.assertIn("Stage not bound", text(h))
+        self.assertNotIn("Not applicable", h)
+        self.assertEqual(proj(CTX_REC, "enrich", record=rec(None))["depth_default"], "enable")  # an unbound record still OPENS at Summary
 
 
 class C15_to_C16_Declared(unittest.TestCase):
@@ -484,7 +493,7 @@ class D3_ContextContent(unittest.TestCase):
         for e in reg0["elements"]:
             if e["id"] == "N.CAPABILITY":
                 e["definition_source"] = ""
-        self.assertIn("None recorded", text(page(CTX_NOUN, "enrich", reg=reg0)))  # no chip survives: the screen says so
+        self.assertIn("Not yet evidenced", text(page(CTX_NOUN, "enrich", reg=reg0)))  # no chip survives: the screen says so (F03 Addendum 2 wording)
         o = proj(CTX_NOUN, "enrich")
         cap = [r for r in o["enrich"]["rows"] if r["id"] == "peer.capability"][0]
         self.assertEqual((cap["status"], cap["evidence"]), ("HOLD", []))
@@ -531,8 +540,8 @@ class D5_RecordScreens(unittest.TestCase):
     def env(self, rows_ctx=(), rows_asset=(), ra=()):
         return F.Env([F.STEW], records={"synapsys.context": list(rows_ctx), "synapsys.asset": list(rows_asset)}, ra_models=ra)
 
-    def test_context_record_ceiling_from_its_own_kind(self):
-        for kind, req, eff in (("K-1", "enrich", "enable"), ("K-6", "enrich", "enhance"), ("K-12", "enrich", "enrich")):
+    def test_context_record_stage_from_its_own_kind_and_depth_is_not_limited_by_it(self):
+        for kind, req, eff in (("K-1", "enrich", "enrich"), ("K-6", "enrich", "enrich"), ("K-12", "enrich", "enrich")):  # decision A
             e = self.env(rows_ctx=[F.Row(5, name="CTX-SS", kind=kind)])
             o = sw.screen_record(e, "SCR.CONTEXT.RECORD", 5, req)
             self.assertEqual((o["result"], o["depth_effective"], o["stage"], o["context_id"]), ("OK", eff, sd.stage_for_kind(kind), "5"))
@@ -542,8 +551,8 @@ class D5_RecordScreens(unittest.TestCase):
 
     def test_context_record_with_no_kind_is_stage_not_bound(self):
         o = sw.screen_record(self.env(rows_ctx=[F.Row(5, name="CTX-X", kind=False)]), "SCR.CONTEXT.RECORD", 5, "enrich")
-        self.assertEqual((o["stage"], o["depth_effective"], o["depth_clamped"]), ("not bound", "enable", True))
-        self.assertIn("this record has no resolved kind", o["stage_reason"])
+        self.assertEqual((o["stage"], o["depth_effective"], o["depth_clamped"]), ("not bound", "enrich", False))  # decision A
+        self.assertEqual(o["stage_reason"], "kind not set")  # F03 Addendum 2 wording
 
     def test_asset_record_stage_is_its_own_noun_kind_with_the_context_kind_as_a_neighbour(self):
         ctx = F.Row(9, name="C")
@@ -551,7 +560,7 @@ class D5_RecordScreens(unittest.TestCase):
             a = F.Row(3, name="Asset one", context_id=ctx, context_kind=ctx_kind)
             e = self.env(rows_asset=[a])
             o = sw.screen_record(e, "SCR.ASSET.RECORD", 3, "enrich")
-            self.assertEqual((o["stage"], o["depth_effective"], o["depth_clamped"]), ("enable", "enable", True))  # K-4: always Enable
+            self.assertEqual((o["stage"], o["depth_effective"], o["depth_clamped"]), ("enable", "enrich", False))  # K-4 stage Enable; depth not limited (decision A)
             h = sr.render_screen(o)
             self.assertIn("Asset: Asset one", h)
             if ctx_kind:
@@ -559,7 +568,7 @@ class D5_RecordScreens(unittest.TestCase):
             else:
                 self.assertNotIn("Neighbour", h)
             self.assertEqual(o["context_id"], "9")
-            self.assertIn("Enrich: Not applicable for this kind", text(h))
+            self.assertNotIn("Not applicable", text(h)); self.assertIn("Depth: Evidence", text(h))
 
     def test_record_path_refusals_and_rights(self):
         ok = F.Row(5, name="N", kind="K-12")

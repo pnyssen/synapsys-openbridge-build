@@ -3,6 +3,7 @@ Acceptance checks 1 to 17 already run over EVERY declaration in test_screen_arch
 document-source tests: provenance against the shipped source table, source status, conflicts shown and never resolved, no verbs, no wording
 outside the source table, and the wire."""
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 import ast, copy, hashlib, html, json, os, re, subprocess, sys, tempfile, unittest
 
 import fakes as F
@@ -64,8 +65,8 @@ class B3_Set(unittest.TestCase):
             self.assertEqual(META["files"][name], sha, name)
         for depth in sl.DEPTHS:
             o = sw.scaffold_context(F.Env([F.STEW]), depth, "1")
-            self.assertEqual(rc06h_compat.undo_r5(sv.render(o, depth)), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read())
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
+            self.assertEqual(decision_a_compat.undo_a(rc06h_compat.undo_r5(sv.render(o, depth))), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read())
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read())
         self.assertEqual(len([d for d in DECLS if not d.startswith('SCR.ACTION.')]), 3 + 15 + 12 + 7)  # RC06e adds the nine action screens
 
     def test_the_contract_copy_is_the_contract_and_the_generators_reproduce_both_files_byte_for_byte(self):

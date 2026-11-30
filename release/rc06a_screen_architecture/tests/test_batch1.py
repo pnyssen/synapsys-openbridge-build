@@ -3,6 +3,7 @@ Acceptance checks 1 to 17 already run over EVERY declaration in test_screen_arch
 batch-specific tests: per-noun provenance, status, Context byte-identity, the Mesh shared declaration, the sibling-file loader and the
 generator's reproducibility."""
 import rc06h_compat
+import decision_a_compat  # Steward decisions A and C, 2026-11-30
 import copy, hashlib, html, json, os, re, subprocess, sys, unittest
 
 import fakes as F
@@ -92,7 +93,7 @@ class Batch_Provenance(unittest.TestCase):
             o = project(d, "enrich", reg)
             self.assertEqual(o["frame"]["trust"]["source_count"], 0, sid)
             self.assertEqual(len(o["notes"]), len(d["claims"][0]["sources"]), sid)
-            self.assertIn("None recorded", text(sr.render_screen(o)), sid)
+            self.assertIn("Not yet evidenced", text(sr.render_screen(o)), sid)  # F03 Addendum 2 wording
 
     def test_chips_show_at_most_three_then_a_count_and_the_full_list_is_on_request(self):
         for sid, d in BATCH.items():
@@ -150,8 +151,8 @@ class Batch_Context_Golden(unittest.TestCase):
     def test_context_output_is_byte_identical_to_rc06a(self):
         for depth in sl.DEPTHS:
             o = sw.scaffold_context(F.Env([F.STEW]), depth, "1")
-            self.assertEqual(rc06h_compat.undo_r5(sv.render(o, depth)), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read(), depth)
-            self.assertEqual(json.dumps(o, sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read(), depth)
+            self.assertEqual(decision_a_compat.undo_a(rc06h_compat.undo_r5(sv.render(o, depth))), open(os.path.join(HERE, "golden", "rc06a_context_noun_view_%s.html" % depth), encoding="utf-8").read(), depth)
+            self.assertEqual(json.dumps(decision_a_compat.undo_a_model(o), sort_keys=True, indent=1), open(os.path.join(HERE, "golden", "rc06a_context_noun_route_%s.json" % depth), encoding="utf-8").read(), depth)
 
     def test_the_two_context_record_declarations_are_untouched_too(self):
         primary = json.load(open(sd.DEFAULT_PATH, encoding="utf-8"))

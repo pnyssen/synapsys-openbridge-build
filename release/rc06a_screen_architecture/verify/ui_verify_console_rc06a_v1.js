@@ -66,7 +66,7 @@
       add("NEW_frame_order_same_at_all_depths", frameOk, "");
       const same = ["answer", "trust", "movement"].every((n) => slotHtml(hs.enable, n) === slotHtml(hs.enhance, n) && slotHtml(hs.enhance, n) === slotHtml(hs.enrich, n));
       add("NEW_frame_not_reworded_by_depth", same, "");
-      add("NEW_stage_and_depth_are_two_labels", [["enable", "Enable"], ["enhance", "Enhance"], ["enrich", "Enrich"]].every(([k, v]) => (hs[k].match(/data-label="stage">([^<]*)</) || [])[1] === "Stage: none (a noun screen has no stage)" && (hs[k].match(/data-label="depth">([^<]*)</) || [])[1] === "Depth: " + v), "");
+      add("NEW_stage_and_depth_are_two_labels", [["enable", "Summary"], ["enhance", "Detail"], ["enrich", "Evidence"]].every(([k, v]) => (hs[k].match(/data-label="stage">([^<]*)</) || [])[1] === "Stage: none (a noun screen has no stage)" && (hs[k].match(/data-label="depth">([^<]*)</) || [])[1] === "Depth: " + v), "");
       add("NEW_one_trust_line_and_one_movement", Object.values(hs).every((h) => count(h, 'data-slot="trust"') === 1 && count(h, 'data-slot="movement"') === 1 && /HOLD[^]*verbs not yet bound/.test(text(slotHtml(h, "movement")))), "");
       const th = [...String(hs.enrich).matchAll(/<th>(.*?)<\/th>/g)].map((m) => m[1]);
       add("NEW_trust_table_has_four_columns", JSON.stringify(th) === '["Claim","Status","Source","Open question"]' && [...String(hs.enrich).matchAll(/<tr data-claim=.*?<\/tr>/gs)].every((m) => count(m[0], "<td>") === 4), JSON.stringify(th));
