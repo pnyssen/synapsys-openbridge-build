@@ -8,7 +8,7 @@
 <menuitem id="menu_nav_inbox" name="Inbox" parent="menu_navigator" sequence="2" action="action_nav_inbox"/>
 <menuitem id="menu_nav_learning" name="Learning" parent="menu_navigator" sequence="3" action="action_nav_learning"/>
 <menuitem id="menu_strategies" name="Strategies" parent="menu_root" sequence="2" action="action_strategy_lens"/>
-<menuitem id="menu_config" name="Architecture" parent="menu_root" sequence="3"/>
+<menuitem id="menu_config" name="Architecture" parent="menu_root" sequence="9"/>
 
 <menuitem id="menu_arch_form" name="Form" parent="menu_config" sequence="10"/>
 <menuitem id="menu_n_purpose" name="Purpose" parent="menu_arch_form" sequence="1" action="action_purposes"/>

@@ -331,15 +331,20 @@ PAGE_STYLE = (
     '.syn-sc.syn-pg .tt td::before{display:block;color:#7b8794;font-size:10px}'
     '.syn-sc.syn-pg .tt td:nth-child(1)::before{content:"Claim"}.syn-sc.syn-pg .tt td:nth-child(2)::before{content:"Status"}'
     '.syn-sc.syn-pg .tt td:nth-child(3)::before{content:"Source"}.syn-sc.syn-pg .tt td:nth-child(4)::before{content:"Open question"}}'
-    # R1: the one Detail control (44 px targets, visible keyboard focus)
-    '.syn-detail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}.syn-detail .syn-detail-l{color:#52606d;margin-right:4px}'
-    '.syn-detail button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid #9aa5b1;border-radius:6px;background:#fff;color:#1f2933;cursor:pointer;font:inherit}'
-    '.syn-detail button[aria-pressed="true"]{background:#714b67;color:#fff;border-color:#714b67}'
-    '.syn-detail button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}'
+    # R1 revised (Phil 2026-11-30 13:12Z): the one Detail control is a small tab group at the top right of every page, outside the line of reading
+    '.syn-sc.syn-pg{position:relative}'
+    '.syn-detail{position:absolute;top:8px;right:16px;display:inline-flex;gap:0;margin:0;border:1px solid #cbd2d9;border-radius:6px;overflow:hidden;z-index:1}'
+    '.syn-detail button{min-height:26px;min-width:26px;padding:0 10px;border:0;border-left:1px solid #e4e7eb;background:#fff;color:#52606d;cursor:pointer;font:inherit;font-size:12px}'
+    '.syn-detail button:first-child{border-left:0}'
+    '.syn-detail button[aria-pressed="true"]{background:#f0e9ee;color:#714b67;font-weight:600}'
+    '.syn-detail button:focus-visible{outline:2px solid #1d4ed8;outline-offset:-2px}'
+    '.syn-pg h1{padding-right:220px}'
+    '@media (max-width:600px){.syn-detail{position:static;float:right;margin:0 0 6px 8px}.syn-pg h1{padding-right:0}}'
     '</style>')
 
 SERVICE_STYLE = (
     '<style>'
+    '.syn-sv>.syn-detail+.sv-answer{margin-top:32px}'  # the top-right Detail tab clears the answer card (2026-11-30)
     # R4: the adopted 14 / 12 / 10 px hierarchy, Service projection only (every size set explicitly; nothing else in the page changes)
     '.syn-sc.syn-sv,.syn-sc.syn-sv h1,.syn-sc.syn-sv h2,.syn-sc.syn-sv .an,.syn-sc.syn-sv .tl,.syn-sc.syn-sv .mv,.syn-sc.syn-sv .sb,.syn-sc.syn-sv p,.syn-sc.syn-sv li{font-size:14px;line-height:1.45}'
     '.syn-sc.syn-sv h1,.syn-sc.syn-sv h2{font-weight:600;margin:0 0 4px}'
@@ -367,7 +372,7 @@ def detail_control(depth):
     """R1: the ONE depth control of a menu page, rendered here and nowhere else. Pressed state is the depth that was served; a click is handled by the
     client's single delegated handler and goes to the shared lens-mode service."""
     b = ''.join('<button type="button" data-mode="%s" aria-pressed="%s">%s</button>' % (d, 'true' if d == depth else 'false', LABEL[d]) for d in DEPTH_ORDER)
-    return '<div class="syn-detail" role="group" aria-label="Detail level" data-control="detail"><span class="syn-detail-l">Detail</span>%s</div>' % b
+    return '<div class="syn-detail" role="group" aria-label="Detail level" data-control="detail">%s</div>' % b
 
 
 def _page_open(m, extra_cls=''):
@@ -377,7 +382,7 @@ def _page_open(m, extra_cls=''):
 
 def _page_foot(m, binding_status, compact=False):
     eff = m['depth_effective']
-    note = '' if compact else DEPTH_NOTE.get(eff, '')  # the Service projection states depth in its own Detail control; the long how-to sentence is dropped there
+    note = ''  # 2026-11-30 (Phil): the how-to sentence is dropped on every menu page; the tab at the top right names the levels
     if m.get('depth_clamped') and m.get('clamp_reason') == 'role':
         note += ' (Your role limits the depth to %s.)' % LABEL[eff]
     if compact:
@@ -398,17 +403,16 @@ def _measures_scope(m):
 
 def render_menu_page(m, binding_status=None):
     """A bound menu's page in the lens template. Service gets its 1-3-1 projection; every other menu page keeps the generic frame. In both, the page
-    definition comes first, the Detail control is inside the answer area, and the Records heading closes the page above the untouched native view."""
+    definition comes first, the Detail control is a small tab at the top right (Phil, 2026-11-30), and the Records heading closes the page above the untouched native view."""
     if not isinstance(m, dict) or m.get('result') != 'OK' or 'slots' not in m:
         return ''
     if m.get('screen') == SERVICE_SCREEN:
         return render_service_page(m, binding_status)
     eff = m['depth_effective']
-    h = STYLE + PAGE_STYLE + _page_open(m)
+    h = STYLE + PAGE_STYLE + _page_open(m) + detail_control(eff)  # top right, out of the reading line
     for slot in m['slots']:
         if slot == 'answer':
             h += _slot_answer(m, lead=False)  # the chip beside the title carries the status: no lead
-            h += detail_control(eff)
         else:
             h += SLOT_BUILDERS[slot](m)
         if slot == 'movement' and m.get('screen') == MEASURES_SCREEN:
@@ -440,7 +444,7 @@ def render_service_page(m, binding_status=None):
     eff = m['depth_effective']
     ix = DEPTH_ORDER.index(eff)
     h = STYLE + PAGE_STYLE + SERVICE_STYLE + _page_open(m, ' syn-sv').replace('data-page="menu"', 'data-page="menu" data-projection="service-1-3-1"')
-    h += '<section class="sv-band sv-answer" data-band="answer">' + _service_header(m) + _slot_answer(m, lead=False) + SLOT_BUILDERS['trust'](m) + detail_control(eff) + '</section>'
+    h += detail_control(eff) + '<section class="sv-band sv-answer" data-band="answer">' + _service_header(m) + _slot_answer(m, lead=False) + SLOT_BUILDERS['trust'](m) + '</section>'
     wide = ' sv-wide' if ix == 2 else ''
     form = '<section class="sv-ap" data-aperture="form"><h2>Form</h2><p class="sv-cap">SynapSys: definition and alignment</p>' + _form_line(m)
     flow = '<section class="sv-ap" data-aperture="flow"><h2>Flow</h2><p class="sv-cap">Disciplines: operation and movement</p>' + SLOT_BUILDERS['movement'](m)

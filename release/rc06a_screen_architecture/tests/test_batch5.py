@@ -22,6 +22,7 @@ ROWS, BY_ACTION, BY_MENU = sw.bindings()
 MANIFEST = json.load(open(os.path.join(HERE, "golden", "rc06f_tree_manifest.json"), encoding="utf-8"))["files"]
 NONE_NOS = [17, 18, 34, 35, 36, 37, 38, 42]
 NEW_FILES = {"data/screen_bindings_batch5.json", "screen_binding.py", "controllers/menu_binding.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"}
+RESTRUCTURE_CHANGED = {"static/src/home.js", "static/src/home.xml", "views/synapsys_menus.xml", "views/synapsys_enable_peers.xml"}  # Form / Flow / Evolve restructure, 2026-11-30 (pinned in test_restructure_ffe)
 CHANGED_FILES = {"__manifest__.py", "controllers/__init__.py", "scaffold_wire.py", "screen_render.py", "screen_decl.py"}  # screen_decl.py: Steward decision A, 2026-11-30
 
 
@@ -228,11 +229,13 @@ class G2_NativeUntouched(unittest.TestCase):
         changed = {k for k in MANIFEST if k in now and now[k] != MANIFEST[k]}
         self.assertEqual(removed, set())
         self.assertEqual(added, NEW_FILES)
-        self.assertEqual(changed, CHANGED_FILES)
+        self.assertEqual(changed, CHANGED_FILES | RESTRUCTURE_CHANGED)
         self.assertEqual(len(now), 69)
 
     def test_no_new_menu_model_action_acl_group_or_record_rule_anywhere_in_the_tree(self):
-        for rel in ("views/synapsys_menus.xml", "views/synapsys_views.xml", "views/synapsys_screens.xml", "views/synapsys_enable_peers.xml", "security/synapsys_security.xml", "security/ir.access.csv"):
+        # 2026-11-30: synapsys_menus.xml and synapsys_enable_peers.xml left this list for the declared Form / Flow / Evolve restructure; their exact
+        # menu tree, the three client actions and the absence of any new model, ACL, group or rule are pinned in test_restructure_ffe.
+        for rel in ("views/synapsys_views.xml", "views/synapsys_screens.xml", "security/synapsys_security.xml", "security/ir.access.csv"):
             import slice_overlay; hot, pre = slice_overlay.ROWSCOPE_CHANGED.get(rel, (None, None))  # declared Wave 1 row-scope hotfix: exactly the installed bytes, no other ACL change
             got = hashlib.sha256(open(os.path.join(F.ADDON, rel), "rb").read()).hexdigest()
             self.assertEqual(pre if got == hot else got, MANIFEST[rel], rel)  # byte-identical: no menuitem, action, ACL, group or rule added

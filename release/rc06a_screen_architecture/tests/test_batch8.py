@@ -2,6 +2,7 @@
 import hashlib, html, json, os, re, unittest
 
 import fakes as F
+RESTRUCTURE_CHANGED = {"static/src/home.js", "static/src/home.xml", "views/synapsys_menus.xml", "views/synapsys_enable_peers.xml"}  # Form / Flow / Evolve restructure, 2026-11-30 (pinned in test_restructure_ffe)
 import fakes_core as F0
 from fakes import sd, sr, sw
 import decision_a_compat  # Steward decision C, cycle 2: legacy pill form for the assertions below
@@ -40,16 +41,17 @@ class I1_DetailControl(unittest.TestCase):
                 self.assertEqual(re.findall(r'data-mode="(\w+)" aria-pressed="(\w+)"', h), [(x, "true" if x == d else "false") for x in D], (b["menu_name"], d))
                 self.assertNotIn("syn-modebar", h)
 
-    def test_the_control_sits_inside_the_answer_band_of_the_service_page_and_after_the_answer_elsewhere(self):
-        for d in D:
-            h = page(SVC, d)["html"]
-            band = re.search(r'<section class="sv-band sv-answer".*?</section>', h, re.S).group(0)
-            self.assertIn('data-control="detail"', band); self.assertIn('data-slot="answer"', band)
+    def test_the_control_is_the_first_thing_in_every_page_and_sits_top_right_outside_the_reading_line(self):
+        # revised 2026-11-30 (Phil, 13:12Z): the Detail control is a small tab at the top right of every page, not inside the answer band
         for b in BOUND:
-            if b is SVC:
-                continue
-            h = page(b, "enable")["html"]
-            self.assertLess(h.index('data-slot="answer"'), h.index('data-control="detail"'))
+            for d in D:
+                h = page(b, d)["html"]
+                body = h[h.index('data-page="menu"'):]
+                self.assertLess(body.index('data-control="detail"'), body.index('data-slot="header"'), (b["menu_name"], d))
+                self.assertNotIn('class="syn-detail-l"', h)  # no second "Detail" word beside the level names
+        css = page(SVC, "enable")["html"]
+        self.assertIn(".syn-detail{position:absolute;top:8px;right:16px", css)
+        self.assertIn("min-height:26px", css)  # smaller than the old 44 px buttons; still above the 24 px WCAG 2.2 minimum target
 
     def test_the_client_template_no_longer_carries_a_modebar_and_the_service_is_the_only_depth_state(self):
         xml = open(os.path.join(F.ADDON, "static", "src", "enable_panel.xml"), encoding="utf-8").read()
@@ -166,10 +168,11 @@ class I5_NoNewReadRouteSchemaOrMenu(unittest.TestCase):
         import slice_overlay; now = slice_overlay.strip(now, F.ADDON)   # declared slice overlay only; see test_arch_slice
         self.assertEqual((set(now) - set(base), set(base) - set(now)), (set(), set()))
         changed = {k for k in base if now[k] != base[k]}
-        self.assertEqual(changed, {"screen_render.py", "screen_decl.py", "scaffold_wire.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A; scaffold_wire.py: decision B Progress read (D-C2-3), 2026-11-30
+        self.assertEqual(changed, {"screen_render.py", "screen_decl.py", "scaffold_wire.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"} | RESTRUCTURE_CHANGED)  # screen_decl.py: Steward decision A; scaffold_wire.py: decision B Progress read (D-C2-3), 2026-11-30
         # scaffold_wire.py left this list on 2026-11-30: decision B adds ONE declared read (the Context's counts and its Work Object statuses,
         # own rights, Context-gated). Its exact reads are pinned in test_progress_wire.W1_Wired.test_reads_are_own_rights_and_exactly_the_declared_ones.
-        for rel in ("controllers/menu_binding.py", "controllers/__init__.py", "screen_binding.py", "__manifest__.py", "views/synapsys_menus.xml",
+        # views/synapsys_menus.xml left this list on 2026-11-30 (Form / Flow / Evolve restructure); its menu tree is pinned in test_restructure_ffe
+        for rel in ("controllers/menu_binding.py", "controllers/__init__.py", "screen_binding.py", "__manifest__.py",
                     "views/synapsys_views.xml", "security/ir.access.csv", "data/screen_bindings_batch5.json", "data/screen_declarations.json"):
             self.assertEqual(now[rel], base[rel], rel)  # no new route, schema, menu, ACL or declaration
         self.assertEqual(len(now), 69)

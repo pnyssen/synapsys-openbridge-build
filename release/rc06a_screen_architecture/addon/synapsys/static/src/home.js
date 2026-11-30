@@ -97,3 +97,32 @@ export class SynapsysLenses extends Component {
     }
 }
 registry.category("actions").add("synapsys_lenses", SynapsysLenses);
+
+// Form / Flow / Evolve stage page (2026-11-30): one server-rendered page per stage; the small Detail tab at the top right is the shared lens mode.
+export class SynapsysStage extends Component {
+    static template = "synapsys.Stage";
+    setup() {
+        this.state = proxy({ html: "" });
+        this.lm = useService("synapsys_lens_mode");
+        const tag = (this.props.action && this.props.action.tag) || "";
+        const st = tag.replace("synapsys_stage_", "");
+        this.stage = ["form", "flow", "evolve"].includes(st) ? st : "form";
+        const off = this.lm.subscribe(() => this.load());
+        onWillDestroy(off);
+        onWillStart(async () => {
+            await this.load();
+        });
+    }
+    async load() {
+        this.state.html = markup(await rpc("/synapsys/stage/page", { stage: this.stage, depth: this.lm.mode }));
+    }
+    onClick(ev) {
+        const b = ev.target && ev.target.closest ? ev.target.closest("[data-control='detail'] [data-mode]") : null;
+        if (b) {
+            this.lm.setMode(b.dataset.mode);
+        }
+    }
+}
+for (const st of ["form", "flow", "evolve"]) {
+    registry.category("actions").add("synapsys_stage_" + st, SynapsysStage);
+}

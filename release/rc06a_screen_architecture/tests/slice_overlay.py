@@ -27,18 +27,23 @@ ROWSCOPE_CHANGED.update({  # SB-02 source correction (declared): shared lens inh
     "models/synapsys.py": ("909e55c0289ddd4890f23cb07cb960399d69d510972e2724762b044e30446456", "2b64d40f51ff5fb03ee07ba166aa496dadf3937d7a6823c4c8f0c9fcb9a66085"),  # v2: return_acceptance_schema added to _compute_health depends
 })
 DECISION_ADDED = {"status_register.py", "progress_projection.py"}  # Steward decisions C and B, cycle 2 (2026-11-30): shared status register; Progress projection. Pure, no Odoo import
+# Form / Flow / Evolve restructure (Phil, 2026-11-30 13:12Z): pure stage-page module, its read-only route, and one import line (last line)
+RESTRUCTURE_ADDED = {"stage_pages.py", "controllers/stage.py"}
+STAGE_IMPORT_LINE = "from . import stage\n"
 ROWSCOPE_ADDED.add("service_health.py")                                                   # v2: pure Service Health projection (no Odoo import)
 
 def _sha(b): return hashlib.sha256(b).hexdigest()
 
 def strip(now, addon_dir):
     """Return a copy of {relpath: sha256} with the declared overlay removed and controllers/__init__.py restored to its pre-slice bytes."""
-    out = {k: v for k, v in now.items() if k not in SLICE_ADDED and k not in ROWSCOPE_ADDED and k not in DECISION_ADDED}
+    out = {k: v for k, v in now.items() if k not in SLICE_ADDED and k not in ROWSCOPE_ADDED and k not in DECISION_ADDED and k not in RESTRUCTURE_ADDED}
     for k, (hot, pre) in ROWSCOPE_CHANGED.items():
         if out.get(k) == hot:
             out[k] = pre
     p = os.path.join(addon_dir, CTRL_INIT)
     raw = open(p, "rb").read().decode("utf-8")
+    if raw.endswith(STAGE_IMPORT_LINE) and raw.count(STAGE_IMPORT_LINE) == 1:        # the stage import is the LAST line, after the Master import
+        raw = raw[: -len(STAGE_IMPORT_LINE)]
     if raw.endswith(MASTER_IMPORT_LINE) and raw.count(MASTER_IMPORT_LINE) == 1:      # the Master import is the LAST line, after the slice import
         raw = raw[: -len(MASTER_IMPORT_LINE)]
     if raw.endswith(SLICE_IMPORT_LINE) and raw.count(SLICE_IMPORT_LINE) == 1:

@@ -4,6 +4,7 @@ placement rests on CSS flex order of the web client's own containers, which is u
 import copy, html, json, os, re, unittest
 
 import fakes as F
+RESTRUCTURE_CHANGED = {"static/src/home.js", "static/src/home.xml", "views/synapsys_menus.xml", "views/synapsys_enable_peers.xml"}  # Form / Flow / Evolve restructure, 2026-11-30 (pinned in test_restructure_ffe)
 import fakes_core as F0
 import rc06h_compat
 import decision_a_compat  # Steward decisions A and C, 2026-11-30
@@ -262,9 +263,10 @@ class H6_FileLevelDiffAgainstRc06g(unittest.TestCase):
         import slice_overlay; now = slice_overlay.strip(now, F.ADDON)   # declared slice overlay only; see test_arch_slice
         self.assertEqual((set(now) - set(base), set(base) - set(now)), (set(), set()))  # no file added or removed: still 69
         changed = {k for k in base if now[k] != base[k]}
-        self.assertEqual(changed, {"scaffold_wire.py", "screen_render.py", "screen_decl.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"})  # screen_decl.py: Steward decision A, 2026-11-30
+        self.assertEqual(changed, {"scaffold_wire.py", "screen_render.py", "screen_decl.py", "static/src/enable_panel.js", "static/src/enable_panel.xml"} | RESTRUCTURE_CHANGED)  # screen_decl.py: Steward decision A, 2026-11-30
         for rel in base:  # views, security, models, migrations, hooks, controllers, every data file: byte-identical
             if rel not in changed:
                 self.assertEqual(now[rel], base[rel], rel)
-        for rel in ("views/synapsys_menus.xml", "views/synapsys_views.xml", "security/ir.access.csv", "data/screen_bindings_batch5.json", "data/screen_declarations.json"):
+        # views/synapsys_menus.xml left this list on 2026-11-30 (Form / Flow / Evolve restructure: Architecture menu re-sequenced); pinned in test_restructure_ffe
+        for rel in ("views/synapsys_views.xml", "security/ir.access.csv", "data/screen_bindings_batch5.json", "data/screen_declarations.json"):
             self.assertEqual(now[rel], base[rel], rel)
