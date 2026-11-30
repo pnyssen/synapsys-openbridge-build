@@ -107,16 +107,19 @@
   <menuitem id="menu_stage_evolve_purpose" name="Purpose" parent="menu_peer_evolve_enable" sequence="10"/>
   <menuitem id="menu_stage_evolve_purpose_outcomes" name="Outcomes" parent="menu_stage_evolve_purpose" sequence="1" action="action_op_outcomes"/>
   <menuitem id="menu_stage_evolve_purpose_signals" name="Signals" parent="menu_stage_evolve_purpose" sequence="2" action="action_op_signals_all"/>
+<!-- Records moved out of Architecture (screen purpose matrix v5, 2026-12-01): same xmlids, operating parents. -->
+<menuitem id="menu_arch_vkf" name="Value / Kinematics / Fractal by Context" parent="menu_stage_evolve_purpose" sequence="3" action="action_vkf"/>
   <menuitem id="menu_stage_evolve_strategy" name="Strategy" parent="menu_peer_evolve_enable" sequence="20"/>
   <menuitem id="menu_stage_evolve_strategy_method_learning" name="Method learning" parent="menu_stage_evolve_strategy" sequence="1" action="action_method_learning"/>
   <menuitem id="menu_stage_evolve_strategy_learning_evolve_fractals" name="Learning (Evolve fractals)" parent="menu_stage_evolve_strategy" sequence="2" action="action_learning"/>
-  <menuitem id="menu_stage_evolve_strategy_fractal_records" name="Fractal records" parent="menu_stage_evolve_strategy" sequence="3" action="action_op_fractal"/>
+  <menuitem id="menu_stage_evolve_strategy_fractal_records" name="Fractal records" parent="menu_stage_evolve_strategy" sequence="3" action="action_vkf_fractal"/>  <!-- grouped by Context; replaces Architecture > Fractals > Fractal evidence (duplicate) -->
   <menuitem id="menu_stage_evolve_strategy_patterns" name="Patterns" parent="menu_stage_evolve_strategy" sequence="3" action="action_op_patterns"/>
   <menuitem id="menu_stage_evolve_strategy_playing_to_win_events" name="Playing to Win events" parent="menu_stage_evolve_strategy" sequence="4" action="action_op_ptw"/>
   <menuitem id="menu_stage_evolve_assets" name="Assets" parent="menu_peer_evolve_enable" sequence="30"/>
   <menuitem id="menu_stage_evolve_assets_benefits" name="Benefits" parent="menu_stage_evolve_assets" sequence="1" action="action_op_benefits"/>
   <menuitem id="menu_stage_evolve_assets_assets" name="Assets" parent="menu_stage_evolve_assets" sequence="2" action="action_op_assets"/>
   <menuitem id="menu_stage_evolve_assets_benefit_asset_links" name="Benefit–Asset links" parent="menu_stage_evolve_assets" sequence="3" action="action_op_links"/>
+<menuitem id="menu_arch_valuations" name="Valuations and attribution" parent="menu_stage_evolve_assets" sequence="4" action="action_valuations"/>
   <!-- 2026-11-30 15:04Z (Phil): the design of each stage lives under Architecture; the Form / Flow / Evolve menus keep only the operating page and records. -->
   <record id="action_stage_def_form" model="ir.actions.client"><field name="name">Form: definition</field><field name="tag">synapsys_stage_def_form</field></record>
   <menuitem id="menu_arch_form_definition" name="Form definition" parent="menu_arch_form" sequence="0" action="action_stage_def_form"/>

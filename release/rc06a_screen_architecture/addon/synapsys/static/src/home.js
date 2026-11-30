@@ -205,7 +205,7 @@ export class SynapsysArchNoun extends Component {
         }
     }
 }
-// The 27 noun screens, in step with separation.NOUNS (pinned by test). Tag: synapsys_arch_noun_<noun>, e.g. synapsys_arch_noun_service.
+// The 27 noun screens and the register screens, in step with separation.DESIGN (pinned by test). Tag: synapsys_arch_noun_<noun>, e.g. synapsys_arch_noun_service.
 export const ARCH_NOUN_SCREENS = [
     "SCR.ASSET.NOUN",
     "SCR.BENEFIT.NOUN",
@@ -218,6 +218,7 @@ export const ARCH_NOUN_SCREENS = [
     "SCR.FRACTAL.NOUN",
     "SCR.INDUSTRY.NOUN",
     "SCR.MARKET.NOUN",
+    "SCR.MESH_BENEFIT_ASSET_LINKS.MENU",
     "SCR.METHOD.NOUN",
     "SCR.OFFERING.NOUN",
     "SCR.OUTCOME.NOUN",

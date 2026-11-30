@@ -66,10 +66,10 @@ def build():
         sid, oid = src.split(".", 1)[1], op.split(".", 1)[1]
         out += copy_action(oid, acts[sid]["name"], acts[sid], views.get(sid, []))
     out += "<!-- Design-only Architecture pages: one client action per noun; its tag names the screen. -->\n"
-    for screen_id in sorted(sep.NOUNS):
+    for screen_id in sorted(sep.DESIGN):
         aid = "action_arch_" + screen_id.split(".")[1].lower()
         out += ('<record id="%s" model="ir.actions.client"><field name="name">%s: design</field><field name="tag">%s</field></record>\n'
-                % (aid, screen_id.split(".")[1].title(), sep.arch_tag(screen_id)))
+                % (aid, screen_id.split(".")[1].replace("_", " ").title(), sep.arch_tag(screen_id)))
     out += "<!-- Navigator lenses (Steward 20 Nov 07:33: Value OBA, Prioritisation UIQ, Approvals KDA). UIQ orders; it never permits. -->\n"
     nav = acts["action_navigator"]
     for xid, name, dom, ctx in NAV_LENSES:

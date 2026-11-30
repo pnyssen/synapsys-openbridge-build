@@ -58,15 +58,17 @@ LINKS = {
     },
     'evolve': {
         'purpose': [('Outcomes', 'synapsys.action_op_outcomes', 'synapsys.outcome', 'V19 Flow/Outcomes (menu 1227, x_portfolio_outcome)'),
-                    ('Signals', 'synapsys.action_op_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)')],
+                    ('Signals', 'synapsys.action_op_signals_all', 'synapsys.signal', 'V19 Flow/Inbox (menu 1193, x_ss_org_evidence)'),
+                    ('Value / Kinematics / Fractal by Context', 'synapsys.action_vkf', 'synapsys.context', 'no V19 menu; V20 per-Context value read-out (moved from Architecture, v5)')],
         'strategy': [('Method learning', 'synapsys.action_method_learning', 'synapsys.learning', 'V19 Evolve/Learning (menu 1170, x_ss_method_learning) = V20 synapsys.learning'),
                      ('Learning (Evolve fractals)', 'synapsys.action_learning', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at the Evolve position'),
-                     ('Fractal records', 'synapsys.action_op_fractal', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at every position'),
+                     ('Fractal records', 'synapsys.action_vkf_fractal', 'synapsys.fractal', 'no V19 menu; V20 Fractal records at every position, by Context'),
                      ('Patterns', 'synapsys.action_op_patterns', 'synapsys.pattern', 'V19 Form/Patterns (menu 1235, x_ss_pattern_register)'),
                      ('Playing to Win events', 'synapsys.action_op_ptw', 'synapsys.ptw.event', 'V19 Flow/Playing to Win Events (menu 1429)')],
         'assets': [('Benefits', 'synapsys.action_op_benefits', 'synapsys.benefit', 'V19 Evolve/Benefits (menu 1243, x_ss_benefit_register)'),
                    ('Assets', 'synapsys.action_op_assets', 'synapsys.asset', 'V19 Evolve/Assets (menu 514, x_ss_asset_register)'),
-                   ('Benefit–Asset links', 'synapsys.action_op_links', 'synapsys.oba.link', 'no V19 menu; V20 OBA link')],
+                   ('Benefit–Asset links', 'synapsys.action_op_links', 'synapsys.oba.link', 'no V19 menu; V20 OBA link'),
+                   ('Valuations and attribution', 'synapsys.action_valuations', 'synapsys.valuation', 'no V19 menu; V20 valuation (moved from Architecture, v5)')],
     },
 }
 
