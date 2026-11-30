@@ -1,6 +1,11 @@
 {
  "access": {
   "synapsys.asset": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -13,6 +18,11 @@
    }
   },
   "synapsys.benefit": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -20,11 +30,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('service_id.context_id.steward_user_id', '=', user.id), ('service_id.context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.canon": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -37,6 +52,11 @@
    }
   },
   "synapsys.context": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -49,6 +69,11 @@
    }
   },
   "synapsys.domain": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -61,6 +86,11 @@
    }
   },
   "synapsys.fractal": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -73,6 +103,11 @@
    }
   },
   "synapsys.fractal.benefit": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -85,6 +120,11 @@
    }
   },
   "synapsys.gate.decision": {
+   "base.group_system": {
+    "operations": "cru",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "cru",
     "row_rule": null,
@@ -97,6 +137,11 @@
    }
   },
   "synapsys.industry.offering": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -109,6 +154,11 @@
    }
   },
   "synapsys.intelligence": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -121,6 +171,11 @@
    }
   },
   "synapsys.intersection": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -133,6 +188,11 @@
    }
   },
   "synapsys.learning": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -187,6 +247,11 @@
    }
   },
   "synapsys.method": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -199,6 +264,11 @@
    }
   },
   "synapsys.mode": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -211,6 +281,11 @@
    }
   },
   "synapsys.oba.link": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -218,11 +293,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['&', '|', ('benefit_id.service_id.context_id.steward_user_id', '=', user.id), ('benefit_id.service_id.context_id.member_ids', 'in', user.id), '|', ('asset_id.context_id.steward_user_id', '=', user.id), ('asset_id.context_id.member_ids', 'i",
+    "row_scoped": true
    }
   },
   "synapsys.outcome": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -230,11 +310,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('context_id.steward_user_id', '=', user.id), ('context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.pattern": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -247,6 +332,11 @@
    }
   },
   "synapsys.portfolio": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -254,11 +344,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('context_id.steward_user_id', '=', user.id), ('context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.programme": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -266,11 +361,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('context_id.steward_user_id', '=', user.id), ('context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.ptw.event": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -278,11 +378,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('context_id.steward_user_id', '=', user.id), ('context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.purpose": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -295,6 +400,11 @@
    }
   },
   "synapsys.service": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -307,6 +417,11 @@
    }
   },
   "synapsys.service.standard": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -319,6 +434,11 @@
    }
   },
   "synapsys.signal": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -326,11 +446,16 @@
    },
    "synapsys.group_synapsys_user": {
     "operations": "cru",
-    "row_rule": null,
-    "row_scoped": false
+    "row_rule": "['|', ('context_id.steward_user_id', '=', user.id), ('context_id.member_ids', 'in', user.id)]",
+    "row_scoped": true
    }
   },
   "synapsys.strategy": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -343,6 +468,11 @@
    }
   },
   "synapsys.strategy.group.label": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -355,6 +485,11 @@
    }
   },
   "synapsys.valuation": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -367,6 +502,11 @@
    }
   },
   "synapsys.value.chain": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -379,6 +519,11 @@
    }
   },
   "synapsys.value.chain.stage": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -391,6 +536,11 @@
    }
   },
   "synapsys.verb": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -403,6 +553,11 @@
    }
   },
   "synapsys.work.object": {
+   "base.group_system": {
+    "operations": "crud",
+    "row_rule": null,
+    "row_scoped": false
+   },
    "synapsys.group_synapsys_steward": {
     "operations": "crud",
     "row_rule": null,
@@ -436,7 +591,7 @@
  },
  "schema": "synapsys.arch.master.roles.v1",
  "source_pins": {
-  "ir_access_csv_sha256": "937eb38846cc3cf42d9338e23bcec07741589de37b8270b1f24304794d74be2a",
+  "ir_access_csv_sha256": "8f6fbb8a2ba89dc3a96f178d63a024e954cf7f33083b179779e4f75d36940080",
   "security_xml_sha256": "8da5d54670ccf2cb5ed6a64603b3161f59c789062fe9388240b7f28cf9cd0085"
  }
 }

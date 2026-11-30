@@ -25,9 +25,10 @@ class Rebase251(unittest.TestCase):
     def test_manifest_is_live_251_with_only_the_version_raised(self):
         man = rd("__manifest__.py")
         self.assertEqual(sha(man), O.MANIFEST_SHA)
-        self.assertEqual(sha(man.replace(b"'20.0.2.5.2'", b"'20.0.2.5.1'")), O.LIVE_251_MANIFEST_SHA)
+        self.assertEqual(sha(man.replace(b"'20.0.2.5.3'", b"'20.0.2.5.1'")), O.LIVE_251_MANIFEST_SHA)   # live 2.5.3 = 2.5.1 bytes, version only
+        self.assertEqual(sha(man.replace(b"'20.0.2.5.3'", b"'20.0.2.5.2'")), O.PRE253_MANIFEST_SHA)
         d = ast.literal_eval(man.decode())
-        self.assertEqual(d["version"], "20.0.2.5.2")
+        self.assertEqual(d["version"], "20.0.2.5.3")   # exact live; the Release 2 bump is D007's
         self.assertEqual(d["assets"]["web.assets_backend"][0], "synapsys/static/src/injected_error_filter.js")   # the filter loads first, as live
 
     def test_method_gate_is_imported_last_in_models(self):
