@@ -282,7 +282,7 @@ class Controller(unittest.TestCase):
         self.assertIn("request.env", self.SRC); self.assertIn("auth='user'", self.SRC); self.assertIn("/synapsys/architecture/master", self.SRC)
     def test_registered_once_after_slice(self):
         init = open(os.path.join(ADDON, "controllers", "__init__.py"), encoding="utf-8").read()
-        self.assertEqual(init.count("from . import arch_master\n"), 1); self.assertTrue(init.endswith("from . import arch_slice\nfrom . import arch_master\n") or init.endswith("from . import arch_slice\nfrom . import arch_master\nfrom . import stage\n"))  # 2026-11-30: the stage route import may follow
+        self.assertEqual(init.count("from . import arch_master\n"), 1); self.assertTrue(init.endswith("from . import arch_slice\nfrom . import arch_master\n") or init.endswith("from . import arch_slice\nfrom . import arch_master\nfrom . import stage\n") or init.endswith("from . import arch_slice\nfrom . import arch_master\nfrom . import stage\nfrom . import separation\n"))  # 2026-11-30: the stage and separation route imports may follow
     def test_inputs_validated_before_any_read(self):
         i = self.SRC.index("arch_master.collect"); [self.assertLess(self.SRC.index(k), i) for k in ("perspective not in", "depth not in", "context_id must be an integer")]
     def test_module_has_no_odoo_import_or_write_primitive(self):

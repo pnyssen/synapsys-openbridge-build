@@ -10,7 +10,7 @@ class SynapsysStage(http.Controller):
     """Read-only Form / Flow / Evolve stage pages. Caller's own environment: no sudo, no writes. Fail closed."""
 
     @http.route('/synapsys/stage/page', type='jsonrpc', auth='user', methods=['POST'])
-    def stage_page(self, stage='form', depth='enable'):
+    def stage_page(self, stage='form', depth='enable', view='operate'):
         env = request.env
         try:
             if not sw.actor_from_env(env)['groups']:
@@ -27,6 +27,6 @@ class SynapsysStage(http.Controller):
                         return env[model].search_count(domain)
                     except Exception:  # noqa: BLE001 - a refused or failed count shows no number, never a trace
                         return None
-            return sp.render(sp.page_model(str(stage), str(depth), can_read, count))
+            return sp.render(sp.page_model(str(stage), str(depth), can_read, count, str(view)))
         except Exception:  # noqa: BLE001 - fail closed with a reason code, never a server trace to the client
             return sp.render({'result': 'REFUSED', 'reason': 'NOT_AVAILABLE'})

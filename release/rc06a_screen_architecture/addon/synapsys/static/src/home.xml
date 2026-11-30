@@ -18,6 +18,9 @@
             </div><t t-out="this.state.html"/></div>
     </t>
     <t t-name="synapsys.Stage">
-        <div class="o_action h-100 overflow-auto bg-view" t-att-data-synapsys-stage="this.stage" t-on-click="this.onClick"><t t-out="this.state.html"/></div>
+        <div class="o_action h-100 overflow-auto bg-view" t-att-data-synapsys-stage="this.stage" t-att-data-synapsys-view="this.view" t-on-click="this.onClick"><t t-out="this.state.html"/></div>
+    </t>
+    <t t-name="synapsys.ArchNoun">
+        <div class="o_action h-100 overflow-auto bg-view" data-synapsys-arch-noun="1" t-on-click="this.onClick"><t t-out="this.state.html"/></div>
     </t>
 </templates>
