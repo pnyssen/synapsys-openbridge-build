@@ -53,9 +53,11 @@ def verify(*extra, repo=REPO):
 
 
 def gitleaks_findings(src):
+    # Scan the history reachable from HEAD only (what CI scans). gitleaks'
+    # default is --all, which would also scan unrelated local branches.
     with tempfile.TemporaryDirectory() as td:
         rep = os.path.join(td, "r.json")
-        p = run([GL, "detect", "--source", src, "--no-banner", "--redact",
+        p = run([GL, "detect", "--source", src, "--no-banner", "--redact", "--log-opts", "HEAD",
                  "--report-format", "json", "--report-path", rep])
         return p.returncode, [f["Fingerprint"] for f in json.loads(rd(rep))]
 
