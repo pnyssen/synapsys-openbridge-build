@@ -324,3 +324,11 @@ of every session; keeping it to current-state rules only, with history one
 link away, is a recurring per-session cost saving, not a one-time tidy-up.
 The rule content itself never changes because of this — only where the
 "why it changed" narrative lives.
+
+# Secret scan: pre-push hook (CHG-2026-801)
+
+Before pushing, enable the secret-scan hook once per clone:
+`git config core.hooksPath tools/secret-scan/hooks` (needs gitleaks 8.21.2).
+It blocks a push when a rebase has moved an allow-listed gitleaks fingerprint.
+Procedure, and how to re-verify after a rebase: `tools/secret-scan/README.md`.
+Never widen `.gitleaks.toml` or `secret-scan.yml` to get green.
