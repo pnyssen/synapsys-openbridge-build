@@ -251,7 +251,9 @@ first; treat a chat message alone as equivalent to a verified, filed
 decision; self-configure an MCP connector or self-issue a credential —
 connector installation and credential issuance are Steward/D007 actions on
 this lane's own environment, not something this lane executes for itself
-even under direct instruction. Adoption formalises this list — it does not
+even under direct instruction. Allowlisting an existing
+connector's tools in `.claude/settings.json` is permission only: it grants
+no authority and creates no connector or credential. Adoption formalises this list — it does not
 loosen it.
 
 **Status note, per Phil's explicit instruction on merge approval**: this
@@ -272,12 +274,11 @@ hash `847be3abfecb7bb7e2b663d9a2f19adeebc953b9c14b9864a54f623fcf0b5028`,
 filed for lineage, not the operative grant): the "will not touch Odoo,
 N8N" portion of the clause above is lifted. Once an MCP connector and a
 distinct credential for this lane exist (a separate Steward/D007 action —
-see below), this lane may use the same Odoo tool set Claude (Cowork) uses
-(`search_odoo`/`read_odoo`/`count_odoo`/`create_odoo`/`write_odoo`/
-`unlink_odoo`/`execute_odoo`/`create_fields_batch`/`create_acls_batch`)
-and the same N8N tool set (`ping_n8n`/`list_workflows`/`get_workflow`/
-`update_workflow`/`activate_workflow`/`deactivate_workflow`/
-`list_executions`/`get_execution`/`list_credentials`/`trigger_webhook`).
+see below), this lane may use the Odoo and N8N tool sets listed in the 2026-12-10
+access-model note above (including the prepare/execute write and unlink
+pairs, `create_workflow` and `bind_workflow_credentials_by_id`), subject to
+the binding conditions below. Authority record for this clause:
+UNVERIFIED (the filed record above could not be retrieved on 2026-12-10).
 
 **Binding conditions of this grant, not optional**: the N8N Workflow
 Change Control Rule (no `update_workflow`/activation/deactivation without
@@ -285,8 +286,14 @@ a CR reference filed before deployment, or same-session emergency
 registration) applies to this lane exactly as it applies to Cowork;
 every Odoo write must be independently re-read and confirmed post-write
 before being reported as done; every custom record write must populate
-`x_company_id`/`x_context_id` correctly. These bind by action, not by
-which lane holds the credential.
+`x_company_id`/`x_context_id` correctly. Protected effects (N8N create/update/activate/deactivate, credential
+binding, `trigger_webhook` on non-read-only workflows, Odoo create/write/
+unlink, schema and ACL batches) also require the SC-09 release and
+authority record. Allowlisting a tool in `.claude/settings.json` removes
+the interactive prompt only; it grants no authority and creates no
+connector or credential. The bare `write_odoo`/`unlink_odoo`/`execute_odoo`
+tools are deliberately not allowlisted; use the prepare/execute pairs.
+These bind by action, not by which lane holds the credential.
 
 **Current state, verified end-to-end**: `.mcp.json` (repo root) declares
 `synapsys-n8n-readonly-code` and `synapsys-odoo-readonly-code`, backed by
@@ -302,7 +309,9 @@ to only the two read-only servers, not the write-capable
 reproduction steps, and the superseded-claim lineage:
 `05_AI_RETURNS_HASHED/20260722_RET_GEN_claude-code-harness-cleanup-claude-md-history_v1.0.md`
 (SHA-256 `8b9980278637abcaa15906a5f7a9721ac459719bed09ac865753a9354b82a2f3`),
-per this file's editorial rule below.
+per this file's editorial rule below. The account-level connectors
+`SynapSys_Odoo_MCP` and `SynapSys_N8N_MCP` also exist and are allowlisted;
+they are not declared in `.mcp.json`.
 
 # Deliverable Filing Rule — Working Memory, Not Chat-Only Delivery
 
