@@ -140,19 +140,44 @@ assumed:
 - Working Memory filing to `05_AI_RETURNS_HASHED` — demonstrated, multiple
   receipts filed and independently re-verified this session.
 
-**Odoo/N8N access model**: this lane holds no standing/ambient Odoo or N8N
-credentials — that has not changed. What *has* changed, per direct Steward
-instruction 2026-07-12, is the target architecture: rather than a flat
-per-lane access boundary, any ecosystem lane may call a scoped **Claude/Code
-Service** to reach Odoo, subject to Odoo's own field/record-level controls,
-with Codex T1 instructed to expose an equivalent service and both entries
-published to the existing Odoo Service Catalogue. **Status: PROPOSED / not
-yet built** — see
+**Odoo/N8N access model — updated 2026-12-10, supersedes the "no standing
+credentials" statement below**: the precondition Amendment 2 (below) set —
+"once an MCP connector and a distinct credential for this lane exist" — is
+now met. This session has live, callable `mcp__SynapSys_Odoo_MCP__*` (14
+tools: full CRUD plus the newer prepare/execute write-set and unlink-set
+pattern, plus `search_multi`/`create_fields_batch`/`create_acls_batch`) and
+`mcp__SynapSys_N8N_MCP__*` (12 tools: the full workflow lifecycle incl.
+`create_workflow`/`update_workflow`/`activate_workflow`/
+`deactivate_workflow`/`bind_workflow_credentials_by_id`) tool sets,
+confirmed live via `ToolSearch` and now added to
+`.claude/settings.json`'s `permissions.allow` (2026-12-10 commit) at the
+user's explicit direction. These are account/environment-level connectors,
+same pattern as `SynapSys_SharePoint` — not declared in this repo's
+`.mcp.json`, which still only lists the two read-only project-scoped
+servers described below; those two remain unchanged and distinct.
+
+This does not touch or loosen the Claude/Code Service proposal below,
+which is a separate, still-unbuilt architecture question — this is simply
+Amendment 2's existing grant becoming usable because its stated
+precondition was met, not a new grant. The binding conditions in Amendment
+2 (N8N Workflow Change Control Rule, post-write re-read confirmation,
+`x_company_id`/`x_context_id` population) apply to every call through
+these tools exactly as before — allowlisting removes interactive-approval
+friction at the Claude Code harness level only; it does not relax any of
+those substantive disciplines.
+
+Separately, and still unchanged: per direct Steward instruction 2026-07-12,
+the target architecture is also a scoped **Claude/Code Service** any
+ecosystem lane could call to reach Odoo, subject to Odoo's own
+field/record-level controls, with Codex T1 instructed to expose an
+equivalent service and both entries published to the existing Odoo Service
+Catalogue. **Status: PROPOSED / not yet built** — see
 `05_AI_RETURNS_HASHED/20260712_RET_GEN_claude-code-odoo-service-model-adoption_v0.1.md`.
-Until that service exists and is registered, this lane still has no direct
-Odoo/N8N read or write path — the standing verification-gap requirement
+The standing verification-gap requirement
 (`05_AI_RETURNS_HASHED/20260712_RET_GEN_claude-code-t1-odoo-verification-gap-requirement_v0.1.md`)
-remains in force unchanged.
+was written against that still-unbuilt service model, not against the
+now-live connector tools above, and remains in force for that separate
+question.
 
 What this lane does **not** have, unchanged: browser control, or any
 push/notification channel to another AI lane (Cowork, Codex T1, ChatGPT
