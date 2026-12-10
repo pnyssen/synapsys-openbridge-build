@@ -269,12 +269,20 @@ Steward ruling, 2026-07-13, recorded in
 (supersedes the narrower read-only
 `CLAUDE_CODE_CAPABILITY_CONTRACT_AMENDMENT_1_ODOO_N8N_READONLY_v0.1.md`,
 hash `847be3abfecb7bb7e2b663d9a2f19adeebc953b9c14b9864a54f623fcf0b5028`,
-filed for lineage, not the operative grant): the "will not touch Odoo,
-N8N" portion of the clause above is lifted. Once an MCP connector and a
-distinct credential for this lane exist (a separate Steward/D007 action —
-see below), this lane may use the same Odoo tool set Claude (Cowork) uses
+filed for lineage, not the operative grant; the Amendment 2 record itself
+did not resolve at its stated path when re-checked 2026-12-10 — flagged,
+not re-verified, treat its exact text as unconfirmed until re-located):
+the "will not touch Odoo, N8N" portion of the clause above is lifted. The
+precondition this amendment set — an MCP connector and a distinct
+credential for this lane existing (a separate Steward/D007 action) — is
+now met, per the "Odoo/N8N access model" note under AI Lane Roles above;
+this lane may use the same Odoo tool set Claude (Cowork) uses
 (`search_odoo`/`read_odoo`/`count_odoo`/`create_odoo`/`write_odoo`/
-`unlink_odoo`/`execute_odoo`/`create_fields_batch`/`create_acls_batch`)
+`unlink_odoo`/`execute_odoo`/`create_fields_batch`/`create_acls_batch`,
+plus the live connector's own `search_multi` and
+`prepare_write_odoo`/`execute_write_odoo`/`prepare_unlink_odoo`/
+`execute_unlink_odoo` write-set pattern, not in this amendment's original
+list)
 and the same N8N tool set (`ping_n8n`/`list_workflows`/`get_workflow`/
 `update_workflow`/`activate_workflow`/`deactivate_workflow`/
 `list_executions`/`get_execution`/`list_credentials`/`trigger_webhook`).
