@@ -1,0 +1,67 @@
+{
+ "status": "CANDIDATE__NOT_RELEASED__NOT_ACTIVE__NO_PROTECTED_EFFECT_PERFORMED",
+ "built_for": "Phil mandate 2026-12-11 (Claude-side surfaces only)",
+ "sources_verified_by_recomputed_sha256": {
+  "IMPROVEMENT_CANDIDATES/GOVERNED_QUALITY_THROUGHPUT_ENTERPRISE_REPLACEMENT_DELTA_20261211_v1.md": "b98b5db7ff6cb648b7e11c6cb4f36bd2e42815b15485359cb3722568f3d49b66",
+  "CANDIDATES/SERVICE_CATALOGUE_MANDATORY_GOAL_TO_VALUE_EXECUTION_REQUIREMENT_v1.2_CANDIDATE.md": "078dbb22805f21121d0cdbd6907824225823d0a9a58725895278d5799dd77e51",
+  "D001_DECISIONS/20261211_STEWARD_DECISION_ACTION_IMPROVEMENT_ENGINEERING_DEFAULT_v1.md": "28248e85fbf1648b40fe685f9a20ea30328f222ebaf696384425910a2bccf424"
+ },
+ "prestate": {
+  "repo main CLAUDE.md": "b76a7940384fd43e5d43064805a936e5011c40233b8955b992d93cc794e9b629",
+  "repo .claude/hooks/session-start.sh": "9ebacebac5eadd4d346dbf682c870cd897e2974fd0c16405c277ee9386a396ad",
+  "repo .claude/settings.json (main)": "92775a77b15006b798e7f4337ccc5962966baef5935b1eee455425c5ed63a770",
+  "branch claude/project-thread-x6h681 CLAUDE.md": "d1fff026e545b5803abf2f3c263a3fbf16974126524408b9927f5774e26c8c0b",
+  "branch claude/project-thread-x6h681 head": "fc230b30471ab921638e8c2b49b7f6af1df81abc",
+  "project instructions v4.2 RC01 as loaded": "transcribed from session context; hash UNVERIFIED (no source file reachable)"
+ },
+ "candidates": {
+  "CLAUDE.md.candidate": "ca0267d56c6a9c346dbf5b0cad23aae34386094139dad76bfa0c644e513521ea",
+  "session-start.sh.candidate": "0592a5ff35fce38a65fa875ef763c4bc04868e1f4cd96fd71b84ff6e804c00c0",
+  "LINEAGE_CLAUDE_MD_v1.md.candidate": "ebc338e4fa0217b809573d2c5e6c7e24d9554f5bcc05746ddb92f89340df3cbe",
+  "PROJECT_INSTRUCTIONS_v4.3_RC01_CANDIDATE.txt": "b91c9ec24e2e267f2d8cea5ed5a831dde7e4d18b18c4d3a0f9fbadbdbe885faa",
+  "PROJECT_INSTRUCTIONS_v4.2_to_v4.3.diff": "6954f4eb0ceff1e2a73b939dcaf04f5f045c52cbf760dadbbd8827ecfe0dc4a7",
+  "obligations.json": "5e3d4460db487100ec8cceb26ec2bf342a09497714d283262b70518974b0446d",
+  "test_readback.py": "47aa00264d2f73e728f4e4fcd51e44bc534859dbd49cf0cd73dacf1bd4f85b4b",
+  "apply_edits.py": "f2f1991da24bc7ba7da34f4a67bb343d7fadaf73b06653e04c7776a5c3006586"
+ },
+ "landing": [
+  {
+   "surface": "claude.ai project instructions (SynapSys Navigator)",
+   "change": "replace with PROJECT_INSTRUCTIONS_v4.3_RC01_CANDIDATE.txt",
+   "owner": "Phil (paste), no repo path",
+   "effect": "protected: instruction surface; Phil approves"
+  },
+  {
+   "surface": "repo CLAUDE.md on main",
+   "change": "replace with CLAUDE.md.candidate, base = x6h681 version (merge x6h681 first or supersede it)",
+   "owner": "Phil approves; CR per GitHub rule (default-branch merge)",
+   "effect": "protected: default-branch merge, CR needs x_test_evidence and x_rollback_plan"
+  },
+  {
+   "surface": "repo .claude/hooks/session-start.sh",
+   "change": "replace with session-start.sh.candidate",
+   "owner": "same PR",
+   "effect": "protected: CI/session behaviour on default branch"
+  },
+  {
+   "surface": "CLAUDE.md lineage",
+   "change": "add LINEAGE_CLAUDE_MD_v1.md; file copy to 05_AI_RETURNS_HASHED",
+   "owner": "same PR",
+   "effect": "none beyond the PR"
+  },
+  {
+   "surface": "Cowork global instructions and SharePoint CLAUDE.md v53",
+   "change": "not touched: not retrieved",
+   "owner": "D007/SC-10 with actual settings access",
+   "effect": "UNVERIFIED"
+  },
+  {
+   "surface": "Claude skills",
+   "change": "none made; proposals only after body review",
+   "owner": "Phil via skill review cards",
+   "effect": "UNVERIFIED"
+  }
+ ],
+ "rollback": "repo: git revert of the merge commit (SHA recorded at merge); project instructions: re-paste v4.2 text from this pack's baseline file",
+ "tests": "python3 -I test_readback.py (14 offline text tests incl. a mutation test); native activation and behavioural inheritance NOT TESTED"
+}
