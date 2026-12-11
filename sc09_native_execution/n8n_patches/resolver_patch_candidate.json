@@ -1,0 +1,67 @@
+{
+  "_patch_candidate": {
+    "workflow_id": "vi9KRmeiq1o1VdyO",
+    "workflow_name": "Universal Service Execution Resolver v1",
+    "based_on_versionId": "b7a4f171-0408-489a-9fba-1ef70040cbfe",
+    "based_on_versionCounter": 28,
+    "status": "REVIEWED TEXT ONLY -- NOT APPLIED. No update_workflow call has been made.",
+    "summary": [
+      "Insert one new node, 'Resolve Work Object Context', serially at the front of the existing chain (Webhook -> [NEW] -> Read Service Contract -> Read Live Route Capability Registry -> Resolve Execution Profile). It resolves the request's work_object_id (a slug, e.g. WO-NAVIGATOR-...) to its real Context numeric id via x_ss_work_object_register.x_context_id -- the existing relationship confirmed live this session, not a new field.",
+      "Add 'x_context_id' and 'x_target_system' to 'Read Live Route Capability Registry's fetched fields -- both already exist on x_ss_route_capability_registry (confirmed via fields_get this session); they were simply never fetched before.",
+      "Replace the 'authority_ok:true,' constant in 'Resolve Execution Profile' with a real computation comparing the resolved request Context/target against each route's own x_context_id/x_target_system, fail-closed on any missing value -- same logic as sc09_native_execution/resolver.py's resolve_authority(), ported to the live node's JS so the fix is auditable line-for-line against the tested Python."
+    ],
+    "unresolved_before_merge": [
+      "Principal entitlement is NOT addressed by this patch. No principal_allowlist-equivalent field exists anywhere in the checked schema (x_ss_route_capability_registry, x_service_catalogue, x_ss_release, x_ss_work_object_register). The proposed existing-relationship reuse (n8n's own per-caller named credential, e.g. the already-provisioned but unbound X-D007-Systems-Integration credential, id 1CyWIBcnSix6TE8y) requires binding a distinct credential to this webhook node per caller and reading which one authenticated the inbound call -- a webhook-node-level change this patch does not include, since it changes the trust boundary of the endpoint itself and warrants separate review.",
+      "x_target_system values observed live are free-text labels (e.g. 'Governed runtime/projection'), not a controlled vocabulary -- exact-string matching is brittle. Confirmed workable for the one real case checked (the active SC-09 carrier route) but not verified across all 82 populated rows.",
+      "Only 58/136 (43%) of live routes have x_context_id set and 82/136 (60%) have x_target_system set. Any route missing either field will be refused under this patch, which is the fail-closed intent, but means this patch, applied today, would narrow the resolver's eligible-route set for every service whose routes don't yet carry this data -- a real operational effect to review before deployment, not just a code change."
+    ]
+  },
+  "new_node": {
+    "id": "usr-resolve-work-object-context",
+    "name": "Resolve Work Object Context",
+    "parameters": {
+      "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+      "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_work_object_register','search_read',[[['x_work_object_code','=',$json.body?.work_object_id || $json.work_object_id]]],{fields:['id','x_work_object_code','x_context_id','x_current_state_revision','x_expected_return_ref','x_owner_user_id'],limit:1}]},id:3}) }}",
+      "method": "POST",
+      "options": {"response": {"response": {"neverError": false}}},
+      "sendBody": true,
+      "sendHeaders": true,
+      "specifyBody": "json",
+      "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+    },
+    "position": [120, 0],
+    "type": "n8n-nodes-base.httpRequest",
+    "typeVersion": 4.2,
+    "_note": "Positioned first in the serial chain so 'Resolve Execution Profile' can reference it via $('Resolve Work Object Context') as an already-executed upstream node, the same pattern the live code already uses for $('Service Resolve Webhook') and $('Read Service Contract') -- no change to how the code node addresses other nodes' output, only one more serial hop added before it."
+  },
+  "modified_node_read_live_route_capability_registry": {
+    "name": "Read Live Route Capability Registry",
+    "parameters_jsonBody_diff": {
+      "old_fields_tail": "...,'x_stop_hold_boundary','x_last_verified_at','x_active'],limit:50",
+      "new_fields_tail": "...,'x_stop_hold_boundary','x_last_verified_at','x_active','x_context_id','x_target_system'],limit:50"
+    }
+  },
+  "modified_node_resolve_execution_profile": {
+    "name": "Resolve Execution Profile",
+    "parameters": {
+      "language": "javaScript",
+      "mode": "runOnceForAllItems",
+      "jsCode_patch_description": "Insertions relative to the live jsCode (prestate captured in resolver_prestate_v28.json and quoted verbatim in RETURN_D007_SC09_NATIVE_EXECUTION_SOLUTION_V2.md). All original lines are unchanged except the single 'authority_ok:true,' line inside liveProviders.map, which is replaced. No other line of the original ~140-line function is touched.",
+      "insertions": [
+        {
+          "after_line": "const rr=$input.first().json||{};",
+          "add": "const wocr=$('Resolve Work Object Context').first().json||{};\nif(wocr.error)throw new Error('WORK_OBJECT_CONTEXT_READ_FAIL');\nconst workObjectRow=Array.isArray(wocr.result)?wocr.result[0]:null;\nconst requestContextId=(workObjectRow&&Array.isArray(workObjectRow.x_context_id))?Number(workObjectRow.x_context_id[0]):null;\nconst requestTarget=String(req.target||'').trim();"
+        }
+      ],
+      "replacement_inside_liveProviders_map": {
+        "old": "    authority_ok:true,",
+        "new": "    authority_ok: requestContextId!=null && routeContextId!=null && routeContextId===requestContextId && requestTarget.length>0 && routeTargetSystem.length>0 && routeTargetSystem===requestTarget,\n    authority_refusal_reason: requestContextId==null?'CONTEXT_MISSING':routeContextId==null?'ROUTE_CONTEXT_MISSING':routeContextId!==requestContextId?'CONTEXT_NOT_ENTITLED':requestTarget.length===0?'TARGET_MISSING':routeTargetSystem.length===0?'ROUTE_TARGET_MISSING':routeTargetSystem!==requestTarget?'TARGET_NOT_ENTITLED':null,"
+      },
+      "insertion_inside_liveProviders_map_before_return": {
+        "after_line": "  const eligibleByContract=routeAttested&&cap.state==='ROUTE_CAPABILITY_CONTRACT_VERIFIED';",
+        "add": "  const routeContextId=Array.isArray(r.x_context_id)?Number(r.x_context_id[0]):null;\n  const routeTargetSystem=String(r.x_target_system||'').trim();"
+      },
+      "equivalent_tested_python": "sc09_native_execution/resolver.py resolve_authority(), and the real-data-shaped test sc09_native_execution/tests/test_odoo_entitlement.py::test_real_sc09_route_is_authorised_for_its_real_work_object -- this exact JS is the line-for-line port of that tested logic's context/target checks (the principal and enforcement-class/E2 checks in resolve_authority() are NOT ported into this patch, per 'unresolved_before_merge' above and this item's own note that principal entitlement needs the webhook-level credential change, which is out of scope for this specific node patch)."
+    }
+  }
+}
