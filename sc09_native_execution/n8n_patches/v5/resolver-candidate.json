@@ -1,0 +1,192 @@
+{
+  "id": "vi9KRmeiq1o1VdyO",
+  "name": "Universal Service Execution Resolver v1",
+  "versionId": "b7a4f171-0408-489a-9fba-1ef70040cbfe",
+  "versionCounter": 28,
+  "nodes": [
+    {
+      "id": "usr-webhook",
+      "name": "Service Resolve Webhook",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "synapsys-universal-service-execution-resolver-v1",
+        "responseMode": "lastNode"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "synapsys-universal-service-execution-resolver-v1"
+    },
+    {
+      "id": "usr-read-service",
+      "name": "Read Service Contract",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_service_catalogue','search_read',[[['x_service_code','=',$('Service Resolve Webhook').first().json.body?.service_code || $('Service Resolve Webhook').first().json.service_code]]],{fields:['id','x_service_code','x_service_name','x_service_status','x_validation_status','x_service_ppv_entry','x_processability_state','x_execution_input_contract','x_execution_outcome_schema','x_adaptability_envelope','x_ai_capability_requirements','x_deterministic_tech_requirements','x_human_role_requirements','x_execution_profile_requirements','x_provider_fallback_policy','x_authority_gate_schema','x_return_acceptance_schema','x_observation_learning_contract','x_service_activation_requires_decision','x_method_id','x_pattern_ids','x_canonical_library_ids'],limit:1}]},id:1}) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+      },
+      "position": [
+        480,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "usr-resolve",
+      "name": "Resolve Execution Profile",
+      "parameters": {
+        "jsCode": "const trigger=$('Service Resolve Webhook').first().json||{};\nconst req=trigger.body||trigger;\nconst sr=$('Read Service Contract').first().json||{};\nconst rr=$input.first().json||{};\nconst rows=$('Resolve Work Object Context').first().json;\nif(rows.error || !Array.isArray(rows.result) || rows.result.length!==1) throw Error('CONTEXT_UNRESOLVED');\nconst work=rows.result[0];\nif(work.x_work_object_code!==req.work_object_id) throw Error('WORK_OBJECT_MISMATCH');\nconst requestContextId=work.x_context_id?.[0];\nconst requestTarget=req.target;\nif(sr.error)throw new Error('SERVICE_CONTRACT_READ_FAIL');\nif(rr.error)throw new Error('ROUTE_CAPABILITY_REGISTRY_READ_FAIL');\nconst svc=Array.isArray(sr.result)?sr.result[0]:null;\nif(!svc)throw new Error('SERVICE_NOT_FOUND');\nconst routes=Array.isArray(rr.result)?rr.result:[];\nconst parseList=v=>{if(!v)return[];if(Array.isArray(v))return v;try{const p=JSON.parse(v);return Array.isArray(p)?p:[]}catch{return String(v).split(',').map(s=>s.trim()).filter(Boolean);}};\nconst required=parseList(svc.x_ai_capability_requirements);\nconst enforcementClass=String(req.enforcement_class||((String(req.effect_class||'').toLowerCase()==='system_mutation'||String(req.task_type||'').toLowerCase()==='implementation')?'E2':'E1')).toUpperCase();\nif(!['E0','E1','E2'].includes(enforcementClass))throw new Error('GOAL_TO_VALUE_ENFORCEMENT_CLASS_INVALID');\nconst contracts={\n input:String(svc.x_execution_input_contract||'').trim(),\n outcome:String(svc.x_execution_outcome_schema||'').trim(),\n acceptance:String(svc.x_return_acceptance_schema||'').trim()\n};\nconst definitionFaults=[];\nif(String(svc.x_service_status||'').toLowerCase()!=='active')definitionFaults.push('SERVICE_NOT_ACTIVE');\nif(String(svc.x_validation_status||'').toLowerCase()!=='validated')definitionFaults.push('SERVICE_NOT_VALIDATED');\nif(!contracts.input)definitionFaults.push('EXECUTION_INPUT_CONTRACT_MISSING');\nif(!contracts.outcome)definitionFaults.push('EXECUTION_OUTCOME_SCHEMA_MISSING');\nif(!contracts.acceptance)definitionFaults.push('RETURN_ACCEPTANCE_SCHEMA_MISSING');\nconst material=enforcementClass!=='E0';\nconst activationRequired=material?['work_object_id','goal_anchor','critical_path_stage','expected_outcome','evidence_ceiling','authority_reference']:[];\nconst activationMissing=activationRequired.filter(k=>!String(req[k]??'').trim());\nconst activationFaults=[...activationMissing.map(k=>'ACTIVATION_FIELD_MISSING:'+k)];\nif(enforcementClass==='E2'&&!String(req.authority_reference||'').trim())activationFaults.push('E2_AUTHORITY_REFERENCE_REQUIRED');\nconst goalToValueReady=definitionFaults.length===0&&activationFaults.length===0;\nconst verificationRank={verified:3,probable:2,potential:1};\nconst callerOverridePresent=Array.isArray(req.available_providers)&&req.available_providers.length>0;\nconst attestationPredicates=['x_active=true','x_route_state=active','health_not_unavailable_down_held_blocked','service_binding_matches','definition_verified_or_readback_pass','evidence_reference_present','stop_hold_boundary_present','last_verified_at_present'];\nconst OPEN='[CAPABILITY_CONTRACT_V1]';\nconst CLOSE='[/CAPABILITY_CONTRACT_V1]';\nfunction parseCapabilityContract(summary){\n  const s=String(summary||'');\n  const opens=s.split(OPEN).length-1;\n  const closes=s.split(CLOSE).length-1;\n  if(opens===0&&closes===0)return {state:'STRUCTURED_CAPABILITY_CONTRACT_MISSING',codes:[],missing:[...required],reason:'MARKER_MISSING'};\n  if(opens!==1||closes!==1)return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'MARKER_COUNT_INVALID'};\n  const start=s.indexOf(OPEN)+OPEN.length;\n  const end=s.indexOf(CLOSE,start);\n  if(end<start)return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'MARKER_ORDER_INVALID'};\n  const raw=s.slice(start,end).trim();\n  let obj;\n  try{obj=JSON.parse(raw);}catch{return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'JSON_INVALID'};}\n  if(!obj||typeof obj!=='object'||Array.isArray(obj))return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'OBJECT_REQUIRED'};\n  if(!Array.isArray(obj.codes))return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'CODES_ARRAY_REQUIRED'};\n  const codes=obj.codes.map(x=>String(x).trim());\n  if(codes.some(x=>!x)||new Set(codes).size!==codes.length)return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes:[],missing:[...required],reason:'CODES_UNIQUE_NONEMPTY_REQUIRED'};\n  if(!String(obj.authority_ref||'').trim()||!String(obj.evidence_ref||'').trim())return {state:'STRUCTURED_CAPABILITY_CONTRACT_INVALID',codes,missing:required.filter(c=>!codes.includes(c)),reason:'AUTHORITY_AND_EVIDENCE_REQUIRED'};\n  const missing=required.filter(c=>!codes.includes(c));\n  if(missing.length)return {state:'STRUCTURED_CAPABILITY_CONTRACT_INCOMPLETE',codes,missing,reason:'REQUIRED_CAPABILITIES_MISSING',authority_ref:String(obj.authority_ref),evidence_ref:String(obj.evidence_ref)};\n  return {state:'ROUTE_CAPABILITY_CONTRACT_VERIFIED',codes,missing:[],reason:null,authority_ref:String(obj.authority_ref),evidence_ref:String(obj.evidence_ref)};\n}\nconst liveProviders=routes.map((r,i)=>{\n  const sid=Array.isArray(r.x_service_catalogue_id)?Number(r.x_service_catalogue_id[0]):null;\n  const serviceBound=sid===Number(svc.id);\n  const def=String(r.x_definition_verification_state||'').toLowerCase();\n  const verifiedDefinition=/verified|readback_pass/.test(def);\n  const health=String(r.x_health_state||'unknown').toLowerCase();\n  const evidenceReference=String(r.x_evidence_reference||'').trim();\n  const stopHoldBoundary=String(r.x_stop_hold_boundary||'').trim();\n  const lastVerifiedAt=String(r.x_last_verified_at||'').trim();\n  const routeState=String(r.x_route_state||'').toLowerCase();\n  const routeAttested=r.x_active===true&&routeState==='active'&&!/unavailable|down|held|blocked/.test(health)&&serviceBound&&verifiedDefinition&&evidenceReference.length>0&&stopHoldBoundary.length>0&&lastVerifiedAt.length>0;\n  const cap=parseCapabilityContract(r.x_capability_summary);\n  const eligibleByContract=routeAttested&&cap.state==='ROUTE_CAPABILITY_CONTRACT_VERIFIED';\n  const routeContextId=Array.isArray(r.x_context_id)?Number(r.x_context_id[0]):null;\n  const routeTargetSystem=String(r.x_target_system||'').trim();\n  return {\n    name:String(r.x_name||r.x_route_external_id||('route_'+i)),\n    route_external_id:String(r.x_route_external_id||''),\n    type:String(r.x_platform||'runtime'),\n    capabilities:cap.codes,\n    verification:verifiedDefinition?'verified':'potential',\n    available:eligibleByContract,\n    authority_ok: false,\n    authority_refusal_reason: !(Number.isSafeInteger(requestContextId) && requestContextId>0 && requestContextId===routeContextId)?'CONTEXT_NOT_ENTITLED':!(typeof requestTarget==='string' && requestTarget && requestTarget===routeTargetSystem)?'TARGET_NOT_ENTITLED':!(typeof req.operation==='string' && req.operation && req.operation===r.x_operation_class)?'OPERATION_CLASS_MISMATCH':'PRINCIPAL_ENTITLEMENT_UNBOUND',\n    health,\n    priority:100+i,\n    cost:null,\n    latency:null,\n    source:'ODOO_X_SS_ROUTE_CAPABILITY_REGISTRY',\n    service_bound:serviceBound,\n    operation_class:String(r.x_operation_class||''),\n    authority_class:String(r.x_authority_class||''),\n    evidence_reference:evidenceReference,\n    stop_hold_boundary:stopHoldBoundary,\n    last_verified_at:lastVerifiedAt||null,\n    attestation_pass:routeAttested,\n    capability_attestation_state:cap.state,\n    capability_contract_version:'CAPABILITY_CONTRACT_V1',\n    route_capability_codes:cap.codes,\n    missing_required_capability_codes:cap.missing,\n    capability_contract_reason:cap.reason\n  };\n}).filter(p=>p.service_bound);\nconst eligible=callerOverridePresent?[]:liveProviders.filter(p=>p.available&&p.authority_ok&&required.every(c=>p.route_capability_codes.includes(c))).sort((a,b)=>{\n  const vr=(verificationRank[b.verification]||0)-(verificationRank[a.verification]||0); if(vr)return vr;\n  const ac=a.cost==null?Number.POSITIVE_INFINITY:a.cost, bc=b.cost==null?Number.POSITIVE_INFINITY:b.cost; if(ac!==bc)return ac-bc;\n  const al=a.latency==null?Number.POSITIVE_INFINITY:a.latency, bl=b.latency==null?Number.POSITIVE_INFINITY:b.latency; if(al!==bl)return al-bl;\n  return a.priority-b.priority;\n});\nconst processability=svc.x_processability_state||'unstructured';\nconst transactionEvidence=String(req.transaction_processability_evidence||'').trim();\nconst processabilityReady=['structured','executable','active'].includes(String(processability).toLowerCase())||transactionEvidence.length>0;\nlet status='SERVICE_EXECUTION_GAP',selected=null,fallback=[];\nif(definitionFaults.length){\n  status='SERVICE_DEFINITION_HOLD';\n}else if(activationFaults.length){\n  status='SERVICE_GOAL_TO_VALUE_ACTIVATION_HOLD';\n}else if(callerOverridePresent){\n  status='CALLER_PROVIDER_OVERRIDE_REJECTED';\n}else if(!processabilityReady){\n  status='SERVICE_NOT_EXECUTION_READY';\n}else if(eligible.length){\n  selected=eligible[0];\n  fallback=eligible.slice(1);\n  status='EXECUTION_PROFILE_RESOLVED';\n}\nconst authorityGate=!!svc.x_service_activation_requires_decision||/human|authority|protected/i.test(String(svc.x_authority_gate_schema||''));\nconst economicOrdering=eligible.length>1&&eligible.some(p=>p.cost!=null||p.latency!=null)?'APPLIED_AMONG_EQUIVALENT_ELIGIBLE_ROUTES':'NOT_MATERIAL_OR_NO_LIVE_ECONOMIC_FIELDS';\nconst nextState=status==='EXECUTION_PROFILE_RESOLVED'?(authorityGate?'READY_TO_EXECUTE_WITH_HUMAN_GATE':'READY_TO_EXECUTE'):'HELD';\nlet holdReason=null;\nif(status==='SERVICE_DEFINITION_HOLD')holdReason='Goal-to-Value definition gate failed: '+definitionFaults.join(', ');\nelse if(status==='SERVICE_GOAL_TO_VALUE_ACTIVATION_HOLD')holdReason='Goal-to-Value activation gate failed: '+activationFaults.join(', ');\nelse if(status==='CALLER_PROVIDER_OVERRIDE_REJECTED')holdReason='Caller-supplied provider candidates cannot create or strengthen production execution eligibility';\nelse if(status==='SERVICE_EXECUTION_GAP')holdReason='No eligible attested Service-bound live route has a verified structured capability contract covering all required Service capabilities';\nelse if(status==='SERVICE_NOT_EXECUTION_READY')holdReason='Service processability is not structured/executable/active and no transaction-specific processability evidence was supplied';\nlet aggregateCapabilityState='STRUCTURED_CAPABILITY_CONTRACT_MISSING';\nif(selected) aggregateCapabilityState='ROUTE_CAPABILITY_CONTRACT_VERIFIED';\nelse if(liveProviders.some(p=>p.capability_attestation_state==='STRUCTURED_CAPABILITY_CONTRACT_INVALID')) aggregateCapabilityState='STRUCTURED_CAPABILITY_CONTRACT_INVALID';\nelse if(liveProviders.some(p=>p.capability_attestation_state==='STRUCTURED_CAPABILITY_CONTRACT_INCOMPLETE')) aggregateCapabilityState='STRUCTURED_CAPABILITY_CONTRACT_INCOMPLETE';\nelse if(liveProviders.some(p=>p.capability_attestation_state==='ROUTE_CAPABILITY_CONTRACT_VERIFIED')) aggregateCapabilityState='ROUTE_CAPABILITY_CONTRACT_VERIFIED';\nconst diagnostics=liveProviders.map(p=>({\n  route_external_id:p.route_external_id,\n  route_attestation_pass:p.attestation_pass,\n  capability_attestation_state:p.capability_attestation_state,\n  missing_required_capability_codes:p.missing_required_capability_codes\n}));\nreturn [{json:{\n  status,\n  enforcement:{policy:'SC_G2V_ENFORCEMENT_V1_2',enforcement_class:enforcementClass,material,definition_pass:definitionFaults.length===0,definition_faults:definitionFaults,activation_pass:activationFaults.length===0,activation_faults:activationFaults,goal_to_value_ready:goalToValueReady,honest_nulls_allowed:true},\n  service:{id:svc.id,code:svc.x_service_code,name:svc.x_service_name,status:svc.x_service_status,validation_status:svc.x_validation_status||null,ppv:svc.x_service_ppv_entry||null,processability,transaction_processability_evidence:transactionEvidence||null},\n  requirements:{ai_capabilities:required,deterministic:svc.x_deterministic_tech_requirements||'',human:svc.x_human_role_requirements||'',execution_profile:svc.x_execution_profile_requirements||'',authority_gate:authorityGate},\n  provider_source:'ODOO_X_SS_ROUTE_CAPABILITY_REGISTRY',\n  provider_selection_authority:'ODOO_SERVICE_BOUND_REGISTRY_AND_ROUTE_CAPABILITY_CONTRACT',\n  caller_provider_override_present:callerOverridePresent,\n  caller_provider_override_effect:'NONE',\n  live_route_registry_count:routes.length,\n  service_bound_live_route_count:liveProviders.length,\n  attested_live_route_count:liveProviders.filter(p=>p.attestation_pass).length,\n  capability_verified_route_count:liveProviders.filter(p=>p.capability_attestation_state==='ROUTE_CAPABILITY_CONTRACT_VERIFIED').length,\n  selected_provider:selected,\n  fallback_providers:fallback,\n  provider_count_considered:callerOverridePresent?0:liveProviders.length,\n  eligible_provider_count:eligible.length,\n  capability_precedes_economics:true,\n  capability_attestation_state:aggregateCapabilityState,\n  capability_contract_version:'CAPABILITY_CONTRACT_V1',\n  capability_diagnostics:diagnostics,\n  route_attestation_predicates_applied:attestationPredicates,\n  economic_ordering:economicOrdering,\n  output_schema:svc.x_execution_outcome_schema||'',\n  acceptance_schema:svc.x_return_acceptance_schema||'',\n  adaptability_envelope:svc.x_adaptability_envelope||'',\n  next_state:nextState,\n  hold_reason:holdReason,\n  provider_neutral:true,\n  resolver_workflow_id:'vi9KRmeiq1o1VdyO',\n  resolver_contract_version:'TRUST_BOUNDARY_TRANCHE_A_PLUS_CAPABILITY_ATTESTATION_TRANCHE_B_V1',\n  resolver_version_identity:'POST_WRITE_READBACK_REQUIRED',\n  replay_validity:'SERVICE_RESOLVER_V1__TRANCHE_AB__'+svc.x_service_code+'__'+status+'__ROUTE_CAPABILITY_CONTRACT_V1'\n}}];",
+        "language": "javaScript",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        960,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "usr-read-routes",
+      "name": "Read Live Route Capability Registry",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_route_capability_registry','search_read',[[['x_active','=',true],['x_route_state','=','active'],['x_service_catalogue_id','=', $('Read Service Contract').first().json.result[0].id]]],{fields:['id','x_name','x_route_external_id','x_platform','x_route_state','x_operation_class','x_capability_summary','x_service_catalogue_id','x_authority_class','x_health_state','x_definition_verification_state','x_fallback_route_id','x_evidence_reference','x_stop_hold_boundary','x_last_verified_at','x_active','x_context_id','x_target_system'],limit:50}]},id:2}) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+      },
+      "position": [
+        720,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "usr-resolve-work-object-context",
+      "name": "Resolve Work Object Context",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_work_object_register','search_read',[[['x_work_object_code','=',$json.body?.work_object_id || $json.work_object_id]]],{fields:['id','x_work_object_code','x_context_id','x_current_state_revision','x_expected_return_ref','x_owner_user_id'],limit:2}]},id:3}) }}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+      },
+      "position": [
+        240,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    }
+  ],
+  "connections": {
+    "Service Resolve Webhook": {
+      "main": [
+        [
+          {
+            "node": "Resolve Work Object Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Work Object Context": {
+      "main": [
+        [
+          {
+            "node": "Read Service Contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Service Contract": {
+      "main": [
+        [
+          {
+            "node": "Read Live Route Capability Registry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Live Route Capability Registry": {
+      "main": [
+        [
+          {
+            "node": "Resolve Execution Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

@@ -1,0 +1,85 @@
+{
+  "id": "J8zWzWLV5d3kp0MD",
+  "name": "invocation-canary (DRAFT v2, inactive, DO NOT ACTIVATE until native replay admission)",
+  "versionId": "6593c323-3fa5-4e66-a2ee-fb239826a71c",
+  "versionCounter": 7,
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Canary Webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {},
+        "path": "invocation-canary",
+        "responseMode": "responseNode"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "invocation-canary"
+    },
+    {
+      "id": "n2",
+      "name": "Verify Invocation",
+      "parameters": {
+        "jsCode": "// invocation-canary: verifies a signed invocation record. READ-ONLY: no HTTP, provider, SharePoint, Odoo or credential use.\n// Embedded verifier = verify_invocation_v4.js (sha256 3a5b454536663fb261a5d0ab7eca52fe2ba700cafd99f947e4407bfcffc99c58).\nlet crypto; try { crypto = require('crypto'); } catch (e) { return [{ json: { ok: false, refuse: 'CRYPTO_UNAVAILABLE_FAIL_CLOSED' } }]; }\n// Reference verifier v4 (CANDIDATE, offline; not deployed). Supersedes v3 (62b00c8a...c4e6) and verify_invocation.js (54d10581...b8b8); both stay unchanged. v4 closes D009 W01 (prototype-key invocation_id), W03 (non-string payload), and the in-verifier part of W02 (entitlement bound to caller + work_object + scope). Persistent ATOMIC replay (W02 remainder) is still native.\n// Fixes D009/Phil findings: (1) unsigned scope/record metadata, (2) mutable verified identity, (3) key algorithm not enforced.\n// Pure function; fail closed. Replay set is still caller-owned; ATOMIC persistent replay protection and delegation entitlement are NOT solved here (native integration).\n\nconst MAX_TTL_S = 900;\nconst ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{7,63}$/;   // W01: no '__proto__', 'constructor', dots or short ids\nconst MAX_PAYLOAD = 8192;\nconst RESERVED_IDS = new Set(['__proto__', 'constructor', 'prototype', 'hasOwnProperty', 'toString', 'valueOf', 'toJSON']);\nconst REC_KEYS = ['caller', 'expires_utc', 'invocation_id', 'issued_utc', 'payload_sha256', 'scope', 'work_object'];\nconst SCOPE_KEYS = ['action', 'workflow_id'];\nconst TS = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$/;\nconst sameKeys = (o, want) => { const k = Object.keys(o).sort(); return k.length === want.length && k.every((x, i) => x === want[i]); };\nconst isObj = (o) => o !== null && typeof o === 'object' && !Array.isArray(o);\n// canonical covers EVERY permitted field; anything else is refused before signature use, so no unsigned data can ride along.\nconst canonical = (r) => JSON.stringify({ caller: r.caller, expires_utc: r.expires_utc, invocation_id: r.invocation_id, issued_utc: r.issued_utc, payload_sha256: r.payload_sha256, scope: { action: r.scope.action, workflow_id: r.scope.workflow_id }, work_object: r.work_object });\nfunction verify(env, ctx) {   // ctx: { pubkeyPem, now (epoch s), workflow_id, action, payload (string), seenIds:Set }\n  const refuse = (code) => ({ ok: false, refuse: code });\n  try {\n    if (!isObj(env) || !isObj(env.record) || typeof env.sig_b64 !== 'string') return refuse('RECORD_MISSING');\n    // Snapshot once (defeats getters/proxies/later mutation). Everything below uses only the snapshot.\n    const r = JSON.parse(JSON.stringify(env.record));\n    const sigB64 = String(env.sig_b64);\n    if (!isObj(r) || !isObj(r.scope)) return refuse('FIELD_MISSING_scope');\n    if (!sameKeys(r, REC_KEYS)) return refuse('UNSIGNED_OR_MISSING_FIELD');\n    if (!sameKeys(r.scope, SCOPE_KEYS)) return refuse('UNSIGNED_OR_MISSING_SCOPE_FIELD');\n    for (const k of ['invocation_id', 'caller', 'work_object', 'issued_utc', 'expires_utc', 'payload_sha256']) if (typeof r[k] !== 'string' || !r[k]) return refuse('FIELD_MISSING_' + k);\n    for (const k of SCOPE_KEYS) if (typeof r.scope[k] !== 'string' || !r.scope[k]) return refuse('FIELD_MISSING_scope');\n    if (!TS.test(r.issued_utc) || !TS.test(r.expires_utc)) return refuse('TIMESTAMP_FORMAT');\n    if (!/^[0-9a-f]{64}$/.test(r.payload_sha256)) return refuse('PAYLOAD_HASH_FORMAT');\n    if (!ID_RE.test(r.invocation_id) || RESERVED_IDS.has(r.invocation_id)) return refuse('INVOCATION_ID_FORMAT');\n    if (typeof ctx.payload !== 'string' || ctx.payload.length === 0 || ctx.payload.length > MAX_PAYLOAD) return refuse('PAYLOAD_TYPE_OR_SIZE');   // W03\n    if (!Array.isArray(ctx.entitlements) || ctx.entitlements.length === 0) return refuse('ENTITLEMENTS_MISSING');                              // W02: fail closed\n    const key = crypto.createPublicKey(ctx.pubkeyPem);\n    if (key.asymmetricKeyType !== 'ed25519') return refuse('KEY_ALGORITHM');           // ed25519 only; RSA/ECDSA/ed448 refused\n    const sig = Buffer.from(sigB64, 'base64');\n    if (sig.length !== 64) return refuse('SIGNATURE_INVALID');\n    if (!crypto.verify(null, Buffer.from(canonical(r), 'utf8'), key, sig)) return refuse('SIGNATURE_INVALID');\n    const iss = Date.parse(r.issued_utc) / 1000, exp = Date.parse(r.expires_utc) / 1000;\n    if (!(iss <= ctx.now)) return refuse('ISSUED_IN_FUTURE');\n    if (!(exp > iss) || exp - iss > MAX_TTL_S) return refuse('TTL_INVALID');\n    if (!(ctx.now < exp)) return refuse('EXPIRED');\n    if (r.scope.workflow_id !== ctx.workflow_id || r.scope.action !== ctx.action) return refuse('SCOPE_MISMATCH');\n    if (!ctx.entitlements.some((e) => e && e.caller === r.caller && e.work_object === r.work_object && e.workflow_id === r.scope.workflow_id && e.action === r.scope.action)) return refuse('ENTITLEMENT_DENIED');\n    if (crypto.createHash('sha256').update(ctx.payload, 'utf8').digest('hex') !== r.payload_sha256) return refuse('PAYLOAD_HASH_MISMATCH');\n    if (ctx.seenIds.has(r.invocation_id)) return refuse('REPLAY');\n    ctx.seenIds.add(r.invocation_id);   // caller must persist this atomically in the real ledger (U2): NOT closed by this file\n    const scope = Object.freeze({ action: r.scope.action, workflow_id: r.scope.workflow_id });\n    return Object.freeze({ ok: true, identity: Object.freeze({ caller: r.caller, invocation_id: r.invocation_id, scope, work_object: r.work_object }) });   // frozen copy of verified snapshot, independent of env\n  } catch (e) { return refuse('VERIFY_ERROR'); }\n}\n\n\nconst body = ($input.first().json.body) || $input.first().json;\nconst sd = $getWorkflowStaticData('global'); sd.seen = sd.seen || {};            // INTERIM replay set (not atomic, not durable across redeploys): see gap G1\nconst seenIds = { has: (k) => Object.prototype.hasOwnProperty.call(sd.seen, 'id:' + k), add: (k) => { sd.seen['id:' + k] = Math.floor(Date.now() / 1000); } };   // prefixed keys: no prototype-name collisions (W01)\nconst ctx = { pubkeyPem: \"-----BEGIN PUBLIC KEY-----\\nMCowBQYDK2VwAyEA63sBwl8jFFMPLCiYMTRpE+1VqCSaeOnkmkAEoFM4P6k=\\n-----END PUBLIC KEY-----\\n\", now: Math.floor(Date.now() / 1000), workflow_id: 'invocation-canary', action: 'canary_read', payload: body.payload, seenIds, entitlements: [{ caller: 'lane-D007', work_object: 'WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001', workflow_id: 'invocation-canary', action: 'canary_read' }] };   // payload passed through UNCHANGED (W03); entitlement constants must be filled and D009-read; unfilled placeholders match nothing = fail closed\nconst res = verify(body.envelope, ctx);\nreturn [{ json: res.ok ? { ok: true, verified: true, identity: res.identity } : { ok: false, verified: false, refuse: res.refuse } }];",
+        "language": "javaScript",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        260,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "n3",
+      "name": "Respond",
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "position": [
+        520,
+        0
+      ],
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1
+    }
+  ],
+  "connections": {
+    "Canary Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Verify Invocation",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Verify Invocation": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Respond",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}
