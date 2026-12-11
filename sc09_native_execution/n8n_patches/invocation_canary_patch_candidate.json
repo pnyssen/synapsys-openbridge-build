@@ -1,48 +1,128 @@
 {
   "_patch_candidate": {
     "workflow_id": "J8zWzWLV5d3kp0MD",
-    "workflow_name": "invocation-canary (DRAFT v2, inactive, DO NOT ACTIVATE until native replay admission)",
     "based_on_versionId": "6593c323-3fa5-4e66-a2ee-fb239826a71c",
-    "based_on_versionCounter": 7,
-    "status": "REVIEWED TEXT ONLY -- NOT APPLIED. No update_workflow call has been made. Workflow stays inactive regardless.",
-    "summary": [
-      "Insert one new node, 'Claim Invocation Record', between 'Canary Webhook' and 'Verify Invocation'. It performs an atomic SharePoint Graph upload with '@microsoft.graph.conflictBehavior=fail' to a path keyed by the inbound record's invocation_id -- the exact mechanism independently verified live this session (two genuinely concurrent sp_create calls -> one winner, one clean conflict).",
-      "Modify 'Verify Invocation' to read that node's HTTP status instead of constructing its own $getWorkflowStaticData('global')-backed seenIds object -- this is the Python-tested design in sc09_native_execution/canary_adapter.py, ported to the real node."
-    ],
-    "unresolved_before_merge": [
-      "UNVERIFIED (flagged, not asserted): whether this n8n instance's HTTP Request node (typeVersion 4.2, same version used elsewhere in both workflows) supports 'genericCredentialType' authentication against a 'microsoftSharePointOAuth2Api'-typed credential for an arbitrary Graph REST call. The credential reference below (id+name only, no secret value) follows the exact same binding shape every other credential in these two workflows already uses; whether n8n accepts THIS credential type on a generic HTTP node is a one-time check in the n8n editor this lane cannot perform via the available API tools.",
-      "The URL below uses the resolved_site/drive identifiers already shown by sp_diagnostics this session (not secrets -- equivalent to a site URL) rather than inventing new ones. It has not been test-called against live Graph; the SharePoint MCP's own sp_create tool (already proven) is the safer path to actually exercise this if/when a CR authorises doing so.",
-      "This patch does not change the workflow's active=false state and does not request activation. The filename's own 'DO NOT ACTIVATE until native replay admission' instruction is a judgment call for whoever reviews this patch against the Python test evidence in sc09_native_execution/tests/test_canary_adapter.py -- not something this patch resolves by itself."
-    ]
+    "status": "Held. Entitlement node stops every request pending trusted signer mapping. Offline only."
   },
-  "new_node": {
-    "id": "n1b-claim-invocation-record",
-    "name": "Claim Invocation Record",
-    "parameters": {
-      "method": "PUT",
-      "url": "=https://graph.microsoft.com/v1.0/drives/b!NWxLwfc4IEetTeJmbk2SLOMFlrxs6xlGkxcqVhYKjnqM4icnl8_xS6ID-KvOBOQd/root:/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/CLAIMS/{{ encodeURIComponent(($json.body && $json.body.envelope && $json.body.envelope.record && $json.body.envelope.record.invocation_id) || '') }}.json:/content?@microsoft.graph.conflictBehavior=fail",
-      "sendBody": true,
-      "specifyBody": "json",
-      "jsonBody": "={{ JSON.stringify({ invocation_id: ($json.body && $json.body.envelope && $json.body.envelope.record && $json.body.envelope.record.invocation_id) || null, claimed_at_epoch: Math.floor(Date.now()/1000), claimed_by_workflow: 'invocation-canary' }) }}",
-      "authentication": "genericCredentialType",
-      "genericAuthType": "microsoftSharePointOAuth2Api",
-      "options": {"response": {"response": {"neverError": true}}}
-    },
-    "credentials": {
-      "microsoftSharePointOAuth2Api": {"id": "0c6O2qmxk53rc9eg", "name": "W17_SP_WorkingMemory_Filing_Write"}
-    },
-    "position": [130, 0],
-    "type": "n8n-nodes-base.httpRequest",
-    "typeVersion": 4.2,
-    "_note": "neverError:true is deliberate here, unlike every other HTTP node in both workflows (which use neverError:false): a 409 Conflict on this call is an EXPECTED, meaningful outcome (someone already claimed this invocation_id), not a failure to surface as a thrown error -- 'Verify Invocation' downstream must see the status code to distinguish 'claimed just now' (2xx) from 'already claimed' (409/412), the same distinction sc09_native_execution/canary_adapter.py's CanarySeenIds.has() makes via ClaimConflict."
+  "verify_replacement": {
+    "old": "const sd = $getWorkflowStaticData('global'); sd.seen = sd.seen || {};            // INTERIM replay set (not atomic, not durable across redeploys): see gap G1\nconst seenIds = { has: (k) => Object.prototype.hasOwnProperty.call(sd.seen, 'id:' + k), add: (k) => { sd.seen['id:' + k] = Math.floor(Date.now() / 1000); } };   // prefixed keys: no prototype-name collisions (W01)",
+    "new": "const seenIds = { has: () => false, add: () => {} }; // Durable replay gate follows verification and entitlement."
   },
-  "modified_node_verify_invocation": {
-    "name": "Verify Invocation",
-    "jsCode_patch_description": "Replaces exactly the two lines the live code's own comment flags as the interim, non-atomic mechanism. No other line of the verifier (verify_invocation_v4, the Ed25519 signature check, the W01/W02/W03 field-validation logic) is touched.",
-    "replacement": {
-      "old": "const sd = $getWorkflowStaticData('global'); sd.seen = sd.seen || {};            // INTERIM replay set (not atomic, not durable across redeploys): see gap G1\nconst seenIds = { has: (k) => Object.prototype.hasOwnProperty.call(sd.seen, 'id:' + k), add: (k) => { sd.seen['id:' + k] = Math.floor(Date.now() / 1000); } };   // prefixed keys: no prototype-name collisions (W01)",
-      "new": "const claimResult = $('Claim Invocation Record').first().json || {};\nconst claimStatusCode = Number(claimResult.statusCode ?? claimResult.status ?? (claimResult.error ? claimResult.error.statusCode : null));\nconst claimedJustNow = claimStatusCode >= 200 && claimStatusCode < 300;\nconst alreadyClaimed = claimStatusCode === 409 || claimStatusCode === 412;\n// Atomic, durable replacement for sd.seen, backed by the same Graph conflictBehavior=fail\n// mechanism sp_create already uses and that was independently verified live 2026-12-11\n// (two genuinely concurrent calls -> exactly one winner). has()/add() kept as a shape so\n// the surrounding verify() function below is otherwise unchanged.\nconst seenIds = { has: (k) => alreadyClaimed, add: (k) => { /* claim already made atomically by the prior node; nothing to do here */ } };"
+  "serial_order": [
+    "Canary Webhook",
+    "Verify Invocation",
+    "Resolve Signed Entitlement",
+    "Prepare Verified Claim",
+    "Claim Invocation Record",
+    "Confirm Claim Creation",
+    "Read Created Claim",
+    "Confirm Claim Readback",
+    "Respond"
+  ],
+  "new_nodes": [
+    {
+      "name": "Resolve Signed Entitlement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Both inputs must originate in trusted upstream nodes. Missing binding halts here.\nconst verified=$('Verify Invocation').first().json;\nconst contract=$('Trusted Route Entitlement').first().json;\nconst record=verified.record;\nif(verified.verified!==true || !record || !contract) throw Error('VERIFICATION_REQUIRED');\nconst matches=(a,b)=>typeof a==='string' && a.length>0 && a===b;\nconst includes=(set,v)=>Array.isArray(set) && typeof v==='string' && v.length>0 && set.includes(v);\nif(!matches(verified.principal,record.principal) || !includes(contract.principal_allowlist,verified.principal) ||\n   !includes(contract.context_allowlist,record.context_id) || !matches(contract.operation_class,record.operation) ||\n   !includes(contract.allowed_targets,record.target) || !includes(contract.capability_codes,record.service_code) ||\n   !['E0','E1','E2'].includes(record.enforcement_class)) throw Error('ENTITLEMENT_REFUSED');\nif(record.enforcement_class==='E2' && (contract.authority_class!=='PROTECTED' || !matches(contract.authority_reference,record.authority_reference))) throw Error('AUTHORITY_REFERENCE_REQUIRED');\nconst inbound=$('Canary Webhook').first().json.body?.envelope?.record;\nif(JSON.stringify(inbound)!==JSON.stringify(record)) throw Error('SIGNED_RECORD_MISMATCH');\nreturn [{json:{verified:true,entitled:true,invocation_id:record.invocation_id}}];"
+      }
     },
-    "equivalent_tested_python": "sc09_native_execution/canary_adapter.py CanarySeenIds, and sc09_native_execution/tests/test_canary_adapter.py / test_regression_original_defects.py -- the has()/add() contract above is the exact shape CanarySeenIds implements, tested for durability-across-redeploy and for the narrower has-then-add race the live code's own comment names."
-  }
+    {
+      "name": "Prepare Verified Claim",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// The verifier and entitlement adapter must throw on refusal.\nconst original=$('Canary Webhook').first().json;\nconst decision=$input.first().json;\nconst record=original.body?.envelope?.record;\nif(!record || typeof record.invocation_id!=='string' || !/^[A-Za-z0-9_-]{1,128}$/.test(record.invocation_id)) throw Error('INVALID_INVOCATION_ID');\nif(decision.verified!==true || decision.entitled!==true || decision.invocation_id!==record.invocation_id) throw Error('ADMISSION_REFUSED');\nconst digest=require('crypto').createHash('sha256').update(JSON.stringify(original.body.envelope)).digest('hex');\nreturn [{json:{claim:{invocation_id:record.invocation_id,envelope_sha256:digest,attempt:require('crypto').randomUUID()}}}];"
+      }
+    },
+    {
+      "id": "n1b-claim-invocation-record",
+      "name": "Claim Invocation Record",
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://graph.microsoft.com/v1.0/drives/b!NWxLwfc4IEetTeJmbk2SLOMFlrxs6xlGkxcqVhYKjnqM4icnl8_xS6ID-KvOBOQd/root:/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/CLAIMS/{{ encodeURIComponent($json.claim.invocation_id) }}.json:/content?@microsoft.graph.conflictBehavior=fail",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.claim) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "microsoftSharePointOAuth2Api",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "microsoftSharePointOAuth2Api": {
+          "id": "0c6O2qmxk53rc9eg",
+          "name": "W17_SP_WorkingMemory_Filing_Write"
+        }
+      },
+      "position": [
+        130,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "name": "Confirm Claim Creation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const response=$input.first().json;\nconst claim=$('Prepare Verified Claim').first().json.claim;\nif(response.error || response.statusCode!==201 || response.body?.error || typeof response.body?.id!=='string' || !response.body.id || response.body.name!==claim.invocation_id+'.json') throw Error('CLAIM_CREATION_UNCONFIRMED');\nreturn [{json:{id:response.body.id}}];"
+      }
+    },
+    {
+      "id": "read-created-claim",
+      "name": "Read Created Claim",
+      "parameters": {
+        "method": "GET",
+        "url": "=https://graph.microsoft.com/v1.0/drives/b!NWxLwfc4IEetTeJmbk2SLOMFlrxs6xlGkxcqVhYKjnqM4icnl8_xS6ID-KvOBOQd/items/{{ encodeURIComponent($json.id) }}/content",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "microsoftSharePointOAuth2Api",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "microsoftSharePointOAuth2Api": {
+          "id": "0c6O2qmxk53rc9eg",
+          "name": "W17_SP_WorkingMemory_Filing_Write"
+        }
+      },
+      "position": [
+        130,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "name": "Confirm Claim Readback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const response=$input.first().json;\nconst expected=$('Prepare Verified Claim').first().json.claim;\nconst actual=response.body;\nif(response.error || response.statusCode!==200 || !actual || Object.keys(expected).length!==Object.keys(actual).length || !Object.keys(expected).every(k=>actual[k]===expected[k])) throw Error('CLAIM_READBACK_UNCONFIRMED');\nreturn [{json:{admitted:true,invocation_id:expected.invocation_id}}];"
+      }
+    }
+  ]
 }

@@ -4,7 +4,7 @@
     "workflow_name": "Universal Service Execution Resolver v1",
     "based_on_versionId": "b7a4f171-0408-489a-9fba-1ef70040cbfe",
     "based_on_versionCounter": 28,
-    "status": "REVIEWED TEXT ONLY -- NOT APPLIED. No update_workflow call has been made.",
+    "status": "Offline candidate. Resolver denies all routes until trusted per-caller entitlement is bound.",
     "summary": [
       "Insert one new node, 'Resolve Work Object Context', serially at the front of the existing chain (Webhook -> [NEW] -> Read Service Contract -> Read Live Route Capability Registry -> Resolve Execution Profile). It resolves the request's work_object_id (a slug, e.g. WO-NAVIGATOR-...) to its real Context numeric id via x_ss_work_object_register.x_context_id -- the existing relationship confirmed live this session, not a new field.",
       "Add 'x_context_id' and 'x_target_system' to 'Read Live Route Capability Registry's fetched fields -- both already exist on x_ss_route_capability_registry (confirmed via fields_get this session); they were simply never fetched before.",
@@ -20,16 +20,32 @@
     "id": "usr-resolve-work-object-context",
     "name": "Resolve Work Object Context",
     "parameters": {
-      "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
-      "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_work_object_register','search_read',[[['x_work_object_code','=',$json.body?.work_object_id || $json.work_object_id]]],{fields:['id','x_work_object_code','x_context_id','x_current_state_revision','x_expected_return_ref','x_owner_user_id'],limit:1}]},id:3}) }}",
+      "headerParameters": {
+        "parameters": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_work_object_register','search_read',[[['x_work_object_code','=',$json.body?.work_object_id || $json.work_object_id]]],{fields:['id','x_work_object_code','x_context_id','x_current_state_revision','x_expected_return_ref','x_owner_user_id'],limit:2}]},id:3}) }}",
       "method": "POST",
-      "options": {"response": {"response": {"neverError": false}}},
+      "options": {
+        "response": {
+          "response": {
+            "neverError": false
+          }
+        }
+      },
       "sendBody": true,
       "sendHeaders": true,
       "specifyBody": "json",
       "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
     },
-    "position": [120, 0],
+    "position": [
+      120,
+      0
+    ],
     "type": "n8n-nodes-base.httpRequest",
     "typeVersion": 4.2,
     "_note": "Positioned first in the serial chain so 'Resolve Execution Profile' can reference it via $('Resolve Work Object Context') as an already-executed upstream node, the same pattern the live code already uses for $('Service Resolve Webhook') and $('Read Service Contract') -- no change to how the code node addresses other nodes' output, only one more serial hop added before it."
@@ -50,18 +66,24 @@
       "insertions": [
         {
           "after_line": "const rr=$input.first().json||{};",
-          "add": "const wocr=$('Resolve Work Object Context').first().json||{};\nif(wocr.error)throw new Error('WORK_OBJECT_CONTEXT_READ_FAIL');\nconst workObjectRow=Array.isArray(wocr.result)?wocr.result[0]:null;\nconst requestContextId=(workObjectRow&&Array.isArray(workObjectRow.x_context_id))?Number(workObjectRow.x_context_id[0]):null;\nconst requestTarget=String(req.target||'').trim();"
+          "add": "const rows=$('Resolve Work Object Context').first().json;\nif(rows.error || !Array.isArray(rows.result) || rows.result.length!==1) throw Error('CONTEXT_UNRESOLVED');\nconst work=rows.result[0];\nif(work.x_work_object_code!==req.work_object_id) throw Error('WORK_OBJECT_MISMATCH');\nconst requestContextId=work.x_context_id?.[0];\nconst requestTarget=req.target;"
         }
       ],
       "replacement_inside_liveProviders_map": {
         "old": "    authority_ok:true,",
-        "new": "    authority_ok: requestContextId!=null && routeContextId!=null && routeContextId===requestContextId && requestTarget.length>0 && routeTargetSystem.length>0 && routeTargetSystem===requestTarget,\n    authority_refusal_reason: requestContextId==null?'CONTEXT_MISSING':routeContextId==null?'ROUTE_CONTEXT_MISSING':routeContextId!==requestContextId?'CONTEXT_NOT_ENTITLED':requestTarget.length===0?'TARGET_MISSING':routeTargetSystem.length===0?'ROUTE_TARGET_MISSING':routeTargetSystem!==requestTarget?'TARGET_NOT_ENTITLED':null,"
+        "new": "    authority_ok: false,\n    authority_refusal_reason: !(Number.isSafeInteger(requestContextId) && requestContextId>0 && requestContextId===routeContextId)?'CONTEXT_NOT_ENTITLED':!(typeof requestTarget==='string' && requestTarget && requestTarget===routeTargetSystem)?'TARGET_NOT_ENTITLED':!(typeof req.operation==='string' && req.operation && req.operation===r.x_operation_class)?'OPERATION_CLASS_MISMATCH':'PRINCIPAL_ENTITLEMENT_UNBOUND',"
       },
       "insertion_inside_liveProviders_map_before_return": {
         "after_line": "  const eligibleByContract=routeAttested&&cap.state==='ROUTE_CAPABILITY_CONTRACT_VERIFIED';",
         "add": "  const routeContextId=Array.isArray(r.x_context_id)?Number(r.x_context_id[0]):null;\n  const routeTargetSystem=String(r.x_target_system||'').trim();"
       },
       "equivalent_tested_python": "sc09_native_execution/resolver.py resolve_authority(), and the real-data-shaped test sc09_native_execution/tests/test_odoo_entitlement.py::test_real_sc09_route_is_authorised_for_its_real_work_object -- this exact JS is the line-for-line port of that tested logic's context/target checks (the principal and enforcement-class/E2 checks in resolve_authority() are NOT ported into this patch, per 'unresolved_before_merge' above and this item's own note that principal entitlement needs the webhook-level credential change, which is out of scope for this specific node patch)."
+    }
+  },
+  "modified_node_read_service_contract": {
+    "name": "Read Service Contract",
+    "parameters": {
+      "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_service_catalogue','search_read',[[['x_service_code','=',$('Service Resolve Webhook').first().json.body?.service_code || $('Service Resolve Webhook').first().json.service_code]]],{fields:['id','x_service_code','x_service_name','x_service_status','x_validation_status','x_service_ppv_entry','x_processability_state','x_execution_input_contract','x_execution_outcome_schema','x_adaptability_envelope','x_ai_capability_requirements','x_deterministic_tech_requirements','x_human_role_requirements','x_execution_profile_requirements','x_provider_fallback_policy','x_authority_gate_schema','x_return_acceptance_schema','x_observation_learning_contract','x_service_activation_requires_decision','x_method_id','x_pattern_ids','x_canonical_library_ids'],limit:1}]},id:1}) }}"
     }
   }
 }
