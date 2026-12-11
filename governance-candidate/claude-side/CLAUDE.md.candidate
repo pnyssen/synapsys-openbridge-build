@@ -57,6 +57,11 @@ Mesh, C extensive Mesh; capture evidence once; measure outcomes, not activity.
 - Controlled: a non-default branch, a PR, comments, an existing workflow's
   normal trigger, isolated or fixture execution within exact standing scope.
   No CR needed; record the evidence once.
+- Candidate-only merge (Steward ruling 2026-12-11, card tap; ADOPTION PENDING
+  Steward release of this file): a PR whose every changed file is under
+  `governance-candidate/` is Routine. No CR; the Steward presses Merge, or says
+  so in the thread. This lane still never merges its own PR without that word.
+  Any file outside `governance-candidate/` makes the PR Consequential.
 - Consequential: below. These need the explicit authority stated there.
 
 ### Consequential, CR required before the action
