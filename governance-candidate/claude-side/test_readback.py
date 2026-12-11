@@ -25,7 +25,7 @@ def run_all(files, label=""):
     # 2 obligations
     obs = json.load(open(H/"obligations.json")); miss=[]
     for o in obs:
-        if o["disposition"]=="RETAIN" or (o["disposition"]=="AUTHORISED-RETIRE" and o["check_file"]) or (o["disposition"]=="UNRESOLVED" and o["check_file"]):
+        if o["disposition"]=="RETAIN" or (o["disposition"]=="AUTHORISED-RETIRE" and o["check_file"]) or (o["disposition"] in ("UNRESOLVED","VERIFIED-DELEGATE") and o["check_file"]):
             if norm(o["check_phrase"]) not in norm(files[o["check_file"]]): miss.append(o["id"])
     check(label+"every checkable obligation phrase present", not miss, str(miss))
     # 3 decision tags

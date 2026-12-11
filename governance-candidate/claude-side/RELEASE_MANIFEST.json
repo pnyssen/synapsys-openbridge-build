@@ -17,12 +17,14 @@
  "candidates": {
   "CLAUDE.md.candidate": "ca0267d56c6a9c346dbf5b0cad23aae34386094139dad76bfa0c644e513521ea",
   "session-start.sh.candidate": "0592a5ff35fce38a65fa875ef763c4bc04868e1f4cd96fd71b84ff6e804c00c0",
+  "settings.json.candidate": "07b12b3c4d4c3038e483b6f06404541132836a23898ea885968030c4855f964f",
   "LINEAGE_CLAUDE_MD_v1.md.candidate": "ebc338e4fa0217b809573d2c5e6c7e24d9554f5bcc05746ddb92f89340df3cbe",
-  "PROJECT_INSTRUCTIONS_v4.3_RC01_CANDIDATE.txt": "b91c9ec24e2e267f2d8cea5ed5a831dde7e4d18b18c4d3a0f9fbadbdbe885faa",
-  "PROJECT_INSTRUCTIONS_v4.2_to_v4.3.diff": "6954f4eb0ceff1e2a73b939dcaf04f5f045c52cbf760dadbbd8827ecfe0dc4a7",
-  "obligations.json": "5e3d4460db487100ec8cceb26ec2bf342a09497714d283262b70518974b0446d",
-  "test_readback.py": "47aa00264d2f73e728f4e4fcd51e44bc534859dbd49cf0cd73dacf1bd4f85b4b",
-  "apply_edits.py": "f2f1991da24bc7ba7da34f4a67bb343d7fadaf73b06653e04c7776a5c3006586"
+  "PROJECT_INSTRUCTIONS_v4.3_RC01_CANDIDATE.txt": "e9b1fcd4131383446341c85de1ab2119d9d0c011b3a5263bdd72ad6864918aa0",
+  "PROJECT_INSTRUCTIONS_v4.2_to_v4.3.diff": "3396077fead284916ee92014d21edc0abc7c6f079f26c6592ebc5bd124efb52e",
+  "obligations.json": "f7e3e809d3b62fef16e2cbab5ad16ce511150c957a78d643b05558d8ef298e52",
+  "test_readback.py": "1bb29fcfb507abc65c86aec0eafab76febad8a284a80591e21f8b0a4a4677413",
+  "apply_edits.py": "45601cbc7ba9e0decbc79a2e2f427859fac89e3a92908b82132f9374899021e9",
+  "RELEASE_PACK_D007_CANDIDATE.md": "e0881ab073c1aad0a38cee880ad79659d5b56bb343f47b2719d7efc4e1f0c2f0"
  },
  "landing": [
   {
@@ -63,5 +65,6 @@
   }
  ],
  "rollback": "repo: git revert of the merge commit (SHA recorded at merge); project instructions: re-paste v4.2 text from this pack's baseline file",
- "tests": "python3 -I test_readback.py (14 offline text tests incl. a mutation test); native activation and behavioural inheritance NOT TESTED"
+ "tests": "python3 -I test_readback.py (14 offline text tests incl. a mutation test); native activation and behavioural inheritance NOT TESTED",
+ "release_order": "v1.2 requirement -> CURRENT.md pointer row -> repo PR (CR) -> project instructions v4.3"
 }

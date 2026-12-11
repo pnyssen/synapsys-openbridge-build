@@ -129,10 +129,10 @@
   "id": "K15",
   "source": "kernel",
   "obligation": "Mode A/B/C, tiers, solution-first, nine measures, 60/20/10/10 as experiment",
-  "disposition": "RETAIN",
-  "authority": "new, from mandate s3,s5,s6,s7; doctrine delegated to shared reference",
+  "disposition": "VERIFIED-DELEGATE",
+  "authority": "delegated to Service Catalogue requirement v1.2 sections 0 and 9 (sha256 078dbb22805f21121d0cdbd6907824225823d0a9a58725895278d5799dd77e51, recomputed); valid only once v1.2 is verified active; v4.3 must not release before it",
   "check_file": "v43",
-  "check_phrase": "60/20/10/10 effort split is an experiment, not a quota"
+  "check_phrase": "the nine throughput measures: doctrine lives in the current released Service Catalogue Goal-to-Value requirement"
  },
  {
   "id": "C1",
