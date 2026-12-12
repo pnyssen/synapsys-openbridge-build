@@ -6,7 +6,7 @@ Selection never invents a resource and never widens rights: a fallback is
 only chosen among resources that independently satisfy every hard filter.
 """
 from dataclasses import dataclass, field
-from typing import Dict, FrozenSet, List, Optional, Tuple
+from typing import Dict, FrozenSet, List, Mapping, Optional, Tuple
 
 FFE = ("form", "flow", "evolve")
 
@@ -37,6 +37,7 @@ class Demand:
     exclude_ids: FrozenSet[str] = frozenset()
     max_cost_nano: int = 10**12
     min_health: float = 0.3
+    learned: Mapping[str, float] = field(default_factory=dict)  # resource_id -> accepted-quality in [0,1] (Evolve)
 
 
 @dataclass
@@ -75,7 +76,8 @@ def rank(demand: Demand, resources: List[Resource]):
             rejected[r.resource_id] = "OVER_COST_CAP"
         else:
             cost_term = 1.0 - min(1.0, r.cost_nano / max(1, demand.max_cost_nano))
-            score = round(0.6 * _fit(demand.profile, r.ffe) + 0.3 * r.health + 0.1 * cost_term, 6)
+            q = demand.learned.get(r.resource_id, 0.5)  # neutral prior: no evidence, no preference
+            score = round(0.5 * _fit(demand.profile, r.ffe) + 0.25 * r.health + 0.1 * cost_term + 0.15 * q, 6)
             scored.append((-score, r.resource_id, r, score))
     scored.sort(key=lambda x: (x[0], x[1]))  # deterministic tie-break by id
     return [x[2] for x in scored], rejected, {x[1]: x[3] for x in scored}

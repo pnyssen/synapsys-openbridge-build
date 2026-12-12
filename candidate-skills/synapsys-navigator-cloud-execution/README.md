@@ -63,3 +63,6 @@ carrier; this package supplies the marker/release contract and the regression ve
 3. D007 registers it in the trust anchor with role `D009_ACCEPTOR` (`Verifier.trust(key_id, "D009_ACCEPTOR", pub)`); registration is a recorded D007 action, not performed by the builder.
 4. Check: `python3 interop/make_vectors.py && node interop/verify_marker.cjs` style vector with the D009 key must verify; builder/producer ids must be refused.
 5. Rotation/revocation: `Verifier.revoke(key_id)`; old-key markers are then refused. The standing-acceptance scope (bounded routine criteria) is a separate pending Steward decision.
+
+## Evolve loop (offline)
+Independent-acceptor results feed `outcomes(resource, capability)`; selection adds a bounded learned-quality term (weight 0.15, Laplace prior, neutral at no evidence). It breaks near-ties toward resources whose results are accepted and away from rejected ones; it cannot override a clearly better FFE fit (tested). Weights are unvalidated engineering defaults pending real acceptance data.

@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS acceptances(job_id TEXT PRIMARY KEY, marker TEXT, mar
 CREATE TABLE IF NOT EXISTS criteria(criteria_id TEXT PRIMARY KEY, body TEXT, sha TEXT, registered_at REAL);
 CREATE TABLE IF NOT EXISTS goals(goal_id TEXT PRIMARY KEY, context_id TEXT, plan TEXT);
 CREATE TABLE IF NOT EXISTS interventions(id INTEGER PRIMARY KEY AUTOINCREMENT, goal_id TEXT, job_id TEXT, kind TEXT, actor TEXT, at REAL);
+CREATE TABLE IF NOT EXISTS outcomes(resource_id TEXT, capability TEXT, accepted INTEGER DEFAULT 0, rejected INTEGER DEFAULT 0, PRIMARY KEY(resource_id, capability));
 CREATE TABLE IF NOT EXISTS health(resource_id TEXT PRIMARY KEY, failures INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS ledger(seq INTEGER PRIMARY KEY AUTOINCREMENT, prev TEXT, kind TEXT, payload TEXT, hash TEXT);
 """

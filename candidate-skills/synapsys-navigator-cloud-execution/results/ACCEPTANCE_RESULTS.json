@@ -11,12 +11,12 @@
         "odoo-1": 0,
         "synapsys-1": 0
       },
-      "p50_s": 0.0255,
-      "p95_s": 0.0255,
+      "p50_s": 0.0252,
+      "p95_s": 0.0252,
       "requests": 1,
       "slots_per_resource": 1,
-      "throughput_per_s": 38.16,
-      "wall_s": 0.0262,
+      "throughput_per_s": 38.25,
+      "wall_s": 0.0261,
       "workers": 1
     },
     {
@@ -30,12 +30,12 @@
         "odoo-1": 1,
         "synapsys-1": 1
       },
-      "p50_s": 0.0291,
-      "p95_s": 0.0296,
+      "p50_s": 0.0295,
+      "p95_s": 0.0301,
       "requests": 3,
       "slots_per_resource": 1,
-      "throughput_per_s": 96.54,
-      "wall_s": 0.0311,
+      "throughput_per_s": 96.02,
+      "wall_s": 0.0312,
       "workers": 3
     },
     {
@@ -49,12 +49,12 @@
         "odoo-1": 1,
         "synapsys-1": 1
       },
-      "p50_s": 0.1129,
-      "p95_s": 0.1144,
+      "p50_s": 0.1008,
+      "p95_s": 0.1022,
       "requests": 10,
       "slots_per_resource": 1,
-      "throughput_per_s": 84.92,
-      "wall_s": 0.1178,
+      "throughput_per_s": 94.76,
+      "wall_s": 0.1055,
       "workers": 10
     },
     {
@@ -65,15 +65,15 @@
       "ledger_chain_ok": true,
       "max_in_flight": {
         "nyssen-1": 3,
-        "odoo-1": 2,
+        "odoo-1": 1,
         "synapsys-1": 3
       },
-      "p50_s": 0.0631,
-      "p95_s": 0.0655,
+      "p50_s": 0.0691,
+      "p95_s": 0.0704,
       "requests": 10,
       "slots_per_resource": 3,
-      "throughput_per_s": 145.3,
-      "wall_s": 0.0688,
+      "throughput_per_s": 134.97,
+      "wall_s": 0.0741,
       "workers": 10
     },
     {
@@ -84,21 +84,21 @@
       "ledger_chain_ok": true,
       "max_in_flight": {
         "nyssen-1": 3,
-        "odoo-1": 3,
+        "odoo-1": 2,
         "synapsys-1": 3
       },
-      "p50_s": 0.2122,
-      "p95_s": 0.2132,
+      "p50_s": 0.2571,
+      "p95_s": 0.2614,
       "requests": 50,
       "slots_per_resource": 3,
-      "throughput_per_s": 215.51,
-      "wall_s": 0.232,
+      "throughput_per_s": 181.15,
+      "wall_s": 0.276,
       "workers": 10
     }
   ],
   "mutation_summary": "9/9 mutants killed",
   "note": "0 is by construction: only origin=real_work_object + D009-registered acceptor key + zero interventions counts; offline fixtures are mechanism evidence, not acceptance.",
-  "pytest_summary": "44 passed in 0.64s",
+  "pytest_summary": "48 passed in 0.77s",
   "real_unattended_independently_accepted_cycles": 0,
-  "reused_fabric_suite": "93 passed in 0.08s"
+  "reused_fabric_suite": "93 passed in 0.09s"
 }

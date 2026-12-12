@@ -53,8 +53,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "78bb797379e67ebbba04b8dedd7109e40063f03314c3fb1bfb5e6e504661f606a14bd7cd119d3b503c0da6b4e9d5f78013c0865b1a0567b5ac009dc7188b0a08"
+    "key_id": "adf048c8d727edfa",
+    "sig": "0db229d3345a82ee04dacced2e7368582eba82e07d3164042343c17318913ad84bdb055721202528da04acdefe39f13d964e9d5b3cfd1e4b839000f277998f08"
    },
    "name": "valid independent marker (non-ASCII return)"
   },
@@ -80,8 +80,8 @@
      "scope": "widened",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "78bb797379e67ebbba04b8dedd7109e40063f03314c3fb1bfb5e6e504661f606a14bd7cd119d3b503c0da6b4e9d5f78013c0865b1a0567b5ac009dc7188b0a08"
+    "key_id": "adf048c8d727edfa",
+    "sig": "0db229d3345a82ee04dacced2e7368582eba82e07d3164042343c17318913ad84bdb055721202528da04acdefe39f13d964e9d5b3cfd1e4b839000f277998f08"
    },
    "name": "altered body, old signature"
   },
@@ -107,8 +107,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a22de6b11a51984b",
-    "sig": "739e9f6952ef9b5fff19a4d3461899c52d810f37c224e6334eb947d6fed7a728d70071540e25a53825dacbc42199d05b5cf9be96890c89637cda357a68e7f70b"
+    "key_id": "76df3bdb93b2ff44",
+    "sig": "16ec00b688132c303d1a0905233a6c457ab6bb886c886dcc7da8b3ca154c6693d4e065019f64da4ddf183baa23a6404fe71514e02f38fe20eebd2a9c620a110c"
    },
    "name": "untrusted key"
   },
@@ -134,8 +134,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "e4ebd8191e2d7dcce16af539e183fa7018296b36ea25d8c7528e51a7df29b4a26a64a8ccc343ad557fb74fec03eecc78b9ca33ab4cd67eefdd1d5a490d5b470f"
+    "key_id": "adf048c8d727edfa",
+    "sig": "e97b76dbfdd134e84b25ab86f19f843f58a71662cc14cf39d762babd3d96018fcb2db7cd591a2ccddc0e5010c62fba53eff13bee3efe1862b5e71cc6cfee3f0e"
    },
    "name": "acceptor is the producer actor"
   },
@@ -161,8 +161,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "16f0d84c6e0813d42b41631c8d2730d610aca1241377abafaa5eeffeee95231e35242c42b32b3e3d6360aa1ab9142e675bcf317999e807f5264f64ca3b09750b"
+    "key_id": "adf048c8d727edfa",
+    "sig": "715892d5a9d0e634eb62624de5939c6da90f3f56cad6d356e69838001d11dcbd39dcaa7b657814d02577653bfa79c3df74c930020c1bc15ac8309d7cfaee3206"
    },
    "name": "acceptor is the builder"
   },
@@ -188,8 +188,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "6da7d960dfd0c659294c10af5baefd9b7430b37eac2f66f9a307e407dae36c445594082e57aa4c17357e276d14b668235b266a077dc9c8ca5fbabb2df311400b"
+    "key_id": "adf048c8d727edfa",
+    "sig": "9afdaa59de73661a6d06bc8c806a6325d02496227d38153658a77dd34d9aea43c9b52f90487c45190eec934925a0666478bd164c804a16b493544113009ad209"
    },
    "name": "wrong receipt digest (wrong job)"
   },
@@ -215,8 +215,8 @@
      "scope": "bounded_routine",
      "verdict": "ACCEPT"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "f78a04445e1835c5611566a7377980add3e3c96bf5f03d5394b4b8c117cae624d2bca0b4ca1b8c0912b3d5da987fe3e58278a3a14143a05ebaa1bed9f747510c"
+    "key_id": "adf048c8d727edfa",
+    "sig": "53b61c07a58cf4686e64f4c9e98bd181dc2973f7db352b85568733bd2815816db78b12520a1e8e13e150ed693e1144b0606c20b178521e2b5179370f9c40f304"
    },
    "name": "wrapper digest instead of raw"
   },
@@ -242,15 +242,15 @@
      "scope": "bounded_routine",
      "verdict": "ABSTAIN"
     },
-    "key_id": "a868fbcc2afb3a4c",
-    "sig": "69e087bd0a50f3d02eee6cee14c2e61da0510abc02a95b2a41775adfca9803d99af1bc98cc26b45ef27b2dc9d559f005e28bdddeb3e47748268e60c891e9ef05"
+    "key_id": "adf048c8d727edfa",
+    "sig": "4452168ac252a887a4a996d5f20321a4ba553bb951c16c9e584e0e06f23f6738f1a53261b00ea0a9ebac2a3b40524424596ed8284bbb3e047afa42eb8bee000f"
    },
    "name": "non-ACCEPT verdict"
   }
  ],
  "trust": {
-  "a868fbcc2afb3a4c": {
-   "pub": "d7eada4119235dbbcde1e2c98f7239377e286da93069cb158614ada64399703e",
+  "adf048c8d727edfa": {
+   "pub": "18ea6e32312e10760b2ed2c725d0c63a4737e3904dd63582ed544b6c01dd38d8",
    "role": "D009_ACCEPTOR"
   }
  }

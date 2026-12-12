@@ -463,3 +463,39 @@ def test_reuse_second_context_runs_unchanged_engine_with_own_resources_budget_an
     rep = e.engine.goal_report("b-goal")
     assert rep["complete"] and {j["resource"] for j in rep["jobs"]} == {"odoo-b"}       # CTX-A-only resource denied for CTX-B
     assert e.store.one("SELECT charged_nano FROM budgets WHERE context_id='CTX-B'")["charged_nano"] == 15
+
+
+# ---------------------------------------------------------------- Evolve: measured correction changes later selection
+def test_evolve_rejections_shift_selection_and_acceptances_preserve_it(env):
+    # near-tie demand: nyssen-1 wins marginally on fit alone
+    first = env.job(step="e0", profile=(1, 0.9, 0))
+    env.engine.run_one("w")
+    assert env.store.one("SELECT resource_id FROM jobs WHERE job_id=?", (first,))["resource_id"] == "nyssen-1"
+    for i in range(1, 6):                                      # independent acceptor keeps rejecting nyssen-1's results
+        j = env.job(step=f"e{i}", profile=(1, 0.9, 0), state_revision=f"r{i}")
+        env.engine.run_one("w")
+        row = env.store.one("SELECT resource_id FROM jobs WHERE job_id=?", (j,))
+        if row["resource_id"] == "nyssen-1":
+            assert env.engine.record_rejection(j, "failed criteria")
+    last = env.job(step="after", profile=(1, 0.9, 0), state_revision="rz")
+    env.engine.run_one("w")
+    assert env.store.one("SELECT resource_id FROM jobs WHERE job_id=?", (last,))["resource_id"] == "synapsys-1"
+    assert "REJECTED_LEARNED" in env.store.ledger_kinds()
+    # acceptance of the replacement is recorded and keeps it preferred
+    env.accept(last)
+    stats = {r["resource_id"]: (r["accepted"], r["rejected"]) for r in env.store.read("SELECT * FROM outcomes")}
+    assert stats["synapsys-1"][0] == 1 and stats["nyssen-1"][1] >= 1
+
+
+def test_evolve_no_evidence_means_no_preference_and_rejection_requires_pending_job(env):
+    d = Demand("CTX-A", "build", CFG, profile=(1, 0.1, 0))
+    assert select(d, env.resources).resource.resource_id == "nyssen-1"           # unchanged without evidence
+    assert env.engine.record_rejection("job_missing", "x") is False
+
+
+def test_evolve_influence_is_bounded_a_strong_fit_is_not_overridden(env):
+    with env.store.tx() as c:
+        c.execute("INSERT INTO outcomes VALUES('nyssen-1','build',0,50)")      # terrible record
+    j = env.job(step="strong", profile=(1, 0.1, 0))                           # clearly Form-heavy
+    env.engine.run_one("w")
+    assert env.store.one("SELECT resource_id FROM jobs WHERE job_id=?", (j,))["resource_id"] == "nyssen-1"

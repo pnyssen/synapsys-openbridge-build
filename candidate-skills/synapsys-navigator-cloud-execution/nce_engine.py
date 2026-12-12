@@ -121,6 +121,7 @@ class Engine:
             for job in c.execute("SELECT * FROM jobs WHERE state='QUEUED' ORDER BY seq LIMIT 100").fetchall():
                 p = json.loads(job["payload"])
                 demand = Demand(context_id=job["context_id"], capability=job["capability"], config_digest=p["config_digest"],
+                                learned=self._learned(c, job["capability"]),
                                 profile=tuple(p["profile"]), required_ops=frozenset(p["required_ops"]),
                                 exclude_ids=frozenset(json.loads(job["excluded"])), max_cost_nano=p["max_cost_nano"])
                 ordered, rejected, _ = rank(demand, self._resources(c))
@@ -179,6 +180,24 @@ class Engine:
                 jid, reason, detail = self._tl.holds[0]
                 return RunOutcome("HELD:" + reason, jid, detail)
             return RunOutcome("BUSY" if skipped_busy else "IDLE")
+
+    @staticmethod
+    def _learned(c, capability):
+        """Evolve: smoothed acceptance rate per resource for this capability (Laplace prior 1/2)."""
+        return {r["resource_id"]: (r["accepted"] + 1) / (r["accepted"] + r["rejected"] + 2)
+                for r in c.execute("SELECT * FROM outcomes WHERE capability=?", (capability,))}
+
+    def record_rejection(self, job_id, reason):
+        """Independent acceptor rejected the result: learn from it and hold (no settle, no continuation)."""
+        with self.s.tx() as c:
+            j = c.execute("SELECT * FROM jobs WHERE job_id=?", (job_id,)).fetchone()
+            if j is None or j["state"] != "AWAITING_ACCEPTANCE":
+                return False
+            c.execute("INSERT INTO outcomes(resource_id,capability,rejected) VALUES(?,?,1) ON CONFLICT(resource_id,capability) DO UPDATE SET rejected=rejected+1",
+                      (j["resource_id"], j["capability"]))
+            c.execute("UPDATE jobs SET state='HELD',hold_reason='REJECTED_BY_ACCEPTOR' WHERE job_id=?", (job_id,))
+            Store.append(c, "REJECTED_LEARNED", {"job_id": job_id, "resource": j["resource_id"], "reason": reason[:200]})
+        return True
 
     def _set_hold(self, c, job, reason, detail):
         if hasattr(self._tl, "holds"):
@@ -321,6 +340,8 @@ class Engine:
                 return False, "REPLAYED_OR_CONCURRENT_ACCEPTANCE"
             c.execute("INSERT INTO acceptances VALUES(?,?,?,?,?)", (job["job_id"], json.dumps(marker, sort_keys=True), msha, b["acceptor_id"], role))
             c.execute("UPDATE jobs SET state='SETTLED',accepted_at=? WHERE job_id=?", (self.clock.now(), job["job_id"]))
+            c.execute("INSERT INTO outcomes(resource_id,capability,accepted) VALUES(?,?,1) ON CONFLICT(resource_id,capability) DO UPDATE SET accepted=accepted+1",
+                      (job["resource_id"], job["capability"]))
             Store.append(c, "ACCEPTED_SETTLED", {"job_id": job["job_id"], "marker_sha": msha, "acceptor": b["acceptor_id"], "role": role})
         self.advance(job["goal_id"])
         return True, "SETTLED"
