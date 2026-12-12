@@ -56,3 +56,10 @@ SQLite is single-host; multi-host needs the shared ledger CAS. Load figures use 
 Python-generated vectors (`make_vectors.py`, `vectors.json`). It is the bridge for D009/D007 to adopt independent
 acceptance in v5b without a second runner, register or ledger. v5b's own job register and SharePoint ledger stay the
 carrier; this package supplies the marker/release contract and the regression vectors. Not wired into v5b (needs D007).
+
+## D009 acceptor key registration (Steward ruling 2026-12-12: D009 holds the acceptance key)
+1. D009 generates an Ed25519 keypair in its own custody (private key never leaves D009; never in chat, logs, receipts or the engine host).
+2. D009 supplies only the 32-byte public key (hex). `key_id` = first 16 hex of SHA-256 of the raw public key.
+3. D007 registers it in the trust anchor with role `D009_ACCEPTOR` (`Verifier.trust(key_id, "D009_ACCEPTOR", pub)`); registration is a recorded D007 action, not performed by the builder.
+4. Check: `python3 interop/make_vectors.py && node interop/verify_marker.cjs` style vector with the D009 key must verify; builder/producer ids must be refused.
+5. Rotation/revocation: `Verifier.revoke(key_id)`; old-key markers are then refused. The standing-acceptance scope (bounded routine criteria) is a separate pending Steward decision.
