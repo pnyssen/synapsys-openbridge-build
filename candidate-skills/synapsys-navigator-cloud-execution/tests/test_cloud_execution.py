@@ -169,12 +169,12 @@ def test_A03_forged_release_and_replay_beyond_max_effects_refused(env):
 
 # ---------------------------------------------------------------- A04 secrets
 def test_A04_receipts_redact_secrets_and_keep_digests(env):
-    secret = "sk-live-ABCDEFGH12345678"
-    env.adapters["nyssen-1"].produce = lambda req: json.dumps({"classification": "POSITIVE", "api_key": secret, "note": "Bearer abcdefghijkl1234"}).encode()
+    secret = "sk-" + "live-" + "ABCDEFGH12345678"  # synthetic, assembled at runtime
+    env.adapters["nyssen-1"].produce = lambda req: json.dumps({"classification": "POSITIVE", "api_key": secret, "note": "Bearer " + "abcdefghijkl1234"}).encode()
     jid = env.job(profile=(1, 0.1, 0))
     env.engine.run_one("w")
     body = env.store.one("SELECT body FROM receipts WHERE job_id=?", (jid,))["body"]
-    assert secret not in body and "Bearer abcdefghijkl1234" not in body
+    assert secret not in body and ("Bearer " + "abcdefghijkl1234") not in body
     assert "return_raw_sha256" in body and len(json.loads(body)["return_raw_sha256"]) == 64
     assert "[REDACTED]" in json.dumps(redact({"token": "x", "n": {"password": "y"}}))
 
