@@ -1,0 +1,107 @@
+{
+  "_patch_candidate": {
+    "workflow_id": "J8zWzWLV5d3kp0MD",
+    "workflow_name": "invocation-canary (DRAFT v2, inactive, DO NOT ACTIVATE until native replay admission)",
+    "based_on_versionId": "6593c323-3fa5-4e66-a2ee-fb239826a71c",
+    "based_on_versionCounter": 7,
+    "status": "REVIEWED TEXT ONLY -- NOT APPLIED. No update_workflow call has been made. Workflow stays inactive regardless.",
+    "supersedes_defective_draft": "This file replaces the prior draft of this same patch candidate (committed 79aa788), which had three real defects found by independent review (RETURN_D007_SC09_V3_NATIVE_PATCH_CORRECTIVE_REVIEW_20261211_v1.md, sha256 9e7260a685abf31d8a5c7486f6617ccfe97a580fecae5df214d5455dc920ffa7, independently recomputed and matched): C1 (persistent claim made BEFORE signature/schema/entitlement verification -- an invalid invocation could reserve a legitimate id or create a junk record), C2 (claim status handling was fail-open: any status other than 409/412 -- 403/429/500/503/missing -- fell through to 'not seen', silently admitting on an unconfirmed or failed claim), C3 ('Verify Invocation' kept its original bare `$input.first().json.body` reference while a new node was inserted directly before it in the serial chain, so that reference would have silently resolved to the new node's HTTP response instead of the real webhook body).",
+    "summary": [
+      "'Verify Invocation' stays FIRST after 'Canary Webhook', wiring and code UNCHANGED except removing the sd.seen-backed replay check (ctx.seenIds and the two lines that use it) from the embedded verifier -- replay detection moves entirely to the atomic claim below, which is a stronger guarantee than the in-process set it replaces. This fixes C3 by construction: nothing is inserted before 'Verify Invocation', so its existing bare $input reference is never broken.",
+      "A new IF node, 'Route On Verification Result', branches on `$json.verified === true`. The claim is only ever reached on the TRUE branch -- this fixes C1: an invocation that fails signature/schema/TTL/entitlement verification is refused immediately and NEVER reaches the claim step, so it can never reserve an id or write a junk record.",
+      "On the TRUE branch: 'Claim Invocation Record' (PUT, conflictBehavior=fail) -> 'Readback Claim Record' (GET, confirms the just-written content) -> 'Classify Admission' (Code node, ports canary_decision.classify() line-for-line). This fixes C2: ADMITTED requires status===201 AND a successful readback AND the readback content matching the claimed invocation_id -- every other status (403/429/500/503/missing/200/201-without-matching-readback) falls through to CLAIM_UNCONFIRMED, never ADMITTED.",
+      "On the FALSE branch: straight to 'Respond' with the verifier's own refusal -- no claim attempted."
+    ],
+    "unresolved_before_merge": [
+      "Same credential-type caveat as the prior draft, unresolved: whether this n8n instance's HTTP Request node accepts a 'microsoftSharePointOAuth2Api'-typed credential under 'Generic Credential Type' for an arbitrary Graph call. Unverified; a one-time manual check in the n8n editor.",
+      "'Readback Claim Record' assumes a GET on the same Graph path returns the content written by the PUT, with the written invocation_id recoverable from the response body for the identity_match check. Not test-called against live Graph this turn -- flagged, not asserted.",
+      "The exact HTTP status Graph's PUT-with-conflictBehavior=fail returns on a genuinely new item (201 Created, per Graph's documented behaviour for a new resource) vs an overwrite (200 OK) is assumed from Graph's general REST conventions, not independently reproduced against this specific endpoint this turn -- classify() treats 200 as CLAIM_UNCONFIRMED precisely because this is unconfirmed, not because 200 is known to indicate failure."
+    ]
+  },
+  "modified_node_verify_invocation": {
+    "name": "Verify Invocation",
+    "jsCode_patch_description": "Removes exactly the sd.seen/seenIds block and the two seenIds-dependent lines inside verify(). No other line (the Ed25519 signature check, W01/W02/W03 field validation, TTL/expiry/entitlement checks, the `body`/`ctx` construction above the removed block) is touched.",
+    "removals": [
+      {
+        "remove": "    if (ctx.seenIds.has(r.invocation_id)) return refuse('REPLAY');\n    ctx.seenIds.add(r.invocation_id);   // caller must persist this atomically in the real ledger (U2): NOT closed by this file\n"
+      },
+      {
+        "remove": "const sd = $getWorkflowStaticData('global'); sd.seen = sd.seen || {};            // INTERIM replay set (not atomic, not durable across redeploys): see gap G1\nconst seenIds = { has: (k) => Object.prototype.hasOwnProperty.call(sd.seen, 'id:' + k), add: (k) => { sd.seen['id:' + k] = Math.floor(Date.now() / 1000); } };   // prefixed keys: no prototype-name collisions (W01)\n"
+      }
+    ],
+    "ctx_object_field_removed": "seenIds (no longer constructed; verify() no longer reads it)",
+    "note": "Replay admission now happens entirely downstream, at the atomic-claim/readback/classify stage -- a durable, atomic guarantee, not a weaker one than what it replaces."
+  },
+  "new_node_route_on_verification": {
+    "id": "n4-route-on-verification",
+    "name": "Route On Verification Result",
+    "parameters": {
+      "conditions": {
+        "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict"},
+        "conditions": [{"leftValue": "={{ $json.verified }}", "rightValue": true, "operator": {"type": "boolean", "operation": "equals"}}],
+        "combinator": "and"
+      }
+    },
+    "position": [520, 0],
+    "type": "n8n-nodes-base.if",
+    "typeVersion": 2,
+    "_note": "TRUE output (index 0) -> Claim Invocation Record. FALSE output (index 1) -> Respond directly, carrying Verify Invocation's own refusal json unchanged."
+  },
+  "new_node_claim_invocation_record": {
+    "id": "n1b-claim-invocation-record",
+    "name": "Claim Invocation Record",
+    "parameters": {
+      "method": "PUT",
+      "url": "=https://graph.microsoft.com/v1.0/drives/b!NWxLwfc4IEetTeJmbk2SLOMFlrxs6xlGkxcqVhYKjnqM4icnl8_xS6ID-KvOBOQd/root:/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/CLAIMS/{{ encodeURIComponent($('Verify Invocation').first().json.identity.invocation_id) }}.json:/content?@microsoft.graph.conflictBehavior=fail",
+      "sendBody": true,
+      "specifyBody": "json",
+      "jsonBody": "={{ JSON.stringify({ invocation_id: $('Verify Invocation').first().json.identity.invocation_id, caller: $('Verify Invocation').first().json.identity.caller, claimed_at_epoch: Math.floor(Date.now()/1000), claimed_by_workflow: 'invocation-canary' }) }}",
+      "authentication": "genericCredentialType",
+      "genericAuthType": "microsoftSharePointOAuth2Api",
+      "options": {"response": {"response": {"neverError": true, "fullResponse": true}}}
+    },
+    "credentials": {
+      "microsoftSharePointOAuth2Api": {"id": "0c6O2qmxk53rc9eg", "name": "W17_SP_WorkingMemory_Filing_Write"}
+    },
+    "position": [780, -60],
+    "type": "n8n-nodes-base.httpRequest",
+    "typeVersion": 4.2,
+    "_note": "Only reachable via the TRUE branch of 'Route On Verification Result' -- fixes C1. References the VERIFIED identity ($('Verify Invocation').first().json.identity), not the raw webhook body, so the claimed invocation_id is the one that actually passed signature/schema/entitlement checks, not merely whatever the caller sent. neverError:true + fullResponse:true so 'Classify Admission' downstream can see the real status code on every outcome (409/412 replay, or any other failure) rather than having the node throw."
+  },
+  "new_node_readback_claim_record": {
+    "id": "n1c-readback-claim-record",
+    "name": "Readback Claim Record",
+    "parameters": {
+      "method": "GET",
+      "url": "=https://graph.microsoft.com/v1.0/drives/b!NWxLwfc4IEetTeJmbk2SLOMFlrxs6xlGkxcqVhYKjnqM4icnl8_xS6ID-KvOBOQd/root:/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/CLAIMS/{{ encodeURIComponent($('Verify Invocation').first().json.identity.invocation_id) }}.json:/content",
+      "authentication": "genericCredentialType",
+      "genericAuthType": "microsoftSharePointOAuth2Api",
+      "options": {"response": {"response": {"neverError": true, "fullResponse": true}}}
+    },
+    "credentials": {
+      "microsoftSharePointOAuth2Api": {"id": "0c6O2qmxk53rc9eg", "name": "W17_SP_WorkingMemory_Filing_Write"}
+    },
+    "position": [1040, -60],
+    "type": "n8n-nodes-base.httpRequest",
+    "typeVersion": 4.2,
+    "_note": "Confirms the record actually written matches the claimed identity -- the 'readback and verify binding' step the corrective review's target flow names explicitly, closing the remaining half of C2 (a 2xx status alone is not proof of a correctly-bound claim)."
+  },
+  "new_node_classify_admission": {
+    "id": "n5-classify-admission",
+    "name": "Classify Admission",
+    "parameters": {
+      "language": "javaScript",
+      "mode": "runOnceForAllItems",
+      "jsCode": "// Ports canary_decision.classify() (sc09_native_execution/canary_decision.py) line-for-line,\n// itself a direct port of the corrective review's own synthetic classify(c) function.\nconst verifyResult = $('Verify Invocation').first().json || {};\nconst claimResp = $('Claim Invocation Record').first().json || {};\nconst readbackResp = $('Readback Claim Record').first().json || {};\n\nconst claimStatus = Number(claimResp.statusCode ?? (claimResp.status ?? null));\nconst readbackStatus = Number(readbackResp.statusCode ?? (readbackResp.status ?? null));\nconst readbackOk = readbackStatus === 200;\nlet identityMatch = false;\nif (readbackOk) {\n  try {\n    const body = typeof readbackResp.body === 'string' ? JSON.parse(readbackResp.body) : (readbackResp.body || readbackResp);\n    identityMatch = body && body.invocation_id === verifyResult.identity?.invocation_id;\n  } catch (e) { identityMatch = false; }\n}\n\nfunction classify(c) {\n  if (c.verified !== true) return 'VERIFY_REFUSED';\n  if (c.status === 409 || c.status === 412) return 'REPLAY';\n  if (c.status !== 201 || c.readback !== true || c.identityMatch !== true) return 'CLAIM_UNCONFIRMED';\n  return 'ADMITTED';\n}\n\nconst decision = classify({ verified: verifyResult.verified === true, status: claimStatus, readback: readbackOk, identityMatch });\nreturn [{ json: { ok: decision === 'ADMITTED', decision, verified: verifyResult.verified === true, identity: verifyResult.identity || null, claim_status: claimStatus, readback_ok: readbackOk, identity_match: identityMatch } }];",
+      "equivalent_tested_python": "sc09_native_execution/canary_decision.py classify(), sc09_native_execution/tests/test_canary_decision.py (13/13 cases, including the C2 fail-open regression check)."
+    },
+    "position": [1300, -60],
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2
+  },
+  "modified_node_respond": {
+    "name": "Respond",
+    "parameters_unchanged": "={{ $json }}",
+    "connections_note": "Now receives input from BOTH 'Route On Verification Result' FALSE branch (unverified refusal) and 'Classify Admission' (TRUE branch outcome) -- a node may have more than one incoming connection in n8n; only one fires per execution."
+  }
+}

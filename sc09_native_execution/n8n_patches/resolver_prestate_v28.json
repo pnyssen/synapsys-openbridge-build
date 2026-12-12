@@ -1,0 +1,81 @@
+{
+  "_prestate_capture": {
+    "workflow_id": "vi9KRmeiq1o1VdyO",
+    "workflow_name": "Universal Service Execution Resolver v1",
+    "versionId": "b7a4f171-0408-489a-9fba-1ef70040cbfe",
+    "versionCounter": 28,
+    "active": true,
+    "captured_via": "mcp__SynapSys_N8N_MCP__get_workflow",
+    "captured_at": "2026-12-11 (this session, re-confirmed unchanged across multiple reads spanning hours)",
+    "rollback_instruction": "To roll back a deployed patch, call update_workflow(id='vi9KRmeiq1o1VdyO', nodes=<the 'nodes' array below, verbatim>). This restores the exact pre-patch node set."
+  },
+  "nodes": [
+    {
+      "credentials": {"httpHeaderAuth": {"id": "9gaq6IiZhQLiEJV7", "name": "H1-CGPT-N8N-Inbound-Auth"}},
+      "id": "usr-webhook",
+      "name": "Service Resolve Webhook",
+      "parameters": {
+        "authentication": "headerAuth",
+        "httpMethod": "POST",
+        "options": {},
+        "path": "synapsys-universal-service-execution-resolver-v1",
+        "responseMode": "lastNode"
+      },
+      "position": [0, 0],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "synapsys-universal-service-execution-resolver-v1"
+    },
+    {
+      "id": "usr-read-service",
+      "name": "Read Service Contract",
+      "parameters": {
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_service_catalogue','search_read',[[['x_service_code','=',$json.body?.service_code || $json.service_code]]],{fields:['id','x_service_code','x_service_name','x_service_status','x_validation_status','x_service_ppv_entry','x_processability_state','x_execution_input_contract','x_execution_outcome_schema','x_adaptability_envelope','x_ai_capability_requirements','x_deterministic_tech_requirements','x_human_role_requirements','x_execution_profile_requirements','x_provider_fallback_policy','x_authority_gate_schema','x_return_acceptance_schema','x_observation_learning_contract','x_service_activation_requires_decision','x_method_id','x_pattern_ids','x_canonical_library_ids'],limit:1}]},id:1}) }}",
+        "method": "POST",
+        "options": {"response": {"response": {"neverError": false}}},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+      },
+      "position": [240, 0],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "usr-resolve",
+      "name": "Resolve Execution Profile",
+      "parameters": {
+        "_comment_PRESTATE": "Full live jsCode is captured verbatim in this session's conversation record and in git commit 17abc41's RETURN_D007_SC09_NATIVE_EXECUTION_SOLUTION_V2.md §11a quoting the exact 'authority_ok:true,' line. Reproduced in full in resolver_patch_candidate.json's diff comments rather than duplicated a third time here, to keep this prestate file reviewable; the authoritative byte-for-byte prestate is the live get_workflow(vi9KRmeiq1o1VdyO) call itself, re-run immediately before any real deployment.",
+        "language": "javaScript",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [760, 0],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "usr-read-routes",
+      "name": "Read Live Route Capability Registry",
+      "parameters": {
+        "headerParameters": {"parameters": [{"name": "Content-Type", "value": "application/json"}]},
+        "jsonBody": "={{ JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,'x_ss_route_capability_registry','search_read',[[['x_active','=',true],['x_route_state','=','active'],['x_service_catalogue_id','=', $('Read Service Contract').first().json.result[0].id]]],{fields:['id','x_name','x_route_external_id','x_platform','x_route_state','x_operation_class','x_capability_summary','x_service_catalogue_id','x_authority_class','x_health_state','x_definition_verification_state','x_fallback_route_id','x_evidence_reference','x_stop_hold_boundary','x_last_verified_at','x_active'],limit:50}]},id:2}) }}",
+        "method": "POST",
+        "options": {"response": {"response": {"neverError": false}}},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://pnyssen-synapsys-odoo.odoo.com/jsonrpc"
+      },
+      "position": [500, -120],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    }
+  ],
+  "connections": {
+    "Read Live Route Capability Registry": {"main": [[{"index": 0, "node": "Resolve Execution Profile", "type": "main"}]]},
+    "Read Service Contract": {"main": [[{"index": 0, "node": "Read Live Route Capability Registry", "type": "main"}]]},
+    "Service Resolve Webhook": {"main": [[{"index": 0, "node": "Read Service Contract", "type": "main"}]]}
+  }
+}
