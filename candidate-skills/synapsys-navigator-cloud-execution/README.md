@@ -50,3 +50,9 @@ Stdlib + `cryptography`; no network, no provider call, no spend, no protected sy
 
 ## Limits (stated, not hidden)
 SQLite is single-host; multi-host needs the shared ledger CAS. Load figures use a 20 ms simulated adapter and batch acceptance, so latency is mechanism evidence, not VPS capacity. Hostinger/Odoo/N8N/SharePoint adapters are not provided (live wiring needs D007 release). Commercial/IP outcomes O4–O9 are not engineered here (owners: commercial, SC-08/SM-03).
+
+## Interop with the v5b/Stage 3 JS runner (added after the Steward chose the v5b pilot)
+`interop/verify_marker.cjs` verifies the same Ed25519-over-canonical-JSON acceptance markers in Node (no deps), with
+Python-generated vectors (`make_vectors.py`, `vectors.json`). It is the bridge for D009/D007 to adopt independent
+acceptance in v5b without a second runner, register or ledger. v5b's own job register and SharePoint ledger stay the
+carrier; this package supplies the marker/release contract and the regression vectors. Not wired into v5b (needs D007).
