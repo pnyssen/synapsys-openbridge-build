@@ -1,0 +1,27 @@
+# CANDIDATE TEMPLATE. Not deployed. <> values must be bound by D007 on the host before release.
+name: <COMPOSE_PROJECT_UNUSED_NAME>
+services:
+  odoo-specimen:
+    image: <IMAGE_REPO>@sha256:<IMAGE_DIGEST>
+    networks: [iso]
+    cpus: 1.0
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 512
+    read_only: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes: [specimen_filestore:/var/lib/odoo]
+    environment: {SPECIMEN: "1", MAIL_DISABLED: "1", CRON_DISABLED: "1"}
+  db-specimen:
+    image: <PG_IMAGE_REPO>@sha256:<PG_IMAGE_DIGEST>
+    networks: [iso]
+    cpus: 0.5
+    mem_limit: 1g
+    memswap_limit: 1g
+    volumes: [specimen_pgdata:/var/lib/postgresql/data]
+networks:
+  iso: {internal: true}
+volumes:
+  specimen_filestore: {}
+  specimen_pgdata: {}

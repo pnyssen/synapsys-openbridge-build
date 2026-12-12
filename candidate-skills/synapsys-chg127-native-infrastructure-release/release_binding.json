@@ -1,0 +1,26 @@
+{
+  "binding": "CHG-2027-127 / task265 native infrastructure release binding",
+  "status": "PREPARED_NOT_SIGNABLE_NOT_RELEASED",
+  "scope_ref": {"path": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/CANDIDATES/D007_CHG127_TASK265_ZERO_SPEND_INFRASTRUCTURE_RELEASE_SCOPE_20261212_v1.md", "sha256": "ec05a6e9b4267ac83bdc1f2f8fb3dd0b983c74ddd2a3cca2f52b87e6fe285e3f", "bytes": 7898, "verified": "sp_read_bytes sha256 equals packet value, 2026-12-12"},
+  "fields": {
+    "host": {"value": "VPS1536619 srv1536619.hstgr.cloud (KVM 2, 2 vCPU, 8 GiB, 100 GiB disk, Ubuntu 24.04 with n8n), state running", "state": "OBSERVED", "source": "Hostinger vps_virtual-machines_get, read-only, 2026-12-12"},
+    "production_resource_baseline_7d": {"value": {"window": "2026-12-05T12:00Z..2026-12-12T09:00Z hourly, 166 points", "cpu_pct_avg_of_hourly_avg": 6.73, "cpu_pct_hourly_max": 21.4, "cpu_throttled_max": 0, "mem_used_max_GiB": 3.874, "mem_used_hourly_avg_min_GiB": 2.117, "mem_total_GiB": 8.0, "disk_used_max_GiB": 48.77, "disk_used_latest_GiB": 46.54, "disk_total_GiB": 100, "swap": "NOT_IN_PROVIDER_METRICS", "prod_response_latency": "NOT_OBSERVED"}, "state": "OBSERVED_PARTIAL", "note": "Memory peak 3.874 GiB supersedes the 3.002 GiB historical sample in the scope; swap and production response latency need host-side measurement."},
+    "executor_identity": {"value": "d007exec UID1100 via /usr/local/sbin/d007-gate; EX-I03 manifest 05997afdc710a5cc5af9f3b117653f776a3106003398166d997e74feee7efba5; custody record 008354e97257a552c1705f8e4a60bceed45fe44421ba1a9933bab3a13cfc5f85", "state": "CITED_NOT_OBSERVED", "needed": "D007 identifies actual installed gate, release and credential IDs on the host"},
+    "named_authenticated_executor": {"value": null, "state": "UNRESOLVED", "owner": "D007"},
+    "independent_signer_acceptor": {"value": null, "state": "UNRESOLVED", "owner": "D009 key (Steward ruling 2026-12-12); D007 registers public key"},
+    "second_reader_r2_r3": {"value": null, "state": "UNRESOLVED", "owner": "D007/Steward"},
+    "release_and_authority_refs": {"value": "CR1452 CHG-2027-127 approved/planned, no linked release; 24 Nov approval is design/build only", "state": "OBSERVED_INSUFFICIENT", "needed": "D007 resolves existing release lineage + GPC-6; no replacement CR just for exactness"},
+    "compose_project_name": {"value": null, "state": "UNRESOLVED", "needed": "host check that name is unused", "proposal": "chg127-t265-iso-20261212"},
+    "image_digests": {"value": null, "state": "UNRESOLVED", "needed": "sha256 image digests resolved on host from C3 archive build"},
+    "c3_archive": {"value": "sha256 c218fe5f363dcf18aef89ca85510a1def6c7302056a6d223f60b7da2ba4435f5 target 20.0.2.11.0", "state": "CITED_NOT_REHASHED_HERE"},
+    "stage_record": {"value": "V20 R0-R3 stage record v2 12806 B sha256 8c744c3957b595d1d688b312870b150cb40dcf81d8e6e09b50208521d97fbe53 (+ applicable v3 delta/erratum)", "state": "CITED_PRESERVED_NOT_MODIFIED"},
+    "writer_fence_prestate": {"value": null, "state": "UNRESOLVED", "needed": "M3 durable lease actually acquired on target; not a fresh GET"},
+    "credential_custody": {"value": null, "state": "UNRESOLVED", "owner": "secure custodian; GPC-6 applicable remediation; no secret transfer, none handled by this lane"},
+    "specimen_caps_proposed": {"value": {"cpu_limit_cores": 1.0, "mem_limit_GiB": 2.0, "specimen_disk_quota_GiB": 10, "pids_limit": 512}, "state": "PROPOSED_FOR_D007_FREEZE", "rationale": "prod mem peak 3.874 + 2.0 = 5.87 of 8 GiB leaves >=2.1 GiB reserve; cpu 1 of 2 cores; disk quota 10 GiB leaves >=40 GiB free vs peak 48.8 used"},
+    "abort_thresholds_proposed": {"value": {"host_mem_used_GiB_gt": 6.0, "host_cpu_5min_avg_pct_gt": 60, "root_disk_free_GiB_lt": 30, "swap_growth": "any sustained swap-in during run", "prod_p95_latency_x_baseline_gt": 2.0, "executor_death": "independent watchdog tears down specimen"}, "state": "PROPOSED_FOR_D007_FREEZE", "note": "Derived from the 7-day envelope, not from the historical 21.4%/3.002GiB samples; prod latency baseline must be measured first."},
+    "backup_restore_scripts": {"value": null, "state": "UNRESOLVED", "needed": "exact bytes + hashes frozen by D007 (backup_vps.sh is an existing repo base, not this specimen script)"},
+    "load_script": {"value": null, "state": "UNRESOLVED", "needed": "exact bytes + hashes; 1/3/10 no-provider"},
+    "window_expiry": {"value": null, "state": "UNRESOLVED", "owner": "D007 fixes window; proposal: single 4 h window, auto-teardown at expiry"},
+    "rollback": {"value": "docker compose -p <project> down -v scoped to specimen project + specimen volumes only; no production object touched", "state": "PROPOSED"}
+  }
+}
