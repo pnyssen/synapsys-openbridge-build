@@ -1,0 +1,104 @@
+{
+  "load": [
+    {
+      "accepted": 1,
+      "duplicate_effects": 0,
+      "effects": 1,
+      "errors": [],
+      "ledger_chain_ok": true,
+      "max_in_flight": {
+        "nyssen-1": 1,
+        "odoo-1": 0,
+        "synapsys-1": 0
+      },
+      "p50_s": 0.0255,
+      "p95_s": 0.0255,
+      "requests": 1,
+      "slots_per_resource": 1,
+      "throughput_per_s": 38.16,
+      "wall_s": 0.0262,
+      "workers": 1
+    },
+    {
+      "accepted": 3,
+      "duplicate_effects": 0,
+      "effects": 3,
+      "errors": [],
+      "ledger_chain_ok": true,
+      "max_in_flight": {
+        "nyssen-1": 1,
+        "odoo-1": 1,
+        "synapsys-1": 1
+      },
+      "p50_s": 0.0291,
+      "p95_s": 0.0296,
+      "requests": 3,
+      "slots_per_resource": 1,
+      "throughput_per_s": 96.54,
+      "wall_s": 0.0311,
+      "workers": 3
+    },
+    {
+      "accepted": 10,
+      "duplicate_effects": 0,
+      "effects": 10,
+      "errors": [],
+      "ledger_chain_ok": true,
+      "max_in_flight": {
+        "nyssen-1": 1,
+        "odoo-1": 1,
+        "synapsys-1": 1
+      },
+      "p50_s": 0.1129,
+      "p95_s": 0.1144,
+      "requests": 10,
+      "slots_per_resource": 1,
+      "throughput_per_s": 84.92,
+      "wall_s": 0.1178,
+      "workers": 10
+    },
+    {
+      "accepted": 10,
+      "duplicate_effects": 0,
+      "effects": 10,
+      "errors": [],
+      "ledger_chain_ok": true,
+      "max_in_flight": {
+        "nyssen-1": 3,
+        "odoo-1": 2,
+        "synapsys-1": 3
+      },
+      "p50_s": 0.0631,
+      "p95_s": 0.0655,
+      "requests": 10,
+      "slots_per_resource": 3,
+      "throughput_per_s": 145.3,
+      "wall_s": 0.0688,
+      "workers": 10
+    },
+    {
+      "accepted": 50,
+      "duplicate_effects": 0,
+      "effects": 50,
+      "errors": [],
+      "ledger_chain_ok": true,
+      "max_in_flight": {
+        "nyssen-1": 3,
+        "odoo-1": 3,
+        "synapsys-1": 3
+      },
+      "p50_s": 0.2122,
+      "p95_s": 0.2132,
+      "requests": 50,
+      "slots_per_resource": 3,
+      "throughput_per_s": 215.51,
+      "wall_s": 0.232,
+      "workers": 10
+    }
+  ],
+  "mutation_summary": "9/9 mutants killed",
+  "note": "0 is by construction: only origin=real_work_object + D009-registered acceptor key + zero interventions counts; offline fixtures are mechanism evidence, not acceptance.",
+  "pytest_summary": "44 passed in 0.64s",
+  "real_unattended_independently_accepted_cycles": 0,
+  "reused_fabric_suite": "93 passed in 0.08s"
+}
