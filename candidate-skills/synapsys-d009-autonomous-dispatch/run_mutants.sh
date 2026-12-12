@@ -1,0 +1,21 @@
+#!/bin/sh
+# Mutation check: each sed breaks one control in a COPY; the suite must fail for every mutant.
+set -u; cd "$(dirname "$0")"; killed=0; total=0
+m(){ total=$((total+1)); rm -rf /tmp/mut && mkdir /tmp/mut && cp -r . /tmp/mut/ && (cd /tmp/mut && sed -i "$2" "$1" && ! python3 -m pytest tests -q -x >/dev/null 2>&1) && { killed=$((killed+1)); echo "KILLED  $3"; } || echo "SURVIVED $3"; }
+m d009_consume.py "s/why.append('NAME_MISMATCH')/pass/" name_check
+m d009_consume.py "s/why.append('PRODUCER_IS_BUILDER')/pass/" builder_producer
+m d009_consume.py "s/why.append('PACKET_BINDING_FAILED')/pass/" packet_binding
+m d009_consume.py "s/why.append('SUBJECT_BINDING_FAILED')/pass/" subject_binding
+m d009_consume.py "s/why.append('COST_OVER_CAP')/pass/" cost_cap
+m d009_consume.py "s/why.append('AUTHORITY_LEAKAGE')/pass/" leakage
+m d009_consume.py "s/why.append('ALREADY_CONSUMED'); break/pass/" replay
+m d009_consume.py "s/sig_state = 'SIGNATURE_VALID'/sig_state = 'SIGNATURE_VALID'; pass/;s/except (InvalidSignature, ValueError)/except ZeroDivisionError/" sigcheck_unreached
+m d009_consume.py "s/elif sig_state == 'SIGNATURE_VALID': grade/elif True: grade/" unsigned_promoted
+m d009_consume.py "s/key.get('role') != 'D009_ACCEPTOR'/False/" key_role
+m d009_consume.py "s/key.get('revoked') or //" revoked
+m d009_consume.py "s/why.append('STATUS_NOT_COMPLETE')/pass/" status
+m d009_dispatch.py "s/if CONCLUSION.search(challenge_text): raise/if False: raise/" builder_conclusion
+m d009_dispatch.py "s/if not (0 < cost_cap_usd <= COST_CEILING_USD): raise/if False: raise/" cost_cap_dispatch
+m d009_dispatch.py "s/if builder\['lane'\] == 'D009': raise/if False: raise/" builder_is_d009
+m d009_dispatch.py "s/if local_bytes is not None:/if local_bytes is not None and False:/" hash_check
+echo "mutants killed $killed of $total"; [ "$killed" = "$total" ]

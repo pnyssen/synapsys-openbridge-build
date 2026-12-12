@@ -1,0 +1,99 @@
+"""D009 return verifier / consumer (CANDIDATE, offline). Verifies, never authors. Fail-closed.
+
+Grades: SIGNED_INDEPENDENT (consumable as a D009 verdict record), UNSIGNED_ADVISORY (content valid, no registered
+key signature: NOT consumable as accepted), REJECTED. A consumed verdict is a record only: it moves no PPV, Benefit,
+Asset, release or canon. Consumption is recorded once per return hash in an append-only ledger.
+"""
+import base64, hashlib, json, os, re, datetime
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+from cryptography.exceptions import InvalidSignature
+
+POSITIONS = ('PASS_WITH_CONDITIONS', 'PASS', 'HOLD', 'FAIL', 'INSUFFICIENT_EVIDENCE')
+BUILDER_PRODUCERS = ('claude_code',)
+LEAK = re.compile(r'(?im)^\s*(release(d)?|ppv|benefit|asset|canon|realised)\s*:\s*(authori[sz]ed|promoted|verified|observed|adopted|released)\b|\bis (hereby )?(approved|released|adopted)\b')
+RID = re.compile(r'^[A-Za-z0-9_-]{8,200}$')
+SHA = re.compile(r'^[a-f0-9]{64}$')
+
+
+def sha256_bytes(b): return hashlib.sha256(b).hexdigest()
+
+
+def _field(lines, name):
+    vals = [l.split(':', 1)[1].strip() for l in lines if re.match(r'^' + re.escape(name) + r'\s*:', l, re.I)]
+    return vals
+
+
+def signing_body(text):
+    return '\n'.join(l for l in text.split('\n') if not re.match(r'^signature\s*:', l, re.I)).encode('utf-8')
+
+
+def verify(return_name, text, packet, packet_sha, registry, ledger_path, now=None):
+    why = []
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    lines = [l.strip() for l in text.split('\n') if l.strip()]
+    exp = packet['expected_return'].split('/')[-1]
+    if return_name != exp: why.append('NAME_MISMATCH')
+    if '�' in text or text.startswith('﻿'): why.append('ENCODING')
+    st = _field(lines, 'status')
+    if st != ['LANE_VIEW_COMPLETE']: why.append('STATUS_NOT_COMPLETE')
+    if _field(lines, 'lane') != ['D009']: why.append('LANE_NOT_D009')
+    pos_lines = [l for l in lines if re.match(r'^position\s*:', l, re.I)]
+    m = re.match(r'^position\s*:\s*([A-Z_]+)$', lines[-1], re.I) if lines else None
+    position = m.group(1).upper() if m else None
+    if not (m and len(pos_lines) == 1 and position in POSITIONS): why.append('POSITION_LINE_MISSING_OR_INVALID'); position = None
+    if _field(lines, 'authority') != ['NON_AUTHORISING_DOMAIN_VIEW']: why.append('AUTHORITY_NOT_NON_AUTHORISING')
+    if LEAK.search(text): why.append('AUTHORITY_LEAKAGE')
+    prod = _field(lines, 'producer_lane')
+    prod_id = prod[0].split()[0].lower() if prod else ''
+    if not prod: why.append('PRODUCER_MISSING')
+    if prod_id in BUILDER_PRODUCERS or prod_id == packet['independence']['builder_lane'].lower(): why.append('PRODUCER_IS_BUILDER')
+    rid = _field(lines, 'provider_response_id')
+    if len(rid) != 1 or not RID.match(rid[0]): why.append('PROVIDER_RESPONSE_ID_INVALID')
+    provider = (_field(lines, 'processor_provider') or [''])[0]
+    if not provider or not _field(lines, 'processor_model'): why.append('PROVIDER_OR_MODEL_MISSING')
+    # binding to the frozen challenge
+    if _field(lines, 'packet_sha256') != [packet_sha]: why.append('PACKET_BINDING_FAILED')
+    echoed = sorted(_field(lines, 'subject_sha256'))
+    want = sorted(s['path'] + ' ' + s['sha256'] for s in packet['sources'][2:])
+    if echoed != want: why.append('SUBJECT_BINDING_FAILED')
+    # cost cap
+    cap = packet['cost_cap']
+    try:
+        cost = float((_field(lines, 'cost_usd') or ['nan'])[0]); toks = int((_field(lines, 'output_tokens') or ['-1'])[0])
+        if not (cost == cost) or toks < 0: why.append('COST_NOT_REPORTED')
+        elif cost > cap['usd'] or toks > cap['max_output_tokens']: why.append('COST_OVER_CAP')
+    except ValueError: why.append('COST_NOT_REPORTED')
+    # independence classification (recorded, never upgraded)
+    bp = packet['independence']['builder_provider'].lower()
+    indep = 'PROVIDER_INDEPENDENT' if provider and provider.lower() != bp else 'SAME_PROVIDER_DECLARED_NOT_SHOWN'
+    # signature
+    sig = _field(lines, 'signature'); grade = None
+    sig_state = 'SIGNATURE_MISSING'
+    if len(sig) == 1:
+        m2 = re.match(r'^ed25519:([A-Za-z0-9_-]+):([A-Za-z0-9+/=]+)$', sig[0])
+        if not m2: sig_state = 'SIGNATURE_MALFORMED'
+        else:
+            key = next((k for k in registry.get('keys', []) if k['key_id'] == m2.group(1) and k['alg'] == 'ed25519'), None)
+            if not key: sig_state = 'KEY_NOT_REGISTERED'
+            elif key.get('revoked') or datetime.datetime.fromisoformat(key['not_after']) < now: sig_state = 'KEY_REVOKED_OR_EXPIRED'
+            elif key.get('role') != 'D009_ACCEPTOR': sig_state = 'KEY_ROLE_NOT_D009_ACCEPTOR'
+            else:
+                try:
+                    Ed25519PublicKey.from_public_bytes(base64.b64decode(key['pub_b64'])).verify(base64.b64decode(m2.group(2)), signing_body(text))
+                    sig_state = 'SIGNATURE_VALID'
+                except (InvalidSignature, ValueError): sig_state = 'SIGNATURE_INVALID'
+    elif len(sig) > 1: sig_state = 'SIGNATURE_MALFORMED'
+    rhash = sha256_bytes(text.encode('utf-8'))
+    if os.path.exists(ledger_path):
+        for l in open(ledger_path):
+            r = json.loads(l)
+            if r['return_sha256'] == rhash or (r['packet_sha256'] == packet_sha and r['grade'] == 'SIGNED_INDEPENDENT'): why.append('ALREADY_CONSUMED'); break
+    if why: grade = 'REJECTED'
+    elif sig_state == 'SIGNATURE_VALID': grade = 'SIGNED_INDEPENDENT'
+    else: grade = 'UNSIGNED_ADVISORY'
+    res = {'grade': grade, 'reasons': why, 'signature': sig_state, 'independence': indep, 'position': position,
+           'return_sha256': rhash, 'packet_sha256': packet_sha, 'consumable_as_accepted': grade == 'SIGNED_INDEPENDENT',
+           'effects': 'NONE: record only; no PPV, Benefit, Asset, release or canon movement'}
+    if grade == 'SIGNED_INDEPENDENT':
+        with open(ledger_path, 'a') as f: f.write(json.dumps({k: res[k] for k in ('grade', 'return_sha256', 'packet_sha256', 'position', 'independence')} | {'at': now.isoformat()}) + '\n')
+    return res
