@@ -43,3 +43,11 @@ def test_mutants_refused():
     _bad(lambda c: c["services"]["odoo-specimen"]["environment"].update(MAIL_DISABLED="0"), "mail")
     _bad(lambda c: c["services"]["odoo-specimen"]["environment"].update(CRON_DISABLED="0"), "cron")
     _bad(lambda c: c["services"]["odoo-specimen"].update(image="r/x:latest"), "digest")
+
+
+def test_stages_partition_all_fields_and_A_gate():
+    allk = [k for v in doc["stages"].values() for k in v]
+    assert sorted(allk) == sorted(doc["fields"]) and len(allk) == len(set(allk))
+    d = copy.deepcopy(doc)
+    for k in d["stages"]["A"]: d["fields"][k].update(value="x", state="FROZEN")
+    assert check_binding.evaluate(d, "A") == [] and check_binding.evaluate(d, "B")
