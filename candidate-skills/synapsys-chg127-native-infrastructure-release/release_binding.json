@@ -108,13 +108,24 @@
       "note": "Derived from the 7-day envelope, not from the historical 21.4%/3.002GiB samples; prod latency baseline must be measured first."
     },
     "backup_restore_scripts": {
-      "value": null,
-      "state": "UNRESOLVED",
+      "value": {
+        "candidate_files": {
+          "specimen_drill.py": "3df6e5988f4a6ebd5accfce4501cc697b3a3ba0bbf932065c5f76cd24e353453",
+          "artefact_transfer.py": "632f597bd1dabb9a54b85c38edc214204035132679996a21d9736d6aae6c40bf"
+        },
+        "note": "filestore/transfer logic offline-tested; pg_dump/restore command bytes for the specimen DB still to be frozen by D007 on host"
+      },
+      "state": "PROPOSED",
       "needed": "exact bytes + hashes frozen by D007 (backup_vps.sh is an existing repo base, not this specimen script)"
     },
     "load_script": {
-      "value": null,
-      "state": "UNRESOLVED",
+      "value": {
+        "candidate_files": {
+          "capacity_runner.py": "a25c9f16cc1d227392a8e8b57f083691bae0d9d9515d3f983e890c9a02073ac9"
+        },
+        "note": "target adapter to the specimen must be supplied/frozen by D007; thresholds not enforced until frozen"
+      },
+      "state": "PROPOSED",
       "needed": "exact bytes + hashes; 1/3/10 no-provider"
     },
     "window_expiry": {
@@ -153,5 +164,10 @@
       "abort_thresholds_proposed",
       "load_script"
     ]
+  },
+  "host_survey": {
+    "script": "host_stage_a_survey.sh",
+    "sha256": "a657e6022ea346c949e80390f09c95d70829b6fa81ffd7e342a537f26643357a",
+    "use": "D007 runs it read-only on the host; copy observed values into fields with state OBSERVED"
   }
 }
