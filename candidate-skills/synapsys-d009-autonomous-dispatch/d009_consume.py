@@ -52,10 +52,20 @@ def verify(return_name, text, packet, packet_sha, registry, ledger_path, now=Non
     provider = (_field(lines, 'processor_provider') or [''])[0]
     if not provider or not _field(lines, 'processor_model'): why.append('PROVIDER_OR_MODEL_MISSING')
     # binding to the frozen challenge
-    if _field(lines, 'packet_sha256') != [packet_sha]: why.append('PACKET_BINDING_FAILED')
+    # live runner echo (Build Return): `packet: <path> sha256 <sha>` is accepted as an equivalent packet echo
+    live_pkt = [l.split(':', 1)[1].strip() for l in lines if re.match(r'^packet\s*:', l, re.I)]
+    live_pkt_ok = len(live_pkt) == 1 and bool(re.match(r'^\S+ sha256 ' + packet_sha + r'$', live_pkt[0]))
+    if not (_field(lines, 'packet_sha256') == [packet_sha] or (not _field(lines, 'packet_sha256') and live_pkt_ok)): why.append('PACKET_BINDING_FAILED')
     echoed = sorted(_field(lines, 'subject_sha256'))
     want = sorted(s['path'] + ' ' + s['sha256'] for s in packet['sources'][2:])
-    if echoed != want: why.append('SUBJECT_BINDING_FAILED')
+    # live runner echo: `- <path> expected <sha> observed <sha> MATCH` lines must cover exactly the packet sources
+    live_src = {}
+    for l in lines:
+        mm = re.match(r'^-\s+(\S+) expected ([a-f0-9]{64}) observed ([a-f0-9]{64}) (MATCH|MISMATCH)$', l)
+        if mm: live_src.setdefault(mm.group(1), []).append(mm.groups()[1:])
+    live_ok = bool(live_src) and sorted(live_src) == sorted(s['path'] for s in packet['sources']) and all(
+        len(live_src[s['path']]) == 1 and live_src[s['path']][0] == (s['sha256'], s['sha256'], 'MATCH') for s in packet['sources'])
+    if not (echoed == want and want) and not (not echoed and live_ok): why.append('SUBJECT_BINDING_FAILED')
     # cost cap
     cap = packet['cost_cap']
     try:
