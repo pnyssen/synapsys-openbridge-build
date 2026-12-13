@@ -9,13 +9,19 @@
   },
   "fields": {
     "host": {
-      "value": "VPS1536619 srv1536619.hstgr.cloud (KVM 2, 2 vCPU, 8 GiB, 100 GiB disk, Ubuntu 24.04 with n8n), state running",
+      "value": {
+        "vps_id": 1536619,
+        "hostname": "srv1536619.hstgr.cloud",
+        "cpus": 2,
+        "memory_mb": 8192
+      },
       "state": "OBSERVED",
       "source": "Hostinger vps_virtual-machines_get, read-only, 2026-12-12",
       "evidence": {
         "source": "Hostinger API vps_virtual-machines_get VPS 1536619 (read-only)",
         "observed_at": "2026-12-12T11:50:00Z",
-        "ref": "RETURN_D007_TASK265_CHG127_NATIVE_INFRASTRUCTURE_ACCEPTANCE_20261212_v1.md 057f7988c59b949d087942807b0b6ff48d81ac28887faed7c013378f8bf10e50"
+        "sha256": "057f7988c59b949d087942807b0b6ff48d81ac28887faed7c013378f8bf10e50",
+        "ref": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/RETURNS/RETURN_D007_TASK265_CHG127_NATIVE_INFRASTRUCTURE_ACCEPTANCE_20261212_v1.md"
       }
     },
     "production_resource_baseline_7d": {
@@ -120,7 +126,7 @@
     },
     "backup_restore_scripts": {
       "value": {
-        "candidate_files": {
+        "files": {
           "specimen_drill.py": "3df6e5988f4a6ebd5accfce4501cc697b3a3ba0bbf932065c5f76cd24e353453",
           "artefact_transfer.py": "632f597bd1dabb9a54b85c38edc214204035132679996a21d9736d6aae6c40bf"
         },
@@ -131,8 +137,8 @@
     },
     "load_script": {
       "value": {
-        "candidate_files": {
-          "capacity_runner.py": "a25c9f16cc1d227392a8e8b57f083691bae0d9d9515d3f983e890c9a02073ac9"
+        "files": {
+          "capacity_runner.py": "0412589b2777614d31592d153b6eb46a3c380b9c2af2365c9d028d2946624c62"
         },
         "note": "target adapter to the specimen must be supplied/frozen by D007; thresholds not enforced until frozen"
       },
@@ -188,5 +194,5 @@
     "sha256": "a657e6022ea346c949e80390f09c95d70829b6fa81ffd7e342a537f26643357a",
     "use": "D007 runs it read-only on the host; copy observed values into fields with state OBSERVED"
   },
-  "revision": "v2 after D009 HOLD 7e0f8b3c6792f95e13d0db2ff776afac422572be1b3f80cb0292e8d170fa4b9a; adds 20th field disk_quota_enforcement"
+  "revision": "v3 after D009 retest HOLD b5631b35...378c (N1-N4)"
 }

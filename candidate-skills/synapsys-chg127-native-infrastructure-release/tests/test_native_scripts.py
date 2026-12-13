@@ -45,11 +45,11 @@ def test_drill_refuses_outside_root_and_tampered_backup(tmp_path):
     with pytest.raises(S.Refused): S.rollback(root, fs, bak, c["manifest_sha256"])
 
 TH = {"host_mem_used_GiB_gt": 6.0, "host_cpu_5min_avg_pct_gt": 60, "root_disk_free_GiB_lt": 30, "prod_p95_latency_x_baseline_gt": 2.0}
-OKM = lambda: {"host_mem_GiB": 4.0, "cpu_5min_pct": 10, "root_free_GiB": 50, "swap_in": 0, "prod_p95_x": 1.0}
+def OKM(**kw): return {"host_mem_GiB": 4.0, "cpu_5min_pct": 10, "root_free_GiB": 50, "swap_in": 0, "prod_p95_x": 1.0, "observed_at": time.time(), **kw}
 
 def test_capacity_levels_no_duplicates_single_flight():
-    inflight = [0]; peak = [0]
-    import threading; lk = threading.Lock()
+    import threading
+    inflight = [0]; peak = [0]; lk = threading.Lock()
     def tgt(_):
         with lk: inflight[0] += 1; peak[0] = max(peak[0], inflight[0])
         time.sleep(0.005)
@@ -58,10 +58,41 @@ def test_capacity_levels_no_duplicates_single_flight():
     assert [o["completed"] for o in out] == [1, 3, 10] and all(not o["errors"] for o in out) and peak[0] == 1
 
 @pytest.mark.parametrize("k,v,tag", [("host_mem_GiB", 6.5, "mem"), ("cpu_5min_pct", 70, "cpu"), ("root_free_GiB", 20, "disk"), ("swap_in", 1, "swap"), ("prod_p95_x", 3, "prod_latency")])
-def test_capacity_aborts_on_each_threshold(k, v, tag):
-    m = lambda: {**OKM(), k: v}
-    out = C.run(lambda _: time.sleep(0.05), m, TH)
-    assert tag in out[0]["aborted_on"] and len(out) == 1
+def test_capacity_aborts_on_each_threshold_with_zero_admissions(k, v, tag):
+    calls = []
+    out = C.run(lambda r: calls.append(r), lambda: OKM(**{k: v}), TH)
+    assert tag in out[0]["aborted_on"] and len(out) == 1 and calls == []   # preflight: nothing admitted
+
+JUNKM = [float("nan"), float("inf"), -1, True, None, "4"]
+@pytest.mark.parametrize("key", ["host_mem_GiB", "cpu_5min_pct", "root_free_GiB", "swap_in", "prod_p95_x", "observed_at"])
+def test_invalid_metrics_admit_nothing(key):
+    for j in JUNKM:
+        calls = []
+        out = C.run(lambda r: calls.append(r), lambda: OKM(**{key: j}), TH)
+        assert out[0]["aborted_on"] and calls == [], (key, j)
+
+def test_stale_and_missing_metrics_admit_nothing():
+    for m in (lambda: OKM(observed_at=time.time() - 60), lambda: {"host_mem_GiB": 4.0}, lambda: None):
+        calls = []; out = C.run(lambda r: calls.append(r), m, TH); assert out[0]["aborted_on"] and calls == []
+    def boom(): raise RuntimeError("x")
+    calls = []; out = C.run(lambda r: calls.append(r), boom, TH); assert "metrics_missing" in out[0]["aborted_on"] and calls == []
+
+def test_n3_no_request_starts_after_fault_midlevel():
+    """D009 N3 scenario: valid metrics, request starts, metrics then go missing; the 9 queued requests must NOT run."""
+    started = []
+    def tgt(rid): started.append(rid); time.sleep(0.08)
+    m = lambda: OKM() if len(started) < 1 else {"host_mem_GiB": None}
+    t0 = time.monotonic()
+    r = C.run_level(10, tgt, m, TH, set())
+    assert r["aborted_on"] == ["metrics_missing"]
+    assert len(started) == 1 and r["admitted"] == 1 and time.monotonic() - t0 < 0.5
+
+def test_n3_nan_midlevel_stops_admission():
+    started = []
+    def tgt(rid): started.append(rid); time.sleep(0.05)
+    m = lambda: OKM() if len(started) < 2 else OKM(host_mem_GiB=float("nan"))
+    r = C.run_level(10, tgt, m, TH, set())
+    assert len(started) <= 2 and r["aborted_on"]
 
 def test_watchdog_tears_down_on_executor_death(tmp_path):
     flag = tmp_path / "torn"
@@ -70,10 +101,3 @@ def test_watchdog_tears_down_on_executor_death(tmp_path):
     time.sleep(0.2); assert not flag.exists()
     ex.kill(); ex.wait(); wd.wait(timeout=5)
     assert flag.exists()
-
-def test_capacity_aborts_on_missing_or_failing_metrics():
-    out = C.run(lambda _: time.sleep(0.05), lambda: {"host_mem_GiB": 4.0}, TH)
-    assert "metrics_missing" in out[0]["aborted_on"]
-    def boom(): raise RuntimeError("x")
-    out = C.run(lambda _: time.sleep(0.05), boom, TH)
-    assert "metrics_missing" in out[0]["aborted_on"]
