@@ -5,6 +5,7 @@ key signature: NOT consumable as accepted), REJECTED. A consumed verdict is a re
 Asset, release or canon. Consumption is recorded once per return hash in an append-only ledger.
 """
 import base64, hashlib, json, os, re, datetime
+from decimal import Decimal, InvalidOperation
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from cryptography.exceptions import InvalidSignature
 
@@ -26,6 +27,16 @@ def _field(lines, name):
 def signing_body(text):
     return '\n'.join(l for l in text.split('\n') if not re.match(r'^signature\s*:', l, re.I)).encode('utf-8')
 
+
+def validate_cost(costs,tokens,cap):
+    if len(costs)!=1 or len(tokens)!=1: return 'COST_NOT_REPORTED'
+    if not re.fullmatch(r'(?:0|[1-9][0-9]*)(?:\.[0-9]{1,6})?',costs[0]) or not re.fullmatch(r'(?:0|[1-9][0-9]*)',tokens[0]): return 'COST_NOT_REPORTED'
+    try:
+        cost=Decimal(costs[0]); toks=int(tokens[0]); ceiling=Decimal(str(cap['usd'])); output_cap=cap['max_output_tokens']
+        if not ceiling.is_finite() or ceiling<0 or type(output_cap) is not int or output_cap<0: return 'COST_NOT_REPORTED'
+        if cost>ceiling or toks>output_cap: return 'COST_OVER_CAP'
+    except (ValueError,InvalidOperation,KeyError,TypeError): return 'COST_NOT_REPORTED'
+    return None
 
 def verify(return_name, text, packet, packet_sha, registry, ledger_path, now=None):
     why = []
@@ -66,13 +77,9 @@ def verify(return_name, text, packet, packet_sha, registry, ledger_path, now=Non
     live_ok = bool(live_src) and sorted(live_src) == sorted(s['path'] for s in packet['sources']) and all(
         len(live_src[s['path']]) == 1 and live_src[s['path']][0] == (s['sha256'], s['sha256'], 'MATCH') for s in packet['sources'])
     if not (echoed == want and want) and not (not echoed and live_ok): why.append('SUBJECT_BINDING_FAILED')
-    # cost cap
-    cap = packet['cost_cap']
-    try:
-        cost = float((_field(lines, 'cost_usd') or ['nan'])[0]); toks = int((_field(lines, 'output_tokens') or ['-1'])[0])
-        if not (cost == cost) or toks < 0: why.append('COST_NOT_REPORTED')
-        elif cost > cap['usd'] or toks > cap['max_output_tokens']: why.append('COST_OVER_CAP')
-    except ValueError: why.append('COST_NOT_REPORTED')
+    # cost cap: exactly one nonnegative canonical cost and integer output count
+    cost_reason = validate_cost(_field(lines, 'cost_usd'), _field(lines, 'output_tokens'), packet['cost_cap'])
+    if cost_reason: why.append(cost_reason)
     # independence classification (recorded, never upgraded)
     bp = packet['independence']['builder_provider'].lower()
     indep = 'PROVIDER_INDEPENDENT' if provider and provider.lower() != bp else 'SAME_PROVIDER_DECLARED_NOT_SHOWN'

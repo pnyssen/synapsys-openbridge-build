@@ -62,3 +62,28 @@ def test_all_three_first_packets_match_d007_contract_fields():
         assert p['independence']['builder_lane'].upper() != 'D009' and p['independence']['builder_verdict_authored'] is False
         assert 0 < p['cost_cap']['usd'] <= 1 and 0 < p['cost_cap']['max_output_tokens'] <= 8000 and len(p['sources']) >= 3
         assert p['expected_return'].startswith('MESH_QUEUE/RETURNS/RETURN_D009_')
+
+
+@pytest.mark.parametrize('cost_line,token_line,reason', [
+    ('cost_usd: -0.10', 'output_tokens: 6000', 'COST_NOT_REPORTED'),
+    ('cost_usd: 0.30\ncost_usd: 0.90', 'output_tokens: 6000', 'COST_NOT_REPORTED'),
+    ('cost_usd: 0.30', 'output_tokens: 6000\noutput_tokens: 7000', 'COST_NOT_REPORTED'),
+    ('cost_usd: NaN', 'output_tokens: 6000', 'COST_NOT_REPORTED'),
+    ('cost_usd: Infinity', 'output_tokens: 6000', 'COST_NOT_REPORTED'),
+    ('cost_usd: 0.30', 'output_tokens: -1', 'COST_NOT_REPORTED'),
+    ('cost_usd: 0.30', 'output_tokens: 6000.0', 'COST_NOT_REPORTED'),
+    ('cost_usd: 1.000001', 'output_tokens: 6000', 'COST_OVER_CAP'),
+    ('cost_usd: 0.30', 'output_tokens: 8001', 'COST_OVER_CAP'),
+])
+def test_signed_malformed_or_over_cap_cost_refused(env, cost_line, token_line, reason):
+    pkt, psha, led = env
+    text = live(pkt, psha).replace('cost_usd: 0.30', cost_line).replace('output_tokens: 6000', token_line)
+    result = C.verify(NAME, sign_final(text), pkt, psha, REG, led)
+    assert result['grade'] == 'REJECTED' and reason in result['reasons']
+    assert not result['consumable_as_accepted'] and not os.path.exists(led)
+
+def test_signed_exact_cap_boundary(env):
+    pkt, psha, led = env
+    text = live(pkt, psha).replace('cost_usd: 0.30', 'cost_usd: 1.000000').replace('output_tokens: 6000', 'output_tokens: 8000')
+    result = C.verify(NAME, sign_final(text), pkt, psha, REG, led)
+    assert result['grade'] == 'SIGNED_INDEPENDENT'

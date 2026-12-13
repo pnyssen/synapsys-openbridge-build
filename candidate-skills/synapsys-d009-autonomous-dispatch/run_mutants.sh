@@ -6,7 +6,7 @@ m d009_consume.py "s/why.append('NAME_MISMATCH')/pass/" name_check
 m d009_consume.py "s/why.append('PRODUCER_IS_BUILDER')/pass/" builder_producer
 m d009_consume.py "s/why.append('PACKET_BINDING_FAILED')/pass/" packet_binding
 m d009_consume.py "s/why.append('SUBJECT_BINDING_FAILED')/pass/" subject_binding
-m d009_consume.py "s/why.append('COST_OVER_CAP')/pass/" cost_cap
+m d009_consume.py "s/return 'COST_OVER_CAP'/return None/" cost_cap
 m d009_consume.py "s/why.append('AUTHORITY_LEAKAGE')/pass/" leakage
 m d009_consume.py "s/why.append('ALREADY_CONSUMED'); break/pass/" replay
 m d009_consume.py "s/sig_state = 'SIGNATURE_VALID'/sig_state = 'SIGNATURE_VALID'; pass/;s/except (InvalidSignature, ValueError)/except ZeroDivisionError/" sigcheck_unreached
