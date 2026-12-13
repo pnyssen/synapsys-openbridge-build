@@ -70,3 +70,10 @@ def test_watchdog_tears_down_on_executor_death(tmp_path):
     time.sleep(0.2); assert not flag.exists()
     ex.kill(); ex.wait(); wd.wait(timeout=5)
     assert flag.exists()
+
+def test_capacity_aborts_on_missing_or_failing_metrics():
+    out = C.run(lambda _: time.sleep(0.05), lambda: {"host_mem_GiB": 4.0}, TH)
+    assert "metrics_missing" in out[0]["aborted_on"]
+    def boom(): raise RuntimeError("x")
+    out = C.run(lambda _: time.sleep(0.05), boom, TH)
+    assert "metrics_missing" in out[0]["aborted_on"]

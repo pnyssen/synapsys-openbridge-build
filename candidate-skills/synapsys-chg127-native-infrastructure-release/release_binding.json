@@ -11,7 +11,12 @@
     "host": {
       "value": "VPS1536619 srv1536619.hstgr.cloud (KVM 2, 2 vCPU, 8 GiB, 100 GiB disk, Ubuntu 24.04 with n8n), state running",
       "state": "OBSERVED",
-      "source": "Hostinger vps_virtual-machines_get, read-only, 2026-12-12"
+      "source": "Hostinger vps_virtual-machines_get, read-only, 2026-12-12",
+      "evidence": {
+        "source": "Hostinger API vps_virtual-machines_get VPS 1536619 (read-only)",
+        "observed_at": "2026-12-12T11:50:00Z",
+        "ref": "RETURN_D007_TASK265_CHG127_NATIVE_INFRASTRUCTURE_ACCEPTANCE_20261212_v1.md 057f7988c59b949d087942807b0b6ff48d81ac28887faed7c013378f8bf10e50"
+      }
     },
     "production_resource_baseline_7d": {
       "value": {
@@ -87,13 +92,18 @@
     },
     "specimen_caps_proposed": {
       "value": {
-        "cpu_limit_cores": 1.0,
-        "mem_limit_GiB": 2.0,
+        "aggregate_cpu_cores": 1.0,
+        "aggregate_mem_GiB": 1.5,
+        "swap": "none (memswap_limit == mem_limit)",
         "specimen_disk_quota_GiB": 10,
-        "pids_limit": 512
+        "pids_limit_total": 768,
+        "split": {
+          "odoo": "0.75 CPU / 1 GiB / 512 pids",
+          "db": "0.25 CPU / 0.5 GiB / 256 pids"
+        }
       },
       "state": "PROPOSED_FOR_D007_FREEZE",
-      "rationale": "prod mem peak 3.874 + 2.0 = 5.87 of 8 GiB leaves >=2.1 GiB reserve; cpu 1 of 2 cores; disk quota 10 GiB leaves >=40 GiB free vs peak 48.8 used"
+      "rationale": "D009 found 1.5 CPU/3 GiB in v1 template. v2 aggregate 1.0/1.5; 7-day mem peak 3.874 + 1.5 = 5.37 GiB leaves 2.6 GiB of 8; cgroup limits are instantaneous, watchdog samples only degradation. Build/backup overhead and DB cap_drop compatibility to be measured on target by D007."
     },
     "abort_thresholds_proposed": {
       "value": {
@@ -102,7 +112,8 @@
         "root_disk_free_GiB_lt": 30,
         "swap_growth": "any sustained swap-in during run",
         "prod_p95_latency_x_baseline_gt": 2.0,
-        "executor_death": "independent watchdog tears down specimen"
+        "executor_death": "independent watchdog tears down specimen",
+        "missing_or_stale_metrics": "abort"
       },
       "state": "PROPOSED_FOR_D007_FREEZE",
       "note": "Derived from the 7-day envelope, not from the historical 21.4%/3.002GiB samples; prod latency baseline must be measured first."
@@ -136,6 +147,12 @@
     "rollback": {
       "value": "docker compose -p <project> down -v scoped to specimen project + specimen volumes only; no production object touched",
       "state": "PROPOSED"
+    },
+    "disk_quota_enforcement": {
+      "value": null,
+      "state": "UNRESOLVED",
+      "owner": "D007 host custodian",
+      "needed": "actual mechanism (e.g. XFS project quota or fixed-size loop volume) for the 10 GiB specimen quota, covering volumes, backups and build temp; Compose cannot enforce it"
     }
   },
   "stages": {
@@ -157,7 +174,8 @@
       "stage_record",
       "second_reader_r2_r3",
       "backup_restore_scripts",
-      "specimen_caps_proposed"
+      "specimen_caps_proposed",
+      "disk_quota_enforcement"
     ],
     "C": [
       "production_resource_baseline_7d",
@@ -169,5 +187,6 @@
     "script": "host_stage_a_survey.sh",
     "sha256": "a657e6022ea346c949e80390f09c95d70829b6fa81ffd7e342a537f26643357a",
     "use": "D007 runs it read-only on the host; copy observed values into fields with state OBSERVED"
-  }
+  },
+  "revision": "v2 after D009 HOLD 7e0f8b3c6792f95e13d0db2ff776afac422572be1b3f80cb0292e8d170fa4b9a; adds 20th field disk_quota_enforcement"
 }

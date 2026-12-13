@@ -7,12 +7,16 @@ import threading, time, statistics, subprocess, sys, os
 class Abort(Exception):
     pass
 
+REQ = ("host_mem_GiB", "cpu_5min_pct", "root_free_GiB", "swap_in", "prod_p95_x")
+
 def breached(m, th):
     r = []
+    if not isinstance(m, dict) or any(k not in m or m[k] is None for k in REQ):
+        return ["metrics_missing"]   # stop on missing metrics (D009)
     if m["host_mem_GiB"] > th["host_mem_used_GiB_gt"]: r.append("mem")
     if m["cpu_5min_pct"] > th["host_cpu_5min_avg_pct_gt"]: r.append("cpu")
     if m["root_free_GiB"] < th["root_disk_free_GiB_lt"]: r.append("disk")
-    if m.get("swap_in", 0) > 0: r.append("swap")
+    if m["swap_in"] > 0: r.append("swap")
     if m["prod_p95_x"] > th["prod_p95_latency_x_baseline_gt"]: r.append("prod_latency")
     return r
 
@@ -22,7 +26,8 @@ def run_level(n, target, metrics, th, seen_ids, single_flight_cap=1):
     stop = threading.Event(); aborted = []
     def mon():
         while not stop.is_set():
-            b = breached(metrics(), th)
+            try: b = breached(metrics(), th)
+            except Exception: b = ["metrics_missing"]
             if b: aborted.extend(b); stop.set()
             time.sleep(0.01)
     mt = threading.Thread(target=mon, daemon=True); mt.start()
