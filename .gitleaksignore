@@ -1,0 +1,6 @@
+# Narrow, fingerprint-scoped exceptions (gitleaks 8.21.2). Added by Claude Code Lane D as a CANDIDATE for owner review; not a broad rule.
+# Provenance check (shape only, no values printed) is in WM the CI findings note in this commit message (no WM return filed yet).
+# 1) test fixture assignment key: structured human-readable identifier (letters/dates/words, 51 chars), not a credential.
+b7913ee7b6bde8a0d3ed9b71891cb16b8fe0c502:candidate-skills/synapsys-sc09-r189-v6c/pkg/tests/test-authority-v6c.cjs:generic-api-key:51
+# 2) pinned release-config fields probeTokenSha256 and tokenSha256 (two findings, same fingerprint): 64-hex SHA-256 digests, not tokens.
+b7913ee7b6bde8a0d3ed9b71891cb16b8fe0c502:candidate-skills/synapsys-sc09-r189-v6c/pinned_inputs/prestep.js:generic-api-key:15

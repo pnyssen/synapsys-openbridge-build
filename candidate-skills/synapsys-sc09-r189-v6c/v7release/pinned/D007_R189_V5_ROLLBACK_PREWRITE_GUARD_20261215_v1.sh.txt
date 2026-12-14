@@ -1,0 +1,29 @@
+# Candidate common guard for internal and standalone rollback.
+# Invoke under the existing exclusive release lock, before any restore write.
+# TRUSTED_COMPOSE_SHA and TRUSTED_PREIMAGE must come from independently bound
+# release/prestate evidence, not from the backup directory or caller assertions.
+rollback_preflight(){
+  local root canon f actual expected img
+  root=$(realpath -e -- "$BKROOT") || return 1
+  canon=$(realpath -e -- "$BK") || return 1
+  [ "$BK" = "$canon" ] && [ "$BKROOT" = "$root" ] && [ ! -L "$BK" ] || return 1
+  [ "$(dirname -- "$canon")" = "$root" ] || return 1
+  case "$(basename -- "$canon")" in chg-2027-138-resolver-*) ;; *) return 1;; esac
+  for f in n8n_mcp.py docker-compose.yml compose.sha256 image_tag.txt inventory_before.txt release.id; do
+    [ -f "$canon/$f" ] && [ ! -L "$canon/$f" ] && [ -s "$canon/$f" ] || return 1
+    [ "$(stat -c '%h' -- "$canon/$f")" = 1 ] || return 1
+  done
+  [ "$(cat "$canon/release.id")" = R189-N8N-RESOLVER-20261214-V5 ] || return 1
+  printf '%s\n' "$TRUSTED_COMPOSE_SHA" | grep -qxE '[0-9a-f]{64}' || return 1
+  printf '%s\n' "$TRUSTED_PREIMAGE" | grep -qxE 'sha256:[0-9a-f]{64}' || return 1
+  expected=$(cut -d ' ' -f1 "$canon/compose.sha256") || return 1
+  [ "$expected" = "$TRUSTED_COMPOSE_SHA" ] || return 1
+  actual=$(sha256sum -- "$canon/docker-compose.yml") || return 1
+  [ "${actual%% *}" = "$TRUSTED_COMPOSE_SHA" ] || return 1
+  actual=$(sha256sum -- "$canon/n8n_mcp.py") || return 1
+  [ "${actual%% *}" = "$LIVE_SHA_EXPECT" ] || return 1
+  img=$(cut -d ' ' -f1 "$canon/image_tag.txt") || return 1
+  [ "$img" = "$TRUSTED_PREIMAGE" ] || return 1
+  [ "$(docker image inspect --format '{{.Id}}' "$img" 2>/dev/null)" = "$TRUSTED_PREIMAGE" ] || return 1
+  return 0
+}
