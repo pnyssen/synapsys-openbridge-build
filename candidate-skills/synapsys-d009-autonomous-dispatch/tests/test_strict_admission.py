@@ -8,6 +8,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization as SER
 
 NOW = datetime.datetime(2026, 12, 14, 6, 0, tzinfo=datetime.timezone.utc)
+from unittest import mock
 FUT = (NOW + datetime.timedelta(hours=1)).isoformat()
 NAME = T.NAME
 pkt, RAW, PSHA = T.packet(); PB = RAW.encode()
@@ -26,10 +27,12 @@ def assign(**kw):
     a.update(kw); return a
 def text(a=None, **ov):
     a = a or assign()
-    ex = {'reviewer_identity': 'd009-reviewer-1', 'task_id': a['task_id'], 'external_id': a['external_id'], 'claim_key': a['claim_key'], 'controller_expected_return': a['controller_expected_return']}
+    ex = {'reviewer_identity': 'd009-reviewer-1', 'task_id': a['task_id'], 'external_id': a['external_id'], 'claim_key': a['claim_key'], 'controller_expected_return': a['controller_expected_return'],
+          'register': a.get('register', 'x'), 'role': a['role'], 'evidence_path': a['evidence_path'], 'assignment_expected_return': a['assignment_expected_return']}
     ex.update(ov); return T.make(pkt, PSHA, **ex).replace('ed25519:TESTKEY1:', 'ed25519:D009KEY1:')
-def run(tmp, t=None, a=None, pb=PB, reg=REG, reviewer='d009-reviewer-1', holder='worker-A', fund=FUND):
-    a = a or assign(); return S.verify_strict(NAME, t or text(a), pb, a, reg, str(tmp), reviewer, fund, NOW, holder)
+def run(tmp, t=None, a=None, pb=PB, reg=REG, reviewer='d009-reviewer-1', holder='worker-A', fund=FUND, trusted=None, source='same'):
+    a = a or assign(); src = None if source is None else (lambda tid: trusted if trusted is not None else a)
+    return S.verify_strict(NAME, t or text(a), pb, a, reg, str(tmp), reviewer, fund, NOW, holder, src)
 def refused(r, code): assert r['grade'] == 'REJECTED' and code in r['reasons'] and not r['consumable_as_accepted'], r
 def nothing_written(tmp): assert not os.path.exists(os.path.join(tmp, 'CONSUMED')) or not os.listdir(os.path.join(tmp, 'CONSUMED'))
 
@@ -66,7 +69,7 @@ def test_F3_reviewer_identity_unbound_and_same_provider(tmp_path):
     a = assign(); refused(run(tmp_path, text(a, processor_provider='anthropic'), a), 'PROVIDER_INDEPENDENCE_NOT_SHOWN')
 def test_F3_builder_unsigned_unregistered(tmp_path):
     a = assign(); refused(run(tmp_path, text(a, producer_lane='claude_code x'), a), 'PRODUCER_IS_BUILDER')
-    r = run(tmp_path, T.ret(pkt, PSHA, **{'reviewer_identity': 'd009-reviewer-1', 'task_id': '272', 'external_id': 'XID-272', 'claim_key': 'CLM-272-1', 'controller_expected_return': 'RETURN_CONTROLLER_X_v1.md'})); assert r['grade'] == 'UNSIGNED_ADVISORY' and not r['consumable_as_accepted']
+    r = run(tmp_path, T.ret(pkt, PSHA, **{'reviewer_identity': 'd009-reviewer-1', 'task_id': '272', 'external_id': 'XID-272', 'claim_key': 'CLM-272-1', 'controller_expected_return': 'RETURN_CONTROLLER_X_v1.md', 'register': 'review_queue', 'role': 'D009_REVIEWER', 'evidence_path': 'P/evidence.json', 'assignment_expected_return': 'MESH_QUEUE/RETURNS/' + NAME})); assert r['grade'] == 'UNSIGNED_ADVISORY' and not r['consumable_as_accepted']
     assert run(tmp_path, reg={'keys': []})['grade'] == 'UNSIGNED_ADVISORY'
 # F4 cost
 def test_F4_funding_and_caps(tmp_path):
@@ -118,3 +121,62 @@ def test_F6_lost_ack_retry_by_same_holder_is_idempotent(tmp_path):
 def test_F6_crash_after_commit_before_filing_completes_filing_once(tmp_path):
     run(tmp_path); os.unlink(tmp_path / 'RETURNS' / NAME)      # simulate lost filing after the single commit
     refused(run(tmp_path), 'ALREADY_CONSUMED_IDEMPOTENT'); assert (tmp_path / 'RETURNS' / NAME).exists() and len(os.listdir(tmp_path / 'CONSUMED')) == 1 and len(os.listdir(tmp_path / 'SETTLE')) == 1
+
+# ---- Codex-reproduced false accepts against ee070dfb (all must now be refused; assignment comes from the AUTHORITATIVE source)
+@pytest.mark.parametrize('field,val', [('register', 'other'), ('role', 'D007'), ('evidence_path', 'other'), ('assignment_expected_return', 'elsewhere/' + NAME), ('task_id', '999'), ('external_id', 'X'), ('claim_key', 'C'), ('funding_id', 'F-X'),
+                                       ('controller_expected_return', 'RETURN_OTHER_v1.md'), ('packet_sha256', '0' * 64)])
+def test_F1_codex_untrusted_claim_refused(tmp_path, field, val):
+    a = assign(**{field: val}); r = run(tmp_path, text(a), a, trusted=assign())
+    refused(r, 'ASSIGNMENT_NOT_TRUSTED_' + field.upper()); nothing_written(tmp_path)
+def test_F1_no_trusted_source_refused(tmp_path): refused(run(tmp_path, source=None), 'NO_TRUSTED_ASSIGNMENT_SOURCE')
+def test_F1_expiry_at_now_is_expired(tmp_path):
+    a = assign(lease={'holder': 'worker-A', 'token': 'tokA', 'expires_utc': NOW.isoformat()}); refused(run(tmp_path, text(a), a), 'LEASE_NOT_HELD_OR_EXPIRED')
+def test_F1_same_basename_elsewhere_refused_by_full_path_echo(tmp_path):
+    a = assign(); refused(run(tmp_path, text(a, assignment_expected_return='elsewhere/' + NAME), a), 'ECHO_MISMATCH_ASSIGNMENT_EXPECTED_RETURN')
+@pytest.mark.parametrize('field', ['producer_lane', 'provider_response_id', 'cost_usd', 'reviewer_identity', 'processor_provider'])
+def test_F3_duplicate_semantic_field_refused(tmp_path, field):
+    a = assign(); t = text(a); line = [l for l in t.split('\n') if l.startswith(field + ':')][0]
+    t2 = t.replace(line, line + '\n' + field + ': claude_code'); refused(run(tmp_path, t2, a), 'DUPLICATE_SEMANTIC_FIELD_' + field.upper())
+def _tot(p, k): return sorted(json.loads((p / k / f).read_text())['cost_usd'] for f in os.listdir(p / k) if f.endswith('.json'))
+def test_F4_F6_interrupted_before_commit_then_other_cost_is_consistent(tmp_path):
+    orig = S._create_only
+    def pause(path, data):
+        if '/CONSUMED/' in path: raise InterruptedError()
+        return orig(path, data)
+    with mock.patch.object(S, '_create_only', pause):
+        with pytest.raises(InterruptedError): run(tmp_path)
+    a = assign(); r = run(tmp_path, text(a, cost_usd='0.80', provider_response_id='resp_other99999'), a)
+    assert r['grade'] == 'SIGNED_INDEPENDENT' and _tot(tmp_path, 'SETTLE') == ['0.80'] == _tot(tmp_path, 'CONSUMED')
+def test_F4_F6_interrupted_after_commit_before_settle_recovers_same_cost(tmp_path):
+    orig = S._create_only
+    def pause(path, data):
+        if '/SETTLE/' in path: raise InterruptedError()
+        return orig(path, data)
+    with mock.patch.object(S, '_create_only', pause):
+        with pytest.raises(InterruptedError): run(tmp_path)
+    assert _tot(tmp_path, 'CONSUMED') == ['0.40'] and _tot(tmp_path, 'SETTLE') == []
+    refused(run(tmp_path), 'ALREADY_CONSUMED_IDEMPOTENT'); assert _tot(tmp_path, 'SETTLE') == ['0.40']          # recovered from the committed record, no re-invocation
+    a = assign(); refused(run(tmp_path, text(a, cost_usd='0.80', provider_response_id='resp_other99999'), a), 'ALREADY_CONSUMED_CONFLICT')
+    assert _tot(tmp_path, 'SETTLE') == ['0.40'] == _tot(tmp_path, 'CONSUMED')
+def test_F4_F6_competing_040_vs_080_one_transition_one_cost(tmp_path):
+    orig = S._create_only; bar = threading.Barrier(2); done = threading.Event()
+    def sched(path, data):
+        if '/SETTLE/' in path or '/CONSUMED/' in path:
+            if '/CONSUMED/' in path:
+                try: bar.wait(5)
+                except threading.BrokenBarrierError: pass
+        return orig(path, data)
+    res = []
+    def go(v):
+        a = assign(); res.append(run(tmp_path, text(a, cost_usd=v, provider_response_id='resp_' + v.replace('.', '') + 'abcdef'), a)['grade'])
+    with mock.patch.object(S, '_create_only', sched):
+        th = [threading.Thread(target=go, args=(v,)) for v in ('0.40', '0.80')]; [x.start() for x in th]; [x.join() for x in th]
+    assert sorted(res) == ['REJECTED', 'SIGNED_INDEPENDENT'] and _tot(tmp_path, 'SETTLE') == _tot(tmp_path, 'CONSUMED') and len(_tot(tmp_path, 'CONSUMED')) == 1
+def test_F5_foreign_return_conflict_detected_before_business_commit(tmp_path):
+    os.makedirs(tmp_path / 'RETURNS'); (tmp_path / 'RETURNS' / NAME).write_bytes(b'foreign')
+    refused(run(tmp_path), 'RETURN_FILE_CONFLICT'); assert not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED')
+    assert not os.path.exists(tmp_path / 'SETTLE') or not os.listdir(tmp_path / 'SETTLE')
+def test_F4_F6_preexisting_divergent_settlement_blocks_commit(tmp_path):
+    ck = S._key('272', PSHA); os.makedirs(tmp_path / 'SETTLE')
+    (tmp_path / 'SETTLE' / (ck + '.json')).write_text(json.dumps({'cost_usd': '0.80', 'return_sha256': 'f' * 64}, sort_keys=True))
+    refused(run(tmp_path), 'SETTLEMENT_DIVERGENCE'); assert not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED')
