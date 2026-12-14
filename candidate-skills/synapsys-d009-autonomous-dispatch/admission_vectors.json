@@ -1,0 +1,1235 @@
+{
+ "aggregate_ok": [
+  {
+   "in": [
+    "0",
+    "1",
+    "1"
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    "0.6",
+    "0.4",
+    "1"
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    "0.6",
+    "0.41",
+    "1"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    "1",
+    "0",
+    "1"
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    "x",
+    "1",
+    "1"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    "-1",
+    "1",
+    "1"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    "0.1",
+    "0.2",
+    "0.3"
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    "0.1",
+    "0.2",
+    "0.30000000000000004"
+   ],
+   "out": true
+  }
+ ],
+ "assignment_diff": [
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "other"
+    }
+   ],
+   "out": [
+    "task_id"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "other",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "external_id"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "other",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "register"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "other",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "claim_key"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "other",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "controller_expected_return"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "other",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "assignment_expected_return"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "other",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "role"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "other",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "evidence_path"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "other",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "packet_sha256"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "other",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "cost_cap"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "other",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "funding_id"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "other",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "lease"
+   ]
+  },
+  {
+   "in": [
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    },
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": []
+  },
+  {
+   "in": [
+    null,
+    {
+     "assignment_expected_return": "v",
+     "claim_key": "v",
+     "controller_expected_return": "v",
+     "cost_cap": "v",
+     "evidence_path": "v",
+     "external_id": "v",
+     "funding_id": "v",
+     "lease": "v",
+     "packet_sha256": "v",
+     "register": "v",
+     "role": "v",
+     "task_id": "v"
+    }
+   ],
+   "out": [
+    "ALL"
+   ]
+  }
+ ],
+ "duplicate_fields": [
+  {
+   "in": [
+    "status: X\nproducer_lane: D009\ncost_usd: 0.4\n"
+   ],
+   "out": []
+  },
+  {
+   "in": [
+    "status: X\nproducer_lane: D009\ncost_usd: 0.4\nproducer_lane: claude_code\n"
+   ],
+   "out": [
+    "producer_lane"
+   ]
+  },
+  {
+   "in": [
+    "status: X\nproducer_lane: D009\ncost_usd: 0.4\nCost_USD: 9\n"
+   ],
+   "out": [
+    "cost_usd"
+   ]
+  },
+  {
+   "in": [
+    "status: X\nproducer_lane: D009\ncost_usd: 0.4\ntask_id: 1\ntask_id: 2\n"
+   ],
+   "out": [
+    "task_id"
+   ]
+  },
+  {
+   "in": [
+    "status: X\nproducer_lane: D009\ncost_usd: 0.4\nreviewer_identity: a\nreviewer_identity: a\n"
+   ],
+   "out": [
+    "reviewer_identity"
+   ]
+  }
+ ],
+ "filing_class": [
+  {
+   "in": [
+    200,
+    200,
+    true
+   ],
+   "out": "FILED"
+  },
+  {
+   "in": [
+    200,
+    200,
+    false
+   ],
+   "out": "READBACK_MISMATCH"
+  },
+  {
+   "in": [
+    200,
+    404,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    200,
+    404,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    200,
+    500,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    200,
+    500,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    201,
+    200,
+    true
+   ],
+   "out": "FILED"
+  },
+  {
+   "in": [
+    201,
+    200,
+    false
+   ],
+   "out": "READBACK_MISMATCH"
+  },
+  {
+   "in": [
+    201,
+    404,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    201,
+    404,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    201,
+    500,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    201,
+    500,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    409,
+    200,
+    true
+   ],
+   "out": "ALREADY_FILED_IDENTICAL"
+  },
+  {
+   "in": [
+    409,
+    200,
+    false
+   ],
+   "out": "CONFLICT_FOREIGN_BYTES"
+  },
+  {
+   "in": [
+    409,
+    404,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    409,
+    404,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    409,
+    500,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    409,
+    500,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    500,
+    200,
+    true
+   ],
+   "out": "ALREADY_FILED_IDENTICAL"
+  },
+  {
+   "in": [
+    500,
+    200,
+    false
+   ],
+   "out": "CONFLICT_FOREIGN_BYTES"
+  },
+  {
+   "in": [
+    500,
+    404,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    500,
+    404,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    500,
+    500,
+    true
+   ],
+   "out": "READBACK_UNVERIFIED"
+  },
+  {
+   "in": [
+    500,
+    500,
+    false
+   ],
+   "out": "READBACK_UNVERIFIED"
+  }
+ ],
+ "funding_ok": [
+  {
+   "in": [
+    {
+     "approved_usd": 1.0,
+     "window_usd": 1.0
+    },
+    1.0
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0,
+     "window_usd": 1.0
+    },
+    0.4
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0,
+     "window_usd": 1.0
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0,
+     "window_usd": 1.0
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0,
+     "window_usd": 1.0
+    },
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 0.5,
+     "window_usd": 1.0
+    },
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 0.5,
+     "window_usd": 1.0
+    },
+    0.4
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 0.5,
+     "window_usd": 1.0
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 0.5,
+     "window_usd": 1.0
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 0.5,
+     "window_usd": 1.0
+    },
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0
+    },
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0
+    },
+    0.4
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1.0
+    },
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1,
+     "window_usd": 0.5
+    },
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1,
+     "window_usd": 0.5
+    },
+    0.4
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1,
+     "window_usd": 0.5
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1,
+     "window_usd": 0.5
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": 1,
+     "window_usd": 0.5
+    },
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    null,
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    null,
+    0.4
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    null,
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    null,
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    null,
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": -1,
+     "window_usd": 1
+    },
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": -1,
+     "window_usd": 1
+    },
+    0.4
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": -1,
+     "window_usd": 1
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": -1,
+     "window_usd": 1
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": -1,
+     "window_usd": 1
+    },
+    "NaN"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": "x",
+     "window_usd": 1
+    },
+    1.0
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": "x",
+     "window_usd": 1
+    },
+    0.4
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": "x",
+     "window_usd": 1
+    },
+    2
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": "x",
+     "window_usd": 1
+    },
+    -1
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "approved_usd": "x",
+     "window_usd": 1
+    },
+    "NaN"
+   ],
+   "out": false
+  }
+ ],
+ "lease_ok": [
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "A",
+    "2026-12-14T06:00:00+00:00"
+   ],
+   "out": true
+  },
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "A",
+    "2026-12-14T07:00:00+00:00"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "A",
+    "2026-12-14T07:00:01+00:00"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "B",
+    "2026-12-14T06:00:00+00:00"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "B",
+    "2026-12-14T07:00:00+00:00"
+   ],
+   "out": false
+  },
+  {
+   "in": [
+    {
+     "expires_utc": "2026-12-14T07:00:00+00:00",
+     "holder": "A"
+    },
+    "B",
+    "2026-12-14T07:00:01+00:00"
+   ],
+   "out": false
+  }
+ ],
+ "lookup_class": [
+  {
+   "in": [
+    200
+   ],
+   "out": "PRESENT"
+  },
+  {
+   "in": [
+    404
+   ],
+   "out": "ABSENT"
+  },
+  {
+   "in": [
+    401
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    403
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    429
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    500
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    503
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    0
+   ],
+   "out": "UNVERIFIED"
+  },
+  {
+   "in": [
+    201
+   ],
+   "out": "UNVERIFIED"
+  }
+ ]
+}

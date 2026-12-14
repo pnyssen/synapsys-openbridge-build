@@ -19,7 +19,7 @@ def regkey(kid='D009KEY1', owner='d009-reviewer-1', by='steward-registry', key=K
     d = {'key_id': kid, 'alg': 'ed25519', 'pub_b64': pub, 'role': 'D009_ACCEPTOR', 'registered_by': by, 'owner': owner,
          'custody': 'INDEPENDENT_D009', 'pop_sig': pop, 'not_after': '2099-01-01T00:00:00+00:00'}; d.update(kw); return d
 REG = {'keys': [regkey()]}
-FUND = {'F-OK': {'approved_usd': 1.0}}
+FUND = {'F-OK': {'approved_usd': 1.0, 'window_usd': 1.0}}
 def assign(**kw):
     a = {'task_id': '272', 'external_id': 'XID-272', 'register': 'review_queue', 'claim_key': 'CLM-272-1', 'controller_expected_return': 'RETURN_CONTROLLER_X_v1.md',
          'assignment_expected_return': 'MESH_QUEUE/RETURNS/' + NAME, 'role': 'D009_REVIEWER', 'evidence_path': 'P/evidence.json', 'packet_sha256': PSHA,
@@ -73,7 +73,7 @@ def test_F3_builder_unsigned_unregistered(tmp_path):
     assert run(tmp_path, reg={'keys': []})['grade'] == 'UNSIGNED_ADVISORY'
 # F4 cost
 def test_F4_funding_and_caps(tmp_path):
-    refused(run(tmp_path, fund={}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT'); refused(run(tmp_path, fund={'F-OK': {'approved_usd': 0.5}}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT')
+    refused(run(tmp_path, fund={}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT'); refused(run(tmp_path, fund={'F-OK': {'approved_usd': 0.5, 'window_usd': 1.0}}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT')
     a = assign(); refused(run(tmp_path, text(a, cost_usd='9.0'), a), 'COST_OVER_CAP')
     for bad in ('-1', 'NaN', '1e3', '0.40 0.50'): 
         a = assign(); assert run(tmp_path, text(a, cost_usd=bad), a)['grade'] == 'REJECTED'
@@ -180,3 +180,41 @@ def test_F4_F6_preexisting_divergent_settlement_blocks_commit(tmp_path):
     ck = S._key('272', PSHA); os.makedirs(tmp_path / 'SETTLE')
     (tmp_path / 'SETTLE' / (ck + '.json')).write_text(json.dumps({'cost_usd': '0.80', 'return_sha256': 'f' * 64}, sort_keys=True))
     refused(run(tmp_path), 'SETTLEMENT_DIVERGENCE'); assert not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED')
+
+# ---- cumulative spending across concurrent jobs (F4)
+def _job(i, cap=0.6, win=1.0, store=None):
+    a = assign(task_id=str(300 + i), packet_sha256=PSHA, cost_cap=dict(copy.deepcopy(pkt['cost_cap']), usd=cap)); return a
+def test_F4_aggregate_cap_sequential(tmp_path):
+    f = {'F-OK': {'approved_usd': 1.0, 'window_usd': 1.0}}; res = []
+    for i in range(3):
+        a = _job(i); res.append(S.reserve(str(tmp_path), a, S._key(a['task_id'], a['packet_sha256']), f['F-OK']))
+    assert res == ['RESERVED', 'AGGREGATE_CAP_EXCEEDED', 'AGGREGATE_CAP_EXCEEDED']
+def _rw(args):
+    store, i = args; a = _job(i); return S.reserve(store, a, S._key(a['task_id'], a['packet_sha256']), {'approved_usd': 1.0, 'window_usd': 1.0})
+def test_F4_aggregate_cap_concurrent_processes(tmp_path):
+    with multiprocessing.Pool(8) as p: r = p.map(_rw, [(str(tmp_path), i) for i in range(8)])
+    assert r.count('RESERVED') == 1 and r.count('AGGREGATE_CAP_EXCEEDED') == 7
+    total = sum(json.load(open(tmp_path / 'RESERVE' / f))['cap']['usd'] for f in os.listdir(tmp_path / 'RESERVE') if f.endswith('.json')); assert total <= 1.0
+def test_F4_reserve_idempotent_and_divergence(tmp_path):
+    a = _job(0); ck = S._key(a['task_id'], a['packet_sha256']); f = {'approved_usd': 1.0, 'window_usd': 1.0}
+    assert S.reserve(str(tmp_path), a, ck, f) == 'RESERVED' and S.reserve(str(tmp_path), a, ck, f) == 'RESERVED' and len(os.listdir(tmp_path / 'RESERVE')) == 1
+    b = _job(0, cap=0.7); assert S.reserve(str(tmp_path), b, ck, f) == 'RESERVATION_DIVERGENCE'
+def test_F4_settlement_actual_frees_headroom_and_release_unused(tmp_path):
+    f = {'approved_usd': 1.0, 'window_usd': 1.0}; a0, a1 = _job(0), _job(1); k0, k1 = (S._key(x['task_id'], x['packet_sha256']) for x in (a0, a1))
+    assert S.reserve(str(tmp_path), a0, k0, f) == 'RESERVED' and S.reserve(str(tmp_path), a1, k1, f) == 'AGGREGATE_CAP_EXCEEDED'
+    (tmp_path / 'SETTLE' / (k0 + '.json')).write_text(json.dumps({'cost_usd': '0.10', 'return_sha256': 'a' * 64}))
+    assert S.reserve(str(tmp_path), a1, k1, f) == 'RESERVED'            # actual 0.10 settled frees headroom
+    a2 = _job(2, cap=0.31); k2 = S._key(a2['task_id'], a2['packet_sha256']); assert S.reserve(str(tmp_path), a2, k2, f) == 'AGGREGATE_CAP_EXCEEDED'
+    assert S.release_unused(str(tmp_path), k1, NOW, FUT) is False                                  # lease live
+    assert S.release_unused(str(tmp_path), k1, NOW, (NOW - datetime.timedelta(minutes=1)).isoformat()) is True and S.reserve(str(tmp_path), a2, k2, f) == 'RESERVED'
+def test_F4_window_missing_or_negative_refused(tmp_path):
+    refused(run(tmp_path, fund={'F-OK': {'approved_usd': 1.0}}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT')
+def test_F4_end_to_end_second_job_blocked_by_window(tmp_path):
+    assert run(tmp_path)['grade'] == 'SIGNED_INDEPENDENT'                                # job 272 reserved cap 1.0, settled 0.40 -> 0.60 left
+    a = assign(task_id='273', packet_sha256=PSHA, cost_cap=dict(copy.deepcopy(pkt['cost_cap']), usd=0.7))
+    r = S.reserve(str(tmp_path), a, S._key('273', PSHA), {'approved_usd': 1.0, 'window_usd': 1.0}); assert r == 'AGGREGATE_CAP_EXCEEDED'
+    a2 = assign(task_id='274', packet_sha256=PSHA, cost_cap=dict(copy.deepcopy(pkt['cost_cap']), usd=0.6))
+    assert S.reserve(str(tmp_path), a2, S._key('274', PSHA), {'approved_usd': 1.0, 'window_usd': 1.0}) == 'RESERVED'
+def test_F4_verify_strict_refuses_when_window_already_reserved_by_other_job(tmp_path):
+    other = assign(task_id='999'); assert S.reserve(str(tmp_path), other, S._key('999', PSHA), {'approved_usd': 1.0, 'window_usd': 1.0}) == 'RESERVED'
+    refused(run(tmp_path), 'AGGREGATE_CAP_EXCEEDED'); assert not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED')
