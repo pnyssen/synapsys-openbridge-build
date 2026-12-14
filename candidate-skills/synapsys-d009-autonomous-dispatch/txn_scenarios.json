@@ -1,0 +1,796 @@
+{
+ "key_prefix": "job",
+ "scenarios": [
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "c8dba515376a"
+     },
+     "QUARANTINE": {},
+     "RETURNS": {
+      "r1.md": "ff6ad02ad1b8"
+     },
+     "SETTLE": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "e0c72b5e51c0"
+     }
+    },
+    "steps": [
+     [
+      "SIGNED_INDEPENDENT"
+     ]
+    ]
+   },
+   "name": "happy",
+   "ops": [
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "c8dba515376a"
+     },
+     "QUARANTINE": {},
+     "RETURNS": {
+      "r1.md": "ff6ad02ad1b8"
+     },
+     "SETTLE": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "e0c72b5e51c0"
+     }
+    },
+    "steps": [
+     [
+      "SIGNED_INDEPENDENT"
+     ],
+     [
+      "REJECTED",
+      "ALREADY_CONSUMED_IDEMPOTENT"
+     ]
+    ]
+   },
+   "name": "replay_idempotent",
+   "ops": [
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "c8dba515376a"
+     },
+     "QUARANTINE": {},
+     "RETURNS": {
+      "r1.md": "ff6ad02ad1b8"
+     },
+     "SETTLE": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "e0c72b5e51c0"
+     }
+    },
+    "steps": [
+     [
+      "SIGNED_INDEPENDENT"
+     ],
+     [
+      "REJECTED",
+      "ALREADY_CONSUMED_CONFLICT"
+     ]
+    ]
+   },
+   "name": "replay_conflict",
+   "ops": [
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: b",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {
+      "r1.md": "9526997829b5"
+     },
+     "SETTLE": {}
+    },
+    "steps": [
+     null,
+     [
+      "REJECTED",
+      "RETURN_FILE_CONFLICT"
+     ],
+     "RESERVED"
+    ]
+   },
+   "name": "foreign_return_before",
+   "ops": [
+    [
+     "preseed_return",
+     "r1.md",
+     "FOREIGN"
+    ],
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.7"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "ff8be5a582eb"
+     }
+    },
+    "steps": [
+     null,
+     [
+      "REJECTED",
+      "SETTLEMENT_DIVERGENCE"
+     ]
+    ]
+   },
+   "name": "settle_divergence",
+   "ops": [
+    [
+     "preseed_settle",
+     "j1",
+     "0.1",
+     "deadbeef"
+    ],
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     1,
+     null,
+     [
+      "REJECTED",
+      "CLAIM_HELD_BY_OTHER"
+     ]
+    ]
+   },
+   "name": "claim_held",
+   "ops": [
+    [
+     "claim",
+     "j1",
+     "h1",
+     "t1",
+     "2026-12-14T11:00:00",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "claim",
+     "j1",
+     "h2",
+     "t2",
+     "2026-12-14T11:00:00",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h2",
+      "token": "t2"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     1,
+     2,
+     null,
+     2
+    ]
+   },
+   "name": "takeover",
+   "ops": [
+    [
+     "claim",
+     "j1",
+     "h1",
+     "t1",
+     "2026-12-14T09:00:00",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "claim",
+     "j1",
+     "h2",
+     "t2",
+     "2026-12-14T11:00:00",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "claim",
+     "j1",
+     "h1",
+     "t1",
+     "2026-12-14T09:00:00",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "claim",
+     "j1",
+     "h2",
+     "t2",
+     "2026-12-14T11:00:00",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     "RESERVED",
+     "AGGREGATE_CAP_EXCEEDED",
+     "RESERVED",
+     "RESERVATION_DIVERGENCE",
+     "RESERVED",
+     "AGGREGATE_CAP_EXCEEDED"
+    ]
+   },
+   "name": "aggregate",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j3",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.3"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j4",
+     {
+      "cost_cap": {
+       "usd": "0.2"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j5",
+     {
+      "cost_cap": {
+       "usd": "0.0001"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     "RESERVED"
+    ]
+   },
+   "name": "aggregate_other_window",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F2",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "d5ef9abb272d"
+     },
+     "QUARANTINE": {},
+     "RETURNS": {
+      "r1.md": "790a9fd4c1da"
+     },
+     "SETTLE": {
+      "9512eac6e69546ee6e5355fda661d7c1222d0b67.json": "ddb5fbad8763"
+     }
+    },
+    "steps": [
+     [
+      "SIGNED_INDEPENDENT"
+     ],
+     "RESERVED",
+     "AGGREGATE_CAP_EXCEEDED"
+    ]
+   },
+   "name": "settled_actual_frees",
+   "ops": [
+    [
+     "commit",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.2\ntag: a",
+     "r1.md",
+     "2026-12-14T10:00:00"
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.8"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "reserve",
+     "j3",
+     {
+      "cost_cap": {
+       "usd": "0.1"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     true,
+     "RESERVED"
+    ]
+   },
+   "name": "release_proven_zero",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "release",
+     "j1",
+     "2026-12-14T10:00:00",
+     "2026-12-14T09:00:00",
+     0
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     false,
+     false,
+     "AGGREGATE_CAP_EXCEEDED"
+    ]
+   },
+   "name": "release_unknown_keeps",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "release",
+     "j1",
+     "2026-12-14T10:00:00",
+     "2026-12-14T09:00:00",
+     null
+    ],
+    [
+     "release",
+     "j1",
+     "2026-12-14T10:00:00",
+     "2026-12-14T09:00:00",
+     2
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     false,
+     "AGGREGATE_CAP_EXCEEDED"
+    ]
+   },
+   "name": "release_lease_live",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "release",
+     "j1",
+     "2026-12-14T10:00:00",
+     "2026-12-14T11:00:00",
+     0
+    ],
+    [
+     "reserve",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ]
+   ]
+  },
+  {
+   "expect": {
+    "state": {
+     "CONSUMED": {},
+     "QUARANTINE": {},
+     "RETURNS": {},
+     "SETTLE": {}
+    },
+    "steps": [
+     "RESERVED",
+     [
+      "REJECTED",
+      "AGGREGATE_CAP_EXCEEDED"
+     ]
+    ]
+   },
+   "name": "commit_cap_refused",
+   "ops": [
+    [
+     "reserve",
+     "j1",
+     {
+      "cost_cap": {
+       "usd": "0.9"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     }
+    ],
+    [
+     "commit",
+     "j2",
+     {
+      "cost_cap": {
+       "usd": "0.4"
+      },
+      "funding_id": "F1",
+      "packet_sha256": "p1"
+     },
+     {
+      "expires_utc": "2026-12-14T11:00:00",
+      "holder": "h",
+      "token": "t"
+     },
+     "status: ok\ncost_usd: 0.4\ntag: a",
+     "r2.md",
+     "2026-12-14T10:00:00"
+    ]
+   ]
+  }
+ ]
+}
