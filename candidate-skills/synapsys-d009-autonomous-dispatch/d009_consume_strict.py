@@ -24,10 +24,11 @@ def _key(*p): return sha('|'.join(p).encode())[:40]
 
 def _create_only(path, data):
     """True if created; False if it already exists. Any other error propagates (never treated as absent)."""
-    try: fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    tmp = '%s.tmp.%d.%s' % (path, os.getpid(), os.urandom(4).hex())
+    with open(tmp, 'wb') as f: f.write(data); f.flush(); os.fsync(f.fileno())
+    try: os.link(tmp, path); return True     # atomic: the file appears complete or not at all
     except FileExistsError: return False
-    with os.fdopen(fd, 'wb') as f: f.write(data); f.flush(); os.fsync(f.fileno())
-    return True
+    finally: os.unlink(tmp)
 
 
 def _pop_ok(k):
@@ -94,7 +95,7 @@ def verify_strict(name, text, packet_bytes, assignment, registry, store, reviewe
     lease = assignment['lease']; ck = _key(assignment['task_id'], assignment['packet_sha256'])
     exp = datetime.datetime.fromisoformat(lease['expires_utc'])
     if claim_holder != lease['holder'] or exp < now: why.append('LEASE_NOT_HELD_OR_EXPIRED')
-    tmp = tempfile.mkdtemp(); 
+    tmp = tempfile.mkdtemp()
     try:
         r = L.verify(name, text, pkt, assignment['packet_sha256'], registry, os.path.join(tmp, 'x.jsonl'), now)
     finally: shutil.rmtree(tmp, ignore_errors=True)
@@ -118,6 +119,7 @@ def _commit(store, a, ck, lease, r, text, pbytes, name, now):
     cons = os.path.join(store, 'CONSUMED', ck + '.json')
     if os.path.exists(cons):
         prev = json.load(open(cons))
+        if prev['return_sha256'] == rh: file_return_create_only(store, name, text.encode())   # crash between commit and filing: complete the filing, still no second transition
         return _res('REJECTED', ['ALREADY_CONSUMED_IDEMPOTENT' if prev['return_sha256'] == rh else 'ALREADY_CONSUMED_CONFLICT'], r)
     me = {'holder': lease['holder'], 'token': lease['token'], 'expires_utc': lease['expires_utc']}
     claim = json.dumps(me, sort_keys=True).encode()

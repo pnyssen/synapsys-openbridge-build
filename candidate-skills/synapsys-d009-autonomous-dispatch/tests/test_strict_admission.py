@@ -114,3 +114,7 @@ def test_F6_stale_claim_takeover_and_interrupted_settlement(tmp_path):
     assert run(tmp_path, text(a), a, holder='worker-B')['grade'] == 'SIGNED_INDEPENDENT' and len(os.listdir(tmp_path / 'CONSUMED')) == 1
 def test_F6_lost_ack_retry_by_same_holder_is_idempotent(tmp_path):
     run(tmp_path); r = run(tmp_path); refused(r, 'ALREADY_CONSUMED_IDEMPOTENT'); assert len(os.listdir(tmp_path / 'SETTLE')) == 1
+
+def test_F6_crash_after_commit_before_filing_completes_filing_once(tmp_path):
+    run(tmp_path); os.unlink(tmp_path / 'RETURNS' / NAME)      # simulate lost filing after the single commit
+    refused(run(tmp_path), 'ALREADY_CONSUMED_IDEMPOTENT'); assert (tmp_path / 'RETURNS' / NAME).exists() and len(os.listdir(tmp_path / 'CONSUMED')) == 1 and len(os.listdir(tmp_path / 'SETTLE')) == 1
