@@ -73,3 +73,11 @@ def test_return_identity_ok_and_failures():
     assert 'CONTROLLER_RETURN_NOT_ECHOED' in B.check_return_identity(ASSIGN, ret(controller_expected_return=ASSIGN), p)
     assert 'STATE_SHA_NOT_ECHOED' in B.check_return_identity(ASSIGN, ret(state_sha256='0' * 64), p)
     assert 'STATE_SHA_NOT_ECHOED' in B.check_return_identity(ASSIGN, ret(state_sha256=None), p)
+
+def test_v15_payload_builds_validates_and_pins_match_prompt():
+    import json, subprocess, tempfile
+    d = tempfile.mkdtemp(); f = os.path.join(d, 'p.json')
+    subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(__file__), '..', 'make_task276_payload.py'), f], check=True, cwd=os.path.join(os.path.dirname(__file__), '..'), capture_output=True)
+    p = json.load(open(f)); p.pop('_note')
+    assert B.validate(p) == [] and p['candidate']['sha256'] == '134adb64c480a143bdc0c3bd69eea3852805a510e77f449de218ab34e86f7369'
+    assert p['candidate']['bytes'] == 36660 and p['expected_returns']['controller'] == CTRL and p['expected_returns']['assignment'] == ASSIGN
