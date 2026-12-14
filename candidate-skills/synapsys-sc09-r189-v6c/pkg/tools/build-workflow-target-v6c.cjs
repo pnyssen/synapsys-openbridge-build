@@ -1,0 +1,31 @@
+'use strict';
+// Builds the R189 V6C TARGET workflow JSON for the existing inactive runner (fgpAZxvmZ93T6aSI, expected version 683a5ff0-...) from the live prestate export.
+// Edits: tag-admin/collect/collect-sleep (filed composed replay deltas, collect extended with odoo_read), step (v6 materialised), Route (+odoo_read rule appended LAST so existing output indices are unchanged),
+// new node 'SC09 Odoo Read' (read-only search_read on two whitelisted models; secret via $env reference, never in the request log), connections.
+// usage: node build-workflow-target.cjs <live_wf.json> <replay.json> <step_v6.js> <out_target.json> <out_delta.json>
+const fs = require('fs'), crypto = require('crypto'); const sha = x => crypto.createHash('sha256').update(x).digest('hex');
+const [livP, repP, stepP, outP, deltaP] = process.argv.slice(2);
+const live = JSON.parse(fs.readFileSync(livP, 'utf8')), R = JSON.parse(fs.readFileSync(repP, 'utf8')), step = fs.readFileSync(stepP, 'utf8');
+if (live.versionId !== '683a5ff0-7784-40f9-a93e-02c2b302c166' || live.active !== false) throw Error('PRESTATE_VERSION_OR_ACTIVE_CHANGED');
+const wf = JSON.parse(JSON.stringify(live)); const byId = id => { const n = wf.nodes.filter(x => x.id === id); if (n.length !== 1) throw Error('NODE ' + id); return n[0]; };
+const delta = { workflow: live.id, expectedVersion: live.versionId, prestateNodes: wf.nodes.length, edits: [] };
+const setCode = (id, after, expectBeforeSha) => { const n = byId(id); const b = n.parameters.jsCode; if (expectBeforeSha && sha(b) !== expectBeforeSha) throw Error('PRESTATE_NODE_CHANGED ' + id); n.parameters.jsCode = after; delta.edits.push({ node: n.name, id, field: 'parameters.jsCode', beforeSha256: sha(b), afterSha256: sha(after) }); };
+const E = Object.fromEntries(R.edits.filter(e => e.node !== 'sc09-step').map(e => [e.node, e]));
+for (const id of ['sc09-tag-admin', 'sc09-collect', 'sc09-collect-sleep']) { const e = E[id]; const b = byId(id).parameters.jsCode; if (b !== e.before) throw Error('BEFORE_MISMATCH ' + id); }
+setCode('sc09-tag-admin', E['sc09-tag-admin'].after);
+const col = E['sc09-collect'].after; const oldList = "['sp_read','sp_write','anthropic'].includes(s.out)"; if (col.split(oldList).length !== 2) throw Error('COLLECT_ANCHOR');
+setCode('sc09-collect', col.replace(oldList, "['sp_read','sp_write','anthropic','odoo_read'].includes(s.out)"));
+setCode('sc09-collect-sleep', E['sc09-collect-sleep'].after);
+setCode('sc09-step', step, 'bb0a43b734f19c50caa71d641b8746ce179c222409f87874b81ae43e904eec0b');
+const route = wf.nodes.find(n => n.name === 'SC09 Route'); const vals = route.parameters.rules.values; if (vals.length !== 4) throw Error('ROUTE_SHAPE');
+const rule = JSON.parse(JSON.stringify(vals[0])); rule.conditions.conditions[0].rightValue = 'odoo_read'; rule.outputKey = 'odoo_read'; vals.push(rule);
+delta.edits.push({ node: 'SC09 Route', field: 'parameters.rules.values', change: 'append rule odoo_read as output index 4 (existing outputs 0-3 unchanged)' });
+const body = "={{ (()=>{const F={x_ss_context_service_activation:['id','x_name','x_context_id','x_service_catalogue_id','x_method_id','x_activation_status','x_authority_reference','x_active'],x_ss_dispatch_task:['id','x_task_id','x_context_id','x_dispatch_status','x_return_ref','x_target_register'],'res.users':['id','login']};const q=JSON.parse($json.req.body);if(Object.keys(q).sort().join()!=='domain,fields,limit,model'||!Object.hasOwn(F,q.model)||JSON.stringify(q.fields)!==JSON.stringify(F[q.model])||!Array.isArray(q.domain)||q.domain.length!==1||q.domain[0].length!==3||q.domain[0][0]!=='id'||q.domain[0][1]!=='='||!Number.isSafeInteger(q.domain[0][2])||(q.model==='res.users'&&q.domain[0][2]!==5)||q.limit!==2)throw new Error('ODOO_READ_SCOPE');if(typeof $env.ODOO_JSONRPC_KEY!=='string'||$env.ODOO_JSONRPC_KEY.length<16)throw new Error('ODOO_CREDENTIAL_ABSENT');return JSON.stringify({jsonrpc:'2.0',method:'call',params:{service:'object',method:'execute_kw',args:['pnyssen-synapsys-odoo-production-27407175',5,$env.ODOO_JSONRPC_KEY,q.model,'search_read',[q.domain],{fields:q.fields,limit:2}]},id:7});})() }}";
+const odoo = { parameters: { method: 'POST', url: 'https://pnyssen-synapsys-odoo.odoo.com/jsonrpc', sendHeaders: true, headerParameters: { parameters: [{ name: 'Content-Type', value: 'application/json' }] }, sendBody: true, specifyBody: 'json', jsonBody: body, options: { response: { response: { fullResponse: true, neverError: true, responseFormat: 'text' } } } }, id: 'sc09-odoo-read', name: 'SC09 Odoo Read', position: [route.position[0] + 300, route.position[1] + 400], type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2 };
+wf.nodes.push(odoo); delta.edits.push({ node: odoo.name, change: 'add node (read-only; fixed endpoint; exact per-model field allowlist; id-equality domain; res.users only for the credential uid 5; credential presence validated without echo)', afterSha256: sha(JSON.stringify(odoo)) });
+if (!wf.connections['SC09 Route'].main || wf.connections['SC09 Route'].main.length !== 4) throw Error('ROUTE_CONN');
+wf.connections['SC09 Route'].main.push([{ index: 0, node: 'SC09 Odoo Read', type: 'main' }]); wf.connections['SC09 Odoo Read'] = { main: [[{ index: 0, node: 'SC09 Collect', type: 'main' }]] };
+delta.edits.push({ change: 'connections: Route output 4 -> SC09 Odoo Read -> SC09 Collect' }); delta.targetNodes = wf.nodes.length; delta.active = false;
+delta.rollback = 'Restore the captured prestate export (version 683a5ff0-7784-40f9-a93e-02c2b302c166, step sha bb0a43b7...): remove node sc09-odoo-read, remove Route rule/output 4 and the two added connections, restore the four node jsCode values from the prestate export; re-export sha must equal the prestate sha.';
+const slim = { id: wf.id, name: wf.name, nodes: wf.nodes, connections: wf.connections, settings: wf.settings };
+fs.writeFileSync(outP, JSON.stringify(slim)); fs.writeFileSync(deltaP, JSON.stringify(delta, null, 1)); console.log(JSON.stringify({ targetSha256: sha(JSON.stringify(slim)), nodes: wf.nodes.length, edits: delta.edits.length }));

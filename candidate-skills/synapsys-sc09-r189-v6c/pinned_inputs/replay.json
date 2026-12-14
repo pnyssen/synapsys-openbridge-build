@@ -1,0 +1,114 @@
+{
+  "classification": "Integrated executable source materialisation delta; held, not released",
+  "target": {
+    "id": "fgpAZxvmZ93T6aSI",
+    "version": "683a5ff0-7784-40f9-a93e-02c2b302c166",
+    "active": false,
+    "stepNode": "sc09-step",
+    "oldStepSha256": "bb0a43b734f19c50caa71d641b8746ce179c222409f87874b81ae43e904eec0b",
+    "materialisedStepSha256": "b7fff5eba6ee6a14fe75413acb4a8455351aa4d8802773952dc9bbe0877f2a53",
+    "tagNode": "sc09-tag-admin",
+    "beforeTag": "return $input.all().map(i => ({ json: { ...i.json, entry: 'admin' } }));",
+    "afterTag": "return $input.all().map(i => { const b = i.json.body; if (!b || typeof b !== 'object' || Array.isArray(b)) throw Error('BODY_INVALID'); return { json: { body: b, entry: 'admin' } }; });"
+  },
+  "predecessors": [
+    {
+      "path": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/CANDIDATES/D007_R189_SCQA_SC09_RUNNER_MODULE_INTEGRATION_20261214_v1.json",
+      "sha256": "11d4034cf92189be49176645cd702f9bbadbd4a30ee4b4a9717a8c4550c23ce6"
+    },
+    {
+      "path": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/CANDIDATES/D007_R189_SCQA_RUNNER_REPLAY_PROVENANCE_20261214_v1.json",
+      "sha256": "712284a4af668b37d1f648034215696e6578d4829ccfe677407dc1cb3b53fa62"
+    }
+  ],
+  "edits": [
+    {
+      "node": "sc09-tag-admin",
+      "before": "return $input.all().map(i => ({ json: { ...i.json, entry: 'admin' } }));",
+      "after": "return $input.all().map(i=>{const b=i.json.body,id=String($execution.id);if(!id||id==='undefined'||!b||typeof b!=='object'||Array.isArray(b))throw Error('INGRESS_INVALID');return {json:{body:b,entry:'admin',runtimeExecutionId:id}}});"
+    },
+    {
+      "node": "sc09-step",
+      "before": "const it = $input.first().json; const state = it.state || { body: it.body || {}, entry: it.entry, t0: Date.now(), log: [] };\nconst keyOf = r => crypto.createHash('sha256').update(JSON.stringify([r.cred, r.method, r.url, r.body === undefined ? null : r.body])).digest('hex');\nlet pos = 0, pending = null, signal; const yielded = new Promise(r => { signal = r; });\nconst http = r => { const i = pos++; if (i < state.log.length) { if (state.log[i].k !== keyOf(r)) throw new Error('REPLAY_DIVERGED'); return Promise.resolve(state.log[i].r); } pending = { kind: r.cred, req: r, key: keyOf(r) }; signal(); return new Promise(() => {}); };\nconst sleep = ms => { const i = pos++; if (i < state.log.length) return Promise.resolve(); pending = { kind: 'sleep', req: { ms }, key: 'sleep:' + i }; signal(); return new Promise(() => {}); };",
+      "after": "function bindReplay(it, executionId, clock, hash){\n const id=String(executionId);\n const time=()=>{const n=clock();if(!Number.isSafeInteger(n)||n<0)throw Error('CLOCK_INVALID');return n};\n if(!id||id==='undefined'||!it||typeof it!=='object')throw Error('EXECUTION_ID_INVALID');\n const internal=Object.hasOwn(it,'state');\n let st;\n if(internal){if(Object.keys(it).length!==1)throw Error('REPLAY_INPUT_INVALID');st=it.state;}\n else {if(it.runtimeExecutionId!==id||it.entry!=='admin'||!it.body||typeof it.body!=='object'||Array.isArray(it.body))throw Error('ENTRY_UNBOUND');st={schema:1,executionId:id,body:it.body,entry:it.entry,t0:time(),log:[],clockTape:[]};}\n if(!st||st.schema!==1||st.executionId!==id||st.entry!=='admin'||!st.body||typeof st.body!=='object'||Array.isArray(st.body)||!Number.isSafeInteger(st.t0)||st.t0<0||!Array.isArray(st.log)||!Array.isArray(st.clockTape))throw Error('REPLAY_STATE_INVALID');\n const kinds=['sp_read','sp_write','anthropic','sleep'];\n if(st.log.some(x=>!x||!kinds.includes(x.kind)||typeof x.k!=='string'||!x.k||!x.r||!Number.isInteger(x.r.status)||!(x.r.status===0||x.r.status>=100&&x.r.status<=599)||typeof x.r.text!=='string'||(x.kind==='sleep'&&(x.r.status!==0||x.r.text!==''))))throw Error('REPLAY_LOG_INVALID');\n if(st.clockTape.some((x,i)=>!x||!Number.isSafeInteger(x.pos)||x.pos<0||x.pos>st.log.length||!Number.isSafeInteger(x.ms)||x.ms<st.t0||(i>0&&(x.pos<st.clockTape[i-1].pos||x.ms<st.clockTape[i-1].ms))))throw Error('REPLAY_CLOCK_INVALID');\n let pos=0,tick=0;\n const keyOf=r=>{\n   if(!r||!['sp_read','sp_write','anthropic'].includes(r.cred)||typeof r.method!=='string'||typeof r.url!=='string')throw Error('REQUEST_INVALID');\n   const headers=Object.entries(r.headers||{}).map(([k,v])=>[k.toLowerCase(),v]).sort((a,b)=>a[0].localeCompare(b[0]));\n   if(new Set(headers.map(x=>x[0])).size!==headers.length)throw Error('REQUEST_HEADERS_AMBIGUOUS');\n   return hash(JSON.stringify([r.cred,r.method,r.url,headers,r.body===undefined?null:r.body]));\n };\n function take(kind,key){const i=pos++;if(i<st.log.length){const x=st.log[i];if(x.kind!==kind||x.k!==key)throw Error('REPLAY_DIVERGED');return {recorded:true,response:x.r,index:i};}if(tick!==st.clockTape.length)throw Error('REPLAY_UNUSED_CLOCK_BEFORE_EFFECT');return {recorded:false,index:i}}\n function now(){if(tick<st.clockTape.length){const x=st.clockTape[tick++];if(x.pos!==pos)throw Error('REPLAY_CLOCK_DIVERGED');return x.ms}const ms=time();if(ms<st.t0||(tick&&ms<st.clockTape[tick-1].ms))throw Error('CLOCK_REGRESSION');st.clockTape.push({pos,ms});tick++;return ms}\n function fresh(){return pos<st.log.length?null:time()}\n function finish(){if(pos!==st.log.length||tick!==st.clockTape.length)throw Error('REPLAY_UNUSED_HISTORY')}\n return {st,now,fresh,finish,replayVerified:internal,http:r=>take(r.cred,keyOf(r)),sleep:ms=>{if(!Number.isSafeInteger(ms)||ms<0)throw Error('WAIT_INVALID');return take('sleep','sleep:'+pos+':'+ms)}};\n}\nconst it=$input.first().json;\nconst replay=bindReplay(it,$execution.id,()=>Date.now(),s=>crypto.createHash('sha256').update(s).digest('hex'));\nconst state=replay.st;\nlet pending=null,signal;const yielded=new Promise(r=>{signal=r});\nconst http=r=>{const x=replay.http(r);if(x.recorded)return Promise.resolve(x.response);pending={kind:r.cred,req:r,key:crypto.createHash('sha256').update(JSON.stringify([r.cred,r.method,r.url,Object.entries(r.headers||{}).map(([k,v])=>[k.toLowerCase(),v]).sort((a,b)=>a[0].localeCompare(b[0])),r.body===undefined?null:r.body])).digest('hex'),index:x.index};signal();return new Promise(()=>{})};\nconst sleep=ms=>{const x=replay.sleep(ms);if(x.recorded)return Promise.resolve();pending={kind:'sleep',req:{ms},key:'sleep:'+x.index+':'+ms,index:x.index};signal();return new Promise(()=>{})};"
+    },
+    {
+      "node": "sc09-step",
+      "before": "const outcome = await Promise.race([runner.main({ body: state.body, entry: state.entry, executionId: String($execution.id), C, http, sleep, now: () => (pos < state.log.length ? state.t0 : Date.now()), fresh: () => (pos >= state.log.length ? Date.now() : null) }).then(r => ({ done: r }), e => ({ done: { status: 'ERROR', error: String(e && e.message) } })), yielded.then(() => ({ pending }))]);",
+      "after": "const outcome = await Promise.race([runner.main({ body: state.body, entry: state.entry, executionId: String($execution.id), C, http, sleep, now: replay.now, fresh: replay.fresh, replayVerified: replay.replayVerified }).then(r => ({ done: r }), e => ({ done: { status: 'ERROR', error: String(e && e.message) } })), yielded.then(() => ({ pending }))]);"
+    },
+    {
+      "node": "sc09-step",
+      "before": "if (outcome.done) return [{ json: { out: 'done', result: outcome.done, effects: state.log.length, helperProbe } }];",
+      "after": "if (outcome.done) { replay.finish(); return [{ json: { out: 'done', result: outcome.done, effects: state.log.length, helperProbe } }]; }"
+    },
+    {
+      "node": "sc09-step",
+      "before": "return [{ json: { out: outcome.pending.kind, req: outcome.pending.req, key: outcome.pending.key, state } }];",
+      "after": "return [{ json: { out: outcome.pending.kind, req: outcome.pending.req, key: outcome.pending.key, index: outcome.pending.index, state } }];"
+    },
+    {
+      "node": "sc09-collect",
+      "before": "// SC09 COLLECT (generated). Appends the node response to the request log; nothing else.\nconst s = $('SC09 Step').last().json; const r = $input.first().json; const log = s.state.log.slice();\nconst rb = r.body !== undefined ? r.body : r.data; const text = typeof rb === 'string' ? rb : JSON.stringify(rb === undefined ? null : rb);\nlog.push({ k: s.key, r: { status: Number(r.statusCode === undefined ? 0 : r.statusCode), text } });\nreturn [{ json: { state: { ...s.state, log } } }];",
+      "after": "const s=$('SC09 Step').last().json,r=$input.all();\nif(!s||!s.state||s.state.executionId!==String($execution.id)||!Array.isArray(s.state.log)||s.index!==s.state.log.length||!['sp_read','sp_write','anthropic'].includes(s.out)||typeof s.key!=='string'||r.length!==1)throw Error('COLLECT_UNBOUND');\nconst j=r[0].json||{},code=j.statusCode;\nconst status=Number.isInteger(code)&&code>=100&&code<=599?code:0;\nconst rb=j.body!==undefined?j.body:j.data;\nconst text=typeof rb==='string'?rb:JSON.stringify(rb===undefined?null:rb);\nreturn [{json:{state:{...s.state,log:[...s.state.log,{kind:s.out,k:s.key,r:{status,text}}]}}}];"
+    },
+    {
+      "node": "sc09-collect-sleep",
+      "before": "const s = $('SC09 Step').last().json; const log = s.state.log.slice(); log.push({ k: s.key, r: { status: 0, text: '' } }); return [{ json: { state: { ...s.state, log } } }];",
+      "after": "const s=$('SC09 Step').last().json;\nif(!s||!s.state||s.state.executionId!==String($execution.id)||!Array.isArray(s.state.log)||s.index!==s.state.log.length||s.out!=='sleep'||s.key!=='sleep:'+s.index+':'+s.req?.ms)throw Error('WAIT_COLLECT_UNBOUND');\nreturn [{json:{state:{...s.state,log:[...s.state.log,{kind:'sleep',k:s.key,r:{status:0,text:''}}]}}}];"
+    }
+  ],
+  "assembledStepSha256": "400d1782b16791b0023a75e0203224f49e5bc8fafbb4438a75c517d843fcb562",
+  "checks": [
+    {
+      "name": "unused clock history before HTTP refused",
+      "pass": true
+    },
+    {
+      "name": "unused clock history before wait refused",
+      "pass": true
+    },
+    {
+      "name": "matched clock before HTTP permits new effect",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-tag-admin return $input.all().map(i => (",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-step const it = $input.first().json",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-step const outcome = await Promise.",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-step if (outcome.done) return [{ js",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-step return [{ json: { out: outcome",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-collect // SC09 COLLECT (generated). A",
+      "pass": true
+    },
+    {
+      "name": "exact prestate sc09-collect-sleep const s = $('SC09 Step').last(",
+      "pass": true
+    },
+    {
+      "name": "combined step parses",
+      "pass": true
+    },
+    {
+      "name": "provider gates remain closed",
+      "pass": true
+    }
+  ],
+  "application": "Resolve existing module assembly by exact predecessor pin; materialise with actual current prestate and SHA-256; apply exact replay edit anchors; assert final step digest; apply separate node edits only against matching exact prestate. Never deploy without release.",
+  "limits": "Additional three targeted regression assertions, prestate and syntax checks only. No production workflow write, independent clearance or native replay recovery. No actual trusted authority, funding or acceptance port supplied. Same native runtime remains held."
+}

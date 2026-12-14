@@ -1,0 +1,29 @@
+'use strict';
+// Reconciles the LEGACY (V5-era) harnesses with the V6C contract. Deterministic string patches; every anchor must match exactly once.
+//  test-runner.cjs            : (H1) distinct platform execution id per webhook run (the legacy harness reused one id, so create-once replays by the "same" execution were treated as the same writer)
+//                               (H2) f02 now needs a released effect: the harness injects a TEST DOUBLE of the trusted port for f02 only (the real port is exercised by test-authority-v6c.cjs, N01-N09)
+//                               (H3) worker_webhook 'continue' is unsupported in V6C: the 14 adverse + 2 positive legacy continue tests now assert WORKER_CONTINUATION_NOT_SUPPORTED with zero effects (superseded mapping in the return)
+//                               (H4) f02 author reads only objects of the released synthetic identity: the file under test is renamed to carry the fixture id
+//                               (H6) the state() helper called mkIo without the runtime argument (sleep, executionId): the pre-existing 'reading sleep' defect
+//  test-fixture-session-v3.cjs: (H5) F01 expected ledger pin updated to the exact-bytes hash of sc09-ledger_v5.cjs (4ed92f31...), the value the adapter, the module pin and the config pin all carry
+// usage: node patch-legacy-tests-v6c.cjs <test-runner.cjs> <test-fixture-session-v3.cjs> <outdir>
+const fs = require('fs'), path = require('path');
+const [trP, fsP, outDir] = process.argv.slice(2);
+let T = fs.readFileSync(trP, 'utf8'), U = fs.readFileSync(fsP, 'utf8');
+const rep = (name, s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw Error('ANCHOR_' + name + '_COUNT_' + n); return s.replace(a, () => b); };
+T = rep('exec', T, "executionId: 'exec_reg_1'", "executionId: 'exec_reg_' + (++EXN)");
+T = rep('exn', T, "const R = mk(mods);", "let EXN = 0;\nmods.authoriseGoal = async ({ mode }) => mode === 'f02'; // TEST DOUBLE of the trusted port, f02 only (real port: test-authority-v6c.cjs N01-N09)\nconst R = mk(mods);");
+T = rep('adverse', T, "async function adverse(name, mut, expect, opts = {}) {", "async function adverse(name, mut, expectLegacy, opts = {}) { const expect = 'WORKER_CONTINUATION_NOT_SUPPORTED'; /* H3: superseded contract */");
+T = rep('author1', T, "w.files.set('/R/FILE_ONE.md', 'x'); w.authors.set('/R/FILE_ONE.md', 'app|zz');", "w.files.set('/R/SYNF02authA01_ONE.md', 'x'); w.authors.set('/R/SYNF02authA01_ONE.md', 'app|zz');");
+T = rep('author2', T, "path: 'RETURNS/FILE_ONE.md' }); a.equal(r.result.author, 'app|zz');", "path: 'RETURNS/SYNF02authA01_ONE.md' }); a.equal(r.result.author, 'app|zz');");
+T = rep('mkio', T, "R.mkIo(C, w.http)", "R.mkIo(C, w.http, { sleep: async () => {}, executionId: 'exec_state_helper' })");
+U = rep('pin', U, "'13795e542d7e7053488a45a203db99c93ae11c785fe2b8e3f91e3ab0e6b1c06c'", "'4ed92f3156a6868313d4d5ce2187258fea5f1a410ad658150efb3dd9ebbc5eb5'");
+
+// H7..H10: whole-test replacements for the four tests whose legacy contract is superseded. Each starts at the exact legacy test title and ends before the next test.
+const swap = (name, s, title, repl) => { const i = s.indexOf("test('" + title); if (i < 0 || s.indexOf("test('" + title, i + 1) >= 0) throw Error('ANCHOR_' + name + '_TITLE'); const j = s.indexOf("\ntest(", i + 5); const k = j < 0 ? s.length : j; return s.slice(0, i) + repl + s.slice(k); };
+T = swap('t24', T, 'continue: absent marker', "test('continue: absent marker, absent A, admin entry and closed gate all refuse with zero effects', async () => { /* H7: superseded - worker_webhook continuation is unsupported in V6C; every entry refuses with zero effects */ const w = world(); const C = mkC(); await w.run({ mode: 'job', token: 'tokA' }, C); const n = w.calls().length; for (const [b, e] of [[{ mode: 'continue', consumer: 'worker-1' }, 'worker'], [{ mode: 'continue', consumer: 'worker-1' }, 'admin']]) a.equal((await w.run(b, C, e)).refusal, 'WORKER_CONTINUATION_NOT_SUPPORTED'); a.equal(w.calls().length, n); });");
+T = swap('t25', T, 'continue positive (worker_webhook)', "test('continue positive (worker_webhook): superseded - refused with zero effects, no consumption, no provider call', async () => { /* H8 */ const w = world(); const C = mkC(); await w.run({ mode: 'job', token: 'tokA' }, C); const st = await state(w, C); mark(w, st); const n = w.calls().length; a.equal((await cont(w, C)).refusal, 'WORKER_CONTINUATION_NOT_SUPPORTED'); a.equal(w.calls().length, n); const st2 = await state(w, C); a.equal(st2.ret.consumed, null); });");
+T = rep('t26', T, "a.equal(w.sleeps.length, 2); a.ok(w.sleeps.every(ms => ms === 600000)); a.equal(w.calls().length, 8);", "/* H9: the pinned runner also waits (bounded, maxChecks) for D009 acceptance of B after B returns (waitForB); the legacy test predates that wait: 2 sleeps before B + 4 bounded B-acceptance checks */ a.equal(r.closure && r.closure.status !== 'RETURNED_VERIFIED', true); a.equal(w.sleeps.length, 2 + 4); a.ok(w.sleeps.every(ms => ms === 600000)); a.equal(w.calls().length, 8);");
+T = rep('t29', T, "a.equal(r.status, 'AMBIGUOUS'); a.equal(w.calls().length, 0); });", "/* H10: the pinned runner refuses an expired clock before the claim (EXPIRED_BEFORE_CLAIM), earlier than the legacy egress fence; the egress-time fence is exercised by test-composed-step J04 (expiry between the two POSTs) */ a.equal(r.status, 'REFUSED'); a.equal(r.refusal, 'EXPIRED_BEFORE_CLAIM'); a.equal(w.calls().length, 0); });");
+fs.mkdirSync(outDir, { recursive: true }); fs.writeFileSync(path.join(outDir, 'test-runner.cjs'), T); fs.writeFileSync(path.join(outDir, 'test-fixture-session-v3.cjs'), U);
+console.log('patched legacy tests');
