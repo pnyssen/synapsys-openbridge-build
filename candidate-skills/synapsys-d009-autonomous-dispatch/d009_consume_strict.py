@@ -159,6 +159,35 @@ def verify_strict(name, text, packet_bytes, claimed, registry, store, reviewer, 
     return _commit(store, assignment, ck, lease, r, text, packet_bytes, name, now, fund)
 
 
+def _gens(store, ck):
+    d = os.path.join(store, 'CLAIMS'); out = []
+    for f in os.listdir(d):
+        if f.startswith(ck + '.g') and f.endswith('.json'):
+            try: out.append(int(f[len(ck) + 2:-5]))
+            except ValueError: pass
+    return sorted(out)
+
+
+def _claim(store, ck, me, now):
+    """Fenced claim by generation. A takeover creates generation N+1 exclusively (compare-and-swap on the exact current revision); there is no rename and no overwrite.
+    Returns my generation, or None if another valid holder owns the job or I lost the takeover race."""
+    claim = json.dumps(me, sort_keys=True).encode()
+    for _ in range(8):
+        gens = _gens(store, ck)
+        if not gens:
+            if _create_only(os.path.join(store, 'CLAIMS', ck + '.g1.json'), claim): return 1
+            continue
+        g = gens[-1]; cur = json.load(open(os.path.join(store, 'CLAIMS', '%s.g%d.json' % (ck, g))))
+        if (cur['holder'], cur['token']) == (me['holder'], me['token']): return g
+        if datetime.datetime.fromisoformat(cur['expires_utc']) > now: return None
+        if _create_only(os.path.join(store, 'CLAIMS', '%s.g%d.json' % (ck, g + 1)), claim): return g + 1
+    return None
+
+
+def _fenced(store, ck, gen):
+    gens = _gens(store, ck); return bool(gens) and gens[-1] == gen
+
+
 def _commit(store, a, ck, lease, r, text, pbytes, name, now, fund):
     for d in ('CLAIMS', 'RESERVE', 'SETTLE', 'CONSUMED', 'RETURNS'): os.makedirs(os.path.join(store, d), exist_ok=True)
     rh = sha(text.encode()); cost = _cost(text)
@@ -169,22 +198,20 @@ def _commit(store, a, ck, lease, r, text, pbytes, name, now, fund):
     rp = os.path.join(store, 'RETURNS', os.path.basename(name))
     if os.path.exists(rp) and open(rp, 'rb').read() != text.encode(): return _res('REJECTED', ['RETURN_FILE_CONFLICT'], r)
     me = {'holder': lease['holder'], 'token': lease['token'], 'expires_utc': lease['expires_utc']}
-    claim = json.dumps(me, sort_keys=True).encode()
-    cp = os.path.join(store, 'CLAIMS', ck + '.json')
-    if not _create_only(cp, claim):
-        cur = json.load(open(cp))
-        if (cur['holder'], cur['token']) != (me['holder'], me['token']):
-            if datetime.datetime.fromisoformat(cur['expires_utc']) > now: return _res('REJECTED', ['CLAIM_HELD_BY_OTHER'], r)
-            try: os.rename(cp, cp + '.stale.' + cur['token'])      # atomic: exactly one taker succeeds
-            except FileNotFoundError: return _res('REJECTED', ['CLAIM_HELD_BY_OTHER'], r)
-            if not _create_only(cp, claim): return _res('REJECTED', ['CLAIM_HELD_BY_OTHER'], r)
+    gen = _claim(store, ck, me, now)
+    if gen is None: return _res('REJECTED', ['CLAIM_HELD_BY_OTHER'], r)
     rr = reserve(store, a, ck, fund)      # idempotent: a pre-egress reservation (same job) is reused, never doubled
     if rr != 'RESERVED': return _res('REJECTED', [rr], r)
     # a pre-existing settlement that disagrees with this return is a divergence: refuse before commit, never reconcile by guessing
     if os.path.exists(setl) and json.load(open(setl)) != {'cost_usd': cost, 'return_sha256': rh}: return _res('REJECTED', ['SETTLEMENT_DIVERGENCE'], r)
+    # file the return create-only BEFORE the business commit: a late foreign collision can then never leave a consumed+settled job without its return
+    if not _fenced(store, ck, gen): return _res('REJECTED', ['CLAIM_FENCED'], r)
+    st = file_return_create_only(store, name, text.encode())
+    if st == 'CONFLICT_REFUSED': return _res('REJECTED', ['RETURN_FILE_CONFLICT'], r)    # reservation is KEPT: provider liability may already exist; acceptance and liability are separate
+    if not _fenced(store, ck, gen): return _res('REJECTED', ['CLAIM_FENCED'], r)
     if not _create_only(cons, json.dumps(rec, sort_keys=True).encode()):   # the ONE commit point (carries cost and return hash)
         return _replay(store, ck, rec, name, text, r)
-    return _finish(store, ck, rec, name, text, r)
+    return _finish(store, ck, rec, name, text, r, st)
 
 
 def _money(x):
@@ -219,28 +246,42 @@ def reserve(store, a, ck, fund):
         finally: fcntl.flock(lk, fcntl.LOCK_UN)
 
 
-def release_unused(store, ck, now, lease_expires_utc):
-    """Free the reservation of a job that never consumed, only after its lease expired. Returns True if released."""
+def release_unused(store, ck, now, lease_expires_utc, attempts_source=None, funding_id=None):
+    """Free a reservation only when ALL hold: no CONSUMED, lease expired, and a trusted attempt ledger proves ZERO provider attempts for the job.
+    Unknown or non-zero attempts keep the full cap counted and mark the job LIABILITY_UNCERTAIN. Serialised with reserve() by the funding lock."""
     if os.path.exists(os.path.join(store, 'CONSUMED', ck + '.json')) or datetime.datetime.fromisoformat(lease_expires_utc) > now: return False
     p = os.path.join(store, 'RESERVE', ck + '.json')
-    try: os.rename(p, p + '.released'); return True
-    except FileNotFoundError: return False
+    if not os.path.exists(p): return False
+    fid = funding_id or json.load(open(p))['funding_id']
+    with open(os.path.join(store, 'FUNDING', sha(fid.encode())[:24] + '.lock'), 'a+') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            n = attempts_source(ck) if attempts_source else None
+            if n != 0:
+                _create_only(p + '.uncertain', json.dumps({'attempts': n}, sort_keys=True).encode()); return False
+            if os.path.exists(os.path.join(store, 'SETTLE', ck + '.json')): return False
+            os.rename(p, p + '.released'); return True
+        finally: fcntl.flock(lk, fcntl.LOCK_UN)
 
 
-def _finish(store, ck, rec, name, text, r):
+def _finish(store, ck, rec, name, text, r, first_filing=None):
     """Derived, idempotent steps after the commit: settlement then filing. Always built from the committed record only."""
     setl = os.path.join(store, 'SETTLE', ck + '.json'); want = {'cost_usd': rec['cost_usd'], 'return_sha256': rec['return_sha256']}
     _create_only(setl, json.dumps(want, sort_keys=True).encode())
     if json.load(open(setl)) != want: return _res('REJECTED', ['SETTLEMENT_DIVERGENCE'], r)
     st = file_return_create_only(store, name, text.encode())
-    if st == 'CONFLICT_REFUSED': return _res('REJECTED', ['RETURN_FILE_CONFLICT'], r)
-    return _res('SIGNED_INDEPENDENT', [], r, filing=st)
+    if st == 'CONFLICT_REFUSED':   # post-commit divergence (should be unreachable): quarantine, never overwrite, surface it
+        os.makedirs(os.path.join(store, 'QUARANTINE'), exist_ok=True)
+        _create_only(os.path.join(store, 'QUARANTINE', ck + '.json'), json.dumps({'reason': 'RETURN_FILE_CONFLICT_POST_COMMIT', 'committed_return_sha256': rec['return_sha256'], 'name': os.path.basename(name)}, sort_keys=True).encode())
+        return _res('REJECTED', ['RETURN_FILE_CONFLICT_POST_COMMIT'], r)
+    return _res('SIGNED_INDEPENDENT', [], r, filing=first_filing or st)
 
 
 def _replay(store, ck, rec, name, text, r):
     prev = json.load(open(os.path.join(store, 'CONSUMED', ck + '.json')))
     if prev['return_sha256'] != rec['return_sha256']: return _res('REJECTED', ['ALREADY_CONSUMED_CONFLICT'], r)
-    _finish(store, ck, prev, name, text, r)       # recover interrupted settlement/filing from the committed record, no re-invocation
+    f = _finish(store, ck, prev, name, text, r)       # recover interrupted settlement/filing from the committed record, no re-invocation
+    if f['grade'] != 'SIGNED_INDEPENDENT': return f   # an unresolved conflict stays visible; never reported as a clean idempotent replay
     return _res('REJECTED', ['ALREADY_CONSUMED_IDEMPOTENT'], r)
 
 

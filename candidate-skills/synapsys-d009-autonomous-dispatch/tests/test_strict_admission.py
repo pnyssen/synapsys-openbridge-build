@@ -109,12 +109,11 @@ def test_F6_replay_idempotent_and_conflicting_second_return(tmp_path):
     assert run(tmp_path)['grade'] == 'SIGNED_INDEPENDENT'; refused(run(tmp_path), 'ALREADY_CONSUMED_IDEMPOTENT')
     a = assign(); refused(run(tmp_path, text(a, provider_response_id='resp_other99999'), a), 'ALREADY_CONSUMED_CONFLICT')
 def test_F6_stale_claim_takeover_and_interrupted_settlement(tmp_path):
-    # holder A claimed and reserved, crashed before consume: B cannot take over while lease live, can after expiry; exactly one commit
     ck = S._key('272', PSHA); [os.makedirs(tmp_path / d) for d in ('CLAIMS', 'RESERVE', 'SETTLE', 'CONSUMED')]
-    live = {'holder': 'worker-A', 'token': 'tokA', 'expires_utc': FUT}; S._create_only(str(tmp_path / 'CLAIMS' / (ck + '.json')), json.dumps(live, sort_keys=True).encode())
+    live = {'holder': 'worker-A', 'token': 'tokA', 'expires_utc': FUT}; S._create_only(str(tmp_path / 'CLAIMS' / (ck + '.g1.json')), json.dumps(live, sort_keys=True).encode())
     a = assign(lease={'holder': 'worker-B', 'token': 'tokB', 'expires_utc': FUT}); refused(run(tmp_path, text(a), a, holder='worker-B'), 'CLAIM_HELD_BY_OTHER')
-    (tmp_path / 'CLAIMS' / (ck + '.json')).write_text(json.dumps(dict(live, expires_utc=(NOW - datetime.timedelta(minutes=5)).isoformat()), sort_keys=True))
-    assert run(tmp_path, text(a), a, holder='worker-B')['grade'] == 'SIGNED_INDEPENDENT' and len(os.listdir(tmp_path / 'CONSUMED')) == 1
+    (tmp_path / 'CLAIMS' / (ck + '.g1.json')).write_text(json.dumps(dict(live, expires_utc=(NOW - datetime.timedelta(minutes=5)).isoformat()), sort_keys=True))
+    assert run(tmp_path, text(a), a, holder='worker-B')['grade'] == 'SIGNED_INDEPENDENT' and len(os.listdir(tmp_path / 'CONSUMED')) == 1 and sorted(f for f in os.listdir(tmp_path / 'CLAIMS')) == [ck + '.g1.json', ck + '.g2.json']
 def test_F6_lost_ack_retry_by_same_holder_is_idempotent(tmp_path):
     run(tmp_path); r = run(tmp_path); refused(r, 'ALREADY_CONSUMED_IDEMPOTENT'); assert len(os.listdir(tmp_path / 'SETTLE')) == 1
 
@@ -138,15 +137,16 @@ def test_F3_duplicate_semantic_field_refused(tmp_path, field):
     a = assign(); t = text(a); line = [l for l in t.split('\n') if l.startswith(field + ':')][0]
     t2 = t.replace(line, line + '\n' + field + ': claude_code'); refused(run(tmp_path, t2, a), 'DUPLICATE_SEMANTIC_FIELD_' + field.upper())
 def _tot(p, k): return sorted(json.loads((p / k / f).read_text())['cost_usd'] for f in os.listdir(p / k) if f.endswith('.json'))
-def test_F4_F6_interrupted_before_commit_then_other_cost_is_consistent(tmp_path):
+def test_F4_F6_interrupted_before_commit_return_is_already_filed_so_only_same_return_can_commit(tmp_path):
     orig = S._create_only
     def pause(path, data):
         if '/CONSUMED/' in path: raise InterruptedError()
         return orig(path, data)
     with mock.patch.object(S, '_create_only', pause):
         with pytest.raises(InterruptedError): run(tmp_path)
-    a = assign(); r = run(tmp_path, text(a, cost_usd='0.80', provider_response_id='resp_other99999'), a)
-    assert r['grade'] == 'SIGNED_INDEPENDENT' and _tot(tmp_path, 'SETTLE') == ['0.80'] == _tot(tmp_path, 'CONSUMED')
+    a = assign(); refused(run(tmp_path, text(a, cost_usd='0.80', provider_response_id='resp_other99999'), a), 'RETURN_FILE_CONFLICT')   # one immutable return per assignment
+    assert not os.listdir(tmp_path / 'CONSUMED') and not os.listdir(tmp_path / 'SETTLE')
+    r = run(tmp_path); assert r['grade'] == 'SIGNED_INDEPENDENT' and _tot(tmp_path, 'SETTLE') == ['0.40'] == _tot(tmp_path, 'CONSUMED')
 def test_F4_F6_interrupted_after_commit_before_settle_recovers_same_cost(tmp_path):
     orig = S._create_only
     def pause(path, data):
@@ -205,8 +205,12 @@ def test_F4_settlement_actual_frees_headroom_and_release_unused(tmp_path):
     (tmp_path / 'SETTLE' / (k0 + '.json')).write_text(json.dumps({'cost_usd': '0.10', 'return_sha256': 'a' * 64}))
     assert S.reserve(str(tmp_path), a1, k1, f) == 'RESERVED'            # actual 0.10 settled frees headroom
     a2 = _job(2, cap=0.31); k2 = S._key(a2['task_id'], a2['packet_sha256']); assert S.reserve(str(tmp_path), a2, k2, f) == 'AGGREGATE_CAP_EXCEEDED'
-    assert S.release_unused(str(tmp_path), k1, NOW, FUT) is False                                  # lease live
-    assert S.release_unused(str(tmp_path), k1, NOW, (NOW - datetime.timedelta(minutes=1)).isoformat()) is True and S.reserve(str(tmp_path), a2, k2, f) == 'RESERVED'
+    past = (NOW - datetime.timedelta(minutes=1)).isoformat()
+    assert S.release_unused(str(tmp_path), k1, NOW, FUT, lambda c: 0) is False                                   # lease live
+    assert S.release_unused(str(tmp_path), k1, NOW, past) is False and os.path.exists(tmp_path / 'RESERVE' / (k1 + '.json.uncertain'))   # no attempt evidence: liability uncertain, cap still counted
+    assert S.reserve(str(tmp_path), a2, k2, f) == 'AGGREGATE_CAP_EXCEEDED'
+    assert S.release_unused(str(tmp_path), k1, NOW, past, lambda c: 2) is False and S.release_unused(str(tmp_path), k1, NOW, past, lambda c: None) is False
+    assert S.release_unused(str(tmp_path), k1, NOW, past, lambda c: 0) is True and S.reserve(str(tmp_path), a2, k2, f) == 'RESERVED'     # only proven zero provider attempts frees headroom
 def test_F4_window_missing_or_negative_refused(tmp_path):
     refused(run(tmp_path, fund={'F-OK': {'approved_usd': 1.0}}), 'FUNDING_UNKNOWN_OR_INSUFFICIENT')
 def test_F4_end_to_end_second_job_blocked_by_window(tmp_path):
@@ -218,3 +222,90 @@ def test_F4_end_to_end_second_job_blocked_by_window(tmp_path):
 def test_F4_verify_strict_refuses_when_window_already_reserved_by_other_job(tmp_path):
     other = assign(task_id='999'); assert S.reserve(str(tmp_path), other, S._key('999', PSHA), {'approved_usd': 1.0, 'window_usd': 1.0}) == 'RESERVED'
     refused(run(tmp_path), 'AGGREGATE_CAP_EXCEEDED'); assert not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED')
+
+def test_F5_F6_late_collision_between_precheck_and_filing_leaves_nothing_committed(tmp_path):
+    real = S.file_return_create_only; calls = []
+    def collide(store, name, data):
+        if not calls:
+            calls.append(1); os.makedirs(os.path.join(store, 'RETURNS'), exist_ok=True)
+            with open(os.path.join(store, 'RETURNS', os.path.basename(name)), 'wb') as f: f.write(b'foreign-late')
+        return real(store, name, data)
+    with mock.patch.object(S, 'file_return_create_only', collide): r = run(tmp_path)
+    refused(r, 'RETURN_FILE_CONFLICT')
+    assert (tmp_path / 'RETURNS' / NAME).read_bytes() == b'foreign-late'
+    assert not os.listdir(tmp_path / 'CONSUMED') and not os.listdir(tmp_path / 'SETTLE')                      # no consumed-without-return, no settled-without-return
+    assert [f for f in os.listdir(tmp_path / 'RESERVE') if f.endswith('.json')] != []                         # provider liability is NOT silently dropped by a failed filing
+def test_CODEX_V3_exact_reproducer_foreign_return_created_immediately_before_CONSUMED(tmp_path):
+    orig = S._create_only
+    def create(path, data):
+        if '/CONSUMED/' in path: S.file_return_create_only(str(tmp_path), NAME, b'foreign')      # Codex hook, verbatim intent
+        return orig(path, data)
+    with mock.patch.object(S, '_create_only', create): r = run(tmp_path)
+    c, s_ = len(os.listdir(tmp_path / 'CONSUMED')), len(os.listdir(tmp_path / 'SETTLE'))
+    # filing now precedes the commit: the foreign write cannot displace our return, and consumption/settlement exist only together with exactly our return
+    assert (tmp_path / 'RETURNS' / NAME).read_bytes() == T.make(pkt, PSHA, **{'reviewer_identity': 'd009-reviewer-1', 'task_id': '272', 'external_id': 'XID-272', 'claim_key': 'CLM-272-1', 'controller_expected_return': 'RETURN_CONTROLLER_X_v1.md', 'register': 'review_queue', 'role': 'D009_REVIEWER', 'evidence_path': 'P/evidence.json', 'assignment_expected_return': 'MESH_QUEUE/RETURNS/' + NAME}).replace('ed25519:TESTKEY1:', 'ed25519:D009KEY1:').encode()
+    assert (r['grade'], c, s_) == ('SIGNED_INDEPENDENT', 1, 1)
+def test_CODEX_V3_invariant_consumed_settled_exist_only_with_the_filed_return_for_any_injection_point(tmp_path_factory):
+    for point in ('RESERVE', 'SETTLE', 'CONSUMED', 'CLAIMS'):
+        p = tmp_path_factory.mktemp(point); orig = S._create_only; fired = []
+        def create(path, data, orig=orig, point=point, p=p):
+            if '/%s/' % point in path and not fired:
+                fired.append(1); os.makedirs(p / 'RETURNS', exist_ok=True)
+                try:
+                    with open(p / 'RETURNS' / NAME, 'xb') as f: f.write(b'foreign')      # competing create-only writer
+                except FileExistsError: pass
+            return orig(path, data)
+        with mock.patch.object(S, '_create_only', create): r = run(p)
+        rb = (p / 'RETURNS' / NAME).read_bytes(); ours = rb != b'foreign'
+        committed = len(os.listdir(p / 'CONSUMED')) if os.path.exists(p / 'CONSUMED') else 0
+        settled = len(os.listdir(p / 'SETTLE')) if os.path.exists(p / 'SETTLE') else 0
+        assert (committed, settled) in ((0, 0), (1, 1)) and (committed == 0 or ours), (point, r['reasons'], committed, settled, rb[:20])
+        assert committed == 0 or r['grade'] == 'SIGNED_INDEPENDENT'
+def test_F5_F6_post_commit_divergence_is_quarantined_not_overwritten(tmp_path):
+    assert run(tmp_path)['grade'] == 'SIGNED_INDEPENDENT'
+    (tmp_path / 'RETURNS' / NAME).write_bytes(b'tampered-after-commit')
+    r = run(tmp_path); refused(r, 'RETURN_FILE_CONFLICT_POST_COMMIT')              # replay must NOT report a clean idempotent result
+    assert len(os.listdir(tmp_path / 'QUARANTINE')) == 1 and (tmp_path / 'RETURNS' / NAME).read_bytes() == b'tampered-after-commit'
+def test_CODEX_supp_interrupted_then_foreign_bytes_then_identical_retry_is_visible_conflict(tmp_path):
+    orig = S._create_only
+    def pause(path, data):
+        if '/SETTLE/' in path: raise InterruptedError()
+        return orig(path, data)
+    with mock.patch.object(S, '_create_only', pause):
+        with pytest.raises(InterruptedError): run(tmp_path)
+    os.unlink(tmp_path / 'RETURNS' / NAME); (tmp_path / 'RETURNS' / NAME).write_bytes(b'foreign')
+    r = run(tmp_path); refused(r, 'RETURN_FILE_CONFLICT_POST_COMMIT'); assert 'ALREADY_CONSUMED_IDEMPOTENT' not in r['reasons'] and (tmp_path / 'RETURNS' / NAME).read_bytes() == b'foreign'
+def test_CODEX_supp_stale_takeover_toctou_competing_valid_claimant_is_not_overridden(tmp_path):
+    ck = S._key('272', PSHA); os.makedirs(tmp_path / 'CLAIMS')
+    S._create_only(str(tmp_path / 'CLAIMS' / (ck + '.g1.json')), json.dumps({'holder': 'worker-A', 'token': 'tokA', 'expires_utc': (NOW - datetime.timedelta(minutes=5)).isoformat()}, sort_keys=True).encode())
+    orig = S._create_only; c = {'holder': 'worker-C', 'token': 'tokC', 'expires_utc': FUT}
+    def race(path, data):
+        if path.endswith(ck + '.g2.json') and 'tokB' in data.decode(): orig(path, json.dumps(c, sort_keys=True).encode())      # C wins generation 2 between B's read and B's write
+        return orig(path, data)
+    b = assign(lease={'holder': 'worker-B', 'token': 'tokB', 'expires_utc': FUT})
+    with mock.patch.object(S, '_create_only', race): r = run(tmp_path, text(b), b, holder='worker-B')
+    refused(r, 'CLAIM_HELD_BY_OTHER'); assert json.load(open(tmp_path / 'CLAIMS' / (ck + '.g2.json')))['token'] == 'tokC' and (not os.path.exists(tmp_path / 'CONSUMED') or not os.listdir(tmp_path / 'CONSUMED'))
+def _tw(args):
+    store, i = args; os.makedirs(store + '/CLAIMS', exist_ok=True); a = assign(lease={'holder': 'w%d' % i, 'token': 't%d' % i, 'expires_utc': FUT}); return run(store, text(a), a, holder='w%d' % i)['grade']
+def test_CODEX_supp_multiprocess_stale_takeover_exactly_one_winner(tmp_path):
+    ck = S._key('272', PSHA); os.makedirs(tmp_path / 'CLAIMS')
+    S._create_only(str(tmp_path / 'CLAIMS' / (ck + '.g1.json')), json.dumps({'holder': 'old', 'token': 'old', 'expires_utc': (NOW - datetime.timedelta(minutes=5)).isoformat()}, sort_keys=True).encode())
+    with multiprocessing.Pool(6) as p: res = p.map(_tw, [(str(tmp_path), i) for i in range(6)])
+    assert res.count('SIGNED_INDEPENDENT') == 1 and len(os.listdir(tmp_path / 'CONSUMED')) == 1 and len(os.listdir(tmp_path / 'SETTLE')) == 1
+    assert len([f for f in os.listdir(tmp_path / 'CLAIMS') if f.endswith('.json')]) == 2          # old g1 plus exactly one successor generation
+def test_F5_F6_collision_then_clean_retry_after_removal_commits_once(tmp_path):
+    os.makedirs(tmp_path / 'RETURNS'); (tmp_path / 'RETURNS' / NAME).write_bytes(b'foreign'); refused(run(tmp_path), 'RETURN_FILE_CONFLICT')
+    os.unlink(tmp_path / 'RETURNS' / NAME); assert run(tmp_path)['grade'] == 'SIGNED_INDEPENDENT'
+    assert len(os.listdir(tmp_path / 'CONSUMED')) == 1 and len(os.listdir(tmp_path / 'SETTLE')) == 1
+def _usurp(store):
+    ck = S._key('272', PSHA); S._create_only(os.path.join(store, 'CLAIMS', ck + '.g2.json'), json.dumps({'holder': 'worker-X', 'token': 'tokX', 'expires_utc': FUT}, sort_keys=True).encode())
+def test_F6_fence_before_filing_stale_holder_refused(tmp_path):
+    real = S.reserve
+    def rs(*a, **k): out = real(*a, **k); _usurp(str(tmp_path)); return out
+    with mock.patch.object(S, 'reserve', rs): r = run(tmp_path)
+    refused(r, 'CLAIM_FENCED'); assert not os.path.exists(tmp_path / 'RETURNS' / NAME) and not os.listdir(tmp_path / 'CONSUMED')
+def test_F6_fence_before_commit_stale_holder_refused_after_filing(tmp_path):
+    real = S.file_return_create_only
+    def fr(store, name, data): out = real(store, name, data); _usurp(store); return out
+    with mock.patch.object(S, 'file_return_create_only', fr): r = run(tmp_path)
+    refused(r, 'CLAIM_FENCED'); assert not os.listdir(tmp_path / 'CONSUMED') and not os.listdir(tmp_path / 'SETTLE')

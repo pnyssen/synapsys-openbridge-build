@@ -14,7 +14,7 @@ printf 'FINAL_POSITION: PASS\nSIGNING_CLEARANCE: YES\nRELEASE_ID: R189-N8N-RESOL
 run(){ SIGN_KEY=$T/steward RELEASE_SCRIPT=$T/rel.sh bash $T/signer.sh $T/v.txt $T/v.txt.sig 2>&1 | tail -3; }
 code(){ run | grep -q '^REFUSED' && echo REFUSED || echo SIGNED; }
 reg $T/d009; verdict 2099-01-01T00:00:00Z; ck "positive: independent key, valid expiry" SIGNED "$(code)"; rm -f $T/m/*
-for bad in 2099-02-31T00:00:00Z 2099-13-01T00:00:00Z 2099-04-31T00:00:00Z 2099-01-01T24:00:00Z 2099-01-01T00:60:00Z 2099-01-01T00:00:60Z 2100-02-29T00:00:00Z 2099-00-10T00:00:00Z 2099-01-00T00:00:00Z; do verdict $bad; ck "invalid calendar expiry $bad refused" REFUSED "$(code)"; done
+for bad in 2026-99-99T99:99:99Z 2099-02-31T00:00:00Z 2099-13-01T00:00:00Z 2099-04-31T00:00:00Z 2099-01-01T24:00:00Z 2099-01-01T00:60:00Z 2099-01-01T00:00:60Z 2100-02-29T00:00:00Z 2099-00-10T00:00:00Z 2099-01-00T00:00:00Z; do verdict $bad; ck "invalid calendar expiry $bad refused" REFUSED "$(code)"; done
 verdict 2096-02-29T00:00:00Z; ck "valid future leap day 2096-02-29 accepted" SIGNED "$(code)"; rm -f $T/m/*
 verdict 2020-01-01T00:00:00Z; ck "past expiry refused" REFUSED "$(code)"
 verdict 2099-02-28T00:00:00Z; ck "valid late date accepted" SIGNED "$(code)"; rm -f $T/m/*
