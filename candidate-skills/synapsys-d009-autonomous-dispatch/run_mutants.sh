@@ -1,7 +1,36 @@
 #!/bin/sh
 # Mutation check: each sed breaks one control in a COPY; the suite must fail for every mutant.
-set -u; cd "$(dirname "$0")"; killed=0; total=0
-m(){ total=$((total+1)); rm -rf /tmp/mut && mkdir /tmp/mut && cp -r . /tmp/mut/ && (cd /tmp/mut && sed -i "$2" "$1" && ! python3 -m pytest tests -q -x >/dev/null 2>&1) && { killed=$((killed+1)); echo "KILLED  $3"; } || echo "SURVIVED $3"; }
+set -u
+cd "$(dirname "$0")" || exit 2
+python3 -m pytest tests -q || { echo "BASELINE_FAILED"; exit 2; }
+scratch=$(mktemp -d) || exit 2
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 2' HUP INT TERM
+killed=0; total=0
+m(){
+  total=$((total+1))
+  work="$scratch/$total"
+  mkdir "$work" && cp -R . "$work/" || { echo "MUTATION_SETUP_FAILED $3"; exit 2; }
+  (
+    cd "$work" || exit 2
+    cp "$1" original.source || exit 2
+    sed -i "$2" "$1" || exit 2
+    if cmp -s original.source "$1"; then echo "MUTATION_NOT_APPLIED $3"; exit 2; fi
+    python3 -m pytest tests -q -x > result.log 2>&1
+    status=$?
+    case "$status" in
+      1) if grep -q '^FAILED ' result.log; then exit 1; else cat result.log; exit 2; fi ;;
+      0) exit 0 ;;
+      *) cat result.log; exit 2 ;;
+    esac
+  )
+  status=$?
+  case "$status" in
+    1) killed=$((killed+1)); echo "KILLED  $3" ;;
+    0) echo "SURVIVED $3" ;;
+    *) echo "MUTATION_RUN_INVALID $3"; exit 2 ;;
+  esac
+}
 m d009_consume.py "s/why.append('NAME_MISMATCH')/pass/" name_check
 m d009_consume.py "s/why.append('PRODUCER_IS_BUILDER')/pass/" builder_producer
 m d009_consume.py "s/why.append('PACKET_BINDING_FAILED')/pass/" packet_binding

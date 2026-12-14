@@ -35,3 +35,13 @@ jobs:
             mcp-servers/tests/test_odoo_mcp_write_safety.py \
             mcp-servers/tests/test_http_boundary.py \
             -v
+
+      - name: Run D009 candidate verifier tests
+        working-directory: candidate-skills/synapsys-d009-autonomous-dispatch
+        run: |
+          python -m pip install cryptography
+          python -m pytest tests -v
+
+      - name: Run D009 candidate mutation regressions
+        working-directory: candidate-skills/synapsys-d009-autonomous-dispatch
+        run: sh run_mutants.sh
