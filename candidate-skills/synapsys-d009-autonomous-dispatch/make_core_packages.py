@@ -32,8 +32,22 @@ def v6c():
                   "Check executor, lock, claim, no-provider isolation, rollback, expiry and recovery."])
 
 
+def task276_v18():
+    return build(A, R + A + "/STATE_CONTROL/STATE_v56.json", 56,
+                 "d2de2edbaece0f780ea603a5acf6dc21b54c56cb5bb589c1f01118dc9c09b269",
+                 R + A + "/RETURNS/RETURN_CLAUDE_CODE_TASK275_V18_EVIDENCE_INDEX_20261214_v1.md",
+                 "3208436d76a1ec251df50d1c6c91d5181185f6e8ab32a382cb0010727d3d34ea",
+                 "RETURN_D009_ARCH_FOUNDATION_ASSURANCE_OUTCOME_20261214_V5",
+                 "ODOO_CHANGE_REQUEST_DECISION_CHG-2026-767",
+                 ["Rebuild release v1.8 (d46feb841434d59e6a2d4b08ed313bf142f58ee61601178ba00090d68c9c44c9, 43453 B) from the pins in the evidence index and manifest e23b29a592978ab8e9f5b2dd664fd340ddae0f961080d3af48b0f25fbbc5b30f; run release 404, custody 59 and PG digest 12 independently and never concurrently.",
+                  "Retest the eight D007 original-receipt-bound replay cases on v1.8 with v1.7 as negative control, and D009 findings H6/H7, H7a-c, F-A and F-B.",
+                  "Attack receipt binding, floor lowering, duplicate keys, foreign release replay and rollback independence; state whether root-local receipt custody is acceptable.",
+                  "Signing clearance is separate from native acceptance; native Docker, pg_restore and signature re-verification are not claimed by the producer."])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "CORE_PACKAGE_TASK276_V16.json"), "w").write(dumps(task276(sys.argv[2])))
+    open(os.path.join(out, "CORE_PACKAGE_TASK276_V18.json"), "w").write(dumps(task276_v18()))
     open(os.path.join(out, "CORE_PACKAGE_V6C.json"), "w").write(dumps(v6c()))
