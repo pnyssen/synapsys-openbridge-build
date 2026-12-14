@@ -45,9 +45,23 @@ def task276_v18():
                   "Signing clearance is separate from native acceptance; native Docker, pg_restore and signature re-verification are not claimed by the producer."])
 
 
+def release_v6():
+    rel = R + P + "/CANDIDATES/ss_release_n8n_mcp_resolver_20261215_v6.sh"
+    return build(P, R + P + "/STATE_CONTROL/STATE_v149.json", 149,
+                 "8794b80fdbf9ace133b7a561dddc1f4954db875753c8a1817d450d7d4a661ec4",
+                 rel, "2f80d0f5cbb1a7e94343e007eae828521d075121d42648ec967c0ff0b0195a97",
+                 "RETURN_D009_INTEGRATED_RELEASE_ASSURANCE_20261215_V1",
+                 "RETURN_PORTAL_ACCURACY_INVARIANT_V1",
+                 ["The evidence package is the composed release script itself (32803 B). The standalone signer, standalone rollback and place successors are NOT yet filed, and the file has had NO behavioural test. Producer claims nothing about execution.",
+                  "Review the script source at the pinned hash. Execute whatever offline regression you can build independently, and report executed, pass, fail and skip counts honestly, including zero if nothing could be run.",
+                  "Check signer expiry and timestamp validation, both rollback paths, prestate and release binding, expiry, recovery, no-provider isolation and any secret exposure.",
+                  "Signing clearance is separate from native acceptance. Clear nothing that depends on the unfiled signer, rollback or place files; list them as missing evidence."])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "CORE_PACKAGE_TASK276_V16.json"), "w").write(dumps(task276(sys.argv[2])))
     open(os.path.join(out, "CORE_PACKAGE_TASK276_V18.json"), "w").write(dumps(task276_v18()))
+    open(os.path.join(out, "CORE_PACKAGE_RELEASE_V6.json"), "w").write(dumps(release_v6()))
     open(os.path.join(out, "CORE_PACKAGE_V6C.json"), "w").write(dumps(v6c()))
