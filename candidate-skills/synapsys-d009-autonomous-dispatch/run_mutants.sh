@@ -47,4 +47,11 @@ m d009_dispatch.py "s/if CONCLUSION.search(challenge_text): raise/if False: rais
 m d009_dispatch.py "s/if not (0 < cost_cap_usd <= COST_CEILING_USD): raise/if False: raise/" cost_cap_dispatch
 m d009_dispatch.py "s/if builder\['lane'\] == 'D009': raise/if False: raise/" builder_is_d009
 m d009_dispatch.py "s/if local_bytes is not None:/if local_bytes is not None and False:/" hash_check
+m d009_state_binding.py "s/why.append('RETURNS_COLLAPSED')/pass/" returns_collapsed
+m d009_state_binding.py "s/why.append('CONTROLLER_RETURN_MISSING')/pass/" controller_return_missing
+m d009_state_binding.py "s/not in txt: why.append(nm)/not in txt: pass/" prompt_pin_consistency
+m d009_state_binding.py "s/why.append('CONTROLLER_RETURN_NOT_ECHOED')/pass/" controller_not_echoed
+m d009_state_binding.py "s/why.append('STATE_SHA_NOT_ECHOED')/pass/" state_sha_not_echoed
+m d009_state_binding.py "s/why.append('ASSIGNMENT_RETURN_NAME_MISMATCH')/pass/" assignment_name
+m d009_state_binding.py "s/if verification not in ATTEST: raise ValueError('PIN_UNVERIFIED')/pass/" pin_unverified
 echo "mutants killed $killed of $total"; [ "$killed" = "$total" ]
