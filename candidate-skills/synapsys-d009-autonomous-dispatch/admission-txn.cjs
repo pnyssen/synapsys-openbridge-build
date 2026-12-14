@@ -35,6 +35,12 @@ function claim(io, ck, me, nowIso) {
     const top = g[g.length - 1]; const cur = rd(io, `CLAIMS/${ck}.g${top}.json`);
     if (cur.holder === me.holder && cur.token === me.token) return top;
     if (ms(cur.expires_utc) > ms(nowIso)) return null;
+    // Generation-conditioned commit on a create-only store: the holder of generation g commits by exclusively creating END/<ck>.g<g>;
+    // a takeover must first exclusively create the SAME key as SUPERSEDED. Exactly one of the two wins, so a stale holder can never commit after takeover.
+    if (!io.create(`END/${ck}.g${top}.json`, J({ kind: 'SUPERSEDED', by: me.holder }))) {
+      const e = rd(io, `END/${ck}.g${top}.json`);
+      if (e && e.kind === 'CONSUMED') return null;      // the holder committed first: no takeover, caller replays
+    }
     if (io.create(`CLAIMS/${ck}.g${top + 1}.json`, J(me))) return top + 1;
   }
   return null;
@@ -68,14 +74,27 @@ function bigStr(v) { const i = v / 10n ** 18n, f = (v % 10n ** 18n).toString().p
 
 // release only on proven zero provider attempts after lease expiry; otherwise mark uncertain and keep the cap counted
 function releaseUnused(io, ck, nowIso, leaseExpires, attempts) {
-  if (io.read(`CONSUMED/${ck}.json`) !== null || ms(leaseExpires) > ms(nowIso)) return false;
+  if (consumedRec(io, ck) !== null || ms(leaseExpires) > ms(nowIso)) return false;
   if (attempts !== 0) { io.create(`UNCERTAIN/${ck}.json`, J({ attempts })); return false; }
   if (io.read(`SETTLE/${ck}.json`) !== null) return false;
   io.create(`RELEASE/${ck}.json`, J({ released: true })); return true;
 }
 
+// Canonical full relative path (e.g. 'WO-A/RETURNS/return.md'); never the basename, so identical names under different Work Objects cannot alias.
+function canonReturn(name) {
+  if (typeof name !== 'string' || !name || name.includes('\0') || name.includes('\\') || name.startsWith('/')) return null;
+  const seg = name.split('/'); if (seg.some(x => x === '' || x === '.' || x === '..')) return null;
+  return seg.join('/');
+}
+const retKey = c => 'RETURNS/' + encodeURIComponent(c);   // injective: '/' -> %2F, '%' -> %25
+// the committed record is the END record of whichever generation won; CONSUMED/<ck>.json is only a derived marker
+function consumedRec(io, ck) {
+  for (const g of gens(io, ck)) { const e = rd(io, `END/${ck}.g${g}.json`); if (e && e.kind === 'CONSUMED') return e.rec; }
+  return null;
+}
 function fileReturn(io, name, data) {
-  const p = 'RETURNS/' + path.basename(name);
+  const c = canonReturn(name); if (c === null) return 'INVALID_PATH';
+  const p = retKey(c);
   if (io.create(p, data)) return 'FILED';
   return Buffer.compare(io.read(p), data) === 0 ? 'ALREADY_FILED_IDENTICAL' : 'CONFLICT_REFUSED';
 }
@@ -86,11 +105,13 @@ function finish(io, ck, rec, name, text, firstFiling) {
   io.create(`SETTLE/${ck}.json`, J(want));
   if (JSON.stringify(rd(io, `SETTLE/${ck}.json`)) !== JSON.stringify(sortKeys(want))) return res('REJECTED', ['SETTLEMENT_DIVERGENCE']);
   const st = fileReturn(io, name, Buffer.from(text));
-  if (st === 'CONFLICT_REFUSED') { io.create(`QUARANTINE/${ck}.json`, J({ reason: 'RETURN_FILE_CONFLICT_POST_COMMIT', committed_return_sha256: rec.return_sha256, name: path.basename(name) })); return res('REJECTED', ['RETURN_FILE_CONFLICT_POST_COMMIT']); }
+  if (st === 'INVALID_PATH') return res('REJECTED', ['INVALID_RETURN_PATH']);
+  if (st === 'CONFLICT_REFUSED') { io.create(`QUARANTINE/${ck}.json`, J({ reason: 'RETURN_FILE_CONFLICT_POST_COMMIT', committed_return_sha256: rec.return_sha256, name: canonReturn(name) })); return res('REJECTED', ['RETURN_FILE_CONFLICT_POST_COMMIT']); }
   return res('SIGNED_INDEPENDENT', [], { filing: firstFiling || st });
 }
 function replay(io, ck, rec, name, text) {
-  const prev = rd(io, `CONSUMED/${ck}.json`);
+  const prev = consumedRec(io, ck);
+  io.create(`CONSUMED/${ck}.json`, J(prev));   // heal the derived marker after a crash between END and marker
   if (prev.return_sha256 !== rec.return_sha256) return res('REJECTED', ['ALREADY_CONSUMED_CONFLICT']);
   const f = finish(io, ck, prev, name, text);
   if (f.grade !== 'SIGNED_INDEPENDENT') return f;
@@ -101,11 +122,12 @@ function commit(io, a, ck, lease, r, text, name, nowIso, fund, hooks) {
   hooks = hooks || {};
   const rh = sha(Buffer.from(text)), cost = costOf(text);
   const rec = { return_sha256: rh, packet_sha256: a.packet_sha256, holder: lease.holder, cost_usd: cost, position: r.position };
-  if (io.read(`CONSUMED/${ck}.json`) !== null) return replay(io, ck, rec, name, text);
-  const rp = 'RETURNS/' + path.basename(name); const ex = io.read(rp);
+  const cn = canonReturn(name); if (cn === null) return res('REJECTED', ['INVALID_RETURN_PATH']);
+  if (consumedRec(io, ck) !== null) return replay(io, ck, rec, name, text);
+  const rp = retKey(cn); const ex = io.read(rp);
   if (ex !== null && Buffer.compare(ex, Buffer.from(text)) !== 0) return res('REJECTED', ['RETURN_FILE_CONFLICT']);
   const gen = claim(io, ck, { holder: lease.holder, token: lease.token, expires_utc: lease.expires_utc }, nowIso);
-  if (gen === null) return res('REJECTED', ['CLAIM_HELD_BY_OTHER']);
+  if (gen === null) { return consumedRec(io, ck) !== null ? replay(io, ck, rec, name, text) : res('REJECTED', ['CLAIM_HELD_BY_OTHER']); }
   const rr = reserve(io, a, ck, fund); if (rr !== 'RESERVED') return res('REJECTED', [rr]);
   const sx = rd(io, `SETTLE/${ck}.json`);
   if (sx && JSON.stringify(sx) !== JSON.stringify(sortKeys({ cost_usd: cost, return_sha256: rh }))) return res('REJECTED', ['SETTLEMENT_DIVERGENCE']);
@@ -113,9 +135,14 @@ function commit(io, a, ck, lease, r, text, name, nowIso, fund, hooks) {
   if (hooks.beforeFile) hooks.beforeFile(io);
   const st = fileReturn(io, name, Buffer.from(text));
   if (st === 'CONFLICT_REFUSED') return res('REJECTED', ['RETURN_FILE_CONFLICT']);   // reservation KEPT
+  if (st === 'INVALID_PATH') return res('REJECTED', ['INVALID_RETURN_PATH']);
   if (hooks.beforeCommit) hooks.beforeCommit(io);
   if (!fenced(io, ck, gen)) return res('REJECTED', ['CLAIM_FENCED']);
-  if (!io.create(`CONSUMED/${ck}.json`, J(rec))) return replay(io, ck, rec, name, text);
+  // single atomic commit point, conditioned on my generation: loses to a takeover that already sealed this generation
+  if (!io.create(`END/${ck}.g${gen}.json`, J({ kind: 'CONSUMED', rec }))) {
+    return consumedRec(io, ck) !== null ? replay(io, ck, rec, name, text) : res('REJECTED', ['CLAIM_FENCED']);
+  }
+  io.create(`CONSUMED/${ck}.json`, J(rec));   // derived marker only
   return finish(io, ck, rec, name, text, st);
 }
-module.exports = { fsStore, memStore, claim, fenced, reserve, releaseUnused, commit, replay, finish, fileReturn, gens };
+module.exports = { canonReturn, retKey, consumedRec, fsStore, memStore, claim, fenced, reserve, releaseUnused, commit, replay, finish, fileReturn, gens };
