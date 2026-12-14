@@ -1,5 +1,6 @@
 """Builds the state-bound D009 dispatch payload for the V20.11.7 v1.5 pin (offline; sends nothing). Pins are connector-attested 2026-12-14."""
-import json, sys, hashlib
+import json, sys, os, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import d009_state_binding as B
 WO = '05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/'
 FA, RB = 'CONNECTOR_ATTESTED:sp_finalize_upload', 'CONNECTOR_ATTESTED:sp_read_bytes'
