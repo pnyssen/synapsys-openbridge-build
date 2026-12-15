@@ -1,0 +1,75 @@
+PASS valid accepted
+PASS junk refused (not a valid registered)
+PASS foreign refused (not a valid registered)
+PASS wrongns refused (not a valid registered)
+PASS tamper refused (not a valid registered)
+PASS tamper2 refused (not a valid registered)
+PASS revoked refused (not a valid registered)
+PASS stewardkey refused (not a valid registered)
+PASS noas refused (allowed-signers file not found)
+PASS norv refused (revocation list not found)
+PASS dup refused (missing or duplicated)
+PASS dup2 refused (missing or duplicated)
+PASS missing refused (missing or duplicated)
+PASS notpass refused (not FINAL_POSITION)
+PASS clrno refused (not FINAL_POSITION)
+PASS wrongrel refused (different release id)
+PASS wrongpin refused (pinned release script hash)
+PASS wrongtask refused (different task)
+PASS expired refused (expired)
+PASS expmal refused (malformed)
+PASS expmal2 refused (malformed)
+PASS expmal3 refused (malformed)
+PASS rcpt refused (prestate receipt hash mismatch)
+PASS rcpt2 refused (receipt required)
+PASS badhex refused (invalid PRESTATE_COMPOSE_SHA256)
+PASS badenv refused (invalid PRESTATE_ENV_SHA256)
+PASS badinv refused (invalid PRESTATE_INVENTORY_SHA256)
+PASS badimg refused (invalid prestate image id)
+PASS badhost refused (target host outside scope)
+PASS badhost2 refused (target host outside scope)
+PASS badrb refused (rollback identity mismatch)
+PASS badpl refused (placer identity mismatch)
+PASS badiv refused (invocation identity mismatch)
+PASS badsg refused (signer identity mismatch)
+PASS modsg refused (signer identity mismatch)
+PASS unmodified signer refuses non-pinned script
+PASS refusal reason is verdict pin
+PASS nokey refused (signing key not found)
+PASS noscr refused (release script not found)
+PASS scrhash refused (differs from pinned)
+PASS relative paths accepted (cwd differs from files)
+PASS relative MANIFEST_DIR manifest present under cwd
+PASS relative paths with default key location refused (no key)
+PASS signer invoked by relative path self-identity ok
+PASS manifest verifies under steward key, ns d007-release
+PASS manifest sig refused under wrong namespace
+PASS tampered manifest fails verify
+PASS manifest binds script_sha256
+PASS manifest binds d009_verdict_sha256
+PASS manifest binds d009_verdict_sig_sha256
+PASS manifest binds prestate_receipt_sha256
+PASS manifest binds prestate_compose_sha256
+PASS manifest binds prestate_image_id
+PASS manifest binds prestate_env_sha256
+PASS manifest binds prestate_inventory_sha256
+PASS manifest binds target_host
+PASS manifest binds rollback_sha256
+PASS manifest binds placer_sha256
+PASS manifest binds invocation_sha256
+PASS manifest binds signer_sha256
+PASS manifest binds release_id
+PASS manifest binds script
+PASS manifest expiry capped by 1h verdict expiry
+PASS far accepted
+PASS far-future verdict: manifest exactly 7200 s
+PASS soon accepted
+PASS 30 min verdict: manifest capped at verdict expiry
+PASS manifest dir mode 700
+PASS inputs mutated after verification: run accepted on snapshot
+PASS manifest binds original bytes, not mutated files
+PASS ro accepted
+PASS snapshot temp dirs cleaned up
+PASS no private key in output
+RESULT pass=73 fail=0
+R189_V6_SIGNER_ALL_PASS
