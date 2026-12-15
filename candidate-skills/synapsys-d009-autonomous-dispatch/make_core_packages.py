@@ -73,6 +73,20 @@ def task275_v20():
                   "Signing clearance is separate from native acceptance; native Docker/Odoo is not claimed. Report executed, pass, fail and skip counts honestly, including zero."])
 
 
+def task275_v21():
+    # v2.1 supersedes v2.0 (filed, not cleared); v1.9 HOLD preserved. Evidence index exists in the WO folder (filed by the V20 lane, 2319 B).
+    rel = R + A + "/RETURNS/RETURN_CLAUDE_CODE_TASK275_V21_EVIDENCE_INDEX_20261215_v1.md"
+    return build(A, R + A + "/STATE_CONTROL/STATE_v56.json", 56,
+                 "d2de2edbaece0f780ea603a5acf6dc21b54c56cb5bb589c1f01118dc9c09b269",
+                 rel, "f449bb5048a00b120b7cdb94ddf39feec271fd1ab90aab0ac646375745af073e",
+                 "RETURN_D009_TASK275_V21_SIGNING_ASSURANCE_20261215_V1",
+                 "ODOO_CHANGE_REQUEST_DECISION_CHG-2026-767",
+                 ["Rebuild release v2.1 (24bf23ce54dceaacda4a5a407635262f3e73820cc185ade156b02095bcedf18f, 47771 B) from the pins in manifest e25743fc437dfacb241cfec4b08d0c21403bb2f643c2e9fa59d77b1d10a8a20b; v2.1 SUPERSEDES v2.0 (f368a5ca...566ed7) and differs only in the completed-rollback NOOP guard. Run release 640, custody 70, PG digest 18 and real pgvalidate 10 independently, never custody and release concurrently.",
+                  "B12: a signed rollback of an already completed (rolled_back, verified) job must repeat no destructive effect (dropdb, createdb, pg_restore, volume clear/extract); a part-way rollback (rolling_back) must still resume and restore exactly; a different rollback job after a completed one must be refused; repeat install in install_started/install_done/install_failed/rolling_back must be refused with zero effect.",
+                  "Keep V19-1 (retained scratch named, primary failure kept, foreign ss_rv_* never dropped, repeat refused), V19-2 (digest changes on varchar widen/shrink, CHECK, UNIQUE, default, nullability, and reverts), database-unavailable containment, H1-H10, D007's 8 original cases, both anchors and custody order; the v1.9 script is the negative control.",
+                  "Signing clearance is separate from native acceptance; native Docker/Odoo is not claimed. Report executed, pass, fail and skip counts honestly, including zero."])
+
+
 def release_v7():
     # Return name is PROPOSED (distinct from the unconsumed v6 name); D007 may assign a successor.
     rel = R + P + "/CANDIDATES/ss_release_n8n_mcp_resolver_20261215_v7.sh"
@@ -96,3 +110,4 @@ if __name__ == "__main__":
     open(os.path.join(out, "CORE_PACKAGE_V6C.json"), "w").write(dumps(v6c()))
     open(os.path.join(out, "CORE_PACKAGE_TASK275_V20.json"), "w").write(dumps(task275_v20()))
     open(os.path.join(out, "CORE_PACKAGE_RELEASE_V7.json"), "w").write(dumps(release_v7()))
+    open(os.path.join(out, "CORE_PACKAGE_TASK275_V21.json"), "w").write(dumps(task275_v21()))
