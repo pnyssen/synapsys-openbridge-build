@@ -1,0 +1,36 @@
+// Appended to bundle tests/resolver.test.cjs preamble (const hash .. const assertHeld). Needs candidate/resolver-v1.js patched by D007_TASK270_LANE_B_ECONOMIC_RANKING_REGRESSION_DELTA_20261215_v1.json.
+const run = f=>gate(v2,f,v1Run(f));
+const results=[]; const ck = (name, ok)=>results.push({name,pass:!!ok});
+function suite(){
+const original=fixture(); ck('baseline eligible, no dispatch',run(original).selected_provider?.route_registry_id===63&&run(original).dispatch_permitted===false);
+for (const [name,fn] of [['foreign Context',f=>f.routes[0].x_context_id=[2,'CTX-OTHER']],['wrong operation',f=>f.routes[0].x_operation_class='production_write'],['unknown health',f=>f.routes[0].x_health_state='unknown']]) {const f=fixture();fn(f);const q=run(f);ck(name+' refused',q.next_state==='HELD'&&q.selected_provider===null);}
+function pair(){const f=fixture();f.routes.push(route(64));f.projected.routeProofs.push(proof(64));for (const [i,p] of f.projected.routeProofs.entries()) p.economics={state:'VERIFIED',routeVersion:p.routeVersion,equivalenceSha256:p.equivalenceSha256,evidenceSha256:hash('e'),cohortSha256:hash('a'),qualityAccepted:true,measuredAt:Date.now()-1000,expiresAt:Date.now()+10000,totalCostMicrousd:i===0?1000000:100000,accepted:10,attempts:10,p95LatencyMs:100};return f}
+let f=pair(),q=run(f);ck('best cost per accepted outcome selected',q.selected_provider?.route_registry_id===64&&q.economic_ordering==='MEASURED_EQUIVALENT_ROUTES'&&q.dispatch_permitted===false);
+f=pair();f.projected.routeProofs[1].economics.accepted=1;f.projected.routeProofs[1].economics.totalCostMicrousd=200000;ck('lower raw cost but worse accepted-unit cost loses',run(f).selected_provider?.route_registry_id===63);
+f=pair();f.projected.routeProofs[1].economics.totalCostMicrousd=1000000;f.projected.routeProofs[1].economics.p95LatencyMs=10;ck('latency tie-break',run(f).selected_provider?.route_registry_id===64);
+for(const [name,fn] of [['missing',m=>null],['expired',m=>({...m,expiresAt:Date.now()-1})],['foreign cohort',m=>({...m,cohortSha256:hash('b')})],['wrong version',m=>({...m,routeVersion:'foreign'})],['quality unaccepted',m=>({...m,qualityAccepted:false})],['zero accepted',m=>({...m,accepted:0})],['negative cost',m=>({...m,totalCostMicrousd:-1})],['invalid counts',m=>({...m,accepted:11})]]){f=pair();f.projected.routeProofs[1].economics=fn(f.projected.routeProofs[1].economics);q=run(f);ck(name+' no false economic ranking',q.selected_provider?.route_registry_id===63&&q.economic_ordering==='NOT_COMPARABLE');}
+f=pair();f.routes[1].x_context_id=[2,'CTX-OTHER'];ck('cheap but foreign route excluded',run(f).selected_provider?.route_registry_id===63);
+f=pair();f.projected.routeProofs[1].equivalenceSha256=hash('f');f.projected.routeProofs[1].economics.equivalenceSha256=hash('f');ck('non-equivalent route excluded from substitution',run(f).selected_provider?.route_registry_id===63&&run(f).fallback_providers.length===0);
+f=pair();delete f.projected.routeProofs[1].economics;f.request.economics={totalCostMicrousd:0};ck('caller metrics ignored',run(f).selected_provider?.route_registry_id===63&&run(f).economic_ordering==='NOT_COMPARABLE');
+f=pair();f.projected.routeProofs[0].economics.totalCostMicrousd=0;ck('zero cost valid',run(f).selected_provider?.route_registry_id===63);
+}
+
+function suite2(){
+function pair(){const f=fixture();f.routes.push(route(64));f.projected.routeProofs.push(proof(64));for (const [i,p] of f.projected.routeProofs.entries()) p.economics={state:'VERIFIED',routeVersion:p.routeVersion,equivalenceSha256:p.equivalenceSha256,evidenceSha256:hash('e'),cohortSha256:hash('a'),qualityAccepted:true,measuredAt:Date.now()-1000,expiresAt:Date.now()+10000,totalCostMicrousd:i===0?1000000:100000,accepted:10,attempts:10,p95LatencyMs:100};return f}
+for(const [name,fn] of [
+ ['state not VERIFIED',m=>({...m,state:'PENDING'})],
+ ['economics equivalence differs from route',m=>({...m,equivalenceSha256:hash('9')})],
+ ['evidence digest malformed',m=>({...m,evidenceSha256:'zz'})],
+ ['economics outlives route proof',m=>({...m,expiresAt:Date.now()+86400000*2})],
+ ['measurement older than max age',m=>({...m,measuredAt:Date.now()-90000000})],
+ ['negative latency',m=>({...m,p95LatencyMs:-1})],
+ ['fractional latency',m=>({...m,p95LatencyMs:1.5})],
+ ['unsafe integer cost',m=>({...m,totalCostMicrousd:2**60})],
+ ['future measurement',m=>({...m,measuredAt:Date.now()+5000})]]){
+ const f=pair();f.projected.routeProofs[1].economics=fn(f.projected.routeProofs[1].economics);const q=run(f);ck('EXTRA '+name+' no false economic ranking',q.selected_provider?.route_registry_id===63&&q.economic_ordering==='NOT_COMPARABLE');}
+{const f=fixture();f.projected.routeProofs[0].economics={state:'VERIFIED',routeVersion:'deployed-version',equivalenceSha256:hash('d'),evidenceSha256:hash('e'),cohortSha256:hash('a'),qualityAccepted:true,measuredAt:Date.now()-1000,expiresAt:Date.now()+10000,totalCostMicrousd:5,accepted:1,attempts:1,p95LatencyMs:1};
+ const q=run(f);ck('EXTRA single eligible route reports SINGLE_EQUIVALENT_ELIGIBLE_ROUTE',q.selected_provider?.route_registry_id===63&&q.economic_ordering==='SINGLE_EQUIVALENT_ELIGIBLE_ROUTE'&&q.fallback_providers.length===0);}
+{const f=pair();f.projected.routeProofs[0].economics.accepted=10000;f.projected.routeProofs[0].economics.attempts=10000;f.projected.routeProofs[0].economics.totalCostMicrousd=1100000;f.projected.routeProofs[1].economics.accepted=1;f.projected.routeProofs[1].economics.attempts=1;f.projected.routeProofs[1].economics.totalCostMicrousd=10;
+ const q=run(f);console.log('OBSERVATION no minimum sample size: 1-sample route beats 10000-sample route = '+(q.selected_provider?.route_registry_id===64));}
+}
+test('task270 economic ranking delta',()=>{suite();suite2();for(const r of results) console.log((r.pass?'PASS ':'FAIL ')+r.name);assert.equal(results.filter(r=>!r.pass).length,0);console.log('RESULTS '+results.filter(r=>r.pass).length+'/'+results.length);});
