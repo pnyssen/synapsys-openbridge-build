@@ -58,6 +58,21 @@ def release_v6():
                   "Signing clearance is separate from native acceptance. Clear nothing that depends on the unfiled signer, rollback or place files; list them as missing evidence."])
 
 
+def task275_v20():
+    # Return slot is PROPOSED (the V20 prompt's stated default); D007 may assign a successor name.
+    # The core needs an evidence path inside the work-object folder, so the index (which pins the root-level release) is the evidence package.
+    rel = R + A + "/RETURNS/RETURN_CLAUDE_CODE_TASK275_V20_EVIDENCE_INDEX_20261215_v1.md"
+    return build(A, R + A + "/STATE_CONTROL/STATE_v56.json", 56,
+                 "d2de2edbaece0f780ea603a5acf6dc21b54c56cb5bb589c1f01118dc9c09b269",
+                 rel, "26d6cb024ee61b6e6535a733331980241f31bb948364fc7b1173703ba1f7599c",
+                 "RETURN_D009_TASK275_V20_SIGNING_ASSURANCE_20261215_V1",
+                 "ODOO_CHANGE_REQUEST_DECISION_CHG-2026-767",
+                 ["Rebuild release v2.0 (f368a5caa010321440a1672e98840639557ce5a2c18b744d7092e47110566ed7, 47525 B) from the pins in manifest 28c1901a6e4e665b9ff063e3bf3a62027db5c107ad8fc1e8286e1059ed5a38ba; run release 617, custody 70, PG digest 18 and real pgvalidate 10 independently, never custody and release concurrently.",
+                  "Retest V19-1 (failed scratch drop must name the retained scratch, keep the primary failure, never say nothing changed, never drop a foreign ss_rv_* scratch, refuse a repeat) and V19-2 (digest must change on varchar widen/shrink, CHECK, UNIQUE, default and nullability, and revert); the v1.9 script is the negative control.",
+                  "Check database-unavailable containment (rollback and review_open refuse before any effect; review_close completes) and keep H1-H10, D007's 8 original cases, both anchors and custody order.",
+                  "Signing clearance is separate from native acceptance; native Docker/Odoo is not claimed. Report executed, pass, fail and skip counts honestly, including zero."])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -65,3 +80,4 @@ if __name__ == "__main__":
     open(os.path.join(out, "CORE_PACKAGE_TASK276_V18.json"), "w").write(dumps(task276_v18()))
     open(os.path.join(out, "CORE_PACKAGE_RELEASE_V6.json"), "w").write(dumps(release_v6()))
     open(os.path.join(out, "CORE_PACKAGE_V6C.json"), "w").write(dumps(v6c()))
+    open(os.path.join(out, "CORE_PACKAGE_TASK275_V20.json"), "w").write(dumps(task275_v20()))
