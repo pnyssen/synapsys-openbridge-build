@@ -1,0 +1,83 @@
+# node v4.test.cjs COWORK_VALIDATE_EXACT_RETURNS_CANDIDATE_20261215_v4.js return-consumption-gate.cjs admission-txn.cjs
+PASS V01 control accepted (3 items)
+PASS V02 output never accepted; complete candidate linkage_eligible; evidence-class kept
+PASS V03 status outside vocabulary -> STATUS_NOT_IN_VOCABULARY
+PASS V04 failure-word status not in vocabulary -> STATUS_NOT_IN_VOCABULARY
+PASS V05 model not in contract -> PROVIDER_MODEL_NOT_IN_CONTRACT
+PASS V06 contract-bound model: another model accepted when the contract lists it (no fixed literal)
+PASS V07 contract provider other than anthropic -> PROVIDER_MODEL_NOT_IN_CONTRACT
+PASS V08 contract missing -> CONTRACT_MISSING_OR_INVALID
+PASS V09 contract status vocabulary contains unknown label -> CONTRACT_MISSING_OR_INVALID
+PASS V10 identity.assignment_id differs from assignment -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V10 identity.task_id differs from assignment -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V10 identity.execution_id differs from assignment -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V10 identity.collector_id differs from assignment -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V10 identity.recipient differs from assignment -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V11 identity missing keys -> IDENTITY_NOT_BOUND_TO_ASSIGNMENT
+PASS V12 request identity invalid -> REQUEST_IDENTITY_INVALID
+PASS V13 duplicate assignment within a batch -> DUPLICATE_ASSIGNMENT_IN_BATCH
+PASS V14 KNOWN element is an untyped string -> KNOWN_ELEMENT_INVALID
+PASS V15 RECOMPUTED claim without provenance -> KNOWN_PROVENANCE_MISSING
+PASS V16 provenance with a bad sha256 -> KNOWN_PROVENANCE_MISSING
+PASS V17 SOURCE_CLAIM carrying a source -> KNOWN_PROVENANCE_UNEXPECTED
+PASS V18 unknown evidence class -> KNOWN_ELEMENT_INVALID
+PASS V19 empty KNOWN -> KNOWN_EMPTY
+PASS V20 next action is a plain string -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V21 next action array -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V22 next action with two numbered actions -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V23 next action with newline -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V24 next action missing owner -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V24b next action with an extra key -> NEXT_ACTION_NOT_SINGLE_STRUCTURED
+PASS V25 extra top-level key (ppv_promotion) -> RETURN_UNKNOWN_KEY
+PASS V26 stale consumed revision -> STALE_OR_UNBOUND_STATE
+PASS V27 revision as string -> STALE_OR_UNBOUND_STATE
+PASS V28 ppv drift -> PPV_VARIANCE
+PASS V29 authority drift -> AUTHORITY_VARIANCE
+PASS V30 COMPLETE with contradictions -> COMPLETE_NOT_SUPPORTED
+PASS V31 COMPLETE with only SOURCE_CLAIM evidence -> COMPLETE_NOT_SUPPORTED
+PASS V32 COMPLETE with only SIMULATED evidence -> COMPLETE_NOT_SUPPORTED
+PASS V33 HOLD return passes as evidence only: not accepted, not linkage eligible
+PASS V34 PARTIAL return is evidence only
+PASS V35 duplicate provider message id -> PROVIDER_IDENTITY_INVALID
+PASS V36 trailing prose -> RETURN_JSON
+PASS V37 __proto__ key -> RETURN_UNKNOWN_KEY
+PASS V38 pairedItem swapped duplicate -> JOB_IDENTITY_BINDING_FAILED
+PASS V39 stop_reason max_tokens -> PROVIDER_STOP_NOT_COMPLETE
+PASS V40 tool_use content block -> PROVIDER_CONTENT_INVALID
+PASS V41 provider usage field ignored (control)
+PASS V42 input mutation: validator does not alter its input
+PASS G01 first consumption RECORDED as evidence (not linked)
+PASS G02 lost acknowledgement: same return again is REPLAY, one record only
+PASS G03 duplicate key with different payload: CONFLICT, first retained, nothing overwritten
+PASS G04 stale state (Worker moved to revision 150): REJECTED STALE_STATE
+PASS G05 item claiming accepted=true is rejected (validator output only)
+PASS G06 no independent acceptance: not linked
+PASS G07 acceptance naming a different payload hash: not linked
+PASS G08 self-acceptance by the producing collector: not linked
+PASS G09 independent acceptance of the exact payload: LINKED, capacity released
+PASS G10 re-link attempt (lost ack on link): ALREADY_LINKED, no second release
+PASS G11 HOLD return: recorded as evidence, never linked, never releases capacity
+PASS G12 link before any consumption record: NOT_RECORDED
+PASS S01 v1.6 -> v1.9(HOLD) -> v2.0: v2.0 head complete+accepted is SELECTED
+PASS S02 head still HOLD: EVIDENCE_ONLY, nothing selected
+PASS S03 superseded accepted v1.6 is never selected over its HOLD successor
+PASS S04 two live heads: HOLD_AMBIGUOUS (no guess)
+PASS S05 no candidates: NO_RETURN (recorded once, not failure)
+PASS S06 complete but not independently accepted: not selected
+PASS C01 initial fill assigns the two top-ranked tasks
+PASS C02 refill with no release assigns nothing (capacity full, idempotent)
+PASS C03 accepted T1 releases a slot; refill assigns T3 only
+PASS C04 HOLD T2 releases nothing: no refill
+PASS C05 repeated refill after link is idempotent (T1 never re-assigned)
+RESULT pass=70 fail=0
+
+# mutation check: each single-point defect injected into v4; the suite must fail
+model literal ignored: KILLED [RESULT pass=69 fail=1]
+identity check dropped: KILLED [RESULT pass=65 fail=5]
+provenance check dropped: KILLED [RESULT pass=68 fail=2]
+status vocabulary dropped: KILLED [RESULT pass=68 fail=2]
+stale revision check dropped: KILLED [RESULT pass=69 fail=1]
+complete-support check dropped: KILLED [RESULT pass=67 fail=3]
+HOLD marked linkage eligible: KILLED [RESULT pass=68 fail=2]
+next-action structure check dropped: KILLED [RESULT pass=69 fail=1]
+MUTANTS killed=8 of 8
