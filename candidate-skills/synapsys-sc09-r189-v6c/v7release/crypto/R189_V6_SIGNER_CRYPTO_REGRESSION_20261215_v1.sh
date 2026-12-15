@@ -7,10 +7,21 @@
 set -u
 SGX=$1; T=$(mktemp -d); cd "$T"; mkdir -p h/.d009 h/Downloads in
 export HOME=$T/h
-printf 'standin release script\n' > rel.sh
-PIN=$(sha256sum rel.sh | cut -d' ' -f1); REALPIN=2f80d0f5cbb1a7e94343e007eae828521d075121d42648ec967c0ff0b0195a97
-sed "s/^PIN=$REALPIN/PIN=$PIN/" "$SGX" > signer.sh
-grep -q "^PIN=$PIN" signer.sh || { echo "FATAL pin rebind failed"; exit 9; }
+REALPIN=2f80d0f5cbb1a7e94343e007eae828521d075121d42648ec967c0ff0b0195a97
+if [ -n "${EXACT_RELEASE:-}" ]; then
+  # BYTE-EXACT MODE: unmodified signer, actual pinned release payload, no PIN substitution.
+  cp "$EXACT_RELEASE" rel.sh; PIN=$(sha256sum rel.sh | cut -d' ' -f1)
+  [ "$PIN" = "$REALPIN" ] && [ "$(wc -c < rel.sh)" = 32803 ] || { echo "FATAL release payload is not the pinned 32803-byte file"; exit 9; }
+  cp "$SGX" signer.sh; cmp -s "$SGX" signer.sh || exit 9
+  [ "$(sha256sum signer.sh | cut -d' ' -f1)" = 083fb638af55e12a4b9ae6a56c524ead453ff5e6688c86d0678074bdd330e4b3 ] || { echo "FATAL signer is not the pinned v6_bound_v2"; exit 9; }
+  grep -q "^PIN=$REALPIN" signer.sh || exit 9
+else
+  printf 'standin release script\n' > rel.sh
+  PIN=$(sha256sum rel.sh | cut -d' ' -f1)
+  sed "s/^PIN=$REALPIN/PIN=$PIN/" "$SGX" > signer.sh
+  grep -q "^PIN=$PIN" signer.sh || { echo "FATAL pin rebind failed"; exit 9; }
+fi
+echo "MODE=$([ -n "${EXACT_RELEASE:-}" ] && echo BYTE_EXACT || echo STANDIN) pin=$PIN signer_sha256=$(sha256sum signer.sh | cut -d' ' -f1)"
 SG=$T/signer.sh; SGH=$(sha256sum signer.sh | cut -d' ' -f1)
 RB=f63c17bdb8404b7ebfe4991cdeb9234bbe38d765963c9640e760c5c0d1c5fee4
 PL=c920316e5273f79471a8e964d18b8a404e04c30a4448adf56bab31c26458fc0f
@@ -74,7 +85,7 @@ fresh badsg; edit badsg "s/^SIGNER_SHA256: .*/SIGNER_SHA256: $HEX64/"; sign bads
 # signer-binding: a modified signer copy (any byte change) must be refused by a verdict bound to the original signer
 cp signer.sh signer_mod.sh; echo '# x' >> signer_mod.sh; fresh modsg; sign modsg; SIGNER=$T/signer_mod.sh run modsg no "signer identity mismatch"
 # component identity of the release script: unmodified signer pinned to real hash refuses stand-in script
-fresh realpin; sign realpin; rm -rf m; out=$(bash "$SGX" in/realpin.txt in/realpin.txt.sig receipt.txt 2>&1); ck "unmodified signer refuses non-pinned script" 2 $?; echo "$out" | grep -q "verdict does not name the pinned release script hash" && ck "refusal reason is verdict pin" ok ok || ck "refusal reason is verdict pin" ok "$(echo $out | head -c 80)"
+if [ -z "${EXACT_RELEASE:-}" ]; then fresh realpin; sign realpin; rm -rf m; out=$(bash "$SGX" in/realpin.txt in/realpin.txt.sig receipt.txt 2>&1); ck "unmodified signer refuses non-pinned script" 2 $?; echo "$out" | grep -q "verdict does not name the pinned release script hash" && ck "refusal reason is verdict pin" ok ok || ck "refusal reason is verdict pin" ok "$(echo $out | head -c 80)"; fi
 # --- missing key / script
 fresh nokey; sign nokey; SIGN_KEY=$T/none run nokey no "signing key not found"
 fresh noscr; sign noscr; RELEASE_SCRIPT=$T/none run noscr no "release script not found"
