@@ -73,6 +73,20 @@ def task275_v20():
                   "Signing clearance is separate from native acceptance; native Docker/Odoo is not claimed. Report executed, pass, fail and skip counts honestly, including zero."])
 
 
+def release_v7():
+    # Return name is PROPOSED (distinct from the unconsumed v6 name); D007 may assign a successor.
+    rel = R + P + "/CANDIDATES/ss_release_n8n_mcp_resolver_20261215_v7.sh"
+    return build(P, R + P + "/STATE_CONTROL/STATE_v149.json", 149,
+                 "8794b80fdbf9ace133b7a561dddc1f4954db875753c8a1817d450d7d4a661ec4",
+                 rel, "8c3737bd5ae6adcd9c3c2c22f7e181857d61c658f206b427910b87c6f46574e3",
+                 "RETURN_D009_INTEGRATED_RELEASE_ASSURANCE_20261215_V7",
+                 "RETURN_PORTAL_ACCURACY_INVARIANT_V1",
+                 ["Release R189-N8N-RESOLVER-20261215-V7 (33517 B) replaces everything the v6 verdicts covered; no v6 verdict carries over. Review only the changed effects: adapter v2 (bb1d61c1f2036377a5e0ccdc99d5b5e69b3c2b4b5d71fa61a65f22b7ec8f55dd) response contract, the interrupted-recovery tail and the recovery signer, and the re-pins in the placer, run script and release signer.",
+                  "Retest the three Codex v6 defects: shared-budget double settlement after release and re-reserve, resolver response consistency (HELD, production_write, hold_reason), and interrupted restore_all recovery. Rebuild and replay independently; the producer figures (signer 73/73 and 71/71, recovery 40/40, adapter 17/17, admission 61/23/54/101, pytest 140/140) are unreplayed.",
+                  "Check that the standalone recovery needs a separate Steward-signed, one-use, nonce-bound manifest of at most 2 hours, that the journal resumes to prestate, and that no key is created or used outside temporary test keys. Host allowed_signers must permit namespace d007-recovery.",
+                  "Signing clearance is separate from native acceptance and needs the custodian VPS prestate receipt. Report executed, pass, fail and skip counts honestly, including zero."])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
@@ -81,3 +95,4 @@ if __name__ == "__main__":
     open(os.path.join(out, "CORE_PACKAGE_RELEASE_V6.json"), "w").write(dumps(release_v6()))
     open(os.path.join(out, "CORE_PACKAGE_V6C.json"), "w").write(dumps(v6c()))
     open(os.path.join(out, "CORE_PACKAGE_TASK275_V20.json"), "w").write(dumps(task275_v20()))
+    open(os.path.join(out, "CORE_PACKAGE_RELEASE_V7.json"), "w").write(dumps(release_v7()))
