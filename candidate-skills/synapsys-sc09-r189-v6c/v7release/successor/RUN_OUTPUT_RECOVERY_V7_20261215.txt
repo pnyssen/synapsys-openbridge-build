@@ -1,0 +1,41 @@
+PASS no recovery manifest: refused, nothing written
+PASS valid recovery: restored and verified rc0
+PASS journal done recorded
+PASS reuse after completion refused
+PASS refused: expired, nothing written
+PASS refused: not yet issued, nothing written
+PASS refused: lifetime over 2h, nothing written
+PASS refused: malformed date, nothing written
+PASS refused: wrong namespace d007-release, nothing written
+PASS refused: foreign signing key, nothing written
+PASS refused: wrong rollback sha, nothing written
+PASS refused: wrong backup dir, nothing written
+PASS refused: wrong original manifest sha, nothing written
+PASS refused: wrong target host, nothing written
+PASS refused: bad nonce, nothing written
+PASS refused: duplicate nonce field, nothing written
+PASS refused: manifest tampered after signing
+PASS refused: world-writable manifest
+PASS refused: symlinked manifest
+PASS interrupted after copy 1 (rc 137, mid [True, False, False]): journal started, not done
+PASS resume after copy 1: RESUMING and converges to prestate
+PASS interrupted after copy 2 (rc 137, mid [True, True, False]): journal started, not done
+PASS resume after copy 2: RESUMING and converges to prestate
+PASS interrupted after copy 3 (rc 137, mid [True, True, True]): journal started, not done
+PASS resume after copy 3: RESUMING and converges to prestate
+PASS fault config: rc 30 and not claimed restored
+PASS fault config: resume converges rc0
+PASS fault tag: rc 30 and not claimed restored
+PASS fault tag: resume converges rc0
+PASS fault up: rc 30 and not claimed restored
+PASS fault up: resume converges rc0
+PASS fault inventory: rc 30 and not claimed restored
+PASS fault inventory: resume converges rc0
+PASS interrupted journal vs different manifest refused
+PASS tampered backup: restore refused, live files untouched
+PASS backup outside BKROOT refused
+PASS recovery signer script signs (rc0)
+PASS rollback accepts the recovery signer output and restores
+PASS recovery signer refuses to overwrite an existing manifest
+PASS recovery signer refuses a non-backup path
+RESULT pass=40 fail=0
