@@ -209,7 +209,16 @@ def _commit(store, a, ck, lease, r, text, pbytes, name, now, fund):
     st = file_return_create_only(store, name, text.encode())
     if st == 'CONFLICT_REFUSED': return _res('REJECTED', ['RETURN_FILE_CONFLICT'], r)    # reservation is KEPT: provider liability may already exist; acceptance and liability are separate
     if not _fenced(store, ck, gen): return _res('REJECTED', ['CLAIM_FENCED'], r)
-    if not _create_only(cons, json.dumps(rec, sort_keys=True).encode()):   # the ONE commit point (carries cost and return hash)
+    # The commit point is taken under the SAME funding lock as release_unused()/reserve(), and only while this job's reservation still exists:
+    # a zero-attempt release that landed after reserve() has renamed the reservation, so the freed capacity may already belong to another job.
+    with open(os.path.join(store, 'FUNDING', sha(a['funding_id'].encode())[:24] + '.lock'), 'a+') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        try:
+            if not os.path.exists(cons) and not os.path.exists(os.path.join(store, 'RESERVE', ck + '.json')):
+                return _res('REJECTED', ['RESERVATION_RELEASED'], r)
+            won = _create_only(cons, json.dumps(rec, sort_keys=True).encode())   # the ONE commit point (carries cost and return hash)
+        finally: fcntl.flock(lk, fcntl.LOCK_UN)
+    if not won:
         return _replay(store, ck, rec, name, text, r)
     return _finish(store, ck, rec, name, text, r, st)
 

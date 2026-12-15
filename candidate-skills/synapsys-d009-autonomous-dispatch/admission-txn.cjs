@@ -40,6 +40,7 @@ function claim(io, ck, me, nowIso) {
     if (!io.create(`END/${ck}.g${top}.json`, J({ kind: 'SUPERSEDED', by: me.holder }))) {
       const e = rd(io, `END/${ck}.g${top}.json`);
       if (e && e.kind === 'CONSUMED') return null;      // the holder committed first: no takeover, caller replays
+      if (e && e.kind === 'RELEASED') return null;      // zero-attempt release sealed this generation: terminal, no takeover
     }
     if (io.create(`CLAIMS/${ck}.g${top + 1}.json`, J(me))) return top + 1;
   }
@@ -52,6 +53,7 @@ function reserve(io, a, ck, fund) {
   const wdir = 'WINDOW/' + sha(Buffer.from(fid)).slice(0, 24);
   // idempotent: my job already holds a slot in this window
   const slots = () => io.list(wdir).map(Number).filter(Number.isInteger).sort((x, y) => x - y);
+  if (io.read(`RELEASE/${ck}.json`) !== null) return 'RESERVATION_RELEASED';   // terminally released: its capacity may already belong to another job
   for (const n of slots()) { const r = rd(io, `${wdir}/${n}`); if (r.job === ck && r.ok) return (r.funding_id === fid && r.cap === capS) ? 'RESERVED' : 'RESERVATION_DIVERGENCE'; }   // a refused attempt leaves no reservation (as in the reference)
   for (let tries = 0; tries < 64; tries++) {
     const s = slots(); const n = (s.length ? s[s.length - 1] : 0) + 1;
@@ -77,6 +79,16 @@ function releaseUnused(io, ck, nowIso, leaseExpires, attempts) {
   if (consumedRec(io, ck) !== null || ms(leaseExpires) > ms(nowIso)) return false;
   if (attempts !== 0) { io.create(`UNCERTAIN/${ck}.json`, J({ attempts })); return false; }
   if (io.read(`SETTLE/${ck}.json`) !== null) return false;
+  // Seal the current generation with the SAME exclusive key a commit needs (END/<ck>.g<gen>): exactly one of {commit, release} wins.
+  // With no claim yet, plant an expired tombstone generation so a later commit cannot start at an unsealed g1.
+  let g = gens(io, ck);
+  if (!g.length) { io.create(`CLAIMS/${ck}.g1.json`, J({ holder: 'RELEASED', token: 'RELEASED', expires_utc: '1970-01-01T00:00:00Z' })); g = gens(io, ck); }
+  const top = g[g.length - 1];
+  if (!io.create(`END/${ck}.g${top}.json`, J({ kind: 'RELEASED' }))) {
+    const e = rd(io, `END/${ck}.g${top}.json`);
+    if (!e || e.kind !== 'RELEASED') return false;     // CONSUMED or SUPERSEDED by a live takeover: not releasable now
+  }
+  if (consumedRec(io, ck) !== null) return false;
   io.create(`RELEASE/${ck}.json`, J({ released: true })); return true;
 }
 
@@ -124,6 +136,7 @@ function commit(io, a, ck, lease, r, text, name, nowIso, fund, hooks) {
   const rec = { return_sha256: rh, packet_sha256: a.packet_sha256, holder: lease.holder, cost_usd: cost, position: r.position };
   const cn = canonReturn(name); if (cn === null) return res('REJECTED', ['INVALID_RETURN_PATH']);
   if (consumedRec(io, ck) !== null) return replay(io, ck, rec, name, text);
+  if (io.read(`RELEASE/${ck}.json`) !== null) return res('REJECTED', ['RESERVATION_RELEASED']);
   const rp = retKey(cn); const ex = io.read(rp);
   if (ex !== null && Buffer.compare(ex, Buffer.from(text)) !== 0) return res('REJECTED', ['RETURN_FILE_CONFLICT']);
   const gen = claim(io, ck, { holder: lease.holder, token: lease.token, expires_utc: lease.expires_utc }, nowIso);
