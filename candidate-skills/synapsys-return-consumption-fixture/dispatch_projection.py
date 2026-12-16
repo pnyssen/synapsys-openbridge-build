@@ -46,7 +46,7 @@ def _project_once(pkt, psha, store, state, now, table):
         out["dispatch_state"] = "LINK_CONFLICT_TASK_ID"; out["needs_you"] = True; return out
     ref = return_ref_value(rec)
     if row.get("x_return_ref") == ref:
-        out["dispatch_state"] = "ALREADY_LINKED_NOOP"; return out  # duplicate delivery or lost Worker state
+        out["dispatch_state"] = "ALREADY_LINKED_NOOP"; out["ref"] = ref; return out  # duplicate delivery or lost Worker state
     if row.get("x_return_ref"):
         out["dispatch_state"] = "CONFLICTING_RETURN"; out["needs_you"] = True; return out
     if row["x_dispatch_status"] not in OPEN_STATES:
@@ -59,7 +59,7 @@ def _project_once(pkt, psha, store, state, now, table):
     back = table.get(tid)                                          # readback: a write is not a link until observed
     if not back or back.get("x_return_ref") != ref or back.get("x_dispatch_status") != "review":
         out["dispatch_state"] = "WRITE_NOT_VERIFIED"; out["needs_you"] = True; return out
-    out["dispatch_state"] = "LINKED"
+    out["dispatch_state"] = "LINKED"; out["ref"] = ref
     return out
 
 # Consumption is committed only when the dispatch record is observed to hold the return reference.
@@ -82,6 +82,8 @@ def project(pkt, psha, store, state, now, table):
                "needs_you": False, "error": type(e).__name__}
     if not was_consumed and out["dispatch_state"] not in COMMITTED:
         state["consumed"].discard(key)                              # retry next cycle; harness state follows the record
+    elif not was_consumed and key is not None and hasattr(state["consumed"], "commit"):
+        state["consumed"].commit(key, out.get("ref"))               # durable consumption only after the record is observed linked
     if out["needs_you"] and out["harness_state"] == "RETURN_PRESENT":
         seen = state.setdefault("dispatch_needs_you", set())
         if key in seen: out["needs_you"] = False

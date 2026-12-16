@@ -15,3 +15,8 @@ any other outcome un-consumes the key so the next cycle retries. Table exception
 CAS and the conflicting-return check still prevent overwrite. Vendored harness unchanged.
 Run: `python3 -I test_return_to_dispatch_record.py` (19), `python3 -I test_recovery_regression.py` (12), `python3 -I mutate_recovery.py` (10/10 mutants).
 Not covered: Phil's filed 23-test corrected candidate and 10 persistent-DB tests (not located in Working Memory listing); no persistent store, no native Worker.
+
+## Durable recovery (2026-12-16)
+Persistent SQLite stand-ins (`durable_store.py`, real processes via `durable_worker.py`) and tests: `test_durable_recovery.py` (12, process kills at 4 points, 8-way concurrency),
+`test_original_failure_repro.py` (2, original b17df899 projection kept as `original_b17df899_dispatch_projection.py`), `test_chain_trigger.py` (6, next-link eligibility from record state, no controller).
+`mutate_recovery.py` now runs 14 mutants over the three test files. Release candidate and native contract findings: `D007_RELEASE_CANDIDATE.md`. Source identity: `SHA256SUMS`.
