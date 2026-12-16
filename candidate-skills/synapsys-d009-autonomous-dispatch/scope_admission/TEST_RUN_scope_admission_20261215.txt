@@ -1,0 +1,66 @@
+PASS V7 legitimate successor admitted, executable clearance
+PASS V7 unregistered scope refused
+PASS V7 other assurance return name refused (not generic wildcard)
+PASS V7 changed member bytes refused
+PASS V7 same-length changed member refused by hash
+PASS V7 manifest edited (member hash swapped) refused
+PASS V7 evidence hash differing from record refused
+PASS V7 wrong state hash refused
+PASS V7 state revision drift refused
+PASS V7 controller return altered refused
+PASS V7 wrong Context refused
+PASS V7 wrong work object refused
+PASS V7 expired authority refused
+PASS V7 not-yet-valid refused
+PASS V7 revoked scope refused
+PASS V7 tampered record (field edited, hash stale) refused
+PASS V7 unauthorised registrar (self-registered) refused
+PASS V7 duplicate claim by a different packet refused
+PASS V7 same packet resumes the same claim (no second claim)
+PASS V7 consumed scope cannot be reused
+PASS V7 member path traversal refused
+PASS V7 member outside registered roots refused
+PASS V7 duplicate manifest member refused
+PASS V7 static-only reviewer cannot carry executable scope
+PASS V7 unbound executable reviewer refused
+PASS V7 static route yields no signing clearance
+PASS V20 legitimate successor admitted, executable clearance
+PASS V20 unregistered scope refused
+PASS V20 other assurance return name refused (not generic wildcard)
+PASS V20 changed member bytes refused
+PASS V20 same-length changed member refused by hash
+PASS V20 manifest edited (member hash swapped) refused
+PASS V20 evidence hash differing from record refused
+PASS V20 wrong state hash refused
+PASS V20 state revision drift refused
+PASS V20 controller return altered refused
+PASS V20 wrong Context refused
+PASS V20 wrong work object refused
+PASS V20 expired authority refused
+PASS V20 not-yet-valid refused
+PASS V20 revoked scope refused
+PASS V20 tampered record (field edited, hash stale) refused
+PASS V20 unauthorised registrar (self-registered) refused
+PASS V20 duplicate claim by a different packet refused
+PASS V20 same packet resumes the same claim (no second claim)
+PASS V20 consumed scope cannot be reused
+PASS V20 member path traversal refused
+PASS V20 member outside registered roots refused
+PASS V20 duplicate manifest member refused
+PASS V20 static-only reviewer cannot carry executable scope
+PASS V20 unbound executable reviewer refused
+PASS V20 static route yields no signing clearance
+PASS same controller/assurance return needs no scope (legacy path unchanged)
+PASS create-only filing creates once
+PASS second filing of same bytes is idempotent, not an overwrite
+PASS filing different bytes over existing is refused, original intact
+PASS lost acknowledgement (write landed, response lost) recovers by readback
+PASS lost acknowledgement with a different winner is refused, not overwritten
+PASS write that never landed retries and reports unconfirmed when it keeps failing
+PASS concurrent writers: exactly one CREATED
+PASS V7 BEFORE: live Core refuses this separate return
+PASS V7 AFTER: registered-scope admission accepts the same packet
+PASS V20 BEFORE: live Core refuses this separate return
+PASS V20 AFTER: registered-scope admission accepts the same packet
+
+64/64 passed

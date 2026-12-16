@@ -1,0 +1,12 @@
+{
+ "control_marker": "D009_EXACT_STATE_ASSURANCE_v1",
+ "work_object_id": "WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001",
+ "state_register_path": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/STATE_CONTROL/STATE_v56.json",
+ "state_revision": 56,
+ "state_sha256": "d2de2edbaece0f780ea603a5acf6dc21b54c56cb5bb589c1f01118dc9c09b269",
+ "evidence_package_path": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_CLAUDE_CODE_TASK276_V16_D009_EVIDENCE_INDEX_20261214_v1.md",
+ "evidence_package_sha256": "a186ba6abe0ac5229a763588f0b7fcd05cfc76a91f82718e8858035c60584720",
+ "expected_return": "RETURN_D009_ARCH_FOUNDATION_ASSURANCE_OUTCOME_20261214_V5",
+ "controller_expected_return": "ODOO_CHANGE_REQUEST_DECISION_CHG-2026-767",
+ "prompt": "INDEPENDENT ASSURANCE REQUEST. You are the independent reviewer. The builder lane does not and cannot supply a verdict, and nothing here is approval. Reply with exactly one final position line.\nWork Object: WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001\nConsumed state revision: 56\nState path: 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/STATE_CONTROL/STATE_v56.json\nState sha256: d2de2edbaece0f780ea603a5acf6dc21b54c56cb5bb589c1f01118dc9c09b269\nEvidence package path: 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_CLAUDE_CODE_TASK276_V16_D009_EVIDENCE_INDEX_20261214_v1.md\nEvidence package sha256: a186ba6abe0ac5229a763588f0b7fcd05cfc76a91f82718e8858035c60584720\nAssignment expected return: RETURN_D009_ARCH_FOUNDATION_ASSURANCE_OUTCOME_20261214_V5\nController expected return (distinct, preserved): ODOO_CHANGE_REQUEST_DECISION_CHG-2026-767\nChallenge scope:\n- Retest H6/H7, H1-H5 and the seven original findings on release v1.6 (333e83be6baf11aacf8053dce6084f571a51b4e7afc9ef3edafa82454399cf57), listed in the evidence index.\n- Challenge duplicate JSON keys, job-ID grammar versus manifest grammar, and empty or metadata-only backup evidence.\n- Signing clearance is separate from isolated native acceptance.\nRequired return fields: FINAL_POSITION, SIGNING_CLEARANCE, native acceptance ceiling, executed/pass/fail/skip counts, produced_state_revision_candidate (null unless authorised)."
+}

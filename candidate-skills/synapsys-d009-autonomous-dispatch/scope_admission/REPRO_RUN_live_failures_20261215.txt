@@ -1,0 +1,11 @@
+PASS live Core admits legacy CHG771 tuple (positive control) -> true
+PASS live Core admits R189 V7 separate assurance return (defect if false) -> false
+PASS live Core admits V20 v2.0 separate assurance return (defect if false) -> false
+PASS live Caller accepts V7 evidence path (.sh) (defect if not OK) -> EVIDENCE_PATH_INVALID
+PASS live Caller accepts V20 evidence index path -> OK
+PASS live Caller accepts V20 release at WM root (.sh) as evidence -> EVIDENCE_PATH_INVALID
+PASS live Caller accepts a lower-case _v1 return name -> EXPECTED_RETURN_INVALID
+NOTE Caller upload URL is Files/add(...,overwrite=true) for both return and dispatch receipt (node 2 addUrl); exists-check and write are separate nodes (3,4,9): not atomic.
+NOTE Caller node 5 treats a dispatch receipt older than 15 minutes as stale and dispatches again: duplicate assurance possible, no claim record.
+NOTE Core node d009-eq-5 inlines exactly one evidence document into the prompt; a multi-file release can only be reviewed through that one document (no hash-bound member list).
+REPRODUCED: all expectations met

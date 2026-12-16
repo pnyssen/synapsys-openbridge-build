@@ -1,0 +1,12 @@
+{
+ "control_marker": "D009_EXACT_STATE_ASSURANCE_v1",
+ "work_object_id": "WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001",
+ "state_register_path": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/STATE_CONTROL/STATE_v149.json",
+ "state_revision": 149,
+ "state_sha256": "8794b80fdbf9ace133b7a561dddc1f4954db875753c8a1817d450d7d4a661ec4",
+ "evidence_package_path": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/CANDIDATES/RETURN_CLAUDE_CODE_R189_V6C_ISSUABILITY_CLOSURE_20261214_v1.md",
+ "evidence_package_sha256": "6fcb3c64079864836dab241a544c1c764b79688313417e363404115ee5abbad0",
+ "expected_return": "RETURN_D009_INTEGRATED_RELEASE_ASSURANCE_20261214_V3",
+ "controller_expected_return": "RETURN_PORTAL_ACCURACY_INVARIANT_V1",
+ "prompt": "INDEPENDENT ASSURANCE REQUEST. You are the independent reviewer. The builder lane does not and cannot supply a verdict, and nothing here is approval. Reply with exactly one final position line.\nWork Object: WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001\nConsumed state revision: 149\nState path: 05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/STATE_CONTROL/STATE_v149.json\nState sha256: 8794b80fdbf9ace133b7a561dddc1f4954db875753c8a1817d450d7d4a661ec4\nEvidence package path: 05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/CANDIDATES/RETURN_CLAUDE_CODE_R189_V6C_ISSUABILITY_CLOSURE_20261214_v1.md\nEvidence package sha256: 6fcb3c64079864836dab241a544c1c764b79688313417e363404115ee5abbad0\nAssignment expected return: RETURN_D009_INTEGRATED_RELEASE_ASSURANCE_20261214_V3\nController expected return (distinct, preserved): RETURN_PORTAL_ACCURACY_INVARIANT_V1\nChallenge scope:\n- Rebuild the pinned V6C baseline independently; verify target f17a8cc20e4409d1bf54564e957fee106b4fc8ef626bf0a2c6c652357255756d and step d20750c811679211a952227f50dff4828916b91a86a89a71098fee1c21c7cd6c.\n- Replay the 204 new and 103 legacy checks and the original four authority failures; report executed, pass, fail, skip.\n- Assess continuation: worker_webhook is removed; assure self_wait or hold only the unsupported continuation scope.\n- Check executor, lock, claim, no-provider isolation, rollback, expiry and recovery.\nRequired return fields: FINAL_POSITION, SIGNING_CLEARANCE, native acceptance ceiling, executed/pass/fail/skip counts, produced_state_revision_candidate (null unless authorised)."
+}

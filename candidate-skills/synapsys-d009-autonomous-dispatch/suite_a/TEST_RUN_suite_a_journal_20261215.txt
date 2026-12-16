@@ -1,0 +1,24 @@
+PASS clean run reaches CAPACITY_RELEASED, each effect once, one next action
+PASS boundary count = 7 journal + 3 effect transitions x before/after = 20 (sweep covers every one)
+PASS double-crash sweep (49 pairs): zero violations
+PASS delayed duplicate delivery of the return: consumed once
+PASS two workers same epoch run back to back: no duplicate effect
+PASS stale owner (old epoch) refused after takeover, nothing executed
+PASS authority revoked mid-way: no further effect, obligation retained
+PASS revoked before first effect: nothing dispatched
+PASS service unavailable: bounded retry, then durable HOLD, later recovery completes
+PASS retry is bounded (no amplification beyond max)
+PASS no return yet: awaits, no consume
+PASS return from unauthenticated/wrong writer refused (A08)
+PASS self-acceptance by producer refused (A07)
+PASS acceptance bound to a different return hash refused (A07)
+PASS HOLD/PARTIAL verdict never consumed (A07)
+PASS journal tamper (record edited) detected, no progress
+PASS create-only store: conflicting duplicate record keeps first
+PASS successor v1.6 -> v1.9(HOLD) -> v2.0 selects v2.0, keeps HOLD lineage
+PASS two live heads: ambiguity refused, not guessed
+PASS cyclic lineage refused
+PASS mixed batch: invalid item isolated, valid siblings processed, controls shared
+boundary crash tests passed: 20/20
+
+41/41 passed
