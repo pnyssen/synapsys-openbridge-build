@@ -1,0 +1,18 @@
+21d20
+<       "mcp__SynapSys_Odoo_MCP__create_odoo",
+23d21
+<       "mcp__SynapSys_Odoo_MCP__execute_write_odoo",
+25,27d22
+<       "mcp__SynapSys_Odoo_MCP__execute_unlink_odoo",
+<       "mcp__SynapSys_Odoo_MCP__create_fields_batch",
+<       "mcp__SynapSys_Odoo_MCP__create_acls_batch",
+33,39c28
+<       "mcp__SynapSys_N8N_MCP__list_credentials",
+<       "mcp__SynapSys_N8N_MCP__create_workflow",
+<       "mcp__SynapSys_N8N_MCP__update_workflow",
+<       "mcp__SynapSys_N8N_MCP__activate_workflow",
+<       "mcp__SynapSys_N8N_MCP__deactivate_workflow",
+<       "mcp__SynapSys_N8N_MCP__bind_workflow_credentials_by_id",
+<       "mcp__SynapSys_N8N_MCP__trigger_webhook"
+---
+>       "mcp__SynapSys_N8N_MCP__list_credentials"

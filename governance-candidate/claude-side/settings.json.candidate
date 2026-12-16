@@ -1,0 +1,54 @@
+{
+  "enabledMcpjsonServers": [
+    "synapsys-n8n-readonly-code",
+    "synapsys-odoo-readonly-code"
+  ],
+  "permissions": {
+    "allow": [
+      "mcp__SynapSys_SharePoint__sp_read",
+      "mcp__SynapSys_SharePoint__sp_write",
+      "mcp__SynapSys_SharePoint__sp_list",
+      "mcp__SynapSys_SharePoint__sp_search",
+      "mcp__synapsys-odoo-readonly-code__count_odoo",
+      "mcp__synapsys-odoo-readonly-code__search_odoo",
+      "mcp__synapsys-n8n-readonly-code__get_workflow",
+      "mcp__synapsys-n8n-readonly-code__list_executions",
+      "mcp__Microsoft_365__read_resource",
+      "mcp__SynapSys_Odoo_MCP__count_odoo",
+      "mcp__SynapSys_Odoo_MCP__search_odoo",
+      "mcp__SynapSys_Odoo_MCP__search_multi",
+      "mcp__SynapSys_Odoo_MCP__read_odoo",
+      "mcp__SynapSys_Odoo_MCP__prepare_write_odoo",
+      "mcp__SynapSys_Odoo_MCP__prepare_unlink_odoo",
+      "mcp__SynapSys_N8N_MCP__ping_n8n",
+      "mcp__SynapSys_N8N_MCP__list_workflows",
+      "mcp__SynapSys_N8N_MCP__get_workflow",
+      "mcp__SynapSys_N8N_MCP__list_executions",
+      "mcp__SynapSys_N8N_MCP__get_execution",
+      "mcp__SynapSys_N8N_MCP__list_credentials"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "kepano/obsidian-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "obsidian@obsidian-skills": true
+  }
+}

@@ -1,0 +1,317 @@
+[
+ {
+  "id": "K1",
+  "source": "kernel",
+  "obligation": "Purpose and quality order, non-authorising",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "v43",
+  "check_phrase": "correctness > reliability > effectiveness > efficiency > maintainability"
+ },
+ {
+  "id": "K2",
+  "source": "kernel",
+  "obligation": "K-1/K-2/W-1 open; CURRENT+VERIFIED canon locked; SC-10; HOLD affected action only",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "v43",
+  "check_phrase": "K-1/K-2/W-1 remain OPEN. CURRENT+VERIFIED canon locked; SC-10 governs change. HOLD affected action only."
+ },
+ {
+  "id": "K3",
+  "source": "kernel",
+  "obligation": "BOOT universal preflight (resolve full chain every time)",
+  "disposition": "AUTHORISED-RETIRE",
+  "authority": "Phil mandate 2026-12-11 s4 (replace universal preflights); effective only on release",
+  "check_file": "v43",
+  "check_phrase": "Resolve by materiality, not by a full preflight"
+ },
+ {
+  "id": "K4",
+  "source": "kernel",
+  "obligation": "Architecture, Mesh, nine actions, 27 verbs, fractal, FFE tests",
+  "disposition": "RETAIN",
+  "authority": "mandate s0 retain architecture; paragraph byte-identical",
+  "check_file": "v43",
+  "check_phrase": "ONE Mesh: Purpose/Strategies/Assets"
+ },
+ {
+  "id": "K5",
+  "source": "kernel",
+  "obligation": "Kinematics K-kinds and Cut B",
+  "disposition": "RETAIN",
+  "authority": "paragraph byte-identical",
+  "check_file": "v43",
+  "check_phrase": "Cut B: Enable K-1/3/4"
+ },
+ {
+  "id": "K6",
+  "source": "kernel",
+  "obligation": "KDA whole-OBA challenge",
+  "disposition": "RETAIN",
+  "authority": "scoped to Consequential decisions by mandate s4",
+  "check_file": "v43",
+  "check_phrase": "For Consequential decisions, before KDA challenge whole OBA0"
+ },
+ {
+  "id": "K7",
+  "source": "kernel",
+  "obligation": "Rights model: D001 adopts, D007 releases, D009 challenges, Worker sole writer, AI cannot authorise, protected-action prerequisites, Hostinger sole V20, deny by default",
+  "disposition": "RETAIN",
+  "authority": "paragraph byte-identical",
+  "check_file": "v43",
+  "check_phrase": "Deny by default; one writer per Context/object."
+ },
+ {
+  "id": "K8",
+  "source": "kernel",
+  "obligation": "Proof ladder, evidence states, instruction-replacement mapping rule",
+  "disposition": "RETAIN",
+  "authority": "unchanged text; measures added",
+  "check_file": "v43",
+  "check_phrase": "Instruction replacement -> map every obligation"
+ },
+ {
+  "id": "K9",
+  "source": "kernel",
+  "obligation": "Preserve v2.2.5/v2.2.6, 84 obligations, O76 regressions; O29/O69/O76/O79 unresolved",
+  "disposition": "UNRESOLVED",
+  "authority": "the 84-obligation register was not available to this build; sentence kept verbatim, equivalence NOT mapped",
+  "check_file": "v43",
+  "check_phrase": "Preserve v2.2.5/v2.2.6, 84 obligations, O76 regressions; O29/O69/O76/O79 unresolved."
+ },
+ {
+  "id": "K10",
+  "source": "kernel",
+  "obligation": "Load on demand, read sources not search hits",
+  "disposition": "RETAIN",
+  "authority": "paragraph byte-identical",
+  "check_file": "v43",
+  "check_phrase": "Read sources, not search hits."
+ },
+ {
+  "id": "K11",
+  "source": "kernel",
+  "obligation": "Claude role: bounded builder, not self-assurer or state writer",
+  "disposition": "RETAIN",
+  "authority": "paragraph byte-identical",
+  "check_file": "v43",
+  "check_phrase": "Bounded builder, not self-assurer or canon/state writer."
+ },
+ {
+  "id": "K12",
+  "source": "kernel",
+  "obligation": "Six decision tags and tap-card rules",
+  "disposition": "RETAIN",
+  "authority": "mandate s0 keeps decision-tag and card rules",
+  "check_file": "v43",
+  "check_phrase": "USER_DECISION_REQUIRED (Phil's input is indispensable)"
+ },
+ {
+  "id": "K13",
+  "source": "kernel",
+  "obligation": "Perspective check before every close",
+  "disposition": "AUTHORISED-RETIRE",
+  "authority": "universal form retired for routine closures by mandate s4; kept for Consequential",
+  "check_file": "v43",
+  "check_phrase": "Before closing Consequential work, run a perspective check"
+ },
+ {
+  "id": "K14",
+  "source": "kernel",
+  "obligation": "Challenge excess governance as firmly as too little",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "v43",
+  "check_phrase": "Challenge excess governance as firmly as too little."
+ },
+ {
+  "id": "K15",
+  "source": "kernel",
+  "obligation": "Mode A/B/C, tiers, solution-first, nine measures, 60/20/10/10 as experiment",
+  "disposition": "VERIFIED-DELEGATE",
+  "authority": "delegated to Service Catalogue requirement v1.2 sections 0 and 9 (sha256 078dbb22805f21121d0cdbd6907824225823d0a9a58725895278d5799dd77e51, recomputed); valid only once v1.2 is verified active; v4.3 must not release before it",
+  "check_file": "v43",
+  "check_phrase": "the nine throughput measures: doctrine lives in the current released Service Catalogue Goal-to-Value requirement"
+ },
+ {
+  "id": "C1",
+  "source": "CLAUDE.md",
+  "obligation": "Never answer state questions from memory; re-fetch every time",
+  "disposition": "AUTHORISED-RETIRE",
+  "authority": "universal form retired by mandate s2/s4; decision-material form retained",
+  "check_file": "claude",
+  "check_phrase": "Do not answer a question about SynapSys, D001 or other-lane state from"
+ },
+ {
+  "id": "C2",
+  "source": "CLAUDE.md",
+  "obligation": "Canonical live sources (register, current-state index, boot instruction)",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "AI_LANE_ALIGNMENT_REGISTER_v0.1.md"
+ },
+ {
+  "id": "C3",
+  "source": "CLAUDE.md",
+  "obligation": "Verify pasted decisions by path and hash recomputation",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "Verify claims, do not trust assertions."
+ },
+ {
+  "id": "C4",
+  "source": "CLAUDE.md",
+  "obligation": "Filing naming, SHA-256 receipt, new-file-only write scope",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "Write scope is new files in that folder only"
+ },
+ {
+  "id": "C5",
+  "source": "CLAUDE.md",
+  "obligation": "Folder convention 05 vs 07",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "07_SYSTEM_DEVELOPMENT_LIBRARY"
+ },
+ {
+  "id": "C6",
+  "source": "CLAUDE.md",
+  "obligation": "Mesh Queue read-first before all substantive work",
+  "disposition": "AUTHORISED-RETIRE",
+  "authority": "universal form retired by mandate s4; kept for Mesh Queue work",
+  "check_file": "claude",
+  "check_phrase": "Mesh Queue work only: read"
+ },
+ {
+  "id": "C7",
+  "source": "CLAUDE.md",
+  "obligation": "EXECUTOR: claude_code prefix, stale capsule, hash-lag reporting, not a state writer",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "EXECUTOR: claude_code"
+ },
+ {
+  "id": "C8",
+  "source": "CLAUDE.md",
+  "obligation": "GitHub read unrestricted; no-CR actions",
+  "disposition": "RETAIN",
+  "authority": "unchanged in substance",
+  "check_file": "claude",
+  "check_phrase": "Controlled: a non-default branch"
+ },
+ {
+  "id": "C9",
+  "source": "CLAUDE.md",
+  "obligation": "CR-required actions with x_test_evidence and x_rollback_plan",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "x_rollback_plan"
+ },
+ {
+  "id": "C10",
+  "source": "CLAUDE.md",
+  "obligation": "Never-list: access controls, repo deletion, force-push, secrets, broader access",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "force-push"
+ },
+ {
+  "id": "C11",
+  "source": "CLAUDE.md",
+  "obligation": "Open gaps: branch protection, repo scope, workflow inventory",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "branch protection on the default"
+ },
+ {
+  "id": "C12",
+  "source": "CLAUDE.md",
+  "obligation": "Capability contract can-request and will-not-do list",
+  "disposition": "RETAIN",
+  "authority": "Phil asked it stay visible in CLAUDE.md",
+  "check_file": "claude",
+  "check_phrase": "merge its own PRs"
+ },
+ {
+  "id": "C13",
+  "source": "CLAUDE.md",
+  "obligation": "Amendment 2 binding conditions (N8N CR, Odoo readback, x_company_id/x_context_id)",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "x_company_id"
+ },
+ {
+  "id": "C14",
+  "source": "CLAUDE.md",
+  "obligation": "Proactive: check duplicates, file before referencing, recompute before restating",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "File a candidate before"
+ },
+ {
+  "id": "C15",
+  "source": "CLAUDE.md",
+  "obligation": "Deliverable filing: every deliverable to WM with link and hash, no exception (Steward 2026-07-18)",
+  "disposition": "RETAIN",
+  "authority": "Steward direct word; narrowing NOT made",
+  "check_file": "claude",
+  "check_phrase": "NOT narrowed by this"
+ },
+ {
+  "id": "C16",
+  "source": "CLAUDE.md",
+  "obligation": "Narrowing C15 to material deliverables, one filing, WM link only when material",
+  "disposition": "UNRESOLVED",
+  "authority": "needs Steward ruling; mandate s4 asks for automatic evidence capture but cannot override a Steward no-exception ruling",
+  "check_file": null,
+  "check_phrase": null
+ },
+ {
+  "id": "C17",
+  "source": "CLAUDE.md",
+  "obligation": "No browser control; no push channel to other lanes",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "Not available to this lane: browser control"
+ },
+ {
+  "id": "C18",
+  "source": "CLAUDE.md",
+  "obligation": "CR cross-reference table, correction narrative, demonstrated-capability counts, env-var 'verified end-to-end' claim",
+  "disposition": "VERIFIED-DELEGATE",
+  "authority": "moved to LINEAGE_CLAUDE_MD_v1.md.candidate; env-var claim not restated (UNVERIFIED)",
+  "check_file": null,
+  "check_phrase": null
+ },
+ {
+  "id": "C19",
+  "source": "CLAUDE.md",
+  "obligation": "Editorial rule: history to lineage, current rules only",
+  "disposition": "RETAIN",
+  "authority": "unchanged",
+  "check_file": "claude",
+  "check_phrase": "holds current rules only"
+ },
+ {
+  "id": "C20",
+  "source": "settings",
+  "obligation": "permissions.allow includes Odoo execute_write/unlink, create_fields/acls_batch and N8N create/update/activate/deactivate/bind/trigger_webhook without a prompt (branch x6h681, user-directed 2026-12-10)",
+  "disposition": "UNRESOLVED",
+  "authority": "tension with 'protected action requires release' (K7); the prompt is the last mechanical backstop; Phil to decide keep or move execute tools to ask",
+  "check_file": null,
+  "check_phrase": null
+ }
+]

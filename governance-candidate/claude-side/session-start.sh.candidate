@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+# SessionStart reminder (candidate). Cloud-safe: no network, no local paths,
+# prints a short pointer only. Replaces the 25-line universal re-fetch reminder.
+cat <<'MSG'
+SYNAPSYS: resolve by materiality. Rules are in CLAUDE.md and the shared
+reference it names. Fetch SynapSys/D001/other-lane state from the canonical
+source (SharePoint Working Memory tools) when a decision depends on it;
+reuse verified unchanged sources; do not re-read the corpus each turn.
+Protected effects (default-branch merge, workflow edits, Odoo/N8N writes,
+secrets, access controls) need their release first.
+MSG

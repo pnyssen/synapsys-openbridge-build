@@ -1,0 +1,27 @@
+# CLAUDE.md lineage (history and status, NOT operative)
+
+Moved out of the operative entrypoint per its editorial rule. Nothing here is a
+current instruction. Source: CLAUDE.md on branch `claude/project-thread-x6h681`
+(sha256 d1fff026e545b5803abf2f3c263a3fbf16974126524408b9927f5774e26c8c0b).
+
+| CR | Governs | Status as last recorded in CLAUDE.md |
+|---|---|---|
+| CHG-2026-410 | GitHub Change Control Rule | Merged via PR #4, sha ba79af87f651ae3d4f3f1b0aa95aea7df5e76241 |
+| CHG-2026-411 | T1 CR-Traceability Rule | Binding; `07_SYSTEM_DEVELOPMENT_LIBRARY/T1_CR_TRACEABILITY_RULE_v0.1.md`, hash 566ed210f56147120defbe51450cc68b045b4db9c9730eb27bedd9096624610f |
+| CHG-2026-412 | AI Lane Roles + Proactive Behaviors | "Implemented via PR #5, pending merge" (current merge state UNVERIFIED) |
+| none | Three candidate skills' authorising ruling | hash e96cae5d20816c80f3e9090c5aa990fd467b98f73c2bb6a72fd9b77f34299b66 |
+| none | Claude/Code Odoo Service model | PROPOSED / NOT BUILT; 20260712_RET_GEN_claude-code-odoo-service-model-adoption_v0.1.md |
+
+Rulings and filings referenced by the old text (hashes as recorded there, not re-verified here):
+- GitHub rule rationale: `07_SYSTEM_DEVELOPMENT_LIBRARY/GITHUB_CHANGE_CONTROL_RULE_v0.1.md`, 7fad82d8726e90dece665e9d83b34762ca313ac79ef5f2f888ea736b7d7faaab.
+- Capability contract adoption record 1f7e4ef1e78427ee0f6d3d0edb522b6cc114bc84d2da7e77c0212c39be4e7d87; definition 192f19b957f0d54b0f088110c51888bfb9d9b977d5cc64b500b2e536fa7a47dd; PR #6 CR-assignment request 39ac33c99fe4ed0122cc40300454356067af45e83dc650e010e29e0e6000cb9c.
+- Amendment 1 (read-only, superseded) 847be3abfecb7bb7e2b663d9a2f19adeebc953b9c14b9864a54f623fcf0b5028; Amendment 2 (full CRUD parity, operative) `CLAUDE_CODE_CAPABILITY_CONTRACT_AMENDMENT_2_ODOO_N8N_FULL_CRUD_v0.1.md`.
+- Harness cleanup and CLAUDE.md correction narrative: `20260722_RET_GEN_claude-code-harness-cleanup-claude-md-history_v1.0.md`, 8b9980278637abcaa15906a5f7a9721ac459719bed09ac865753a9354b82a2f3.
+- Mesh Queue C1 conformance return: `20261031_RET_GEN_claude-code-openbridge-common-ai-conformance_v0.1.md`, 5a99ef6eb29aa60506ad4d506e9731990df6cd6860c38dc26cb5f0b7a7f522ad.
+- Odoo verification-gap requirement: `20260712_RET_GEN_claude-code-t1-odoo-verification-gap-requirement_v0.1.md`.
+
+Retired narrative (why the old file existed, the parallel-Cowork-session
+incident, the demonstrated-capability counts 8/8, 9/9, 15/15, the "briefly
+misstated" CHG-2026-411 note, and the "current state verified end-to-end" claim
+about `.mcp.json` env vars) is superseded. The env-var claim is an unverified
+environment assertion and must not be restated as current.
