@@ -20,3 +20,7 @@ Not covered: Phil's filed 23-test corrected candidate and 10 persistent-DB tests
 Persistent SQLite stand-ins (`durable_store.py`, real processes via `durable_worker.py`) and tests: `test_durable_recovery.py` (12, process kills at 4 points, 8-way concurrency),
 `test_original_failure_repro.py` (2, original b17df899 projection kept as `original_b17df899_dispatch_projection.py`), `test_chain_trigger.py` (6, next-link eligibility from record state, no controller).
 `mutate_recovery.py` now runs 14 mutants over the three test files. Release candidate and native contract findings: `D007_RELEASE_CANDIDATE.md`. Source identity: `SHA256SUMS`.
+
+## Carrier wiring (2026-12-16)
+`carrier/`: vendored SC-09 ledger, policy and store modules (verbatim from workflow 5xooCiCB40ZtWEOM, hashes verified against the workflow's embedded hashes), `carrier_wiring.cjs` (commitReturn -> dispatch link observed -> consumeReturn -> admitNext),
+`test_carrier_wiring.cjs` (12, `node test_carrier_wiring.cjs`), `mutate_carrier.py` (4 mutants), `live_rows_20261216.json` (read-only snapshot of rows 264/265/276).

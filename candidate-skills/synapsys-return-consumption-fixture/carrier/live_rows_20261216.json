@@ -1,0 +1,6 @@
+{"read_at_utc":"2026-12-16T14:57Z","via":"read-only Odoo MCP search_odoo, model x_ss_dispatch_task, after two gateway errors and retries",
+ "rows":[
+  {"id":264,"x_task_id":"PKT-20261203-NAV-D007-SC09-MANAGED-AGENT-RELEASE2-001","x_dispatch_status":"routed","x_return_ref":false,"x_returned_at":false,"x_evidence_reference":false},
+  {"id":265,"x_task_id":"PKT-20261205-NAV-D007-KDA7-MCP-EXECUTOR-RECOVERY-001","x_dispatch_status":"routed","x_return_ref":false,"x_returned_at":false,"x_evidence_reference":false},
+  {"id":276,"x_task_id":"PKT-20261213-ARCH-D009-FOUNDATION-ASSURANCE-DELIVERY-001","x_dispatch_status":"routed","x_return_ref":false,"x_returned_at":false,"x_evidence_reference":false}],
+ "note":"The fixture's x_task_id values T1T4, T2T3, TASK275-V20 and the 264/265/276 pairing are fixture labels, NOT these live x_task_id values. No filed return in the fixture corresponds to these three live records."}
