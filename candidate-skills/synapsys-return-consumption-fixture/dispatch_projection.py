@@ -30,7 +30,7 @@ class DispatchTable:
 def return_ref_value(rec):
     return "%s sha256 %s" % (rec["expected_return"], rec["sha256"])
 
-def project(pkt, psha, store, state, now, table):
+def _project_once(pkt, psha, store, state, now, table):
     """One packet: STEP 1h decision, then a guarded dispatch-record write. Returns an outcome dict."""
     rec = h.check_packet(pkt, psha, store, state, now)
     out = {"harness_state": rec["state"], "dispatch_state": None, "affected": 0, "needs_you": bool(rec.get("needs_you"))}
@@ -54,5 +54,36 @@ def project(pkt, psha, store, state, now, table):
     n = table.update_if(tid, {"x_return_ref": False, "x_dispatch_status": row["x_dispatch_status"]},
                         {"x_return_ref": ref, "x_dispatch_status": "review", "x_returned_at": rec.get("filed_at_utc")})
     out["affected"] = n
-    out["dispatch_state"] = "LINKED" if n else "CAS_LOST_NO_WRITE"
+    if not n:
+        out["dispatch_state"] = "CAS_LOST_NO_WRITE"; return out
+    back = table.get(tid)                                          # readback: a write is not a link until observed
+    if not back or back.get("x_return_ref") != ref or back.get("x_dispatch_status") != "review":
+        out["dispatch_state"] = "WRITE_NOT_VERIFIED"; out["needs_you"] = True; return out
+    out["dispatch_state"] = "LINKED"
+    return out
+
+# Consumption is committed only when the dispatch record is observed to hold the return reference.
+COMMITTED = ("LINKED", "ALREADY_LINKED_NOOP")
+
+def project(pkt, psha, store, state, now, table):
+    """Recovery-safe projection (CANDIDATE). Corrects the defect where the harness marked a return consumed
+    (state["consumed"]) before the dispatch record was updated, so a failed or lost write was never retried.
+    Rule: a key is consumed only if the outcome is LINKED or ALREADY_LINKED_NOOP; every other outcome that
+    reached the harness's RETURN_PRESENT step is un-consumed so the next cycle re-reads and retries. Exceptions
+    from the table are contained (WRITE_FAILED_RETRY). needs_you for dispatch-side holds is raised once per key.
+    Never overwrites: the CAS guard and the CONFLICTING_RETURN check are unchanged."""
+    key = (str(pkt.get("id")), psha, pkt.get("expected_return"))
+    try: was_consumed = key in state["consumed"]
+    except TypeError: key, was_consumed = None, True               # unhashable slot: harness rejects it, nothing to un-consume
+    try:
+        out = _project_once(pkt, psha, store, state, now, table)
+    except Exception as e:                                          # transient table failure
+        out = {"harness_state": "RETURN_PRESENT", "dispatch_state": "WRITE_FAILED_RETRY", "affected": 0,
+               "needs_you": False, "error": type(e).__name__}
+    if not was_consumed and out["dispatch_state"] not in COMMITTED:
+        state["consumed"].discard(key)                              # retry next cycle; harness state follows the record
+    if out["needs_you"] and out["harness_state"] == "RETURN_PRESENT":
+        seen = state.setdefault("dispatch_needs_you", set())
+        if key in seen: out["needs_you"] = False
+        else: seen.add(key)
     return out
