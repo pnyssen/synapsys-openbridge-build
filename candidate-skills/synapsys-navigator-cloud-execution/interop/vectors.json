@@ -1,0 +1,257 @@
+{
+ "canon": [
+  {
+   "expect": "{\"a\":[2,{\"y\":null,\"z\":1}],\"b\":1}",
+   "name": "sorted keys",
+   "value": {
+    "a": [
+     2,
+     {
+      "y": null,
+      "z": 1
+     }
+    ],
+    "b": 1
+   }
+  },
+  {
+   "expect": "{\"k\":\"caf\\u00e9 \\u2603\"}",
+   "name": "non-ascii",
+   "value": {
+    "k": "caf\u00e9 \u2603"
+   }
+  },
+  {
+   "expect": "{\"n\":null,\"t\":true}",
+   "name": "bool/null",
+   "value": {
+    "n": null,
+    "t": true
+   }
+  }
+ ],
+ "cases": [
+  {
+   "expect": "OK",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "0db229d3345a82ee04dacced2e7368582eba82e07d3164042343c17318913ad84bdb055721202528da04acdefe39f13d964e9d5b3cfd1e4b839000f277998f08"
+   },
+   "name": "valid independent marker (non-ASCII return)"
+  },
+  {
+   "expect": "BAD_SIGNATURE_OR_UNTRUSTED_ACCEPTOR",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "widened",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "0db229d3345a82ee04dacced2e7368582eba82e07d3164042343c17318913ad84bdb055721202528da04acdefe39f13d964e9d5b3cfd1e4b839000f277998f08"
+   },
+   "name": "altered body, old signature"
+  },
+  {
+   "expect": "BAD_SIGNATURE_OR_UNTRUSTED_ACCEPTOR",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "76df3bdb93b2ff44",
+    "sig": "16ec00b688132c303d1a0905233a6c457ab6bb886c886dcc7da8b3ca154c6693d4e065019f64da4ddf183baa23a6404fe71514e02f38fe20eebd2a9c620a110c"
+   },
+   "name": "untrusted key"
+  },
+  {
+   "expect": "INDEPENDENCE_VIOLATION",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "act-r1",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "e97b76dbfdd134e84b25ab86f19f843f58a71662cc14cf39d762babd3d96018fcb2db7cd591a2ccddc0e5010c62fba53eff13bee3efe1862b5e71cc6cfee3f0e"
+   },
+   "name": "acceptor is the producer actor"
+  },
+  {
+   "expect": "INDEPENDENCE_VIOLATION",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "builder",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "715892d5a9d0e634eb62624de5939c6da90f3f56cad6d356e69838001d11dcbd39dcaa7b657814d02577653bfa79c3df74c930020c1bc15ac8309d7cfaee3206"
+   },
+   "name": "acceptor is the builder"
+  },
+  {
+   "expect": "RECEIPT_DIGEST_MISMATCH",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "9afdaa59de73661a6d06bc8c806a6325d02496227d38153658a77dd34d9aea43c9b52f90487c45190eec934925a0666478bd164c804a16b493544113009ad209"
+   },
+   "name": "wrong receipt digest (wrong job)"
+  },
+  {
+   "expect": "RETURN_DIGEST_MISMATCH",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "2ea7563b6bc2d5cd2f3dc8520759b0ffc4fb7c43e9e507810f4415f14148a1f2",
+     "scope": "bounded_routine",
+     "verdict": "ACCEPT"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "53b61c07a58cf4686e64f4c9e98bd181dc2973f7db352b85568733bd2815816db78b12520a1e8e13e150ed693e1144b0606c20b178521e2b5179370f9c40f304"
+   },
+   "name": "wrapper digest instead of raw"
+  },
+  {
+   "expect": "VERDICT_ABSTAIN",
+   "job": {
+    "actor_id": "act-r1",
+    "builder_ids": [
+     "builder"
+    ],
+    "claimed_by": "worker-1",
+    "job_id": "job_52cfd9ba76c17c1c575c",
+    "receipt_sha": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+    "return_utf8": "caf\u00e9 POSITIVE"
+   },
+   "marker": {
+    "body": {
+     "acceptor_id": "d009-acceptor",
+     "criteria_sha256": "a9c2bb2fd9faa8522923b5ac50516af26599447d33cc393e5508a18255213427",
+     "job_id": "job_52cfd9ba76c17c1c575c",
+     "receipt_sha256": "e66a4b2aba540edf5dcb896861af733b41a92ca451901cf38b7c059981387dc6",
+     "return_raw_sha256": "c2925029c84ddbcc65c7f1494f0203b1ef83873a8f22de3f37615efd5c0d7ee4",
+     "scope": "bounded_routine",
+     "verdict": "ABSTAIN"
+    },
+    "key_id": "adf048c8d727edfa",
+    "sig": "4452168ac252a887a4a996d5f20321a4ba553bb951c16c9e584e0e06f23f6738f1a53261b00ea0a9ebac2a3b40524424596ed8284bbb3e047afa42eb8bee000f"
+   },
+   "name": "non-ACCEPT verdict"
+  }
+ ],
+ "trust": {
+  "adf048c8d727edfa": {
+   "pub": "18ea6e32312e10760b2ed2c725d0c63a4737e3904dd63582ed544b6c01dd38d8",
+   "role": "D009_ACCEPTOR"
+  }
+ }
+}
