@@ -1,0 +1,110 @@
+{
+ "source": "V19 x_ss_dispatch_task read-only search_odoo 2026-12-17T01:1xZ (id>=257): x_dispatch_status, x_return_ref, write_date as routed_at",
+ "rows": [
+  {
+   "id": 257,
+   "status": "routed",
+   "routed_at": "2026-11-28T10:38:27Z"
+  },
+  {
+   "id": 258,
+   "status": "returned",
+   "return_ref": "x"
+  },
+  {
+   "id": 259,
+   "status": "returned",
+   "return_ref": "x"
+  },
+  {
+   "id": 260,
+   "status": "returned",
+   "return_ref": "x"
+  },
+  {
+   "id": 261,
+   "status": "returned",
+   "return_ref": "x"
+  },
+  {
+   "id": 262,
+   "status": "routed",
+   "routed_at": "2026-12-01T22:21:20Z"
+  },
+  {
+   "id": 263,
+   "status": "routed",
+   "routed_at": "2026-12-02T09:42:38Z"
+  },
+  {
+   "id": 264,
+   "status": "routed",
+   "routed_at": "2026-12-02T21:27:30Z"
+  },
+  {
+   "id": 265,
+   "status": "routed",
+   "routed_at": "2026-12-05T11:47:18Z"
+  },
+  {
+   "id": 266,
+   "status": "routed",
+   "routed_at": "2026-12-08T13:21:22Z"
+  },
+  {
+   "id": 267,
+   "status": "routed",
+   "routed_at": "2026-12-06T23:10:31Z"
+  },
+  {
+   "id": 268,
+   "status": "routed",
+   "routed_at": "2026-12-07T00:35:07Z"
+  },
+  {
+   "id": 269,
+   "status": "routed",
+   "routed_at": "2026-12-07T03:45:10Z"
+  },
+  {
+   "id": 270,
+   "status": "routed",
+   "routed_at": "2026-12-08T22:23:17Z"
+  },
+  {
+   "id": 271,
+   "status": "routed",
+   "routed_at": "2026-12-12T06:52:25Z"
+  },
+  {
+   "id": 272,
+   "status": "routed",
+   "routed_at": "2026-12-12T08:17:08Z"
+  },
+  {
+   "id": 273,
+   "status": "routed",
+   "routed_at": "2026-12-12T12:45:13Z"
+  },
+  {
+   "id": 274,
+   "status": "routed",
+   "routed_at": "2026-12-12T12:56:40Z"
+  },
+  {
+   "id": 275,
+   "status": "routed",
+   "routed_at": "2026-12-13T07:46:37Z"
+  },
+  {
+   "id": 276,
+   "status": "routed",
+   "routed_at": "2026-12-13T07:46:41Z"
+  },
+  {
+   "id": 277,
+   "status": "routed",
+   "routed_at": "2026-12-14T15:16:14Z"
+  }
+ ]
+}

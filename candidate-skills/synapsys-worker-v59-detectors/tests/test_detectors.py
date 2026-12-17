@@ -72,3 +72,14 @@ class RunAll(unittest.TestCase):
     def test_clean_snapshot_empty(self):
         self.assertEqual(d.run_all({}, NOW), [])
 if __name__ == "__main__": unittest.main()
+
+
+class LiveShapedReplay(unittest.TestCase):
+    """Real V19 dispatch rows 257-277 read 2026-12-17 (read-only). Not the live gate: the gate path was not located."""
+    def test_known_link_gaps_reproduced(self):
+        import json
+        rows = json.load(open(os.path.join(D, "fixtures", "dispatch_rows_live_20261217.json")))["rows"]
+        now = datetime(2026, 12, 17, 1, 10, tzinfo=timezone.utc)
+        gaps = [i for i, _ in d.link_gaps(rows, now)]
+        self.assertEqual(gaps, [257] + list(range(262, 277)))     # 16 rows; 277 is 2 days old so not yet a gap
+        self.assertEqual([r["id"] for r in rows if r["status"] == "returned" and r.get("return_ref")], [258, 259, 260, 261])
