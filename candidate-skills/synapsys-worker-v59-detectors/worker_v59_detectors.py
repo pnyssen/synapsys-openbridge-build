@@ -7,6 +7,7 @@ Detectors
   classify_return / check_return  returns without closing verdict, not reviewed, false accept (T2T3 class)
   link_gaps                       dispatch rows 'routed' with no x_return_ref past max_days
   consume_before_link             a return marked consumed whose dispatch link was not observed first
+  gate_record_check               gate-recorded verdict_last vs the closing verdict actually in the return
   watch_overflow                  return_watch cap exhausted (no retirement of consumed entries)
   pointer_state_check             control pointer revision/hash vs authoritative state vs capsule, approved-not-consumed
   run_all                         one call, one flat finding list with a stable code per defect
@@ -83,6 +84,19 @@ def consume_before_link(watch, rows):
     return out
 
 
+def gate_record_check(entry, text):
+    """entry: a gate return_consumption record; text: the return it describes. A recorded verdict_last must equal the
+    closing verdict actually present in the text. GATE_VERDICT_OVERSTATES = gate records a closing verdict the return does
+    not have (the T2T3 case: first verdict stored as last). GATE_VERDICT_DIFFERS = both exist and disagree."""
+    c = classify_return(text)
+    rec = entry.get("verdict_last")
+    if rec and c["verdict_last"] is None:
+        return ["GATE_VERDICT_OVERSTATES"]
+    if rec and c["verdict_last"] != rec:
+        return ["GATE_VERDICT_DIFFERS"]
+    return []
+
+
 def watch_overflow(gate, cap=8, incoming=0):
     return ["WATCH_OVERFLOW"] if len(gate.get("return_watch", [])) + incoming > cap else []
 
@@ -119,6 +133,11 @@ def run_all(snapshot, now):
         out.append(("link", rid, "LINK_GAP"))
     for wid, code in consume_before_link(snapshot.get("watch", ()), snapshot.get("rows", ())):
         out.append(("consume", wid, code))
+    for e in snapshot.get("gate", {}).get("return_consumption", ()):
+        t = snapshot.get("texts", {}).get(e["id"])
+        if t is not None:
+            for code in gate_record_check(e, t):
+                out.append(("gate", e["id"], code))
     for code in watch_overflow(snapshot.get("gate", {}), snapshot.get("cap", 8), snapshot.get("incoming", 0)):
         out.append(("watch", "return_watch", code))
     if "pointer" in snapshot:

@@ -1,0 +1,38 @@
+{
+ "source": "MESH_QUEUE/HEALTH/QUEUE_GATE.json read via sp_read 2026-12-17T01:2xZ; trimmed to fields the detectors use",
+ "gate": {
+  "prompt_id": "MESH-QUEUE-WORKER-PROMPT v5.8 fp 1a615302",
+  "last_gate_at": "2026-12-17T10:23:52+10:00",
+  "return_watch": [
+   {
+    "id": "PKT-20261214-CHG799-D009-T1T4-POSITIVE"
+   },
+   {
+    "id": "PKT-20261214-CHG799-D009-T2T3-NEGATIVE"
+   },
+   {
+    "id": "PKT-20261215-D009-TASK275-V20-SIGNING-ASSURANCE-001"
+   }
+  ],
+  "return_consumption": [
+   {
+    "id": "PKT-20261214-CHG799-D009-T1T4-POSITIVE",
+    "verdict_first": "PASS",
+    "verdict_last": "PASS",
+    "consumed_at": "2026-12-17T07:25:02+10:00"
+   },
+   {
+    "id": "PKT-20261214-CHG799-D009-T2T3-NEGATIVE",
+    "verdict_first": "HOLD",
+    "verdict_last": "HOLD",
+    "consumed_at": "2026-12-17T07:25:02+10:00"
+   },
+   {
+    "id": "PKT-20261215-D009-TASK275-V20-SIGNING-ASSURANCE-001",
+    "verdict_first": "HOLD",
+    "verdict_last": "HOLD",
+    "consumed_at": "2026-12-17T07:25:02+10:00"
+   }
+  ]
+ }
+}

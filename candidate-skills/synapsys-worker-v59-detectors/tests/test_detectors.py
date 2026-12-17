@@ -83,3 +83,26 @@ class LiveShapedReplay(unittest.TestCase):
         gaps = [i for i, _ in d.link_gaps(rows, now)]
         self.assertEqual(gaps, [257] + list(range(262, 277)))     # 16 rows; 277 is 2 days old so not yet a gap
         self.assertEqual([r["id"] for r in rows if r["status"] == "returned" and r.get("return_ref")], [258, 259, 260, 261])
+
+
+class LiveGateReplay(unittest.TestCase):
+    """Real QUEUE_GATE.json (trimmed) read 2026-12-17: the Worker recorded verdict_last HOLD for a return with no closing verdict."""
+    def setUp(self):
+        import json
+        self.g = json.load(open(os.path.join(D, "fixtures", "queue_gate_live_20261217.json")))["gate"]
+        self.rec = {e["id"]: e for e in self.g["return_consumption"]}
+
+    def test_t2t3_gate_overstates_and_t1t4_clean(self):
+        t2 = self.rec["PKT-20261214-CHG799-D009-T2T3-NEGATIVE"]; t1 = self.rec["PKT-20261214-CHG799-D009-T1T4-POSITIVE"]
+        self.assertEqual(d.gate_record_check(t2, rd("t2t3_negative_return.md")), ["GATE_VERDICT_OVERSTATES"])
+        self.assertEqual(d.gate_record_check(t1, rd("t1t4_positive_return.md")), [])
+
+    def test_differs_and_run_all_on_live_gate(self):
+        self.assertEqual(d.gate_record_check({"verdict_last": "PASS"}, "status: D009_ASSURANCE_COMPLETE\nverdict: HOLD\n\nverdict: HOLD\n"), ["GATE_VERDICT_DIFFERS"])
+        snap = {"gate": self.g, "texts": {"PKT-20261214-CHG799-D009-T2T3-NEGATIVE": rd("t2t3_negative_return.md"),
+                                          "PKT-20261214-CHG799-D009-T1T4-POSITIVE": rd("t1t4_positive_return.md")}}
+        self.assertEqual(d.run_all(snap, NOW), [("gate", "PKT-20261214-CHG799-D009-T2T3-NEGATIVE", "GATE_VERDICT_OVERSTATES")])
+
+    def test_live_gate_is_fresh_and_watch_within_cap(self):
+        import worker_v59_detectors as m
+        self.assertEqual(m.watch_overflow(self.g), [])

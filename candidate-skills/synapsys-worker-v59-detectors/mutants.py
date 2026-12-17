@@ -12,7 +12,9 @@ M = [("age >= max_days" if False else "if age is None or age >= max_days", "if a
      ("not next_state_exists", "next_state_exists"),
      ("bool(_V.fullmatch(lines[-1].strip()))", "True"),
      ("c[\"verdict_last\"] != \"PASS\" or", "False and"),
-     ("if not w.get(\"consumed\"):", "if False:")]
+     ("if not w.get(\"consumed\"):", "if False:"),
+     ("if rec and c[\"verdict_last\"] is None:", "if False:"),
+     ("if rec and c[\"verdict_last\"] != rec:", "if False:")]
 killed = 0
 for a, b in M:
     src = (H / "worker_v59_detectors.py").read_text()
