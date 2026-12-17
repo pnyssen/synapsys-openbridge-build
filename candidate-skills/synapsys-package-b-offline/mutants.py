@@ -1,7 +1,7 @@
 import subprocess, shutil, sys, os
-M = [('dispatch_map.py', "v in ('HOLD', 'PARTIAL')", "v in ('PARTIAL',)"),
+M = [('dispatch_map.py', "v not in ('PASS', 'ACCEPT', 'ACCEPTED')", "v in ('NOPE',)"),
      ('dispatch_map.py', "len(candidates) > 1", "len(candidates) > 2"),
-     ('dispatch_map.py', "if v is None or", "if False or"),
+     ('dispatch_map.py', "len(candidates) > 1:\n        return 'IDENTITY", "len(candidates) > 1 and 0:\n        return 'IDENTITY"),
      ('perf_evidence.py', "r.get('confirmed_by')", "True"),
      ('perf_evidence.py', "tm['accepted'] >= 3", "tm['accepted'] >= 1"),
      ('perf_evidence.py', "gaps.append('rework_effort')", "pass"),

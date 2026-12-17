@@ -67,3 +67,10 @@ def test_ratio_suppressed_below_three_accepted():
     ok = {'confirmed_at': '2026-12-02T00:00:00Z', 'confirmed_by': 7, 'evidence_class': 'recomputed'}
     e = P.evidence([], [dict(ok), dict(ok)], aud_cost=4.0, touches=0)
     assert e['accepted'] == 2 and e['accepted_per_aud'] is None and e['ratio_suppressed_n_lt_3']
+
+
+def test_live_return_vocabularies_never_match():
+    row = {'id': 275, 'status': 'routed'}
+    assert D.classify(row, ['a'], {'a': 'STATUS: BLOCKED_NO_EFFECT. This is NOT a completion'}) == ('PARTIAL_ROUTING_RECORD_ONLY', 'BLOCKED_NO_EFFECT')
+    row = {'id': 276, 'status': 'routed'}
+    assert D.classify(row, ['a'], {'a': 'FINAL_POSITION: HOLD\nSIGNING_CLEARANCE: NO'}) == ('PARTIAL_ROUTING_RECORD_ONLY', 'HOLD')

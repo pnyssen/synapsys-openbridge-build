@@ -7,7 +7,7 @@ Mapping never implies the dispatch row is 'returned': that is a Worker write.
 """
 import re
 
-CLOSING = re.compile(r'^\s*(?:#+\s*)?(?:final\s+)?verdict\s*[:=]\s*(\w+)', re.I | re.M)
+CLOSING = re.compile(r'^\s*(?:#+\s*)?(?:final[ _]position|final\s+verdict|verdict|status)\s*[:=]\s*(\w+)', re.I | re.M)
 
 
 def verdict(text):
@@ -27,7 +27,7 @@ def classify(row, candidates, texts=None):
     if len(candidates) > 1:
         return 'IDENTITY_AMBIGUOUS', None
     v = verdict(texts.get(candidates[0]))
-    if v is None or v in ('HOLD', 'PARTIAL'):
+    if v not in ('PASS', 'ACCEPT', 'ACCEPTED'):
         return 'PARTIAL_ROUTING_RECORD_ONLY', v
     return 'MATCHED', v
 
