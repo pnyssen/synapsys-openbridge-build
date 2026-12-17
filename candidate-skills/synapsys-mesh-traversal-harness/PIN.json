@@ -1,0 +1,16 @@
+{
+ "files": {
+  "conformance.py": "703675caa17349eca81ca84c0448967672130c3b75c9eb0298be97ddf9e7f7cc",
+  "data/mesh_registry_v0_3.json": "7c31aa1de4c97e8e062c5ae9e2f907b4c67ea0949bf143235499c32b1a30f423",
+  "fractal.py": "4fa1829e72d22741bb9014a2ff6598be1a2b0982e80cd1ebd9c5191b71836166",
+  "library.py": "a0f75428965d4bfb16c92748b45a0aea0aa64b16bfb81e1be839b9564b130e45",
+  "oba.py": "8ccb5554071df00b88c6f97317800ac33bf3292e29300fdddcce21956a000b07",
+  "relationship_rules.py": "6045de76837caefe278a23a3d6dd5f31d5e5bc1d27837710c68556fd661dd97e"
+ },
+ "owner_of_source": "thread 'Accept V20 Form and close Form-to-Flow' (single writer); this harness never writes it",
+ "source_branch": "claude/project-thread-4tyui7",
+ "source_commit": "ea637f2b87168dec19c40b2632f880e49d0d5c81",
+ "source_dir": "synapsys_mesh/",
+ "source_repo": "pnyssen/synapsys-odoo",
+ "status": "CANDIDATE, offline, read-only vendored copy; not canon, not a release"
+}
