@@ -61,3 +61,9 @@ def test_late_and_corrections_counted():
     r = [{'due_at': '2026-12-01T00:00:00Z', 'received_at': '2026-12-02T00:00:00Z', 'correction_ids': [1, 2]}]
     m = P.return_metrics(r)
     assert m['late'] == 1 and m['corrections'] == 2
+
+
+def test_ratio_suppressed_below_three_accepted():
+    ok = {'confirmed_at': '2026-12-02T00:00:00Z', 'confirmed_by': 7, 'evidence_class': 'recomputed'}
+    e = P.evidence([], [dict(ok), dict(ok)], aud_cost=4.0, touches=0)
+    assert e['accepted'] == 2 and e['accepted_per_aud'] is None and e['ratio_suppressed_n_lt_3']
