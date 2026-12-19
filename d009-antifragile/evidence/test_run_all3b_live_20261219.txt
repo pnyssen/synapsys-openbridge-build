@@ -9,7 +9,7 @@ test_route_unavailable_skipped (__main__.T.test_route_unavailable_skipped) ... o
 test_wrong_bytes_rejected_not_materialised (__main__.T.test_wrong_bytes_rejected_not_materialised) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 2.490s
+Ran 8 tests in 2.160s
 
 OK
 test_event_source (__main__.E.test_event_source) ... ok
@@ -28,20 +28,8 @@ test_wm_tampered_bytes_rejected_then_fallback (__main__.R.test_wm_tampered_bytes
 Ran 11 tests in 0.018s
 
 OK
-.F........
-======================================================================
-FAIL: test_default_verb_list_is_governed_27 (__main__.T.test_default_verb_list_is_governed_27)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/claude/synapsys-openbridge-build/d009-antifragile/tests/test_contract_binding.py", line 26, in test_default_verb_list_is_governed_27
-    for v in ("Verify","challenge","implements_candidate"): s.assertEqual(s.run_([("p",pkt("1",verb=v,priority="NOW"))])[0]["decision"],"ADMITTED",v)
-                                                            ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 'DUPLICATE_NOOP' != 'ADMITTED'
-- DUPLICATE_NOOP
-+ ADMITTED
- : challenge
-
+..........
 ----------------------------------------------------------------------
 Ran 10 tests in 0.008s
 
-FAILED (failures=1)
+OK

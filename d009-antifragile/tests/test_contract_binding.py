@@ -23,7 +23,7 @@ class T(unittest.TestCase):
     def test_default_verb_list_is_governed_27(s):
         from mesh_events import GOVERNED_27, VERBS_DEFAULT
         s.assertEqual(len(GOVERNED_27),27)
-        for v in ("Verify","challenge","implements_candidate"): s.assertEqual(s.run_([("p",pkt("1",verb=v,priority="NOW"))])[0]["decision"],"ADMITTED",v)
+        for v in ("Verify","challenge","implements_candidate"): s.assertEqual(s.run_([("p",pkt("1",verb=v,priority="NOW",context="CTX-"+v))])[0]["decision"],"ADMITTED",v)
         for v in ("Assure","bogus",""): s.assertEqual(s.run_([("p",pkt("1",verb=v))])[0]["decision"],"REPORT_MALFORMED_TO_WORKER",v)
     def test_single_failure_is_defect_not_repeated(s):
         r=s.run_([("p",pkt("5"))], returns=[{"packet_id":"5","status":"FAIL"}]); s.assertEqual([x["trigger"] for x in r],["material_defect"])
