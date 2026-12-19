@@ -1,0 +1,56 @@
+{
+ "brief_sha256": "164ad182dbbe6fc45b273c528b8dd6fe06d740067af38bdbf6a7b38941418313",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 9123,
+   "name": "ADDITIVE_PATCH.json",
+   "sha256": "2493e56c46276a1a21c1680ae5feecd3a1d6f4d9541012168d4308162f1b8453"
+  },
+  {
+   "bytes": 6225,
+   "name": "CR_D007_SC09_INBOX_ROUTE_STATE.md",
+   "sha256": "c0adc5d25a9737db1cfe3c2679e3f22f9bb23ca0a94f25ba486255297c2b23b2"
+  },
+  {
+   "bytes": 1659,
+   "name": "INDEX.md",
+   "sha256": "164ad182dbbe6fc45b273c528b8dd6fe06d740067af38bdbf6a7b38941418313"
+  },
+  {
+   "bytes": 2912,
+   "name": "TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2.md",
+   "sha256": "fd8b10c99a436509f5aeb791726525d8335bae43346fb2fd592ab01cb521d6f1"
+  },
+  {
+   "bytes": 3206,
+   "name": "WORKER_V59_PICKUP_AND_PORTFOLIO_ADDENDUM.md",
+   "sha256": "c165d476fd95ae4a7cfeac273315178eefdfe894bbf57e114bab0ccf81ace13f"
+  },
+  {
+   "bytes": 5466,
+   "name": "fake_docker.sh",
+   "sha256": "ccde431d2759f454bf10cd35d0f5f47c4015b63a35adeaeebcdae3f8b8e061ae"
+  },
+  {
+   "bytes": 3515,
+   "name": "run_regression.sh",
+   "sha256": "ae9a724f8fdb7552acf66a77ef466863b37166fc80d22fda6d30170da5172d28"
+  },
+  {
+   "bytes": 8975,
+   "name": "sc09_restore_src.tgz",
+   "sha256": "63df5e8ca89b7dc5b89c9cb6e01821aeb345922b0045655360155059ad2009de"
+  },
+  {
+   "bytes": 19154,
+   "name": "task277_host_intervention_v2.sh",
+   "sha256": "b8e9fb38f683a543bddcebed10c04a506c0f553c387405e93a639adf1dae9e52"
+  }
+ ],
+ "handoff_id": "HO-27792705d12f6bc4",
+ "note": "one combined D007 bundle 2026-12-19; candidate, non-authorising",
+ "owner": "d007",
+ "return_binding_line": null
+}
