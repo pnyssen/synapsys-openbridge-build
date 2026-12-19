@@ -1,0 +1,26 @@
+{
+ "baseline_tree_id": "60e3b2d0444235eaf4da391382335f56d3a21aedd1cb061f1cf082debcb270cc",
+ "final_tree_id": "60e3b2d0444235eaf4da391382335f56d3a21aedd1cb061f1cf082debcb270cc",
+ "source_unchanged": true,
+ "contaminated": false,
+ "killed": 17,
+ "survived": 0,
+ "invalid": 0
+}
+KILLED engagement.py fcntl.flock(lock, fcntl.LOCK_EX)
+KILLED engagement.py             d = self.d                            
+KILLED engagement.py if scope["work_object"] not in self.entitled: retu
+KILLED engagement.py if self.entitled is None: return "REJECT_NO_RIGHTS
+KILLED engagement.py os.replace(tmp, self.p)
+KILLED engagement.py if d["spent"] + self.cost > self.budget
+KILLED engagement.py if key in d["ids"]: return "DUPLICATE_NOOP"
+KILLED mesh_events.py elif p["scope"]["release_class"] not in RELEASE_CL
+KILLED mesh_events.py ready.sort(key=lambda r: r[:3])
+KILLED mesh_events.py if n >= per_run_max:
+KILLED mesh_events.py "RC-06","RC-08"
+KILLED mesh_events.py if not trig: out.append(dict(packet=fn, decision="
+KILLED learning_bridge.py rt.get("executed") is True and rt.get("key") == ke
+KILLED learning_bridge.py rt.get("executed") is True and rt.get("key") == ke
+KILLED learning_bridge.py "pass" if r.returncode == 0 else "fail"
+KILLED learning_bridge.py "status": "tested" if passed else "candidate"
+KILLED learning_bridge.py "executed": False, "result": "not_run"

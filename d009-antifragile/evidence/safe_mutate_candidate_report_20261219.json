@@ -1,0 +1,115 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "60e3b2d0444235eaf4da391382335f56d3a21aedd1cb061f1cf082debcb270cc",
+ "files": 37,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "engagement.py",
+   "old": "fcntl.flock(lock, fcntl.LOCK_EX)",
+   "status": "KILLED"
+  },
+  {
+   "n": 2,
+   "file": "engagement.py",
+   "old": "            d = self.d                                                ",
+   "status": "KILLED"
+  },
+  {
+   "n": 3,
+   "file": "engagement.py",
+   "old": "if scope[\"work_object\"] not in self.entitled: return \"REJECT_CONTEXT_N",
+   "status": "KILLED"
+  },
+  {
+   "n": 4,
+   "file": "engagement.py",
+   "old": "if self.entitled is None: return \"REJECT_NO_RIGHTS_RECORD\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 5,
+   "file": "engagement.py",
+   "old": "os.replace(tmp, self.p)",
+   "status": "KILLED"
+  },
+  {
+   "n": 6,
+   "file": "engagement.py",
+   "old": "if d[\"spent\"] + self.cost > self.budget",
+   "status": "KILLED"
+  },
+  {
+   "n": 7,
+   "file": "engagement.py",
+   "old": "if key in d[\"ids\"]: return \"DUPLICATE_NOOP\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 8,
+   "file": "mesh_events.py",
+   "old": "elif p[\"scope\"][\"release_class\"] not in RELEASE_CLASSES_ACTIVE",
+   "status": "KILLED"
+  },
+  {
+   "n": 9,
+   "file": "mesh_events.py",
+   "old": "ready.sort(key=lambda r: r[:3])",
+   "status": "KILLED"
+  },
+  {
+   "n": 10,
+   "file": "mesh_events.py",
+   "old": "if n >= per_run_max:",
+   "status": "KILLED"
+  },
+  {
+   "n": 11,
+   "file": "mesh_events.py",
+   "old": "\"RC-06\",\"RC-08\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 12,
+   "file": "mesh_events.py",
+   "old": "if not trig: out.append(dict(packet=fn, decision=\"NO_TRIGGER\")); conti",
+   "status": "KILLED"
+  },
+  {
+   "n": 13,
+   "file": "learning_bridge.py",
+   "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+   "status": "KILLED"
+  },
+  {
+   "n": 14,
+   "file": "learning_bridge.py",
+   "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+   "status": "KILLED"
+  },
+  {
+   "n": 15,
+   "file": "learning_bridge.py",
+   "old": "\"pass\" if r.returncode == 0 else \"fail\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 16,
+   "file": "learning_bridge.py",
+   "old": "\"status\": \"tested\" if passed else \"candidate\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 17,
+   "file": "learning_bridge.py",
+   "old": "\"executed\": False, \"result\": \"not_run\"",
+   "status": "KILLED"
+  }
+ ],
+ "contaminated": false,
+ "final_tree_id": "60e3b2d0444235eaf4da391382335f56d3a21aedd1cb061f1cf082debcb270cc",
+ "source_unchanged": true,
+ "killed": 17,
+ "survived": 0,
+ "invalid": 0
+}

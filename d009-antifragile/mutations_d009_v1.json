@@ -1,0 +1,87 @@
+[
+ {
+  "file": "engagement.py",
+  "old": "fcntl.flock(lock, fcntl.LOCK_EX)",
+  "new": "pass"
+ },
+ {
+  "file": "engagement.py",
+  "old": "            d = self.d                                                       # re-read inside the lock",
+  "new": "            d = getattr(self,\"_c\",None) or self.d; self._c = d"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if scope[\"work_object\"] not in self.entitled: return \"REJECT_CONTEXT_NOT_ENTITLED\"",
+  "new": "pass"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if self.entitled is None: return \"REJECT_NO_RIGHTS_RECORD\"",
+  "new": "pass"
+ },
+ {
+  "file": "engagement.py",
+  "old": "os.replace(tmp, self.p)",
+  "new": "open(self.p,\"w\").write(open(tmp).read())"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if d[\"spent\"] + self.cost > self.budget",
+  "new": "if d[\"spent\"] + self.cost > self.budget + 99"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if key in d[\"ids\"]: return \"DUPLICATE_NOOP\"",
+  "new": "pass"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "elif p[\"scope\"][\"release_class\"] not in RELEASE_CLASSES_ACTIVE",
+  "new": "elif False"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "ready.sort(key=lambda r: r[:3])",
+  "new": "pass"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "if n >= per_run_max:",
+  "new": "if False:"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "\"RC-06\",\"RC-08\"",
+  "new": "\"RC-06\",\"RC-07\",\"RC-08\""
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "if not trig: out.append(dict(packet=fn, decision=\"NO_TRIGGER\")); continue\n        ready",
+  "new": "ready"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+  "new": "rt.get(\"key\") == key_of(ctl, mech)"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+  "new": "rt.get(\"executed\") is True"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "\"pass\" if r.returncode == 0 else \"fail\"",
+  "new": "\"pass\""
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "\"status\": \"tested\" if passed else \"candidate\"",
+  "new": "\"status\": \"tested\" if ran else \"candidate\""
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "\"executed\": False, \"result\": \"not_run\"",
+  "new": "\"executed\": True, \"result\": \"pass\""
+ }
+]

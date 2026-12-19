@@ -1,0 +1,79 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "1fca44ad30caf67f7ed6bc4e67308de3fa4474a320c82f7e4ad70769947bc24f",
+ "files": 36,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "safe_mutate.py",
+   "old": "            after = tree_hashes(src)\n            if after != baseline:",
+   "status": "KILLED"
+  },
+  {
+   "n": 2,
+   "file": "safe_mutate.py",
+   "old": "shutil.copytree(snapshot, cp)",
+   "status": "SURVIVED"
+  },
+  {
+   "n": 3,
+   "file": "safe_mutate.py",
+   "old": "    if n > 1: return None, \"INVALID: text not unique (%d matches)\" % n",
+   "status": "KILLED"
+  },
+  {
+   "n": 4,
+   "file": "safe_mutate.py",
+   "old": "    if out == text: return None, \"INVALID: mutation is a no-op\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 5,
+   "file": "safe_mutate.py",
+   "old": "    for rel in set(now) - set(baseline):\n        os.remove(os.path.joi",
+   "status": "KILLED"
+  },
+  {
+   "n": 6,
+   "file": "safe_mutate.py",
+   "old": "        if now.get(rel) != hh:",
+   "status": "KILLED"
+  },
+  {
+   "n": 7,
+   "file": "safe_mutate.py",
+   "old": "                report[\"contaminated\"] = True\n                rec[\"sta",
+   "status": "KILLED"
+  },
+  {
+   "n": 8,
+   "file": "safe_mutate.py",
+   "old": "    return 3 if r[\"contaminated\"] else (0 if r[\"survived\"] == 0 and r[",
+   "status": "KILLED"
+  },
+  {
+   "n": 9,
+   "file": "safe_mutate.py",
+   "old": "rec[\"status\"] = \"SURVIVED\" if r.returncode == 0 else \"KILLED\"",
+   "status": "KILLED"
+  },
+  {
+   "n": 10,
+   "file": "safe_mutate.py",
+   "old": "            report[\"contaminated\"] = True; report[\"late_restore\"]",
+   "status": "SURVIVED"
+  },
+  {
+   "n": 11,
+   "file": "safe_mutate.py",
+   "old": "        shutil.rmtree(work, ignore_errors=True)\n    st =",
+   "status": "KILLED"
+  }
+ ],
+ "contaminated": false,
+ "final_tree_id": "1fca44ad30caf67f7ed6bc4e67308de3fa4474a320c82f7e4ad70769947bc24f",
+ "source_unchanged": true,
+ "killed": 9,
+ "survived": 2,
+ "invalid": 0
+}

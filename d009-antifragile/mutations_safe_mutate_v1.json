@@ -1,0 +1,13 @@
+[
+{"file":"safe_mutate.py","old":"            after = tree_hashes(src)\n            if after != baseline:","new":"            after = baseline\n            if after != baseline:"},
+{"file":"safe_mutate.py","old":"shutil.copytree(snapshot, cp)","new":"shutil.copytree(src, cp)"},
+{"file":"safe_mutate.py","old":"    if n > 1: return None, \"INVALID: text not unique (%d matches)\" % n","new":"    if n > 1: pass"},
+{"file":"safe_mutate.py","old":"    if out == text: return None, \"INVALID: mutation is a no-op\"","new":"    pass"},
+{"file":"safe_mutate.py","old":"    for rel in set(now) - set(baseline):\n        os.remove(os.path.join(src, rel)); fixed.append(rel + \" (removed extra)\")","new":"    pass"},
+{"file":"safe_mutate.py","old":"        if now.get(rel) != hh:","new":"        if False:"},
+{"file":"safe_mutate.py","old":"                report[\"contaminated\"] = True\n                rec[\"status\"]","new":"                rec[\"status\"]"},
+{"file":"safe_mutate.py","old":"    return 3 if r[\"contaminated\"] else (0 if r[\"survived\"] == 0 and r[\"invalid\"] == 0 else 1)","new":"    return 0"},
+{"file":"safe_mutate.py","old":"rec[\"status\"] = \"SURVIVED\" if r.returncode == 0 else \"KILLED\"","new":"rec[\"status\"] = \"KILLED\""},
+{"file":"safe_mutate.py","old":"            report[\"contaminated\"] = True; report[\"late_restore\"]","new":"            report[\"late_restore\"]"},
+{"file":"safe_mutate.py","old":"        shutil.rmtree(work, ignore_errors=True)\n    st =","new":"        pass\n    st ="}
+]
