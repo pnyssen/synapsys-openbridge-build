@@ -1,0 +1,176 @@
+{
+ "brief_sha256": "69d4d80283f2c9caec5d103f539c2c9284097614faccfd2e6505dca969837a4a",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D009_SC09_CORRECTIVE_DELTA_RETEST_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 2758,
+   "name": "A03_A09_MAPPING.md",
+   "sha256": "17759cc651d0cbed95fcfd792b923c9ac9f430d183f09f956725c8e095345601"
+  },
+  {
+   "bytes": 10743,
+   "name": "ADDITIVE_PATCH.json",
+   "sha256": "f8374fd7704596e3356e425aa814d7b62b5a2f6b2f861a952ed5cedc33a92d03"
+  },
+  {
+   "bytes": 6602,
+   "name": "CR_D007_SC09_INBOX_ROUTE_STATE_v2.md",
+   "sha256": "15f1f5970de023999f6921809c7a55d20b4b0976cff25febf2e6ef3da3a4f974"
+  },
+  {
+   "bytes": 6748,
+   "name": "CR_D007_WORKER_ADDENDUM_NEW_SCOPE_v1.md",
+   "sha256": "0eccae014b949d2c129876c6bab26c9d0fae49fc74ed6779ffaa4642988903db"
+  },
+  {
+   "bytes": 1287,
+   "name": "G3_NATIVE_INPUT_REQUIREMENTS.md",
+   "sha256": "001e9bdef44f7da262dc4d6b94ecc57ac7336f5b458ca74374b459804caa5b73"
+  },
+  {
+   "bytes": 3011,
+   "name": "GP_D007_CHANGE_REQUEST.md",
+   "sha256": "dba66f63e7a7fc7333ca79da89c3d691ddbd0c0b693afb114f3b5c8c2e1d5eec"
+  },
+  {
+   "bytes": 2591,
+   "name": "GP_WORKER_CANDIDATE_CONTRACT.md",
+   "sha256": "17b9dad07ee0b1892439e2ecfdf7c05393201b33d28e498905c13f473bcf4a23"
+  },
+  {
+   "bytes": 4341,
+   "name": "NODE_DIFF.txt",
+   "sha256": "4281318d5461a1caaf105cb96a91f99e011cc5a50fcc51aec732fa3774f5dd50"
+  },
+  {
+   "bytes": 231501,
+   "name": "PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json",
+   "sha256": "3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae"
+  },
+  {
+   "bytes": 476,
+   "name": "SRC__fixtures__PKT-20261219-AVALIRA-OWNER-EVIDENCE-001.json",
+   "sha256": "904ad5e6637e81012b8c5dd8a04b1c262b95ae22e146d272d9134ec981f8f17f"
+  },
+  {
+   "bytes": 459,
+   "name": "SRC__fixtures__PKT-20261219-D002-PW399-METHOD-KIND-001.json",
+   "sha256": "623243e2066b87fbfee1941bd6cd6d20953175976a1cd30a4cef5c43e878ade7"
+  },
+  {
+   "bytes": 507,
+   "name": "SRC__fixtures__PKT-20261219-D007-PW399-RELEASE-INQUIRY-001.json",
+   "sha256": "ed67f4fb6ef40e1a62938468bc769d47a8dd87954730a8f569d5f047c980c08e"
+  },
+  {
+   "bytes": 492,
+   "name": "SRC__fixtures__PKT-20261219-D009-PW399-CHALLENGE-001.json",
+   "sha256": "5cf606adf28e3483ca75705b3c39c61b60c9d09b62bfe0a0a02397625aa5f73c"
+  },
+  {
+   "bytes": 511,
+   "name": "SRC__fixtures__PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001.json",
+   "sha256": "baa8e6b8b1b3dbf4a35654ab963f2b3dbcc93ce083144a73a88515e997a2c6ba"
+  },
+  {
+   "bytes": 2848,
+   "name": "SRC__gate_route_classifier.py",
+   "sha256": "63c063e34d08903907216e5fa4e9a93c19fdd9309a6021d2b7c8521ce7ba2d24"
+  },
+  {
+   "bytes": 10743,
+   "name": "SRC__n8n__ADDITIVE_PATCH.json",
+   "sha256": "f8374fd7704596e3356e425aa814d7b62b5a2f6b2f861a952ed5cedc33a92d03"
+  },
+  {
+   "bytes": 4275,
+   "name": "SRC__n8n__build_patch.py",
+   "sha256": "3bc8eb4e1ed5e68d8a40c2812b0b1d717ba769fb9488c01cbd2ceabf428b6665"
+  },
+  {
+   "bytes": 1784,
+   "name": "SRC__n8n__classify_core.js",
+   "sha256": "86757fceceb55d8a754eaf109143524a7b6f46fab4a422a33904b5b99feba739"
+  },
+  {
+   "bytes": 1588,
+   "name": "SRC__n8n__node_wrapper.js",
+   "sha256": "9f82530918cfc4cd7fd4dc92c73df5d72ab4a2853550a6fd9c1dea29b61a16b6"
+  },
+  {
+   "bytes": 869,
+   "name": "SRC__n8n__parse_packet.js",
+   "sha256": "3eef8cfcde52f4547af5105e1155dc588e8ace5ae8c0c9e59f97aaec3eac11d3"
+  },
+  {
+   "bytes": 586,
+   "name": "SRC__n8n__select_parse.js",
+   "sha256": "70d7a89a579a2b07fd9a38e22943545cb2205f93ad3c1bc220d521d6195c86f4"
+  },
+  {
+   "bytes": 1877,
+   "name": "SRC__n8n__verify_patch_vs_export.py",
+   "sha256": "dd1ed0fda786dd466430eec8454e47265f1848a0e2e9beecc75d7ba715878687"
+  },
+  {
+   "bytes": 4765,
+   "name": "SRC__promotion_gate.py",
+   "sha256": "862f18c523d9daa4266304ce0949a117c2fadf2ace81072f9a50e3c61b30e90d"
+  },
+  {
+   "bytes": 4854,
+   "name": "SRC__tests__nodes_sim.test.js",
+   "sha256": "152f77a3a52fc073281c7ba30b409ae47de3e362a84f76f0935d81416ff1bbc1"
+  },
+  {
+   "bytes": 2103,
+   "name": "SRC__tests__parity.test.js",
+   "sha256": "0917c0fb933190f2d5ce532d8e5588a7ac3a37f801ade9d450f1b5195c8223da"
+  },
+  {
+   "bytes": 1566,
+   "name": "SRC__tests__run_mutants.py",
+   "sha256": "72baa0ef2b16b0f743afd59805d26cfa56200a498534af887ca2b63d9ed2cd8f"
+  },
+  {
+   "bytes": 1976,
+   "name": "SRC__tests__run_promotion_mutants.py",
+   "sha256": "2642483c847865be9b4e9b221127970dff75f3f6eee86c4f8e87a8d8847646d4"
+  },
+  {
+   "bytes": 1497,
+   "name": "SRC__tests__run_sensor_mutants.py",
+   "sha256": "bda7d03e12babe304a2b5864e08c99b9a846048fbb8da8f1bc63d794ef2e9d14"
+  },
+  {
+   "bytes": 4347,
+   "name": "SRC__tests__test_a03_a09.py",
+   "sha256": "f8774abd1deb44f67055c5d6fb1b734c2b9f5f4e186d60e2df3be2d764dacd3d"
+  },
+  {
+   "bytes": 1465,
+   "name": "SRC__tests__test_classifier.py",
+   "sha256": "999667867d005040cda7edcef47d6a2b96b2d7f000fd10641ce4e1e49fcbfe51"
+  },
+  {
+   "bytes": 6605,
+   "name": "SRC__tests__test_promotion_gate.py",
+   "sha256": "2819b9ba5facdad0f86af468932f4d3adc2de940f61e31b1aada4fb87abace54"
+  },
+  {
+   "bytes": 602,
+   "name": "TEST_RUN_FROM_ARCHIVE_20261219_v3.txt",
+   "sha256": "446b6423b48cbb7e832b1b7cd14e5b1d61bbee0674ab03ac347f01d4998769be"
+  },
+  {
+   "bytes": 16722,
+   "name": "sc09_restore_src.tgz",
+   "sha256": "ab725c870f0a3c30a50c5cc5c9e82eb78f9d9604022b5ae46f4ced5a1f0eaeca"
+  }
+ ],
+ "handoff_id": "HO-bd85ee24946448e2",
+ "note": "D009 seq 6: corrected sensor, promotion containment, new-scope Worker CR; candidate, non-authorising",
+ "owner": "d009",
+ "return_binding_line": null
+}

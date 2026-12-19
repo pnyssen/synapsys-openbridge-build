@@ -1,0 +1,13 @@
+# replay from extracted archive ab725c87... 2026-12-19T12:50:33Z
+Ran 34 tests in 0.008s
+
+OK
+parity ok 5
+node sim ok
+existing connection entries changed: [] | connection entries added: ['Check Expected Return Exact Path', 'List Open INBOX Packets', 'Parse INBOX Packet And Return Path', 'Read INBOX Packet', 'Select Recent INBOX Packets', 'Verify Live Navigator Cycle']
+write methods in added nodes: []
+RESULT PASS changed_originals=0
+mutants killed 10/10
+promotion mutants killed 18/18
+sensor mutants killed 5/5
+f8374fd7704596e3356e425aa814d7b62b5a2f6b2f861a952ed5cedc33a92d03  n8n/ADDITIVE_PATCH.json
