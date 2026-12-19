@@ -1,0 +1,8 @@
+Task277 v3.2.1 inventory script v2 mutation checks (run_inventory_test.sh, 10 tests, producer)
+i1 duplicate-row check removed        KILLED (inv_hardened_rejects_inv_dup)
+i2 image-id format check removed      KILLED (inv_hardened_rejects_inv_id_bad)
+i3 module-row format check removed    KILLED (inv_hardened_rejects_inv_malformed)
+i4 image-name check removed           KILLED (inv_hardened_rejects_inv_img_empty)
+i5 psql failure ignored               SURVIVED, equivalent: empty output still fails "no module rows"
+i6 umask 000 on mktemp                SURVIVED, equivalent: mktemp -d is always 0700 and the script also chmods 700
+Result: 4 of 6 killed, 2 equivalent survivors.

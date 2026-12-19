@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# t0_inventory_readonly.sh v2 (Task277 v3.2.1). READ-ONLY module and image inventory for D007 reconciliation of P01-P08 evidence.
+# Does only: docker ps, docker inspect -f (image names and ids; NEVER Env/Cmd), docker exec printenv POSTGRES_USER, and ONE psql SELECT on ir_module_module.
+# No writes to the DB, containers, volumes or addons. Never reads or prints passwords.
+# v2 hardening (D007 V4 limits): output goes into a NEW private directory created atomically by mktemp -d (mode 0700, exclusive, so no overwrite race);
+# every inspect must succeed and be non-empty; image ids must look like sha256:...; module rows must be well formed with no duplicates;
+# every write is checked; the final file is re-read and its hash re-verified before success is reported.
+# Usage: bash t0_inventory_readonly.sh [parent-dir]   (env: DB=synapsys_v20, ODOO_CT, PG_CT)
+set -u -o pipefail
+DB="${DB:-synapsys_v20}"; PARENT="${1:-.}"; [ -d "$PARENT" ] || { echo "parent dir missing: $PARENT" >&2; exit 2; }
+fail(){ echo "INVENTORY_INCOMPLETE: $*" >&2; [ -n "${D:-}" ] && rm -rf "$D"; exit 3; }
+D=$( umask 077; mktemp -d "$PARENT/t0_inventory_XXXXXXXX" ) || { echo "cannot create private output dir" >&2; exit 2; }
+chmod 700 "$D" || fail "chmod dir"
+ODOO_CT="${ODOO_CT:-$(docker ps --format '{{.Names}} {{.Image}}' | awk '$2 ~ /^odoo:/{print $1; exit}')}"
+PG_CT="${PG_CT:-$(docker ps --format '{{.Names}} {{.Image}}' | awk '$2 ~ /^postgres:/{print $1; exit}')}"
+[ -n "$ODOO_CT" ] && [ -n "$PG_CT" ] || fail "cannot identify odoo/postgres containers (set ODOO_CT and PG_CT)"
+PGUSER=$(docker exec "$PG_CT" printenv POSTGRES_USER 2>/dev/null); PGUSER="${PGUSER:-postgres}"
+IO=$(docker inspect -f '{{.Config.Image}}' "$ODOO_CT") || fail "inspect odoo image name"
+IP=$(docker inspect -f '{{.Config.Image}}' "$PG_CT") || fail "inspect postgres image name"
+IDO=$(docker inspect -f '{{.Image}}' "$ODOO_CT") || fail "inspect odoo image id"
+IDP=$(docker inspect -f '{{.Image}}' "$PG_CT") || fail "inspect postgres image id"
+for v in "$IO" "$IP"; do [[ "$v" =~ ^[A-Za-z0-9._/:@-]+$ ]] || fail "image name blank or malformed: '$v'"; done
+for v in "$IDO" "$IDP"; do [[ "$v" =~ ^sha256:[0-9a-f]{12,64}$ ]] || fail "image id blank or malformed: '$v'"; done
+MODS=$(docker exec -i "$PG_CT" psql -U "$PGUSER" -d "$DB" -Atc "select name||'='||coalesce(latest_version,'-')||' '||state from ir_module_module where name in ('synapsys','synapsys_mesh','synapsys_migration_load','synapsys_v19_reference','synapsys_base','synapsys_platform') order by name") || fail "module query failed"
+[ -n "$MODS" ] || fail "no module rows"
+SEEN=" "
+while IFS= read -r l; do
+  [[ "$l" =~ ^(synapsys[a-z0-9_]*)=([^[:space:]]+)\ ([a-z ]+)$ ]] || fail "malformed module row: '$l'"
+  n="${BASH_REMATCH[1]}"; [[ "$SEEN" == *" $n "* ]] && fail "duplicate module row: $n"; SEEN="$SEEN$n "
+done <<< "$MODS"
+B="$D/body.tmp"
+{ echo "INVENTORY_VERSION=2 DB=$DB utc=$(date -u +%Y%m%dT%H%M%SZ) host=$(hostname 2>/dev/null)"
+  echo "ODOO_CT=$ODOO_CT PG_CT=$PG_CT"
+  echo "IMAGE odoo=$IO"; echo "IMAGE postgres=$IP"; echo "IMAGEID odoo=$IDO"; echo "IMAGEID postgres=$IDP"
+  while IFS= read -r l; do echo "MODULE $l"; done <<< "$MODS"; } > "$B" || fail "write body"
+H=$(sha256sum "$B" | cut -d' ' -f1); [[ "$H" =~ ^[0-9a-f]{64}$ ]] || fail "hash"
+F="$D/t0_inventory.txt"
+{ cat "$B"; echo "INVENTORY_SHA256=$H (sha256 of the lines above this one)"; } > "$F" || fail "write final"
+rm -f "$B" || fail "remove temp"
+chmod 600 "$F" || fail "chmod file"
+H2=$(grep -v '^INVENTORY_SHA256=' "$F" | sha256sum | cut -d' ' -f1); [ "$H" = "$H2" ] || fail "final file hash does not verify"
+echo "WROTE $F"; echo "INVENTORY_SHA256=$H"; sha256sum "$F"
