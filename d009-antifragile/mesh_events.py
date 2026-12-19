@@ -43,3 +43,56 @@ def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREF
     with open(outbox, "a") as f:
         for r in out: f.write(json.dumps(dict(r, ts=time.time()), sort_keys=True)+"\n")
     return out
+
+
+# ---- Contract-bound scanner (MESH_QUEUE_CONTRACT_v2 packet shape; sha256 of contract not pinned here) ----
+import re
+REQUIRED = ("id","from","verb","goal","context","oba_test","sources","scope","expected_return","priority","created")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+def validate_packet(p, verbs=None):
+    """Returns list of defects. Contract: malformed packet -> Worker files HOLD; this lane only reports."""
+    e = [f"missing {k}" for k in REQUIRED if k not in p]
+    if e: return e
+    if verbs is not None and p["verb"] not in verbs: e.append("verb not in governed 27")
+    if p["priority"] not in ("NOW","WATCH"): e.append("priority not NOW|WATCH")
+    if not isinstance(p["sources"], list) or not p["sources"] or any(
+            not isinstance(s, dict) or not s.get("path") or not HEX64.match(str(s.get("sha256",""))) for s in p["sources"]):
+        e.append("sources need path and sha256")
+    if not isinstance(p["scope"], dict) or not p["scope"].get("release_class"): e.append("scope.release_class missing")
+    return e
+
+def signals(p, returns, sha_lookup, now_epoch, delay_hours=24, created_epoch=None):
+    """Observed signals -> triggers. returns = list of dicts {packet_id, status} read from RETURNS mirror.
+    sha_lookup(path) -> sha256 or None (None = file not retrievable). Optional non-contract field 'supersedes'."""
+    t = []
+    if p["priority"] == "NOW": t.append("hot_work_object")
+    if any(sha_lookup(s["path"]) != s["sha256"] for s in p["sources"]): t.append("missing_evidence")
+    mine = [r for r in returns if r.get("packet_id") == p["id"]]
+    bad = [r for r in mine if r.get("status") in ("FAIL","HOLD","PARTIAL")]
+    if bad: t.append("material_defect")
+    if len(bad) >= 2: t.append("repeated_failure")
+    if p.get("supersedes"): t.append("corrected_return")
+    if created_epoch is not None and not any(r.get("verifier") == "D009" for r in mine) \
+            and (now_epoch - created_epoch) / 3600.0 > delay_hours: t.append("assurance_delay")
+    return t
+
+def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units, authenticated, now_epoch,
+                  per_run_max=5, verbs=None, prefix=PREFIX, created_epochs=None):
+    """packets: list of (filename, dict). Contract rule 9: max 5 packets per run. Outputs requests only."""
+    adm = Admission(state_dir, budget_units); out = []; taken = 0
+    for fn, p in packets:
+        if not isinstance(p, dict) or not str(p.get("goal","")).startswith(prefix):
+            out.append(dict(packet=fn, decision="IGNORED_NOT_ADDRESSED")); continue
+        defects = validate_packet(p, verbs)
+        if defects: out.append(dict(packet=fn, decision="REPORT_MALFORMED_TO_WORKER", defects=defects)); continue
+        if taken >= per_run_max: out.append(dict(packet=fn, decision="DEFERRED_RUN_CAP")); continue
+        taken += 1
+        trig = signals(p, returns, sha_lookup, now_epoch, created_epoch=(created_epochs or {}).get(p["id"]))
+        if not trig: out.append(dict(packet=fn, decision="NO_TRIGGER")); continue
+        for t in trig:
+            out.append(dict(packet=fn, trigger=t, decision=adm.admit({"trigger": t}, authenticated,
+                {"work_object": p["context"], "evidence_pins": [s["sha256"] for s in p["sources"]]})))
+    with open(outbox, "a") as f:
+        for r in out: f.write(json.dumps(dict(r, ts=time.time()), sort_keys=True)+"\n")
+    return out
