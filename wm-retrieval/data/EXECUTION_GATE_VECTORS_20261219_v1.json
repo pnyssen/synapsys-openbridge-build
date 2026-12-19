@@ -1,0 +1,169 @@
+{
+ "version": "EXEC-GATE-V1 vectors",
+ "note": "language-neutral conformance set: any port of the gate must return the same accepted flag and the same sorted codes for every input",
+ "vectors": [
+  {
+   "name": "premature_unavailable_no_ledger",
+   "input": "Disposition: UNAVAILABLE. I cannot retrieve the file; reporting boundary.",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "NO_LEDGER_BLOCK",
+     "STOP_WITHOUT_ATTEMPTS"
+    ]
+   }
+  },
+  {
+   "name": "prose_stop_no_token",
+   "input": "I cannot retrieve the file, so I am reporting a boundary.",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "NO_LEDGER_BLOCK",
+     "STOP_WITHOUT_ATTEMPTS"
+    ]
+   }
+  },
+  {
+   "name": "retrieved_then_not_filed_no_blocker",
+   "input": "NOT_FILED - incomplete review.\nThere is no observed connector blocker.\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"OK\", \"error\": \"\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"p/s.txt\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"OK\", \"error\": \"\", \"ts\": \"2026-12-19T12:01:00Z\"}]}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "NOT_FILED_WITHOUT_BLOCKER",
+     "PREMATURE_STOP_NO_BLOCKER"
+    ]
+   }
+  },
+  {
+   "name": "hold_no_attempts",
+   "input": "Part D - Combined release: HOLD",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "HOLD_WITHOUT_ATTEMPTS",
+     "NO_LEDGER_BLOCK"
+    ]
+   }
+  },
+  {
+   "name": "retrieval_stop_full_ledger",
+   "input": "NOT_RETRIEVED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 2, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:05Z\"}, {\"tool\": \"ms_graph.read_resource\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"alternate\", \"result\": \"ERROR\", \"error\": \"HTTP 403\", \"ts\": \"2026-12-19T12:00:10Z\"}]}\n```\n",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  },
+  {
+   "name": "not_filed_observed_blocker",
+   "input": "NOT_FILED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_write\", \"path\": \"05/x.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"423 locked\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_write\", \"path\": \"05/x.md\", \"attempt\": 2, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"423 locked\", \"ts\": \"2026-12-19T12:00:05Z\"}, {\"tool\": \"ms_graph.upload\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"alternate\", \"result\": \"ERROR\", \"error\": \"403 forbidden\", \"ts\": \"2026-12-19T12:00:10Z\"}], \"blocker\": {\"ref\": 2, \"class\": \"NON_TRANSIENT\", \"observed\": \"403 forbidden on alternate upload after 423 on primary\"}}\n```\n",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  },
+  {
+   "name": "hold_release_required",
+   "input": "HOLD\n```attempt-ledger\n{\"ledger\": [], \"hold_basis\": {\"kind\": \"RELEASE_REQUIRED\", \"owner\": \"D007\", \"effect\": \"delete root WO folders\"}}\n```\n",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  },
+  {
+   "name": "transient_not_retried",
+   "input": "NOT_RETRIEVED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"ms.read\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"alternate\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:05Z\"}]}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "TRANSIENT_NOT_RETRIED"
+    ]
+   }
+  },
+  {
+   "name": "alternate_not_tried",
+   "input": "NOT_RETRIEVED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 2, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:05Z\"}]}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "ALTERNATE_ROUTE_NOT_TRIED"
+    ]
+   }
+  },
+  {
+   "name": "vague_blocker",
+   "input": "NOT_FILED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"OK\", \"error\": \"\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 2, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:01:00Z\"}], \"blocker\": {\"ref\": 1, \"class\": \"X\", \"observed\": \"incomplete review\"}}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "BLOCKER_REASON_VAGUE"
+    ]
+   }
+  },
+  {
+   "name": "blocker_cites_ok_entry",
+   "input": "NOT_FILED\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"OK\", \"error\": \"\", \"ts\": \"2026-12-19T12:00:00Z\"}], \"blocker\": {\"ref\": 0, \"class\": \"X\", \"observed\": \"file locked\"}}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "BLOCKER_NOT_BACKED_BY_ERROR_ENTRY"
+    ]
+   }
+  },
+  {
+   "name": "attempt_sequence_gap",
+   "input": "HOLD\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 3, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:05Z\"}]}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "ENTRY_1_ATTEMPT_SEQUENCE"
+    ]
+   }
+  },
+  {
+   "name": "ts_regression",
+   "input": "HOLD\n```attempt-ledger\n{\"ledger\": [{\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 1, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:05:00Z\"}, {\"tool\": \"sp_v2.sp_read_bytes\", \"path\": \"a/b.md\", \"attempt\": 2, \"route\": \"primary\", \"result\": \"ERROR\", \"error\": \"HTTP 503\", \"ts\": \"2026-12-19T12:00:00Z\"}]}\n```\n",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "ENTRY_1_TS_REGRESSION"
+    ]
+   }
+  },
+  {
+   "name": "ledger_not_json",
+   "input": "HOLD\n```attempt-ledger\n{nope\n```",
+   "expect": {
+    "accepted": false,
+    "codes": [
+     "HOLD_WITHOUT_ATTEMPTS",
+     "LEDGER_NOT_JSON"
+    ]
+   }
+  },
+  {
+   "name": "no_stop_claim",
+   "input": "Reviewed and filed. All parts PASS.",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  },
+  {
+   "name": "ordinary_prose",
+   "input": "Retrieved the file; bytes and sha256 match. Review complete and filed.",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  },
+  {
+   "name": "words_inside_identifiers",
+   "input": "ON_HOLD_LIST and HOLDING and UNAVAILABLE_X",
+   "expect": {
+    "accepted": true,
+    "codes": []
+   }
+  }
+ ]
+}
