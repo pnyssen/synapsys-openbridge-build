@@ -21,7 +21,7 @@ class Source:
 class Exec:
     def __init__(s, **f):
         s.state, s.applies, s.f = PRE, 0, f
-        s.returned = set()
+        s.returned = {}
     def observe(s, t):
         if s.f.get("observe_fail", 0):
             s.f["observe_fail"] -= 1; raise ConnectorError("obs")
@@ -31,8 +31,9 @@ class Exec:
         if s.f.get("bad_deploy"): s.state = "corrupt"
         else: s.state = ref
         if s.f.get("err_after_mutation") and s.applies == 1: raise ConnectorError("lost receipt")
-        if not s.f.get("no_return"): s.returned.add(tx)
-    def return_for(s, tx): return {"tx": tx} if tx in s.returned else None
+        if not s.f.get("no_return"):
+            s.returned[tx] = s.f.get("bad_return") or {"tx": tx, "sha256": ref}
+    def return_for(s, tx): return s.returned.get(tx)
     def rollback(s, t, pre): s.state = PRE if not s.f.get("rollback_fails") else "corrupt"
 
 class Assure:
@@ -192,6 +193,64 @@ class H(unittest.TestCase):
         e, ex, adv, j = mk(); c = Carrier("none")
         with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
         c.mode = "ok"; self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+
+class A(unittest.TestCase):
+    """D009 A01-A12 offline test requirements (not executed assurance)."""
+    def test_a03_observation_alone_causes_no_effect(self):
+        e, ex, adv, j = mk(ex=Exec()); ex.state = REF; t = tx()   # target already looks applied; no decision
+        with self.assertRaises(Boundary) as c: e.run(t)
+        self.assertEqual((c.exception.operation, ex.applies), ("approval", 0)); self.assertFalse(adv.done)
+
+    def test_a04_ambiguous_receipts_cannot_complete(self):
+        for rcpt in ({"recipient": "D009"}, {"sha256": "abc"}, {"recipient": "D009", "sha256": None}):
+            e, ex, adv, j = mk(); c = Carrier(); c.consumption = lambda h, r=rcpt: r
+            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+            self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
+
+    def test_a05_unavailable_evidence_stays_unresolved(self):
+        e, ex, adv, j = mk(ex=Exec(observe_fail=99)); t = tx(); decide(e, t)
+        with self.assertRaises(Boundary): e.run(t)
+        self.assertFalse(j.has("T1", "ACCEPTED")); self.assertFalse(adv.done)
+
+    def test_a06_delivery_is_not_consumption(self):
+        e, ex, adv, j = mk(); c = Carrier("none")
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+        self.assertTrue(j.has("H1", "HANDOFF_DISPATCHED")); self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
+
+    def test_a07_unverified_return_never_full(self):
+        for bad in ({"tx": "OTHER", "sha256": REF}, {"tx": "T1", "sha256": "zzz"}, {"tx": "T1"}):
+            e, ex, adv, j = mk(ex=Exec(bad_return=bad)); t = tx(); decide(e, t)
+            self.assertEqual(e.run(t), "ACCEPTED")
+            self.assertEqual(j.of("T1", "ACCEPTED")[0]["level"], "PARTIAL"); self.assertEqual(e.metrics()["full_accepted"], 0)
+        e, ex, adv, j = mk(); t = tx(); decide(e, t); e.run(t)
+        self.assertEqual(j.of("T1", "ACCEPTED")[0]["level"], "FULL")
+
+    def test_a07b_unverified_return_with_bad_deploy_rolls_back(self):
+        e, ex, adv, j = mk(ex=Exec(bad_deploy=True, bad_return={"tx": "T1"})); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ROLLED_BACK"); self.assertEqual(ex.state, PRE)
+
+    def test_a08_evidence_not_attributed_across_work_objects(self):
+        e, ex, adv, j = mk(); a, b = tx("A", "WO-A"), tx("B", "WO-B"); decide(e, a)
+        with self.assertRaises(Boundary) as c: e.run(b)       # A's decision does not authorise B
+        self.assertEqual(c.exception.operation, "approval")
+        e.run(a); self.assertEqual(adv.done, {"WO-A": ["A"]})
+
+    def test_a09_handoff_crash_restart_no_duplicate_dispatch(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "j.jsonl"); c = Carrier("none")
+            e, ex, adv, j = mk(tmp=p)
+            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+            e2, _, _, j2 = mk(tmp=p); c.mode = "ok"
+            self.assertEqual(e2.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+
+    def test_a12_fixture_cycles_are_never_native(self):
+        e, ex, adv, j = mk()
+        for n in ("Q1", "Q2"):
+            ex.state = PRE; t = tx(n, "WO-" + n); decide(e, t); e.run(t)
+        m = e.metrics(); self.assertEqual((m["consecutive_full_cycles"], m["native_cycles"]), (2, 0))
+        e.native = True; self.assertEqual(e.metrics()["native_cycles"], 2)
+        ex.state = PRE; t = tx("Q3", "WO-Q3"); e.executors["loader_repin"].f["bad_return"] = {"tx": "x"}; decide(e, t); e.run(t)
+        self.assertEqual(e.metrics()["consecutive_full_cycles"], 0)
 
 if __name__ == "__main__":
     unittest.main()

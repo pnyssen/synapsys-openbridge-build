@@ -66,10 +66,11 @@ class Tx:
 
 class Engine:
     def __init__(self, journal, source, executors, owners, assurance, advancer, clock,
-                 retries=3, return_deadline=300, poll=30):
+                 retries=3, return_deadline=300, poll=30, native=False):
         self.j, self.source, self.executors, self.owners = journal, source, executors, owners
         self.assurance, self.advancer, self.clock = assurance, advancer, clock
         self.retries, self.return_deadline, self.poll = retries, return_deadline, poll
+        self.native = native  # A12: fixtures never report native cycles
 
     # 1. decisions: attributable, verified, never fabricated, idempotent
     def record_decision(self, tx, actor, text, source_ref, scope, decided_at=None):
@@ -164,7 +165,10 @@ class Engine:
         while waited <= self.return_deadline:
             r = ex.return_for(tx.id)
             if r:
-                return "RETURNED"
+                if r.get("tx") == tx.id and r.get("sha256") == tx.new_ref:
+                    return "RETURNED"
+                self.j.append(tx.id, "RETURN_UNVERIFIED", receipt=r)
+                return "UNVERIFIED"
             self.clock.sleep(self.poll)
             waited += self.poll
         return "MISSING"
@@ -172,9 +176,9 @@ class Engine:
     def _accept(self, tx, ex):
         ret = self._await_return(tx, ex)
         obs = self._retry(tx.id, "readback", lambda: ex.observe(tx.target))
-        if ret == "MISSING":
-            self.j.append(tx.id, "RETURN_MISSING", reconciled_by_observation=(obs == tx.new_ref))
-            if obs != tx.new_ref:
+        if ret != "RETURNED":  # A07: only a verified return can give FULL acceptance
+            self.j.append(tx.id, "RETURN_MISSING", reconciled_by_observation=(obs == tx.new_ref), basis=ret)
+            if ret == "MISSING" and obs != tx.new_ref:  # unverified return + bad state falls through to rollback
                 raise Boundary("execution return", self.owners.get(tx.op, "D007"),
                                f"re-dispatch or inspect executor for {tx.id}", "return or observation matches")
         if obs != tx.new_ref:
@@ -187,7 +191,7 @@ class Engine:
             raise Boundary("rollback", self.owners.get(tx.op, "D007"),
                            f"manual restore of {tx.target} to {tx.prestate[:8]}", "observe == prestate")
         self.j.append(tx.id, "READBACK_OK", observed=obs, evidence="returned" if ret == "RETURNED" else "observed")
-        self.j.append(tx.id, "ACCEPTED")
+        self.j.append(tx.id, "ACCEPTED", level="FULL" if ret == "RETURNED" else "PARTIAL")
         self.advancer.advance(tx.wo, tx.id)
         self.j.append(tx.id, "WO_ADVANCED", wo=tx.wo)
         return "ACCEPTED"
@@ -225,6 +229,14 @@ class Engine:
                 out[tx.id] = f"BOUNDARY:{b.operation}"
         return out
 
+    def _tail_full(self, accepted):
+        n = 0
+        for e in reversed(accepted):
+            if e.get("level") != "FULL":
+                break
+            n += 1
+        return n
+
     def metrics(self):
         k = [e["kind"] for e in self.j.entries]
         applies = {}
@@ -243,6 +255,9 @@ class Engine:
             "false_handoff_completions": sum(1 for e in self.j.entries if e["kind"] == "HANDOFF_CONSUMED" and not e.get("receipt")),
             "unsupported_completion_claims": unsupported,
             "accepted": len(accepted),
+            "full_accepted": sum(1 for e in accepted if e.get("level") == "FULL"),
+            "consecutive_full_cycles": self._tail_full(accepted),
+            "native_cycles": self._tail_full(accepted) if self.native else 0,
             "connector_retries": k.count("CONNECTOR_RETRY"),
             "elapsed_s": (self.j.entries[-1]["t"] - self.j.entries[0]["t"]) if self.j.entries else 0,
         }
