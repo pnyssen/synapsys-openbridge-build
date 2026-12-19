@@ -1,0 +1,108 @@
+# D009 SEQ6 PART 00 PROBE. Tests whether your Python tool accepts a multi-KB paste, keeps files between runs, and has node. Paste whole text and run.
+import hashlib, os, shutil, subprocess, sys
+print("PROBE python", sys.version.split()[0])
+# the next 90 lines are part of this pasted program text. They are normalised (CRLF to LF, trailing spaces and surrounding blank lines removed) before hashing.
+TXT = """
+probe line 000: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 001: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 002: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 003: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 004: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 005: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 006: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 007: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 008: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 009: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 010: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 011: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 012: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 013: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 014: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 015: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 016: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 017: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 018: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 019: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 020: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 021: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 022: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 023: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 024: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 025: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 026: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 027: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 028: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 029: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 030: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 031: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 032: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 033: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 034: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 035: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 036: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 037: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 038: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 039: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 040: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 041: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 042: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 043: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 044: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 045: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 046: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 047: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 048: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 049: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 050: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 051: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 052: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 053: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 054: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 055: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 056: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 057: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 058: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 059: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 060: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 061: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 062: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 063: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 064: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 065: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 066: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 067: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 068: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 069: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 070: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 071: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 072: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 073: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 074: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 075: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 076: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 077: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 078: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 079: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 080: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 081: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 082: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 083: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 084: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 085: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 086: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 087: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 088: 0123456789abcdef0123456789abcdef0123456789abcdef
+probe line 089: 0123456789abcdef0123456789abcdef0123456789abcdef
+"""
+N = "\n".join(l.rstrip() for l in TXT.replace("\r\n", "\n").strip().split("\n")) + "\n"
+H = hashlib.sha256(N.encode()).hexdigest()
+print("PROBE normalised_bytes", len(N.encode()), "(expected 5850) sha256", H, "OK" if H == "d0bf66b72827780a18cb8b206cde35df9d790f92862723534597604d27e5b5c4" else "MISMATCH")
+if H != "d0bf66b72827780a18cb8b206cde35df9d790f92862723534597604d27e5b5c4":
+    bad = [i for i, l in enumerate(N.split("\n")[:90]) if l != "probe line %03d: " % i + "0123456789abcdef" * 3]
+    print("PROBE differing line numbers:", bad[:10], "of", len(N.split("\n")) - 1, "lines")
+os.makedirs("d009x", exist_ok=True); open("d009x/probe.txt", "w").write("persist-ok")
+print("PROBE disk_write", "OK" if open("d009x/probe.txt").read() == "persist-ok" else "FAIL", "cwd_writable")
+print("PROBE node", shutil.which("node") or "NONE")
+try: print("PROBE subprocess", subprocess.run([sys.executable or "python3", "-c", "print(42)"], capture_output=True, text=True, timeout=30).stdout.strip())
+except Exception as e: print("PROBE subprocess FAIL", type(e).__name__)
+print("PART 00 DONE (every PROBE line should say OK or a value; if MISMATCH, report the printed line numbers)")
