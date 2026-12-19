@@ -51,14 +51,51 @@ def returns_present(plan, read, consumed):
     return present, held
 
 
-def engine_decision(rec, scope, chain):
+import json, re  # noqa: E402
+
+_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def bound_scope(req):
+    """The ONLY scope a decision can carry: derived from the original request, never caller-supplied.
+    Fails closed (None) unless the request names a target and a 64-hex content digest."""
+    if not isinstance(req, dict):
+        return None
+    t, d = req.get("target"), req.get("content_sha256")
+    if not isinstance(t, str) or not t or not isinstance(d, str) or not _HEX64.match(d):
+        return None
+    return {"target": t, "sha256": d}
+
+
+def engine_decision(rec, req, chain, grant, ratification, tx=None):
     """steward_delegate audit record -> kwargs for closedloop.Engine.record_decision.
-    Refuses unless the record is a real DECIDE-mode allow on an intact audit chain whose scope matches the Tx. A recommendation,
-    an escalation, a route to D007/D009 or a broken chain returns None: they are not decisions and the engine must raise its Boundary."""
+    Authorisation is bound to the exact transaction. Returns None (fail closed) unless ALL hold:
+      1. the audit chain verifies, `rec` is an entry of it, mode is DECIDE and outcome is DECIDED_ALLOW;
+      2. sha256(canonical original request `req`) == rec.request_sha256 and rec.domain == req.domain
+         (an altered or substituted request is not the one that was authorised);
+      3. rec names this grant id AND this grant's exact sha256, and `ratification` names the same id and sha,
+         is by Phil and cites a Steward message id (the ratified sha, not just the id);
+      4. the scope is derived from `req` (target + content digest) and, if `tx` is given, equals the Tx's
+         target and new_ref. A caller can no longer supply a scope.
+    A recommendation, an escalation, a route to D007/D009 or any mismatch is not a decision; the engine then raises its Boundary."""
     ok, _ = sd.verify_chain(chain)
     if not ok or rec not in chain:
         return None
     if rec.get("mode") != "DECIDE" or rec.get("outcome") != "DECIDED_ALLOW":
+        return None
+    scope = bound_scope(req)
+    if scope is None:
+        return None
+    if sd.sha(json.dumps(req, sort_keys=True, separators=(",", ":"))) != rec.get("request_sha256") or req.get("domain") != rec.get("domain"):
+        return None
+    if not isinstance(grant, dict) or not isinstance(ratification, dict):
+        return None
+    if rec.get("grant_id") != grant.get("grant_id") or rec.get("grant_sha256") != grant.get("_sha256"):
+        return None
+    if ratification.get("grant_id") != rec["grant_id"] or ratification.get("grant_sha256") != rec["grant_sha256"] \
+            or ratification.get("ratified_by") != "Phil" or not ratification.get("steward_message_id"):
+        return None
+    if tx is not None and (tx.target != scope["target"] or tx.new_ref != scope["sha256"]):
         return None
     return {"actor": "AGENTIC_STEWARD:" + rec["grant_id"], "text": rec["summary"] or rec["reason"],
             "source_ref": "audit:" + rec["record_sha256"], "scope": scope}

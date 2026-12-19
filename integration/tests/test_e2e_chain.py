@@ -114,58 +114,117 @@ class DelegateToEngine(unittest.TestCase):
             def advance(s, wo, tx): pass
         e = cl.Engine(j, src, {"op": Ex()}, {"op": "D007 native runtime"}, Asr(), Adv(), c, registry={"D009": "id"})
         return e, j, ref
-    REQ = {"domain": "D004", "summary": "approve in-CR reversible change", "decision_class": "DC4_CR_CHANGE", "reversible": True,
-           "within_cr": "CHG-2026-815", "test_evidence": "tests 31/31", "touches": [], "recommend": "Approve"}
+    BASE = {"domain": "D004", "summary": "approve in-CR reversible change", "decision_class": "DC4_CR_CHANGE", "reversible": True,
+            "within_cr": "CHG-2026-815", "test_evidence": "tests 31/31", "touches": [], "recommend": "Approve"}
+    def req(self, ref=None, **kw):
+        return dict(self.BASE, target="loader", content_sha256=ref or cl.sha256(self.DATA), **kw)
+    def dec(self, req, chain, rec, tx=None, grant=GRANT, rat=RAT):
+        return bridge.engine_decision(rec, req, chain, grant, rat, tx)
 
     def test_in_grant_decision_drives_engine_to_accepted(self):
         e, j, ref = self.engine()
-        chain, rec = self.build(self.REQ)
+        req = self.req(ref)
+        chain, rec = self.build(req)
         self.assertEqual(rec["outcome"], "DECIDED_ALLOW")
         tx = cl.Tx("T1", "WO-1", "loader", cl.sha256(b"pre"), ref, "p/x.txt", "op")
-        kw = bridge.engine_decision(rec, {"target": "loader", "sha256": ref}, chain)
+        kw = self.dec(req, chain, rec, tx)
         self.assertIsNotNone(kw)
+        self.assertEqual(kw["scope"], {"target": "loader", "sha256": ref})
         e.record_decision(tx.id, **kw)
         self.assertEqual(e.run(tx), "ACCEPTED")
         d = j.of("T1", "DECISION")[0]
         self.assertTrue(d["actor"].startswith("AGENTIC_STEWARD:SDG-"))
 
+    # ---- delegated-authority binding (defect closed): authorisation is bound to the exact transaction ----
+    def test_defect_different_target_rejected(self):
+        req = self.req(); chain, rec = self.build(req)
+        other = dict(req, target="OTHER")  # substituted request: hash no longer the authorised one
+        self.assertIsNone(self.dec(other, chain, rec))
+        tx = cl.Tx("T", "WO", "OTHER", cl.sha256(b"pre"), req["content_sha256"], "p", "op")
+        self.assertIsNone(self.dec(req, chain, rec, tx))  # right request, wrong Tx target
+
+    def test_defect_different_content_digest_rejected(self):
+        req = self.req(); chain, rec = self.build(req)
+        self.assertIsNone(self.dec(dict(req, content_sha256="b" * 64), chain, rec))
+        tx = cl.Tx("T", "WO", "loader", cl.sha256(b"pre"), "b" * 64, "p", "op")
+        self.assertIsNone(self.dec(req, chain, rec, tx))  # right request, wrong Tx digest
+
+    def test_defect_altered_original_request_rejected(self):
+        req = self.req(); chain, rec = self.build(req)
+        for k, v in (("summary", "different"), ("reversible", False), ("within_cr", "CHG-OTHER"), ("domain", "D007"), ("touches", ["credentials"])):
+            self.assertIsNone(self.dec(dict(req, **{k: v}), chain, rec), k)
+
+    def test_defect_correct_scope_accepted(self):
+        req = self.req(); chain, rec = self.build(req)
+        self.assertIsNotNone(self.dec(req, chain, rec))
+
+    def test_scope_cannot_be_caller_supplied_and_missing_binding_fails_closed(self):
+        req = self.req(); chain, rec = self.build(req)
+        self.assertIsNone(self.dec({k: v for k, v in req.items() if k != "target"}, chain, rec))
+        self.assertIsNone(self.dec(dict(req, content_sha256="short"), chain, rec))
+        self.assertIsNone(self.dec(None, chain, rec))
+        with self.assertRaises(TypeError):
+            bridge.engine_decision(rec, {"target": "t", "sha256": "0" * 64}, chain)  # old 3-argument shape is gone
+
+    def test_authorised_request_without_binding_fields_fails_closed(self):
+        # the request WAS authorised (hash matches) but names no target/digest: nothing to bind to, so nothing is accepted
+        for bad in ({k: v for k, v in self.req().items() if k != "target"}, self.req(content_sha256="short") if False else dict(self.req(), content_sha256="xyz"),
+                    dict(self.req(), target=""), dict(self.req(), content_sha256="A" * 64)):
+            chain, rec = self.build(bad)
+            self.assertEqual(rec["outcome"], "DECIDED_ALLOW")
+            self.assertIsNone(self.dec(bad, chain, rec))
+
+    def test_record_domain_must_match_request_domain(self):
+        req = self.req(); chain, rec = self.build(req)
+        r2 = sd.append(chain, dict({k: v for k, v in rec.items() if k not in ("prev_sha256", "record_sha256")}, domain="D007"))
+        self.assertIsNone(self.dec(req, chain, r2))
+
+    def test_grant_and_ratified_sha_must_match_record(self):
+        req = self.req(); chain, rec = self.build(req)
+        self.assertIsNone(self.dec(req, chain, rec, grant=dict(GRANT, _sha256="0" * 64)))
+        self.assertIsNone(self.dec(req, chain, rec, grant=dict(GRANT, grant_id="SDG-OTHER")))
+        self.assertIsNone(self.dec(req, chain, rec, rat=dict(RAT, grant_sha256="0" * 64)))
+        self.assertIsNone(self.dec(req, chain, rec, rat=dict(RAT, grant_id="SDG-OTHER")))
+        self.assertIsNone(self.dec(req, chain, rec, rat=dict(RAT, ratified_by="AI")))
+        self.assertIsNone(self.dec(req, chain, rec, rat=dict(RAT, steward_message_id="")))
+        self.assertIsNone(self.dec(req, chain, rec, rat=None))
+
     def test_protected_effect_never_becomes_a_decision(self):
         e, j, ref = self.engine()
-        chain, rec = self.build(dict(self.REQ, protected_effect=True))
+        req = self.req(ref, protected_effect=True)
+        chain, rec = self.build(req)
         self.assertEqual(rec["outcome"], "ROUTE_D007")
-        self.assertIsNone(bridge.engine_decision(rec, {"target": "loader", "sha256": ref}, chain))
+        self.assertIsNone(self.dec(req, chain, rec))
         tx = cl.Tx("T2", "WO-1", "loader", cl.sha256(b"pre"), ref, "p/x.txt", "op")
         with self.assertRaises(cl.Boundary) as b:
             e.run(tx)
         self.assertEqual(b.exception.operation, "approval")
 
     def test_unratified_recommendation_is_not_a_decision(self):
-        chain, rec = self.build(self.REQ, ratified=False)
+        req = self.req(); chain, rec = self.build(req, ratified=False)
         self.assertEqual(rec["outcome"], "RECOMMEND_ONLY")
-        self.assertIsNone(bridge.engine_decision(rec, {"target": "t", "sha256": "0" * 64}, chain))
+        self.assertIsNone(self.dec(req, chain, rec, rat=None))
 
     def test_record_not_in_chain_refused(self):
-        chain, rec = self.build(self.REQ)
-        other = []
-        sd.decide(self.REQ, GRANT, RAT, [], NOW, other, {"decisions_today": 0})
+        req = self.req(); chain, rec = self.build(req)
         forged = dict(rec, summary="forged")  # same shape, not an entry of the verified chain
-        self.assertIsNone(bridge.engine_decision(forged, {"target": "t", "sha256": "0" * 64}, chain))
+        self.assertIsNone(self.dec(req, chain, forged))
 
     def test_decide_outcome_without_decide_mode_refused(self):
-        chain, rec = self.build(self.REQ)
+        req = self.req(); chain, rec = self.build(req)
         r2 = sd.append(chain, dict({k: v for k, v in rec.items() if k not in ("prev_sha256", "record_sha256")}, mode="RECOMMEND_ONLY"))
         self.assertEqual(r2["outcome"], "DECIDED_ALLOW")
-        self.assertIsNone(bridge.engine_decision(r2, {"target": "t", "sha256": "0" * 64}, chain))
+        self.assertIsNone(self.dec(req, chain, r2))
 
     def test_tampered_chain_refused(self):
-        chain, rec = self.build(self.REQ)
+        req = self.req(); chain, rec = self.build(req)
         chain[0]["reason"] = "tampered"
-        self.assertIsNone(bridge.engine_decision(rec, {"target": "t", "sha256": "0" * 64}, chain))
+        self.assertIsNone(self.dec(req, chain, rec))
 
     def test_steward_only_tag_escalates(self):
-        chain, rec = self.build(dict(self.REQ, touches=["credentials"]))
+        req = self.req(touches=["credentials"]); chain, rec = self.build(req)
         self.assertEqual(rec["outcome"], "ESCALATE_STEWARD")
-        self.assertIsNone(bridge.engine_decision(rec, {"target": "t", "sha256": "0" * 64}, chain))
+        self.assertIsNone(self.dec(req, chain, rec))
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,6 +12,17 @@ MUT = [
  ("anonymous actor", '"AGENTIC_STEWARD:" + rec["grant_id"]', '""'),
  ("lose audit source_ref", '"audit:" + rec["record_sha256"]', '""'),
  ("held hops silently dropped", 'held.append({"stage": h["stage"], **r})', 'pass'),
+ ("drop request-hash binding", 'if sd.sha(json.dumps(req, sort_keys=True, separators=(",", ":"))) != rec.get("request_sha256") or req.get("domain") != rec.get("domain"):', 'if False:'),
+ ("drop domain binding", ' or req.get("domain") != rec.get("domain")', ''),
+ ("drop target binding to Tx", 'tx.target != scope["target"] or ', ''),
+ ("drop digest binding to Tx", ' or tx.new_ref != scope["sha256"]', ''),
+ ("drop grant id binding", 'rec.get("grant_id") != grant.get("grant_id") or ', ''),
+ ("drop grant sha binding", ' or rec.get("grant_sha256") != grant.get("_sha256")', ''),
+ ("drop ratified sha binding", 'ratification.get("grant_sha256") != rec["grant_sha256"]', 'False'),
+ ("drop ratifier identity", ' \\\n            or ratification.get("ratified_by") != "Phil"', ''),
+ ("drop Steward message id", ' or not ratification.get("steward_message_id")', ''),
+ ("accept missing target", 'not isinstance(t, str) or not t or ', ''),
+ ("accept malformed digest", ' or not _HEX64.match(d)', ''),
 ]
 def main():
     src = open(os.path.join(ROOT, "integration", "bridge.py")).read()
