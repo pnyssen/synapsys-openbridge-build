@@ -21,3 +21,5 @@ sha-gated inputs; package VERIFY; live names and scratch names guarded; per-run 
 
 ## Harness changes
 fake_docker.sh is extended (additive; v2 behaviours unchanged) so the unchanged v2 runner still gives 14 of 14. run_regression.sh is byte-identical to v2 (`ae9a724f...2d28`). New: run_regression_v3.sh (29 scenarios with tar, sha256sum and sed shims for packaging and redaction failures) and run_all.sh.
+
+UPDATE 2: added run_regression_v3.sh scenarios v3_a01 x2, v3_a02 x3, v3_a08, v3_a09 (total 36) and fake_docker interrupt_shell injection; script task277_host_intervention_v3.sh UNCHANGED (sha ac9076b1...4d16).

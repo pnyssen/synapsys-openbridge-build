@@ -9,3 +9,21 @@ Closure here means the correction is implemented and exercised offline against a
 | C05 | filestore recovery only by file presence | restored copy bound as data_dir for scratch Odoo L315-318; ORM probe PY_PROBE L126-; gate FILESTORE_FUNCTIONAL L320-327; G2 COMPLETE needs it L93 | v3_happy_all_gates_pass (MOUNTFS asserts the restored copy is mounted) | v3_c05_attachments_unreadable_bad, v3_c05_attachments_missing, v3_c05_no_attachments_cannot_demonstrate, v3_c05_orm_probe_fails, v3_c05_no_filestore_functional_incomplete | unverified: odoo shell reading a script from stdin, ir.attachment.raw, data_dir mount layout |
 | C06 | rollback accepted on structure only | structural ROLLBACK kept; ROLLBACK_FUNCTIONAL L350-368 compares probe of rolled-back DB + restored addons with the pre-upgrade baseline, requires clean start, requires the upgraded probe to differ | v3_happy_all_gates_pass | v3_c06_structural_ok_functional_differs (ROLLBACK PASS, ROLLBACK_FUNCTIONAL FAIL), v3_c06_probe_blind_not_accepted, v3_c06_rolledback_app_will_not_start, v3_c06_rolledback_app_logs_errors, v3_c06_structural_rollback_fails | probe covers modules, one model, counts and attachments; it is a bounded behavioural sample |
 Regression totals: see REGRESSION_RESULTS.txt. Negative control: the new runner (27 scenarios at the time) against the v2 script passes 1; mutation results are in MUTATION_RESULTS.txt.
+
+## D009 acceptance conditions A01-A12 mapped to v3 (update 2, 2026-12-19; test requirements from D009 partial return, not executed results by D009)
+| ID | Surface | v3 coverage | Scope |
+|---|---|---|---|
+| A01 | Source integrity | INPUTS gate rejects altered cumulative zip or collector before any scratch resource (v3_a01 x2); bundle manifest verified after extraction (C03 x5) | IN SCRIPT; tested |
+| A02 | Prestate preservation | No stop/restart/kill/volume/network mutation of live containers, no live DB write, no copy into live (v3_a02 x3: success, neutralise fail, functional fail) plus FORBIDDEN and live-removal checks on every scenario | IN SCRIPT; tested |
+| A03 | Sensor authority | n/a to script (INBOX route-state sensor) | OUT OF SCOPE; owner SC-09 sensor producer / D007 |
+| A04 | Classification | Partially: T0 predicate mismatch FAIL vs missing evidence INCOMPLETE (C04 x4) | script part only |
+| A05 | Failure handling | Missing/incomplete evidence stays INCOMPLETE and exit 4, never PASS (C04, C05 no attachments, C06 probe blind) | IN SCRIPT; tested |
+| A06 | Worker consumption | n/a to script | OUT OF SCOPE; owner SC-09 carrier / Navigator |
+| A07 | Return verification | n/a to Worker; script analogue: unverified bundle never yields success exit (C03 x5) | script analogue only |
+| A08 | Context isolation | Foreign evidence dir left in workdir is not bundled (v3_a08); bundle holds only this RUN id | IN SCRIPT; tested |
+| A09 | Recovery | SIGTERM mid-run: owned scratch cleaned, nonzero exit, no PASS claim, no live effect (v3_a09). Rerun gets a fresh RUN id and refuses existing scratch names | IN SCRIPT; tested |
+| A10 | Goal persistence | n/a to script | OUT OF SCOPE; owner Goal Persistence producer / D007 |
+| A11 | Regression integrity | v2 runner (14) replayed unchanged against v3, plus 36 new, all pass | IN SCRIPT; tested |
+| A12 | Native operation | Not claimable: nothing ran on the real host; U5 0/7; productive cycles 0/2 | OPEN; custodian run + D007/D009 |
+Limits unchanged: fake docker plus host shims only; CHG-2026-795 scope approval, cumulative zip replay limitation (ae2ad30f...8411 is the only package; no native install), D007 clearance and D009 independent qualification all outstanding. No release or acceptance is claimed.
+Mutation check for update 2: removing the INPUTS hash gate is killed by both v3_a01 tests; removing the EXIT cleanup trap is killed by v3_a09. A02 and A08 tests are guard-style (assert absence) and were not separately mutated.

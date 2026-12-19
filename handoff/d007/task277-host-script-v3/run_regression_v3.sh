@@ -37,19 +37,28 @@ SH
   chmod +x "$T/bin/tar" "$T/bin/sha256sum" "$T/bin/sed" "$T/bin/grep"; }
 run(){ # name fail-list expect_exit expect_regex... ; options via env: OUTRX NOSTART NOBUNDLE BUNDLEPERM MOUNTFS NEUTMIN
   local name="$1" fl="$2" want="$3"; shift 3; mk
-  ( cd "$T" && FT="$T" FAKE_FAIL="$fl" PATH="$T/bin:$PATH" bash "$S" "$T/w" > "$T/stdout.txt" 2>&1 ); local rc=$?
+  [ -n "${PRE:-}" ] && eval "$PRE"
+  ( cd "$T" && FT="$T" FAKE_SCRIPT="$S" FAKE_FAIL="$fl" PATH="$T/bin:$PATH" bash "$S" "$T/w" > "$T/stdout.txt" 2>&1 ); local rc=$?
   local res; res=$(cat "$T"/w/evidence_*/RESULT.txt 2>/dev/null); local ok=1 why=""
-  [ "$rc" = "$want" ] || { ok=0; why="$why exit=$rc want=$want;"; }
+  if [ "$want" = "!0" ]; then [ "$rc" != 0 ] || { ok=0; why="$why exit=0 want nonzero;"; }; else [ "$rc" = "$want" ] || { ok=0; why="$why exit=$rc want=$want;"; }; fi
   for pat in "$@"; do echo "$res" | grep -qE "$pat" || { ok=0; why="$why missing[$pat];"; }; done
   [ -n "${OUTRX:-}" ] && { grep -qE "$OUTRX" "$T/stdout.txt" || { ok=0; why="$why stdout-missing[$OUTRX];"; }; }
   [ -s "$T/forbidden.log" ] && { ok=0; why="$why FORBIDDEN:$(head -1 "$T/forbidden.log");"; }
   grep -E "postgres-1|odoo20-odoo-1" "$T/rm.log" 2>/dev/null | grep -q . && { ok=0; why="$why removed live;"; }
   if [ -n "${NOSTART:-}" ]; then grep -qE 'odoo:[^ ]+ odoo (-d|shell) ' "$T/calls.log" && { ok=0; why="$why scratch odoo STARTED;"; }; fi
+  if [ -n "${NOLIVEWRITE:-}" ]; then
+    grep -E "^(stop|restart|kill|pause|rename|volume (rm|create)|network disconnect) " "$T/calls.log" 2>/dev/null | grep -qE "odoo20-odoo-1|postgres-1|odoo-data" && { ok=0; why="$why live container/volume mutated;"; }
+    grep -E "^exec" "$T/calls.log" 2>/dev/null | grep -E "postgres-1" | grep -qiE "(drop|alter|insert|update|delete|truncate|create (database|table|role))" && { ok=0; why="$why live DB write;"; }
+    grep -E "^cp |^run " "$T/calls.log" 2>/dev/null | grep -E "odoo20-odoo-1:" | grep -qE ":[^ ]* [^ ]*$" && grep -qE "^cp [^ ]+ odoo20-odoo-1:" "$T/calls.log" && { ok=0; why="$why copy INTO live container;"; }
+  fi
+  if [ -n "${CLEANED:-}" ]; then grep -q "t277" "$T/rm.log" 2>/dev/null || { ok=0; why="$why owned scratch not cleaned after interruption;"; }; fi
+  if [ -n "${NOPASSCLAIM:-}" ]; then echo "$res" | grep -q 'QUALIFICATION_EVIDENCE=PASS' && { ok=0; why="$why PASS claimed;"; }; fi
   local nb; nb=$(ls "$T"/w/task277_return_bundle_*.tar.gz 2>/dev/null | wc -l)
   if [ -n "${NOBUNDLE:-}" ]; then { [ "$nb" = 0 ] && ! ls "$T"/w/task277_return_bundle_* >/dev/null 2>&1; } || { ok=0; why="$why bundle left behind;"; }; fi
   if [ "$nb" -gt 0 ]; then
     [ "$want" = 0 ] || [ "$want" = 4 ] || [ "$want" = 3 ] ; 
     mkdir -p "$T/x" && tar -xzf "$T"/w/task277_return_bundle_*.tar.gz -C "$T/x"
+    [ -n "${EXCL:-}" ] && grep -raE "$EXCL" "$T/x" >/dev/null 2>&1 && { ok=0; why="$why foreign context evidence in bundle;"; }
     grep -raE 's3cretvalue|quoted pw|abcDEF123|livepw|AKIAABCDEFGH|eyJhbGciOiJ|BEGIN RSA PRIVATE|MIIEowIB' "$T/x" >/dev/null 2>&1 && { ok=0; why="$why SECRET IN BUNDLE;"; }
     ( cd "$T/x"/evidence_* && sha256sum -c SHA256SUMS >/dev/null 2>&1 ) || { ok=0; why="$why bundle manifest invalid;"; }
     [ -f "$T/w/.t277env_"* ] 2>/dev/null && { ok=0; why="$why env file left;"; }
@@ -59,7 +68,7 @@ run(){ # name fail-list expect_exit expect_regex... ; options via env: OUTRX NOS
   if [ -n "${NEUTMIN:-}" ]; then [ "$(grep -c 'update ir_cron' "$T/neut.log" 2>/dev/null)" -ge "$NEUTMIN" ] || { ok=0; why="$why neutralisation not re-applied before each start;"; }; fi
   [ $ok = 1 ] && { PASS=$((PASS+1)); echo "PASS  $name"; } || { FAILN=$((FAILN+1)); echo "FAIL  $name :$why"; }
   [ -n "${KEEP:-}" ] || rm -rf "$T"; }
-r(){ run "$@"; unset OUTRX NOSTART NOBUNDLE BUNDLEPERM MOUNTFS NEUTMIN; }
+r(){ run "$@"; unset OUTRX NOSTART NOBUNDLE BUNDLEPERM MOUNTFS NEUTMIN PRE NOLIVEWRITE CLEANED NOPASSCLAIM EXCL; }
 # --- positive: every gate PASS, controls visible (all corrections)
 BUNDLEPERM=1 MOUNTFS=1 NEUTMIN=5 r v3_happy_all_gates_pass "" 0 'GATE T0_COLLECTION=PASS' 'GATE T0_QUALIFICATION=PASS' 'GATE NEUTRALISE=PASS' 'GATE FILESTORE_FUNCTIONAL=PASS' 'GATE ROLLBACK=PASS' 'GATE ROLLBACK_FUNCTIONAL=PASS' 'GATE REDACTION=PASS' 'G2_RECOVERY=COMPLETE' 'QUALIFICATION_EVIDENCE=PASS'
 r v3_c01_payment_provider_neutralised "pp_present" 0 'GATE NEUTRALISE=PASS' 'QUALIFICATION_EVIDENCE=PASS'
@@ -96,4 +105,16 @@ r v3_c06_probe_blind_not_accepted "probe_blind" 4 'GATE ROLLBACK=PASS' 'GATE ROL
 r v3_c06_rolledback_app_will_not_start "rb_shell_fail" 3 'GATE ROLLBACK=PASS' 'GATE ROLLBACK_FUNCTIONAL=FAIL'
 r v3_c06_rolledback_app_logs_errors "rb_errors" 3 'GATE ROLLBACK=PASS' 'GATE ROLLBACK_FUNCTIONAL=FAIL'
 r v3_c06_structural_rollback_fails "rollback" 3 'GATE ROLLBACK=FAIL' 'GATE ROLLBACK_FUNCTIONAL=FAIL'
+# --- D009 acceptance conditions A01-A12 (D009 partial return, 2026-12-19): script-scope mapping. A03/A04/A06/A07/A10/A12 are Worker/sensor/native surfaces, not this script.
+# A02 prestate preservation: live containers/volume/DB never mutated, on success and on failure paths
+NOLIVEWRITE=1 r v3_a02_live_untouched_success "" 0 'QUALIFICATION_EVIDENCE=PASS'
+NOLIVEWRITE=1 NOSTART=1 r v3_a02_live_untouched_neutralise_fail "neut_fail" 3 'GATE NEUTRALISE=FAIL'
+NOLIVEWRITE=1 r v3_a02_live_untouched_functional_fail "rb_func_differs" 3 'GATE ROLLBACK_FUNCTIONAL=FAIL'
+# A01 source integrity: altered cumulative package or collector is rejected before any scratch resource exists
+PRE='echo tamper >> "$T/w/synapsys_v20_cumulative_20261217.zip"' NOSTART=1 r v3_a01_package_hash_mismatch_rejected "" '!0'
+PRE='echo tamper >> "$T/w/t0_collect_v2.sh"' NOSTART=1 r v3_a01_collector_hash_mismatch_rejected "" '!0'
+# A08 context isolation: foreign evidence left in the workdir never enters this run's bundle
+PRE='mkdir -p "$T/w/evidence_20200101000000999" && echo FOREIGNCTX_OTHER_WORK_OBJECT > "$T/w/evidence_20200101000000999/x.txt"' EXCL='FOREIGNCTX_OTHER_WORK_OBJECT' r v3_a08_foreign_evidence_not_bundled "" 0 'QUALIFICATION_EVIDENCE=PASS'
+# A09 recovery: interruption cleans only owned scratch, claims nothing, touches no live resource
+CLEANED=1 NOPASSCLAIM=1 NOLIVEWRITE=1 r v3_a09_interrupt_cleans_owned_no_pass_claim "interrupt_shell" '!0'
 echo "SUMMARY(v3 new): pass=$PASS fail=$FAILN"; [ $FAILN = 0 ]

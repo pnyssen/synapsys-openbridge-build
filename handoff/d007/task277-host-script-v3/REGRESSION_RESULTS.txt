@@ -1,3 +1,8 @@
+v3 update 2 replay (producer, fake docker + shims) 2026-12-19T09:34:02Z
+run_all.sh: v2 runner (preserved, byte-identical) pass=14 fail=0 ; v3 runner pass=36 fail=0 (29 C01-C06 + 7 A-condition tests) ; RUN_ALL: ALL PASS
+A-condition mutants killed: remove INPUTS hash gate (2 tests fail), remove EXIT cleanup trap (1 test fails)
+Prior mutation set (16 mutants, 12 killed, 4 redundant-layer survivors) unchanged in MUTATION_RESULTS.txt
+Not native: nothing run on the real host.
 script: task277_host_intervention_v3.sh sha256 ac9076b1ddbf5b3313d6378b13c217e628e90c4a784d197a53418a6e720b4d16
 == existing v2 runner (14) ==
 PASS  happy_path

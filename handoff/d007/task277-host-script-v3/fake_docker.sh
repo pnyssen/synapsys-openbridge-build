@@ -80,6 +80,7 @@ case "$1" in
         case "$args" in *"odoo-data"*|*"/var/lib/docker/volumes"*) echo "FORBIDDEN live filestore mounted into scratch odoo" >> "$FT/forbidden.log";; esac
         echo "$args" >> "$FT/shell_calls.log"
         db=$(echo "$args" | sed -nE 's/.*odoo shell -d ([^ ]+).*/\1/p')
+        if has interrupt_shell; then q=$$; while [ "$q" -gt 1 ]; do q=$(ps -o ppid= -p "$q" | tr -d ' '); [ -n "$q" ] && tr '\0' ' ' < /proc/$q/cmdline 2>/dev/null | grep -F "bash" | grep -vq run_regression && tr '\0' ' ' < /proc/$q/cmdline | grep -qF "${FAKE_SCRIPT:-task277_host_intervention}" && { kill -TERM "$q"; break; }; done; sleep 2; exit 143; fi
         has shell_fail && { echo "2026 ERROR shell boom"; exit 1; }
         case "$db" in *_rb) has rb_shell_fail && { echo "boom"; exit 1; }; has rb_errors && echo "2026 ERROR x odoo.modules.loading: broken after rollback";; esac
         echo "2026 INFO odoo: shell started"
