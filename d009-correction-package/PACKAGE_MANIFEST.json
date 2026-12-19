@@ -1,0 +1,22 @@
+{
+ "package": "D009 SUPPLEMENT04 correction package v0.1 (hand-off docs)",
+ "code_commit": "1c3d5c8bd9fa919b22cd53906c2d412be19103bb",
+ "code_manifest_sha256": "63a539abf52a19967ebca4fcd903b87f82cc0925b3929abeda853a458069a9e5",
+ "files": [
+  {
+   "path": "CR_CANDIDATE_WORKER_COMPLETION_GATE_v0.1.md",
+   "bytes": 1072,
+   "sha256": "656d06de9103fe9a6910911cbe1dad037133e90c7188bde9ce2b5d742f50fd1c"
+  },
+  {
+   "path": "D007_HANDOFF_v0.1.md",
+   "bytes": 2173,
+   "sha256": "fd57d65c01646f878bdbd5559a9026b84e4529fb6d503bb9dff47bf0fd4ce951"
+  },
+  {
+   "path": "RECONCILIATION_v0.1.md",
+   "bytes": 3669,
+   "sha256": "8ac413de0c9c6987c01e0eb6272b6806915efcb34cda1afe4f1fd0a830497a2d"
+  }
+ ]
+}

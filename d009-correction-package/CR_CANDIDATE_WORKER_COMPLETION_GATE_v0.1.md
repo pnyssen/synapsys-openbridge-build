@@ -1,0 +1,5 @@
+# CR candidate (not registered): Worker native reader completion gate (T22)
+Problem (SUPPLEMENT04 T22): a return carrying a completion marker is marked complete although its closing verdict is HOLD/FAIL, no review occurred, or the expected-hash check could never match.
+Proposed rule (offline reference: d009-antifragile/return_consumer.py completion_gate): a return is COMPLETE_CANDIDATE only when bytes and sha256 equal the Worker consumption record AND none of COMPLETION_LABEL_OVERSTATES, VERDICT_WITHOUT_REVIEW, NO_CLOSING_VERDICT, EXPECTED_HASH_PLACEHOLDER, PASS_WITHOUT_EXECUTION_STATEMENT, VERDICT_FIRST_LAST_DIFFER holds AND the closing verdict is PASS. Anything else is HOLD (HOLD_NOT_VERIFIED or HOLD_FALSE_COMPLETION). Even then it is a candidate, never acceptance.
+Evidence: tests RT test_t22_* (5); live reads of T1T4, T2T3 and TASK275 returns (evidence/live_return_consumption_20261219.json). Test evidence field and rollback plan for D007: revert the reader change; the gate is read-only.
+Owner: Worker via D007. This lane does not edit the Worker or n8n.
