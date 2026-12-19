@@ -1,0 +1,26 @@
+{
+ "before": {
+  "files_ok": 0,
+  "of": 4,
+  "steward_file_transfers_needed": 4,
+  "seconds": 0.0
+ },
+ "after_traversal_1": {
+  "files_ok": 4,
+  "of": 4,
+  "route_attempts": 5,
+  "steward_file_transfers_needed": 0,
+  "seconds": 1.2
+ },
+ "after_traversal_2": {
+  "files_ok": 4,
+  "of": 4,
+  "route_attempts": 4,
+  "steward_file_transfers_needed": 0,
+  "seconds": 0.97
+ },
+ "learned_weights": {
+  "wm_exact_bytes": 0.5,
+  "github_pinned": 1.0
+ }
+}

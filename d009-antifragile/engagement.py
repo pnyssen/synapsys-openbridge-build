@@ -1,6 +1,8 @@
 """Proactive D009 engagement admission. Event -> idempotent, scoped, budget-bounded admission.
 Reuses the Mesh Queue: this module only *decides and records*; it does not execute or write queue state."""
 import hashlib, json, os
+def _load(p):
+    with open(p) as f: return json.load(f)
 def _dump(p,d):
     with open(p,"w") as f: json.dump(d,f)
 TRIGGERS = {"hot_work_object","candidate_change","acceptance_boundary","missing_evidence",
@@ -9,7 +11,7 @@ TRIGGERS = {"hot_work_object","candidate_change","acceptance_boundary","missing_
 class Admission:
     def __init__(self, state_dir, budget_units, per_event_cost=1):
         self.p = os.path.join(state_dir,"admissions.json"); os.makedirs(state_dir, exist_ok=True)
-        self.d = json.load(open(self.p))  if os.path.exists(self.p) else {"spent":0,"ids":{}}
+        self.d = _load(self.p) if os.path.exists(self.p) else {"spent":0,"ids":{}}
         self.budget = budget_units; self.cost = per_event_cost
     def admit(self, event, authenticated, scope):
         if not authenticated: return "REJECT_UNAUTHENTICATED"

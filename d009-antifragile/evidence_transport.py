@@ -57,14 +57,19 @@ class Transport:
         except Exception: return False
 
     def order(self):
-        def key(r):  # learned reliability dominates static weight
-            s = self.stats.get(r.name, {"ok":0,"fail":0}); tot = s["ok"]+s["fail"]
-            return (s["fail"]/tot if tot else 0.0, r.weight)
-        return sorted((r for r in self.routes.values() if self._avail(r)), key=key)
+        # Route-ledger rule (MESH_QUEUE/CURRENT.md): highest weight first; static weight breaks ties.
+        return sorted((r for r in self.routes.values() if self._avail(r)),
+                      key=lambda r: (-self.stats.get(r.name, {}).get("w", 1.0), r.weight))
 
     def _record(self, route, ok):
-        s = self.stats.setdefault(route, {"ok":0,"fail":0}); s["ok" if ok else "fail"] += 1
+        s = self.stats.setdefault(route, {"ok":0,"fail":0,"w":1.0})
+        s["ok" if ok else "fail"] += 1
+        s["w"] = round(min(1.0, s["w"]+0.15) if ok else s["w"]*0.5, 6)   # +0.15 success, x0.5 failure
         _w(self._rp, json.dumps(self.stats, indent=1).encode())
+
+    def ledger_delta(self):
+        """Proposed route weights for the Worker. This lane never writes ROUTE_LEDGER (single writer = Worker)."""
+        return {"proposal_only": True, "weights": {k: v["w"] for k, v in self.stats.items()}}
 
     def learn(self, rec):
         with open(os.path.join(self.state,"learning.jsonl"),"a") as f: f.write(json.dumps(rec, sort_keys=True)+"\n")

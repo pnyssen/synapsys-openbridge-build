@@ -1,0 +1,29 @@
+{
+  "delta_id": "EVOLVE-LEARNING-REGISTER-DELTA-v0.2-to-v0.3-20261217",
+  "base": {
+    "register_sha256": "397f1eb788f6b80d3904f5b38f81894baef2195850c4e3d6d678235c6506cfe7",
+    "prior_delta_sha256": "ea28498efe9d5f78137fc381d89d856ff30be8d0946affa358db8f0a86ec8af1"
+  },
+  "basis": "Phil tapped 'Confirm owners as proposed' on decision card cmsg_011aTYbWFsK9qXNtqGipB49Y9vrNntYbfyPhs9oyVyGAhg, 2026-12-17T01:34:39Z. Confirms the proposed owner assignments as they stand; does not resolve Method/Pattern ids (method_pattern_refs stay empty), release, accept or realise anything.",
+  "owner_assignment_change": {
+    "from": "PROPOSED",
+    "to": "CONFIRMED_BY_STEWARD",
+    "defects": [
+      "LD-01",
+      "LD-02",
+      "LD-03",
+      "LD-04",
+      "LD-05",
+      "LD-06",
+      "LD-07",
+      "LD-08",
+      "LD-09",
+      "LD-10",
+      "LD-11",
+      "LD-12",
+      "LD-13",
+      "LD-14",
+      "LD-15"
+    ]
+  }
+}
