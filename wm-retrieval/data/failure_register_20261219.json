@@ -1,0 +1,46 @@
+{
+ "NOT_FOUND": {
+  "first_event": "rec-002",
+  "first_ts": "2026-12-19T09:40:00Z",
+  "fix": {
+   "built_ts": "2026-12-19T11:50:00Z",
+   "fix_id": "FIX-WMR-002",
+   "regression_test": "test_search_lag_style_miss_but_listed_is_not_absent"
+  },
+  "proof_events": [],
+  "status": "FIX_BUILT"
+ },
+ "REFUSED_EXTENSION": {
+  "first_event": "rec-003",
+  "first_ts": "2026-12-19T10:03:00Z",
+  "fix": {
+   "built_ts": "2026-12-19T11:50:00Z",
+   "fix_id": "FIX-WMR-003",
+   "regression_test": "test_refused_extension_falls_to_sp_route_only"
+  },
+  "proof_events": [],
+  "status": "FIX_BUILT"
+ },
+ "SEARCH_LAG": {
+  "first_event": "rec-004",
+  "first_ts": "2026-12-19T10:03:30Z",
+  "fix": {
+   "built_ts": "2026-12-19T11:50:00Z",
+   "fix_id": "FIX-WMR-004",
+   "regression_test": "test_search_lag_style_miss_but_listed_is_not_absent"
+  },
+  "proof_events": [],
+  "status": "FIX_BUILT"
+ },
+ "SESSION_TERMINATED": {
+  "first_event": "rec-001",
+  "first_ts": "2026-12-19T09:30:00Z",
+  "fix": {
+   "built_ts": "2026-12-19T11:50:00Z",
+   "fix_id": "FIX-WMR-001",
+   "regression_test": "test_session_terminated_retries_same_route_then_ok"
+  },
+  "proof_events": [],
+  "status": "FIX_BUILT"
+ }
+}

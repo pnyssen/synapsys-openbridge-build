@@ -1,0 +1,16 @@
+{
+ "status": "CANDIDATE - not applied. Odoo (V19 x_service_catalogue, 34 rows) was READ ONLY this turn. Applying needs D007 release; catalogue topology is owned by SC-06 (future_scoped), change route SC-10.",
+ "decision": "NO NEW SERVICE. The Catalogue's own text forbids one: SC-09 TGCC-1 'do not create another Service/controller/truth store unless reuse-first testing proves an irreducible gap'; EVIDENCE-BEARING-AI-LANE-SOURCE-BINDING-V1 LEARNING 'no new Service unless reuse-first controls cannot contain the defect'. The existing contracts already REQUIRE the behaviour (UCGEC-1.2 SEARCH_MISS_NOT_ABSENCE; provider_fallback 'after two failed attempts change route'; GV-TEC-001 deterministic_tech 'exact post-write/readback comparison'). The defect is enforcement, not specification.",
+ "binding": {
+  "service": {"id": 35, "code": "GV-TEC-001", "name": "Recursive Claude Code Technology Enablement Service", "domain": "D007", "owner": "Phil Nyssen (Steward; agentic delegate under SDG candidate)", "method": {"id": 16, "name": "D002-WRB Register Write & Build Runbook v1.0"}, "role": "implementer of the deterministic capability (D007 release for any install)"},
+  "orchestrating_service": {"id": 55, "code": "SC-09", "role": "consumer: engine retrieval seam source.read_bytes; owns return acceptance and learning route"},
+  "propagation_service": {"id": 60, "code": "SC-10", "role": "carries the correction to other lanes"},
+  "assurance": {"id": 11, "code": "SC-05", "domain": "D009", "role": "independent verification of effectiveness (cycle-2 evidence)"},
+  "method_owner": "D002 (SC-07 Form, Apply & Evolve Patterns / SC-04): methodology of 'deterministic capability + event + closure rule'"
+ },
+ "additive_text": {
+  "GV-TEC-001.x_deterministic_tech_requirements": "[WMR-V0.1 CANDIDATE] Working Memory retrieval is a deterministic capability, not discretionary reasoning: resolve root-relative path first (prefixed second), bounded retries (<=6 attempts), recompute sha256 and byte count over returned bytes (never trust the transport's own hash), classify failures (SESSION_TERMINATED, NOT_FOUND, REFUSED_EXTENSION, HASH_MISMATCH, BYTE_COUNT_MISMATCH, RATE_LIMITED, SEARCH_LAG, UNCLASSIFIED), declare absence only after parent-folder listing, emit one operational event per retrieval. Code: wm-retrieval/ (see filed return). Seam: closed-loop Engine source.read_bytes.",
+  "SC-09.x_observation_learning_contract": "[WMR-V0.1 CANDIDATE] A failure is CLOSED only when (a) its fix has a passing regression test, (b) a LATER OBSERVED execution exercised that mechanism with the fix and recovered autonomously, (c) no later failure of that mechanism occurred with the fix. FIX_BUILT is not CLOSED. Measures (first-attempt success, autonomous recovery, recurring known defects, manual interventions per outcome, MTTR, unclassified failures, cross-environment variance, verified improvements per failure, accepted outcomes per dollar) are computed from logged events only and report INSUFFICIENT_EVIDENCE below declared minimum samples. No composite health score."
+ },
+ "apply_route": "D007 release against CR (existing Worker v5.9 / CR route); Steward ratifies text; D009 verifies; nothing here moves PPV, lifecycle or canon."
+}

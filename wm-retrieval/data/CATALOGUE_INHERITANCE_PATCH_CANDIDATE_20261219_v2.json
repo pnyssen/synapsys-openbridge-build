@@ -1,0 +1,18 @@
+{
+ "status": "CANDIDATE - NOT APPLIED. Odoo was read only. Applying = one Canonical Library edit + up to 4 link additions; needs D007 release and the Steward's ratification of clause_text. Supersedes data/CATALOGUE_BINDING_PATCH_CANDIDATE_20261219.json (two per-row text blocks), which is replaced by inheritance.",
+ "why_inheritance": "The same retry sentence is already copied as text into 28 of 34 rows and still did not prevent the failures; requires-edges are used by 1 of 34 rows. The existing universal carrier is the Canonical Library overlay linked to 29 of 34 rows (ids 69 and 70, Enterprise Service Execution Overlay USC-FULL-02A/02B v1.2). One edit there reaches every linked Service.",
+ "inheritance": {
+  "carrier_canonical_library_id": 70,
+  "carrier_name": "SynapSys Enterprise Service Execution Overlay - USC-FULL-02A/02B v1.2",
+  "edit": "append clause_text once to the overlay body (new overlay version, supersede not overwrite)",
+  "attach_carrier_to_rows": ["SC-06", "GV-GOV-005", "SC-12", "SC-13"],
+  "exempt": ["DL-WOR-001 (deprecated)"],
+  "implementer_service": "GV-TEC-001 (D007, method D002-WRB id 16)",
+  "orchestrator": "SC-09", "propagation": "SC-10", "assurance": "SC-05 (D009)", "topology_owner": "SC-06 (future_scoped: activation needed or Steward names a substitute owner)"
+ },
+ "clause_marker": "[WMR-INHERIT-V1]",
+ "clause_text": "[WMR-INHERIT-V1] Every Service that reads Working Memory does so through the shared retrieval mechanism (MCP tool sp_retrieve; closed-loop source seam), not by free-form calls. The mechanism: resolves the root-relative path (prefixed form accepted); retries transient failures within a bound and changes route after two failed attempts in a class; declares a file absent ONLY after the parent-folder listing lacks it (a search miss is never absence); verifies byte count and SHA-256 over the bytes returned against any expected values; and emits one operational event per retrieval (attempt, tool, source, identity, failure class, recovery, elapsed, evidence reference). A Service must not state that a file is missing, unreadable or unverified without the mechanism's receipt. A failure is closed only when its fix has a regression test and a later observed execution exercised it. Inherited by every Service linked to this overlay; no Service restates it.",
+ "additive_text": {},
+ "conformance_checks": ["tests/test_catalogue.py::test_every_live_row_inherits", "tests/test_catalogue.py::test_clause_exists_once_not_copied"],
+ "apply_route": "D007 release against a CR; Steward ratifies clause_text; D009 verifies on a later observed run. Nothing here moves PPV, lifecycle or canon status."
+}

@@ -1,0 +1,653 @@
+{
+ "rows": [
+  {
+   "code": "SC-01",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "TEXT_MENTION_ONLY",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 28,
+   "non_clean_runs": 15,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-02",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 11,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-03",
+   "status": "active",
+   "method": 5,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 17,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-04",
+   "status": "active",
+   "method": 16,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 10,
+   "non_clean_runs": 2,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SB-01",
+   "status": "active",
+   "method": 6,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 1,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SB-02",
+   "status": "active",
+   "method": 7,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 1,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SB-03",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SB-04",
+   "status": "active",
+   "method": 4,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 1,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-01",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "TEXT_MENTION_ONLY",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 2,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-02",
+   "status": "active",
+   "method": 8,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 1,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-05",
+   "status": "active",
+   "method": 9,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 36,
+   "non_clean_runs": 4,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SB-05",
+   "status": "active",
+   "method": 10,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 2,
+   "non_clean_runs": 2,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-03",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 2,
+   "non_clean_runs": 2,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-04",
+   "status": "active",
+   "method": 11,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 8,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-05",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 2,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SA-06",
+   "status": "active",
+   "method": 1,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-06",
+   "status": "future_scoped",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 2,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": false
+  },
+  {
+   "code": "DL-WOR-001",
+   "status": "deprecated",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "EXEMPT_DEPRECATED",
+    "bounded_retry_two_failed_attempts": "EXEMPT_DEPRECATED",
+    "hash_or_sha256": "EXEMPT_DEPRECATED",
+    "parent_listing_before_absence": "EXEMPT_DEPRECATED",
+    "search_miss_not_absence": "EXEMPT_DEPRECATED",
+    "event_record": "EXEMPT_DEPRECATED"
+   },
+   "enforced": "EXEMPT_DEPRECATED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": false
+  },
+  {
+   "code": "GV-TEC-001",
+   "status": "active",
+   "method": 16,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 7,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "GV-TEC-002",
+   "status": "active",
+   "method": 9,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "SPECIFIED_IN_ROW_TEXT",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "PPP-DI-001",
+   "status": "active",
+   "method": null,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 3,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "GV-GOV-004",
+   "status": "active",
+   "method": 23,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "SPECIFIED_IN_ROW_TEXT",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 9,
+   "non_clean_runs": 1,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SM-01",
+   "status": "active",
+   "method": 11,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 4,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-07",
+   "status": "active",
+   "method": 11,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-08",
+   "status": "active",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "GV-NAV-002",
+   "status": "active",
+   "method": 12,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 6,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-09",
+   "status": "active",
+   "method": 11,
+   "uses_wm_retrieval": "OBSERVED_IN_RUN_PROVIDER_TEXT",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "SPECIFIED_IN_ROW_TEXT",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 33,
+   "non_clean_runs": 11,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SM-02",
+   "status": "active",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "SPECIFIED_IN_ROW_TEXT",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-10",
+   "status": "active",
+   "method": 11,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "GV-GOV-005",
+   "status": "draft",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": false
+  },
+  {
+   "code": "SP-01",
+   "status": "active",
+   "method": 7,
+   "uses_wm_retrieval": "TEXT_MENTION_ONLY",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "SPECIFIED_IN_ROW_TEXT",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 3,
+   "non_clean_runs": 2,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SM-03",
+   "status": "active",
+   "method": null,
+   "uses_wm_retrieval": "TEXT_MENTION_ONLY",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": true
+  },
+  {
+   "code": "SC-12",
+   "status": "draft",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": false
+  },
+  {
+   "code": "SC-13",
+   "status": "draft",
+   "method": null,
+   "uses_wm_retrieval": "UNKNOWN",
+   "specified": {
+    "root_relative_path": "NOT_FOUND_IN_ROW",
+    "bounded_retry_two_failed_attempts": "NOT_FOUND_IN_ROW",
+    "hash_or_sha256": "NOT_FOUND_IN_ROW",
+    "parent_listing_before_absence": "NOT_FOUND_IN_ROW",
+    "search_miss_not_absence": "NOT_FOUND_IN_ROW",
+    "event_record": "NO_STRUCTURED_FIELD"
+   },
+   "enforced": "NOT_INSTALLED",
+   "observed_working": "NOT_OBSERVED",
+   "runs": 0,
+   "non_clean_runs": 0,
+   "inherits_overlay_70": false
+  }
+ ],
+ "runs_total": 191,
+ "run_ids_with_retry": 4,
+ "run_ids_with_fallback": 3
+}

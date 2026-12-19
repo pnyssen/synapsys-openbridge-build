@@ -1,0 +1,102 @@
+{
+ "NOT_FOUND": {
+  "fix_id": "FIX-WMR-002",
+  "lanes": {
+   "D007": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "D009": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "Navigator": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "claude_code_threads": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   }
+  }
+ },
+ "REFUSED_EXTENSION": {
+  "fix_id": "FIX-WMR-003",
+  "lanes": {
+   "D007": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "D009": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "Navigator": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "claude_code_threads": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   }
+  }
+ },
+ "SEARCH_LAG": {
+  "fix_id": "FIX-WMR-004",
+  "lanes": {
+   "D007": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "D009": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "Navigator": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "claude_code_threads": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   }
+  }
+ },
+ "SESSION_TERMINATED": {
+  "fix_id": "FIX-WMR-001",
+  "lanes": {
+   "D007": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "D009": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "Navigator": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   },
+   "claude_code_threads": {
+    "delivered_ref": null,
+    "exercised_events": [],
+    "state": "NOT_DELIVERED"
+   }
+  }
+ }
+}
