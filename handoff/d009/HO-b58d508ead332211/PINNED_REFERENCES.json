@@ -1,0 +1,10 @@
+{
+ "note": "Full package is commit-pinned; fetch and re-hash before use.",
+ "repo": "pnyssen/synapsys-openbridge-build",
+ "branch": "claude/project-thread-7al2j2",
+ "commit": "374a8074b90f5aeb40b83818e3423417fed6864f",
+ "path": "goal-persistence/",
+ "acceptance_receipt": "goal-persistence/results/acceptance_offline_fixture_uid0.json",
+ "acceptance_receipt_sha256": "9b7e2e4db10abe31c276ea2db26356e4ffea05c13ff17b5f132e2a05017cf41e",
+ "mutation_report_sha256": "a3140198bd96e990c282bc65abb1bbe865871d2a4edc8291b39655317e7e9042"
+}

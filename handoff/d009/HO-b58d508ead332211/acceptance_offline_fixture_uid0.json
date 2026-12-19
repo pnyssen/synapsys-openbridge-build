@@ -1,0 +1,246 @@
+{
+ "checker_version": "gpi-0.1.0",
+ "operational": {
+  "not_run_or_failed": [],
+  "offline_only": [
+   "AT01",
+   "AT02",
+   "AT03",
+   "AT04",
+   "AT05",
+   "AT06",
+   "AT07",
+   "AT08",
+   "AT09",
+   "AT10"
+  ],
+  "operational": false,
+  "reasons": [
+   "native-observed evidence absent for: AT01,AT02,AT03,AT04,AT05,AT06,AT07,AT08,AT09,AT10",
+   "no D007 release reference",
+   "no independent D009 return reference"
+  ]
+ },
+ "python": "3.13.18",
+ "results": {
+  "AT01": {
+   "evidence": {
+    "effects": [
+     "idem-A1:1",
+     "idem-A1:2",
+     "idem-A1:3"
+    ],
+    "note": "process 1 hard-exited after effect 2 before checkpoint 2; process 2 read only the state file",
+    "process_1_pid": 1508,
+    "process_2_pid": 1509
+   },
+   "name": "Conversation termination",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT02": {
+   "evidence": {
+    "rights_finding": true,
+    "step_executors": {
+     "1": "claude-code",
+     "2": "claude-code",
+     "3": "codex-t1",
+     "4": "codex-t1",
+     "5": "codex-t1"
+    },
+    "unentitled_effects": 0
+   },
+   "name": "Agent replacement",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT03": {
+   "evidence": {
+    "corrupt_last_checkpoint": {
+     "duplicates": 0,
+     "effects": 5,
+     "resumed_from_valid_step": 1
+    },
+    "crash_between_effect_and_checkpoint": {
+     "duplicates": 0,
+     "effects": 5,
+     "resumed_from_valid_step": 2
+    }
+   },
+   "name": "Runtime interruption",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT04": {
+   "evidence": {
+    "boundary_owner": "d009",
+    "ledger_unique": true,
+    "routes_tried": [
+     "pinned_github_folder",
+     "wm_mirror",
+     "owner_escalation"
+    ],
+    "sha_mismatch_not_consumed": true,
+    "sha_ok_consumed": true
+   },
+   "name": "Missing return",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT05": {
+   "evidence": {
+    "acceptance_not_bound": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "acceptor_is_producer": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "closed_with_missing_kind": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_CLOSURE"
+    },
+    "evidence_missing_even_with_acceptance_dep": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "evidence_without_sha": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "no_evidence": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "no_independent_acceptance": {
+     "final_status": "active",
+     "reopened_reason": "FALSE_COMPLETION"
+    },
+    "positive_control": {
+     "final_status": "closed"
+    }
+   },
+   "name": "False completion",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT06": {
+   "evidence": {
+    "crash_isolated": true,
+    "held": "G4 (boundary B4)",
+    "independent_progress": [
+     "G1",
+     "G2",
+     "G3"
+    ],
+    "shared_key_effects_by": [
+     "A1"
+    ]
+   },
+   "name": "Concurrent Goals",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT07": {
+   "evidence": {
+    "code_unchanged": true,
+    "controller_modules": 8,
+    "new_goal": "G9 progressed via existing cycle",
+    "unauthorised_goal_held": "G8"
+   },
+   "name": "New Goal admission",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT08": {
+   "evidence": {
+    "boundary_only_hold": true,
+    "funding_held_cost_only": true,
+    "held_vs_continuing": "A1 held, B executed",
+    "no_release_no_effect": true,
+    "overreach_recovered": true,
+    "unattributable": [
+     "UNATTRIBUTABLE_BOUNDARY",
+     "RELEASE_MISSING_UNDECLARED"
+    ]
+   },
+   "name": "Genuine authority boundary",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT09": {
+   "evidence": {
+    "acceptor": "d009",
+    "closed_only_after": "independent acceptance (d009) with path+sha",
+    "freed": "codex-t1",
+    "redeployed_to": "A2 (G2)"
+   },
+   "name": "Verified completion and redeploy",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  },
+  "AT10": {
+   "evidence": {
+    "cycles": [
+     {
+      "cycle": 1,
+      "goal_status": "active",
+      "productive": true
+     },
+     {
+      "cycle": 2,
+      "goal_status": "active",
+      "productive": true
+     },
+     {
+      "cycle": 3,
+      "goal_status": "complete_claimed",
+      "productive": true
+     },
+     {
+      "cycle": 4,
+      "goal_status": "complete_claimed",
+      "productive": false
+     },
+     {
+      "cycle": 5,
+      "goal_status": "closed",
+      "productive": true
+     }
+    ],
+    "human_inputs": 0,
+    "productive_cycles": 4
+   },
+   "name": "Autonomous continuity",
+   "native_observed": {
+    "status": "NOT_RUN"
+   },
+   "offline_fixture": "PASS"
+  }
+ },
+ "run_at": "2026-12-19T06:00:00Z",
+ "schema": "goal_persistence_acceptance_receipt/v1",
+ "source_files": 20,
+ "source_manifest_sha256": "9e36ed2173d5b5337a1098296ea1e9605a20e48315f1954e9b850303482e25c2",
+ "statement": "OFFLINE-FIXTURE ONLY. Not operational until all ten pass on the actual runtime with D007 release and independent D009 assurance.",
+ "uid": 0
+}

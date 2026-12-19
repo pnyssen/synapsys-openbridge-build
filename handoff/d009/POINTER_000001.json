@@ -1,0 +1,9 @@
+{
+ "binding_line": "packet: handoff/d009/HO-b58d508ead332211/MANIFEST.json sha256 78da7fb26834bb38fd6ff62161185c7a35a388994f1f2cc87f6979679c8ba562",
+ "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_GOAL_PERSISTENCE_ASSURANCE_20261219_V1.md",
+ "handoff_id": "HO-b58d508ead332211",
+ "manifest_sha256": "78da7fb26834bb38fd6ff62161185c7a35a388994f1f2cc87f6979679c8ba562",
+ "owner": "d009",
+ "prev_pointer_sha256": null,
+ "seq": 1
+}
