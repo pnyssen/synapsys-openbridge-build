@@ -1,0 +1,23 @@
+{
+ "status": "CANDIDATE - NOT APPLIED. Nothing in Odoo, the Canonical Library, any start file or any instruction was edited. Applying needs D007 release and the Steward's ratification of clause_text (exact text pinned by sha256).",
+ "inheritance": "Inherit once, do not copy: append clause_text once to the same carrier as [WMR-INHERIT-V1] (Canonical Library overlay id 70, Enterprise Service Execution Overlay USC-FULL-02A/02B v1.2, new overlay version, supersede not overwrite). Seat start files get ONE line that points to the marker and the clause hash, not the clause text: 'Execution gate: [EXEC-GATE-V1], sha256 <hash>; your return is rejected without an attempt ledger.'",
+ "clause_marker": "[EXEC-GATE-V1]",
+ "clause_text": "[EXEC-GATE-V1] EXECUTION GATE. Never report an unavailable capability, a retrieval failure, a HOLD, a BOUNDARY or NOT_FILED without actual tool-attempt evidence. Execute the authorised primary route, retry transient failures, then use the alternate route, and record every attempt in an attempt ledger (tool, exact path, attempt number, result or error, route, UTC timestamp). A stop is accepted only if the ledger shows a failed primary attempt, a retry or non-transient error, and an alternate route tried or a stated reason none exists; NOT_FILED additionally names an observed blocker that cites a failed ledger entry. A HOLD that is not a tool failure names the release or authority required, its owner and the held effect. \"Incomplete\", \"remaining work\" and \"no blocker observed\" are not stops: continue the work. A return that fails this gate is rejected by the intake.",
+ "clause_sha256": "f31a0302ed0c8851b0ce9a2bad24335dedfccd1a70c11bc7b2cda831acd6a2f8",
+ "clause_file": "data/EXECUTION_GATE_CLAUSE_v1.txt (file bytes include one trailing newline; sha256 f31a0302ed0c8851b0ce9a2bad24335dedfccd1a70c11bc7b2cda831acd6a2f8)",
+ "enforcement": {
+  "mechanism": "wm_retrieval/execution_gate.py check_return(text), called by the return intake before acceptance. Verdict accepted=false with machine codes; a rejected return is not consumed.",
+  "intake_seam": "The vendored closed-loop engine (closedloop.py 0bdc1847...) has no return_intake in this repo; the gate is a pure pre-check to be called at the Worker/engine consumption step. Wiring it is an install step (D007).",
+  "owners": {
+   "implementer": "GV-TEC-001 (D007)",
+   "orchestrator": "SC-09",
+   "assurance": "SC-05 (D009)"
+  }
+ },
+ "status_labels": {
+  "built": true,
+  "offline_tested": true,
+  "installed": false,
+  "accepted": false
+ }
+}
