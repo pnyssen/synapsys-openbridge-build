@@ -1,0 +1,11 @@
+............./home/claude/synapsys-openbridge-build/handoff-relay/tests/test_relay.py:91: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdkox2fo_/gh/handoff/d002/POINTER_000002.json' mode='r' encoding='utf-8'>
+  p = os.path.join(self.d, "gh/handoff/d002/POINTER_000002.json"); d = json.load(open(p)); d["prev_pointer_sha256"] = "0" * 64
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/synapsys-openbridge-build/handoff-relay/tests/test_relay.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpdkox2fo_/gh/handoff/d002/POINTER_000002.json' mode='w' encoding='utf-8'>
+  open(p, "w").write(json.dumps(d))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....
+----------------------------------------------------------------------
+Ran 18 tests in 0.084s
+
+OK

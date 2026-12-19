@@ -1,0 +1,15 @@
+{
+ "hops": 20,
+ "before": 35,
+ "phase1_publisher_and_landing_on": 17,
+ "phase2_plus_lane_reader_extension": 6,
+ "hops_by_blocker": {
+  "B1_SEAT_NO_WM_READ": 5,
+  "B2_SEAT_NO_WRITE": 16,
+  "B3_WORKER_NO_DISPATCH": 12,
+  "B4_NO_RETURN_CONSUMER": 13,
+  "B5_KEYS_IDENTITY": 2,
+  "B6_DECISION": 2
+ },
+ "status": "MODELLED, not observed"
+}

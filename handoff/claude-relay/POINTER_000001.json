@@ -1,0 +1,8 @@
+{
+ "expected_return": "05_AI_RETURNS_HASHED/RETURN_D007_RELAY_RELEASE_REVIEW_20261219_v1.md",
+ "handoff_id": "HO-8cf9b5d69b0fa052",
+ "manifest_sha256": "65953fb9440ff05e8ca0eabccc6e159494dfe6fb20b1beff736724c367b2a841",
+ "owner": "claude-relay",
+ "prev_pointer_sha256": null,
+ "seq": 1
+}

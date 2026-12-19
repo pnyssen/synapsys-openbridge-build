@@ -1,0 +1,311 @@
+{
+ "basis": "Hops reconstructed ONLY from filed Working Memory briefs and project memory dated 2026-12-17..19 (sources per row). Phil's chat pastes that are not described in a filed file are NOT counted, so 'before' is a floor, not a census.",
+ "blocker_classes": {
+  "B1_SEAT_NO_WM_READ": "seat (ChatGPT/Codex) cannot read Working Memory (HTTP 403 / no connector)",
+  "B2_SEAT_NO_WRITE": "seat cannot write Working Memory, so its return needs a human carrier",
+  "B3_WORKER_NO_DISPATCH": "Worker has no push channel to any seat and no GitHub (403)",
+  "B4_NO_RETURN_CONSUMER": "nothing consumes an owner return by exact path/hash (STEP 1h not installed; packet not bound to return)",
+  "B5_KEYS_IDENTITY": "missing key, carrier command or entitled identity",
+  "B6_DECISION": "a genuine human decision or reading that no automation may supply"
+ },
+ "hops": [
+  {
+   "id": "H01",
+   "what": "corrective batch block 1 to D002/D004 (A1,A2)",
+   "src": "KIT/CANDIDATE_D009_CORRECTIVE_BATCH_PER_OWNER_RELAY_BRIEFS_20261219_v1.md",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B1_SEAT_NO_WM_READ",
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H02",
+   "what": "block 2 to D007 (A3,A4,A7 + 2903dd3f diff verdict)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H03",
+   "what": "block 3 to Hub (A8 seat/executor binding)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H04",
+   "what": "block 4 to Evolve owner (A6)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H05",
+   "what": "block 5 to V20 323 source custodian (A10)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "none_exists"
+  },
+  {
+   "id": "H06",
+   "what": "block 6 to Codex D009 seat, retest (A11)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B1_SEAT_NO_WM_READ",
+    "B2_SEAT_NO_WRITE",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing (header 'packet:' binds return)",
+   "needs_owner_act": true,
+   "return_writer": "none_exists"
+  },
+  {
+   "id": "H07",
+   "what": "trusted-state block A to D007 + Context steward (asks 1,5,6)",
+   "src": "KIT/CANDIDATE_D009_TRUSTED_STATE_OWNER_ASKS_RELAY_BRIEFS_20261219_v1.md",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B5_KEYS_IDENTITY"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H08",
+   "what": "trusted-state block B to Navigator/Hub (asks 3,4,7b)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H09",
+   "what": "trusted-state block C: token meter reading (ask 2)",
+   "src": "same",
+   "out": 0,
+   "ret": 1,
+   "blockers": [
+    "B6_DECISION"
+   ],
+   "route": "none: genuine Steward reading; Worker records it",
+   "needs_owner_act": true,
+   "irreducible": true,
+   "return_writer": "irreducible_decision"
+  },
+  {
+   "id": "H10",
+   "what": "trusted-state block D to Odoo steward (asks 3,6)",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "none_exists"
+  },
+  {
+   "id": "H11",
+   "what": "outbox/ledger_delta path+sha to the Worker (ask 7a)",
+   "src": "same (Worker section)",
+   "out": 1,
+   "ret": 0,
+   "blockers": [
+    "B3_WORKER_NO_DISPATCH",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "WM mirror sink: publisher files outbox+pointer in WM create-only; Worker reads exact path",
+   "needs_owner_act": false,
+   "return_writer": "n/a"
+  },
+  {
+   "id": "H12",
+   "what": "Worker v5.9 registration packet to D007",
+   "src": "memory v59-d007-packet-and-d009-attach-state",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H13",
+   "what": "D009 three-file attach list (zip/tgz, 3 files) to D009 ChatGPT seat",
+   "src": "memory v59-d007-packet-and-d009-attach-state",
+   "out": 1,
+   "ret": 0,
+   "blockers": [
+    "B1_SEAT_NO_WM_READ",
+    "B3_WORKER_NO_DISPATCH"
+   ],
+   "route": "pinned_folder (GitHub; worked for A,B,C,E per D009 receipt)",
+   "needs_owner_act": false,
+   "return_writer": "n/a"
+  },
+  {
+   "id": "H14",
+   "what": "D009 receipt-check return carried back by Phil",
+   "src": "memory v59... (relayed 00:15Z)",
+   "out": 0,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "n8n D009 v2 reader writes return to RETURNS; return_landing consumes by exact path",
+   "needs_owner_act": false,
+   "return_writer": "n8n_reader_existing"
+  },
+  {
+   "id": "H15",
+   "what": "PowerWells 399 owner brief to D002",
+   "src": "20261219_RET_GEN_claude-code-owner-briefs-powerwells-399-...",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH"
+   ],
+   "route": "pinned_folder+return_landing (GitHub pin folder already used)",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H16",
+   "what": "PowerWells 399 owner brief to D009",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B1_SEAT_NO_WM_READ",
+    "B2_SEAT_NO_WRITE"
+   ],
+   "route": "pinned_folder+n8n reader",
+   "needs_owner_act": true,
+   "return_writer": "n8n_reader_existing"
+  },
+  {
+   "id": "H17",
+   "what": "PowerWells 399 owner brief to D007",
+   "src": "same",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B3_WORKER_NO_DISPATCH"
+   ],
+   "route": "pinned_folder+return_landing",
+   "needs_owner_act": true,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  },
+  {
+   "id": "H18",
+   "what": "SUPPLEMENT04 retest package to Codex D009 seat (expects SUPPLEMENT05 return)",
+   "src": "memory d009-antifragile-transport-state",
+   "out": 1,
+   "ret": 1,
+   "blockers": [
+    "B1_SEAT_NO_WM_READ",
+    "B2_SEAT_NO_WRITE",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "pinned_folder (commit-pinned MANIFEST, fetch-back verified) + return_landing",
+   "needs_owner_act": true,
+   "return_writer": "none_exists"
+  },
+  {
+   "id": "H19",
+   "what": "probe token pasted in chat (credential in transcript)",
+   "src": "memory MEMORY.md 2026-12-17",
+   "out": 1,
+   "ret": 0,
+   "blockers": [
+    "B5_KEYS_IDENTITY",
+    "B6_DECISION"
+   ],
+   "route": "publisher refuses credential-like content; rotation is a Steward act",
+   "needs_owner_act": true,
+   "irreducible": true,
+   "return_writer": "n/a"
+  },
+  {
+   "id": "H20",
+   "what": "D002 returns carried to WM ('Locate the two D002 returns')",
+   "src": "thread list 2026-12-18",
+   "out": 0,
+   "ret": 2,
+   "blockers": [
+    "B2_SEAT_NO_WRITE",
+    "B4_NO_RETURN_CONSUMER"
+   ],
+   "route": "return_landing by exact path + 'packet:' header; seat still needs a writer",
+   "needs_owner_act": false,
+   "return_writer": "lane_runner_extension_needs_D007_CR"
+  }
+ ],
+ "return_writer_classes": {
+  "n8n_reader_existing": "scheduled n8n reader (D009 v2 mqKxtArWQaAx9rgE every 10 min) already writes the return to RETURNS; observed 2026-12-15 (INBOX 11:38:13Z -> return 11:44:58Z)",
+  "lane_runner_extension_needs_D007_CR": "owner is served by an API lane reader like Domain Lane Runner v1 (pnCEHhZWIDaRfrLe, D001/D008/D011); extending it to this owner is a D007-released n8n change, NOT yet done",
+  "none_exists": "owner is a human or an executing seat (custodian, Odoo steward, Codex executor) with no write path to Working Memory; a human or Claude lane must place the return",
+  "irreducible_decision": "genuine Steward act"
+ }
+}
