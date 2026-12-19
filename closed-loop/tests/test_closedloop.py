@@ -243,6 +243,7 @@ class A(unittest.TestCase):
 
     def test_d007_empty_registry_identity_and_unattested_completion_metric(self):
         e, ex, adv, j = mk(); e.registry = {"D009": ""}; c = Carrier()
+        c.attest = lambda hid, r: {"identity": "", "dispatch_id": hid}   # empty identity must not match an empty registry entry
         with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
         self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
         j.append("HX", "HANDOFF_CONSUMED", receipt={"sha256": "abc"})   # injected: receipt but no attestation
