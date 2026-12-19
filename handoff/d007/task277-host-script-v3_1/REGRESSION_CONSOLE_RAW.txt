@@ -1,0 +1,105 @@
+# TASK277 v3.1 offline regression, producer evidence replayed (not independent). 2026-12-19T15:12:39Z host=Linux 6.18.44-fc-v3140 x86_64 bash=5.2.21(1)-release
+## INPUT HASHES AS RUN
+b30a5aca78ef4c192e8f85234b6b0b96ef6b2eb32f62494dc3bd253666ab0fc9  fake_docker.sh
+57f492ab420df48ba124d27caa4a2037a27d456a3ae3e58cb9cfe85343c6c9db  run_all.sh
+3f7a8f791d2f0907a01606905337aa5ff3d459208a4fc1bdc927159d89718f22  run_all_v31.sh
+ae9a724f8fdb7552acf66a77ef466863b37166fc80d22fda6d30170da5172d28  run_regression.sh
+07696b7f63f99aa587f684ef228aef1d6cdeb28006300422f1ee571d43200345  run_regression_v3.sh
+849017d696fbd1a0483e5b3ef372fec95840711d3d09c5ebd36d6936a848f5fb  run_regression_v31.sh
+01d68776a953cc44a370e56ebbd8942147dd552eab10643d5f4ad5f7c7092413  t0_collect_v2.sh
+9b45083ad591112d23cfed11401b0b29fdeef6831edd73efcf68d8cba313774d  task277_host_intervention_v3_1.sh
+ae2ad30f59dc94922ec809a4f00617c5f852a5f3f9d576ecb1c1b2c6146b8411  synapsys_v20_cumulative_20261217.zip
+bytes   10154 fake_docker.sh
+bytes     540 run_all.sh
+bytes     630 run_all_v31.sh
+bytes    3515 run_regression.sh
+bytes   12066 run_regression_v3.sh
+bytes   11618 run_regression_v31.sh
+bytes    3074 t0_collect_v2.sh
+bytes   38570 task277_host_intervention_v3_1.sh
+bytes 1774040 synapsys_v20_cumulative_20261217.zip
+bytes 1854207 total
+## RUN: bash run_all_v31.sh $PWD/task277_host_intervention_v3_1.sh $PWD/synapsys_v20_cumulative_20261217.zip $PWD/t0_collect_v2.sh
+== v2 runner (14) ==
+PASS  happy_path
+PASS  no_filestore_mount
+PASS  empty_filestore_dir
+PASS  filestore_restore_corrupt
+PASS  restore_fails
+PASS  restore_readback_differs
+PASS  upgrade_fails
+PASS  tests_fail
+PASS  rollback_fails
+PASS  isolation_breached
+PASS  scratch_name_exists
+PASS  scratch_not_owned
+PASS  credential_leak_in_logs
+PASS  backup_fails
+SUMMARY: pass=14 fail=0
+== v3 runner (36) ==
+PASS  v3_happy_all_gates_pass
+PASS  v3_c01_payment_provider_neutralised
+PASS  v3_c01_neutralise_update_fails
+PASS  v3_c01_residual_active_integration
+PASS  v3_c01_readback_unverifiable
+PASS  v3_c01_payment_provider_residual
+PASS  v3_c02_pem_jwt_aws_redacted
+PASS  v3_c02_redactor_error_blocks_bundle
+PASS  v3_c02_canary_survives_blocks_bundle
+PASS  v3_c02_scanner_error_fails_closed
+PASS  v3_c03_manifest_generation_fails
+PASS  v3_c03_manifest_silently_empty
+PASS  v3_c03_archive_creation_fails
+PASS  v3_c03_archive_corrupt_detected
+PASS  v3_c03_archive_content_tampered
+PASS  v3_c04_predicate_mismatch
+PASS  v3_c04_missing_evidence_unresolved
+PASS  v3_c04_no_module_evidence_unresolved
+PASS  v3_c04_collection_incomplete
+PASS  v3_c05_attachments_unreadable_bad
+PASS  v3_c05_attachments_missing
+PASS  v3_c05_no_attachments_cannot_demonstrate
+PASS  v3_c05_orm_probe_fails
+PASS  v3_c05_no_filestore_functional_incomplete
+PASS  v3_c06_structural_ok_functional_differs
+PASS  v3_c06_probe_blind_not_accepted
+PASS  v3_c06_rolledback_app_will_not_start
+PASS  v3_c06_rolledback_app_logs_errors
+PASS  v3_c06_structural_rollback_fails
+PASS  v3_a02_live_untouched_success
+PASS  v3_a02_live_untouched_neutralise_fail
+PASS  v3_a02_live_untouched_functional_fail
+grep: /tmp/tmp.54sH73teZv/calls.log: No such file or directory
+PASS  v3_a01_package_hash_mismatch_rejected
+grep: /tmp/tmp.8xovZgOXLs/calls.log: No such file or directory
+PASS  v3_a01_collector_hash_mismatch_rejected
+PASS  v3_a08_foreign_evidence_not_bundled
+Terminated
+PASS  v3_a09_interrupt_cleans_owned_no_pass_claim
+SUMMARY(v3 new): pass=36 fail=0
+== v3.1 runner ==
+PASS  v31_c02_multiline_pem_block_removed
+PASS  v31_c02_truncated_pem_removed_to_eof
+PASS  v31_c02_all_leak_kinds_together
+PASS  v31_c03_sidecar_write_failure_detected
+PASS  v31_c04_incomplete_override_cannot_qualify
+PASS  v31_c04_empty_override_cannot_qualify
+PASS  v31_c04_duplicate_predicate_id_rejected
+PASS  v31_c04_override_without_source_identity_rejected
+PASS  v31_c04_empty_regex_rejected
+PASS  v31_c04_unknown_id_and_missing_p08_rejected
+PASS  v31_c04_complete_valid_override_qualifies
+PASS  v31_c04_p05_uninstallable_is_not_uninstalled
+PASS  v31_c04_p08_postgres_prefix_not_exact
+PASS  v31_c05_live_addons_never_mounted_restored_copy_used
+PASS  v31_c05_live_addons_changed_during_run_detected
+PASS  v31_c05_restored_addons_copy_differs_from_live
+PASS  v31_c06_rollback_db_gets_own_restored_filestore
+PASS  v31_c06_rollback_filestore_restore_differs
+PASS  v31_c06_rollback_zero_attachments_sampled_fails
+PASS  v31_c06_rollback_bad_attachment_fails
+PASS  v31_c06_rollback_total_differs_from_baseline
+PASS  v31_c06_rollback_probe_without_attachment_line_fails
+SUMMARY(v3.1 new): pass=22 fail=0
+RUN_ALL_V31: ALL PASS
+EXIT_CODE=0

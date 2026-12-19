@@ -1,0 +1,13 @@
+v3.1 mutation check (producer evidence, fake docker). Each mutant removes one fix; the v3.1 targeted runner (22 tests) must fail.
+m01 no PEM redaction call                      KILLED (7 tests fail)
+m02 predicate-set errors ignored in decision   KILLED (6)
+m03 P05 accepts 'uninstallable'                KILLED (1)
+m04 P08 prefix match                           KILLED (1)
+m05 baseline probe on live addons dir          KILLED (1)
+m06 no end-of-run live addons hash check       KILLED (1)
+m07 rollback DB without its own filestore      KILLED (1)
+m08 rollback attachment check disabled         KILLED (4)
+m09 sidecar '-s' size check removed            SURVIVED: equivalent mutant (the brace-group exit status already fails when the sidecar cannot be written)
+m09b sidecar write failure ignored entirely    KILLED (1)
+m10 restored-addons-vs-live comparison removed KILLED (1)
+m11 no '# source:' identity required           KILLED (1)
