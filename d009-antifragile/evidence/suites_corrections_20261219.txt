@@ -1,0 +1,10 @@
+test_incident_regression: Ran 8 tests in 2.847s OK 
+test_wiring: Ran 11 tests in 0.095s OK 
+test_contract_binding: Ran 10 tests in 0.023s OK 
+test_d009_defects: Ran 26 tests in 0.221s OK 
+test_operational: Ran 29 tests in 0.481s OK 
+test_return_consumer: Ran 6 tests in 0.001s OK 
+test_conformance: Ran 4 tests in 0.253s OK 
+test_safe_mutate: Ran 15 tests in 2.715s OK (skipped=1) 
+test_preservation: Ran 12 tests in 10.676s OK 
+test_retest_corrections: Ran 22 tests in 0.057s OK 

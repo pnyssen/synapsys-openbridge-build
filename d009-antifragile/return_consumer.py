@@ -39,3 +39,14 @@ def consume(watch, fetched_bytes):
     p = parse_return(fetched_bytes)
     if (p["bytes"], p["sha256"]) != (watch["bytes"], watch["sha256"]): return {"id": watch["id"], "status": "MISMATCH", "flags": [], "observed": [p["bytes"], p["sha256"]]}
     return {"id": watch["id"], "status": "RETURN_PRESENT_VERIFIED", "verdict_first": p["verdict_first"], "verdict_last": p["verdict_last"], "report_status": p["status"], "flags": false_completion(p)}
+
+BLOCKING = {"COMPLETION_LABEL_OVERSTATES", "VERDICT_WITHOUT_REVIEW", "NO_CLOSING_VERDICT", "EXPECTED_HASH_PLACEHOLDER",
+            "PASS_WITHOUT_EXECUTION_STATEMENT", "VERDICT_FIRST_LAST_DIFFER"}
+
+def completion_gate(c):
+    """T22: a marker alone never completes anything. Maps a consume() result to a gate decision the Worker's native reader can adopt through a
+    D007 CR. COMPLETE_CANDIDATE_NOT_ACCEPTANCE is the strongest answer: acceptance, release and Realisation stay with their owners."""
+    if c.get("status") != "RETURN_PRESENT_VERIFIED": return {"gate": "HOLD_NOT_VERIFIED", "flags": c.get("flags", [])}
+    f = [x for x in c.get("flags", []) if x in BLOCKING]
+    if f or c.get("verdict_last") != "PASS": return {"gate": "HOLD_FALSE_COMPLETION", "flags": f or ["VERDICT_NOT_PASS"]}
+    return {"gate": "COMPLETE_CANDIDATE_NOT_ACCEPTANCE", "flags": []}

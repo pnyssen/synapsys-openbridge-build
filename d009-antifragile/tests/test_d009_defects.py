@@ -57,13 +57,13 @@ class ContextScope(unittest.TestCase):             # defect 2 (T11, T12)
     def test_packet_cannot_grant_itself_entitlement(s):
         p={"id":"1","from":"x","verb":"verify","goal":"EXECUTOR: d009 a","context":"CTX-FOREIGN","oba_test":{},"sources":[{"path":"a","sha256":"0"*64}],
            "scope":{"release_class":"RC-00","entitled_contexts":["CTX-FOREIGN"]},"expected_return":"r","priority":"NOW","created":"t","entitled_contexts":["CTX-FOREIGN"]}
-        r=mesh_events.scan_contract([("p",p)],[],lambda x:None,s.d+"/st",s.d+"/o",9,True,0,entitled_contexts={"CTX-A"})
+        r=mesh_events.scan_contract([("p",p)],[],lambda x:None,s.d+"/st",s.d+"/o",9,True,0,entitled_contexts={"CTX-A"},fixture_mode=True)
         s.assertTrue(all(x["decision"]=="REJECT_CONTEXT_NOT_ENTITLED" for x in r),r)
     def test_d009_unknown_or_inactive_release_class_is_held_not_admitted(s):
         for rc in ("RC-99","RC-07","","protected_install","PPV-ADVANCE"):
             p={"id":"1","from":"x","verb":"verify","goal":"EXECUTOR: d009 a","context":"CTX-A","oba_test":{},"sources":[{"path":"a","sha256":"0"*64}],
                "scope":{"release_class":rc},"expected_return":"r","priority":"NOW","created":"t"}
-            r=mesh_events.scan_contract([("p",p)],[],lambda x:None,s.d+"/st",s.d+"/o",9,True,0,entitled_contexts={"CTX-A"})
+            r=mesh_events.scan_contract([("p",p)],[],lambda x:None,s.d+"/st",s.d+"/o",9,True,0,entitled_contexts={"CTX-A"},fixture_mode=True)
             s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER",rc)
         s.assertFalse(os.path.exists(s.d+"/st/admissions.json"))
 
@@ -77,12 +77,12 @@ class RunCap(unittest.TestCase):                   # T02, adjacent fix in the sa
             idle=[pk("a%d"%i,"WATCH") for i in range(3)]; hot=pk("z","NOW")
             for order in (idle+[hot], [hot]+idle):                 # reversed arrival order, cap of one slot
                 shutil.rmtree(d+"/st",ignore_errors=True)
-                r=mesh_events.scan_contract(order,[],lambda x:"1"*64,d+"/st",d+"/o",9,True,0,per_run_max=1,entitled_contexts={"CTX-A"})
+                r=mesh_events.scan_contract(order,[],lambda x:"1"*64,d+"/st",d+"/o",9,True,0,per_run_max=1,entitled_contexts={"CTX-A"},fixture_mode=True)
                 s.assertEqual([x["packet"] for x in r if x.get("decision")=="ADMITTED"],["pz"])
                 s.assertEqual(sum(x["decision"]=="NO_TRIGGER" for x in r),3); s.assertFalse(any(x["decision"]=="DEFERRED_RUN_CAP" for x in r))
             shutil.rmtree(d+"/st",ignore_errors=True)               # WATCH with a real trigger competes with Hot: Hot first
             watch=[pk("w%d"%i,"WATCH") for i in range(2)]
-            r=mesh_events.scan_contract(watch+[hot],[],lambda x:None,d+"/st",d+"/o",9,True,0,per_run_max=1,entitled_contexts={"CTX-A"})
+            r=mesh_events.scan_contract(watch+[hot],[],lambda x:None,d+"/st",d+"/o",9,True,0,per_run_max=1,entitled_contexts={"CTX-A"},fixture_mode=True)
             s.assertEqual({x["packet"] for x in r if x.get("decision")=="ADMITTED"},{"pz"}); s.assertEqual(sum(x["decision"]=="DEFERRED_RUN_CAP" for x in r),2)
         finally: shutil.rmtree(d)
 
@@ -175,10 +175,10 @@ class WorkObjectIdentity(unittest.TestCase):       # SUPPLEMENT04 T11/T09
                "expected_return":"r","priority":"NOW","created":"t"}
             if parent: p["parent_work_object_id"]=parent
             return ("f"+i,p)
-        r=mesh_events.scan_contract([pk("1","WO-A"),pk("2","WO-B"),pk("3","WO-A")],[],lambda x:"1"*64,s.d+"/st",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"})
+        r=mesh_events.scan_contract([pk("1","WO-A"),pk("2","WO-B"),pk("3","WO-A")],[],lambda x:"1"*64,s.d+"/st",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"},fixture_mode=True)
         s.assertEqual([x["decision"] for x in r if x.get("trigger")=="hot_work_object"],["ADMITTED","ADMITTED","DUPLICATE_NOOP"])   # replay of WO-A suppressed
-        r2=mesh_events.scan_contract([pk("1",None),pk("2",None)],[],lambda x:"1"*64,s.d+"/st2",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"})
+        r2=mesh_events.scan_contract([pk("1",None),pk("2",None)],[],lambda x:"1"*64,s.d+"/st2",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"},fixture_mode=True)
         s.assertEqual([x["decision"] for x in r2 if x.get("trigger")=="hot_work_object"],["ADMITTED","ADMITTED"])    # no parent id: packet ids keep them distinct
-        r3=mesh_events.scan_contract([pk("1","WO-A")],[],lambda x:"1"*64,s.d+"/st3",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"},work_object_contexts={"WO-Z":"CTX-A"})
+        r3=mesh_events.scan_contract([pk("1","WO-A")],[],lambda x:"1"*64,s.d+"/st3",s.d+"/o",50,True,0,entitled_contexts={"CTX-A"},work_object_contexts={"WO-Z":"CTX-A"},fixture_mode=True)
         s.assertEqual({x["decision"] for x in r3},{"REJECT_WORK_OBJECT_UNKNOWN"})
 if __name__=="__main__": unittest.main(verbosity=1)

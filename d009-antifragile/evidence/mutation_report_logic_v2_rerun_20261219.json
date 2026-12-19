@@ -1,0 +1,283 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "f1e497d98d94012bc0295a420545895e6a7c671ad47ae17a4eebf3f15835cd2f",
+ "files": 92,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "engagement.py",
+   "old": "if not key: return \"REJECT_NO_AUTH_KEY\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 2,
+   "file": "engagement.py",
+   "old": "if a is None: return \"REJECT_UNAUTHENTICATED\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 3,
+   "file": "engagement.py",
+   "old": "if why: return \"REJECT_NO_TRUSTED_STATE:\" + why[0]",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 4,
+   "file": "engagement.py",
+   "old": "if not sc.get(\"context\") or not sc.get(\"work_object\") or not sc.get(\"e",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 5,
+   "file": "engagement.py",
+   "old": "if (a[\"work_object\"], a[\"state_revision\"], a[\"packet_id\"]) != (sc[\"wor",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 6,
+   "file": "engagement.py",
+   "old": "if wo is None: return \"REJECT_WORK_OBJECT_UNKNOWN\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 7,
+   "file": "engagement.py",
+   "old": "if wo[\"status\"] != \"open\" or not wo[\"eligible\"]: return \"REJECT_WORK_O",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 8,
+   "file": "engagement.py",
+   "old": "if wo[\"context\"] != sc[\"context\"]: return \"REJECT_WORK_OBJECT_CONTEXT_",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 9,
+   "file": "engagement.py",
+   "old": "if cx is None or not isinstance(actor, int) or isinstance(actor, bool)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 10,
+   "file": "engagement.py",
+   "old": "if sc.get(\"state_revision\") != ptr[\"revision\"] or sc.get(\"state_sha256",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 11,
+   "file": "engagement.py",
+   "old": "elif sc.get(\"state_revision\") is None: return \"REJECT_NO_REVISION\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 12,
+   "file": "engagement.py",
+   "old": "if wo[\"odoo_state_revision\"] not in (0, None) and wo[\"odoo_state_revis",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 13,
+   "file": "engagement.py",
+   "old": "if D[\"spend\"][\"state\"] != \"KNOWN\": return \"HELD_SPEND_UNKNOWN\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 14,
+   "file": "engagement.py",
+   "old": "if rc != \"RC-00\" and not (sc.get(\"d007_release_ref\") or {}).get(\"sha25",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 15,
+   "file": "learning_bridge.py",
+   "old": "if not rt.get(\"mac\") or not hmac.compare_digest(str(rt[\"mac\"]), _mac(r",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 16,
+   "file": "learning_bridge.py",
+   "old": "if rt.get(\"executed\") is not True: p.append(\"NOT_EXECUTED\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 17,
+   "file": "learning_bridge.py",
+   "old": "if rt.get(\"key\") != key_name: p.append(\"KEY_MISMATCH\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 18,
+   "file": "learning_bridge.py",
+   "old": "if not candidate_tree_id or rt.get(\"candidate_tree_id\") != candidate_t",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 19,
+   "file": "learning_bridge.py",
+   "old": "if rt.get(\"binding\") != binding: p.append(\"FAILURE_BINDING_MISMATCH\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 20,
+   "file": "learning_bridge.py",
+   "old": "if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 21,
+   "file": "learning_bridge.py",
+   "old": "if not (s <= e): p.append(\"CHRONOLOGY_ENDS_BEFORE_START\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 22,
+   "file": "learning_bridge.py",
+   "old": "if s < last_event_ts: p.append(\"EXECUTED_BEFORE_LAST_FAILURE_EVENT\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 23,
+   "file": "learning_bridge.py",
+   "old": "if e > now + 5: p.append(\"EXECUTED_IN_THE_FUTURE\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 24,
+   "file": "learning_bridge.py",
+   "old": "if isinstance(rt.get(\"seconds\"), (int, float)) and abs((e - s) - rt[\"s",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 25,
+   "file": "learning_bridge.py",
+   "old": "if not isinstance(ec, int) or isinstance(ec, bool): p.append(\"EXIT_COD",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 26,
+   "file": "learning_bridge.py",
+   "old": "elif rt.get(\"result\") != (\"pass\" if ec == 0 else \"fail\"): p.append(\"RE",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 27,
+   "file": "learning_bridge.py",
+   "old": "if not HEX64.match(str(rt.get(\"output_sha256\", \"\"))): p.append(\"OUTPUT",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 28,
+   "file": "learning_bridge.py",
+   "old": "if not rt.get(\"command\") or not isinstance(rt.get(\"executor\"), dict) o",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 29,
+   "file": "engagement.py",
+   "old": "if not hmac.compare_digest(want, str(tok[\"mac\"])): return None",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 30,
+   "file": "engagement.py",
+   "old": "or now - body[\"issued_at\"] > ttl",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 31,
+   "file": "engagement.py",
+   "old": "if wo[\"odoo_state_revision\"] not in (0, None) and wo[\"odoo_state_revis",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 32,
+   "file": "learning_bridge.py",
+   "old": "if not rt.get(\"command\") or not isinstance(rt.get(\"executor\"), dict) o",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 33,
+   "file": "learning_bridge.py",
+   "old": "elif rt.get(\"result\") != (\"pass\" if ec == 0 else \"fail\"):",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 34,
+   "file": "trusted_state.py",
+   "old": "now - self.read_at > max_age or now < self.read_at",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 35,
+   "file": "trusted_state.py",
+   "old": "u.get(\"built_capsule\") != self.d.get(\"capsule_rev\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 36,
+   "file": "mesh_events.py",
+   "old": "return p.get(\"work_object_id\") or p.get(\"parent_work_object_id\") or p[",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 37,
+   "file": "return_consumer.py",
+   "old": "if p[\"status\"] and \"NOT_REVIEWED\" in p[\"status\"] and p[\"verdict_last\"]",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 38,
+   "file": "return_consumer.py",
+   "old": "if (p[\"bytes\"], p[\"sha256\"]) != (watch[\"bytes\"], watch[\"sha256\"]):",
+   "status": "KILLED",
+   "rc": 1
+  }
+ ],
+ "contaminated": false,
+ "interrupted": null,
+ "work": "/tmp/safemut_f7rghqqq",
+ "baseline_rc": 0,
+ "final_tree_id": "f1e497d98d94012bc0295a420545895e6a7c671ad47ae17a4eebf3f15835cd2f",
+ "source_unchanged": true,
+ "killed": 38,
+ "survived": 0,
+ "invalid": 0,
+ "infra": 0
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "file": "engagement.py",
+  "old": "if self.registry is None and self.registry_required: return \"REJECT_NO_WORK_OBJECT_REGISTRY\"",
+  "new": "if False: return \"REJECT_NO_WORK_OBJECT_REGISTRY\""
+ },
+ {
+  "file": "engagement.py",
+  "old": "\"missing_evidence\": (\"material\", 3)",
+  "new": "\"missing_evidence\": (\"routine\", 1)"
+ },
+ {
+  "file": "engagement.py",
+  "old": "\"repeated_failure\": (\"material\", 3)",
+  "new": "\"repeated_failure\": (\"routine\", 1)"
+ },
+ {
+  "file": "engagement.py",
+  "old": "\"acceptance_boundary\": (\"material\", 3)",
+  "new": "\"acceptance_boundary\": (\"routine\", 1)"
+ },
+ {
+  "file": "engagement.py",
+  "old": "cost=aperture(event[\"trigger\"])[1])",
+  "new": "cost=1)"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if event.get(\"trigger\") not in TRIGGERS: return \"REJECT_UNKNOWN_TRIGGER\"\n        if not sc.get",
+  "new": "if not sc.get"
+ },
+ {
+  "file": "engagement.py",
+  "old": "c = aperture(event[\"trigger\"])[1] if (cost is None and self.proportional) else",
+  "new": "c = 1 if (cost is None and self.proportional) else"
+ },
+ {
+  "file": "engagement.py",
+  "old": "key=lambda t: (-APERTURE[t][1], _ORDER.index(t))",
+  "new": "key=lambda t: (APERTURE[t][1], _ORDER.index(t))"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "and p[\"acceptance_distance\"] <= 1: t.append(\"acceptance_boundary\")",
+  "new": "and p[\"acceptance_distance\"] <= 0: t.append(\"acceptance_boundary\")"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "and not isinstance(p.get(\"acceptance_distance\"), bool) \\\n",
+  "new": "\\\n"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "seen[-1] != p[\"candidate_tree_id\"]",
+  "new": "seen[-1] == p[\"candidate_tree_id\"]"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "if not isinstance(p, dict) or validate_packet(p, verbs): return None",
+  "new": "if not isinstance(p, dict): return None"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "decision=\"DISCOVERED_UNADDRESSED_ADVISORY\", triggers=trig, admitted=False, units=0",
+  "new": "decision=\"DISCOVERED_UNADDRESSED_ADVISORY\", triggers=trig, admitted=True, units=0"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "proportional=True, registry_required=not fixture_mode",
+  "new": "proportional=True, registry_required=False"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "if adv < advisory_max else None\n            if a: adv += 1; out.append(a)\n            else: out.append(dict(packet=fn, decision=\"IGNORED_NOT_ADDRESSED\"))\n            continue\n        defects = validate_packet(p, verbs)\n        if defects: out.append(dict(packet=fn, decision=\"REPORT_MALFORMED_TO_WORKER\", defects=defects)); continue\n        trig = signals(p, returns, sha_lookup, now_epoch, created_epoch=(created_epochs or {}).get(p[\"id\"]))\n        if not trig: out.append(dict(packet=fn, decision=\"NO_TRIGGER\")); continue\n        ready.append((0 if p[\"priority\"] == \"NOW\" else 1, str(p[\"id\"])",
+  "new": "if True else None\n            if a: adv += 1; out.append(a)\n            else: out.append(dict(packet=fn, decision=\"IGNORED_NOT_ADDRESSED\"))\n            continue\n        defects = validate_packet(p, verbs)\n        if defects: out.append(dict(packet=fn, decision=\"REPORT_MALFORMED_TO_WORKER\", defects=defects)); continue\n        trig = signals(p, returns, sha_lookup, now_epoch, created_epoch=(created_epochs or {}).get(p[\"id\"]))\n        if not trig: out.append(dict(packet=fn, decision=\"NO_TRIGGER\")); continue\n        ready.append((0 if p[\"priority\"] == \"NOW\" else 1, str(p[\"id\"])"
+ },
+ {
+  "file": "affected_tests.py",
+  "old": "if wide or not changed_paths: return sorted(tmap[\"tests\"])",
+  "new": "if not changed_paths: return sorted(tmap[\"tests\"])"
+ },
+ {
+  "file": "affected_tests.py",
+  "old": "elif b.startswith(\"test_\") and b.endswith(\".py\"): out.add(b)",
+  "new": "elif False: out.add(b)"
+ },
+ {
+  "file": "return_consumer.py",
+  "old": "if c.get(\"status\") != \"RETURN_PRESENT_VERIFIED\": return",
+  "new": "if False: return"
+ },
+ {
+  "file": "return_consumer.py",
+  "old": "if f or c.get(\"verdict_last\") != \"PASS\":",
+  "new": "if f:"
+ },
+ {
+  "file": "return_consumer.py",
+  "old": "\"PASS_WITHOUT_EXECUTION_STATEMENT\", \"VERDICT_FIRST_LAST_DIFFER\"}",
+  "new": "\"VERDICT_FIRST_LAST_DIFFER\"}"
+ }
+]

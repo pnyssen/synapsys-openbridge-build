@@ -1,0 +1,157 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "6b9edf86dba0c7bc0689009fca7d460de473067e67d34ec523c32375bd0a3c1d",
+ "files": 90,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "engagement.py",
+   "old": "if self.registry is None and self.registry_required: return \"REJECT_NO",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 2,
+   "file": "engagement.py",
+   "old": "\"missing_evidence\": (\"material\", 3)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 3,
+   "file": "engagement.py",
+   "old": "\"repeated_failure\": (\"material\", 3)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 4,
+   "file": "engagement.py",
+   "old": "\"acceptance_boundary\": (\"material\", 3)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 5,
+   "file": "engagement.py",
+   "old": "cost=aperture(event[\"trigger\"])[1])",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 6,
+   "file": "engagement.py",
+   "old": "if event.get(\"trigger\") not in TRIGGERS: return \"REJECT_UNKNOWN_TRIGGE",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 7,
+   "file": "engagement.py",
+   "old": "c = aperture(event[\"trigger\"])[1] if (cost is None and self.proportion",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 8,
+   "file": "engagement.py",
+   "old": "key=lambda t: (-APERTURE[t][1], _ORDER.index(t))",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 9,
+   "file": "mesh_events.py",
+   "old": "and p[\"acceptance_distance\"] <= 1: t.append(\"acceptance_boundary\")",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 10,
+   "file": "mesh_events.py",
+   "old": "and not isinstance(p.get(\"acceptance_distance\"), bool) \\\n",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 11,
+   "file": "mesh_events.py",
+   "old": "seen[-1] != p[\"candidate_tree_id\"]",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 12,
+   "file": "mesh_events.py",
+   "old": "if not isinstance(p, dict) or validate_packet(p, verbs): return None",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 13,
+   "file": "mesh_events.py",
+   "old": "decision=\"DISCOVERED_UNADDRESSED_ADVISORY\", triggers=trig, admitted=Fa",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 14,
+   "file": "mesh_events.py",
+   "old": "proportional=True, registry_required=not fixture_mode",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 15,
+   "file": "mesh_events.py",
+   "old": "if adv < advisory_max else None\n            if a: adv += 1; out.append",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 16,
+   "file": "affected_tests.py",
+   "old": "if wide or not changed_paths: return sorted(tmap[\"tests\"])",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 17,
+   "file": "affected_tests.py",
+   "old": "elif b.startswith(\"test_\") and b.endswith(\".py\"): out.add(b)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 18,
+   "file": "return_consumer.py",
+   "old": "if c.get(\"status\") != \"RETURN_PRESENT_VERIFIED\": return",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 19,
+   "file": "return_consumer.py",
+   "old": "if f or c.get(\"verdict_last\") != \"PASS\":",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 20,
+   "file": "return_consumer.py",
+   "old": "\"PASS_WITHOUT_EXECUTION_STATEMENT\", \"VERDICT_FIRST_LAST_DIFFER\"}",
+   "status": "KILLED",
+   "rc": 1
+  }
+ ],
+ "contaminated": false,
+ "interrupted": null,
+ "work": "/tmp/safemut_zzruwa5d",
+ "baseline_rc": 0,
+ "final_tree_id": "6b9edf86dba0c7bc0689009fca7d460de473067e67d34ec523c32375bd0a3c1d",
+ "source_unchanged": true,
+ "killed": 20,
+ "survived": 0,
+ "invalid": 0,
+ "infra": 0
+}

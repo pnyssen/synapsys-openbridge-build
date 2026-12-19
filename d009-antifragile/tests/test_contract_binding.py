@@ -12,15 +12,17 @@ class T(unittest.TestCase):
     def setUp(s): s.d=tempfile.mkdtemp()
     def tearDown(s): shutil.rmtree(s.d)
     def run_(s, packets, returns=(), lookup=ok, **kw):
-        return M.scan_contract(packets, list(returns), lookup, s.d+"/st", s.d+"/o", kw.pop("budget",50), kw.pop("auth",True), 1_000_000, entitled_contexts=kw.pop("ent",ENT), **kw)
+        return M.scan_contract(packets, list(returns), lookup, s.d+"/st", s.d+"/o", kw.pop("budget",50), kw.pop("auth",True), 1_000_000, entitled_contexts=kw.pop("ent",ENT), fixture_mode=kw.pop("fixture_mode",True), **kw)
     def test_malformed_reported_not_executed(s):
         for bad in (dict(priority="HIGH"), dict(sources=[]), dict(sources=[{"path":"x","sha256":"zz"}]), dict(scope={}), dict(verb="Bogus")):
             r=s.run_([("p.json",pkt("1",**bad))], verbs={"verify"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER",bad)
         p=pkt("1"); del p["expected_return"]; s.assertEqual(s.run_([("p",p)])[0]["decision"],"REPORT_MALFORMED_TO_WORKER")
     def test_hot_and_missing_evidence_and_defect_triggers(s):
         r=s.run_([("p",pkt("7",priority="NOW"))], returns=[{"packet_id":"7","status":"FAIL"},{"packet_id":"7","status":"HOLD"}], lookup=lambda p:None)
-        s.assertEqual({x["trigger"] for x in r},{"hot_work_object","missing_evidence","material_defect","repeated_failure"})
-        s.assertTrue(all(x["decision"]=="ADMITTED" for x in r))
+        # SUPPLEMENT04 correction (T14): one decision per packet at the highest tier present, all triggers recorded
+        s.assertEqual(len(r),1); s.assertEqual(r[0]["trigger"],"material_defect"); s.assertEqual(r[0]["tier"],"material"); s.assertEqual(r[0]["units"],3)
+        s.assertEqual(set(r[0]["triggers"]),{"hot_work_object","missing_evidence","material_defect","repeated_failure"})
+        s.assertEqual(r[0]["decision"],"ADMITTED")
     def test_default_verb_list_is_governed_27(s):
         from mesh_events import GOVERNED_27, VERBS_DEFAULT
         s.assertEqual(len(GOVERNED_27),27)
@@ -40,11 +42,12 @@ class T(unittest.TestCase):
         pk=[("p%d"%i,pkt(str(i),priority="NOW",sources=[{"path":"a","sha256":H("b")}],context="C%d"%i)) for i in range(7)]
         pk.append(("other",pkt("99",goal="EXECUTOR: claude_code x",priority="NOW")))
         r=s.run_(pk); d=[x["decision"] for x in r]
-        s.assertEqual(d.count("ADMITTED"),5); s.assertEqual(d.count("DEFERRED_RUN_CAP"),2); s.assertEqual(d.count("IGNORED_NOT_ADDRESSED"),1)
+        s.assertEqual(d.count("ADMITTED"),5); s.assertEqual(d.count("DEFERRED_RUN_CAP"),2); s.assertEqual(d.count("DISCOVERED_UNADDRESSED_ADVISORY"),1)   # T01: surfaced as advisory, never admitted
         r2=s.run_(pk[:5]); s.assertTrue(all(x["decision"]=="DUPLICATE_NOOP" for x in r2))
     def test_unauthenticated_and_budget(s):
         s.assertTrue(all(x["decision"]=="REJECT_UNAUTHENTICATED" for x in s.run_([("p",pkt("1",priority="NOW"))],auth=False)))
-        r=s.run_([("p",pkt("2",priority="NOW"))],lookup=lambda p:None,budget=1); s.assertEqual(sorted(x["decision"] for x in r),["ADMITTED","HELD_BUDGET"])
+        r=s.run_([("p",pkt("2",priority="NOW"))],lookup=lambda p:None,budget=1); s.assertEqual([x["decision"] for x in r],["HELD_BUDGET"])   # hot + missing evidence is one material decision, 3 units
+        r=s.run_([("p",pkt("3",priority="NOW"))],lookup=lambda p:None,budget=3); s.assertEqual([x["decision"] for x in r],["ADMITTED"])
     def test_writes_only_outbox(s):
         s.run_([("p",pkt("3",priority="NOW"))]); s.assertEqual(sorted(os.listdir(s.d)),["o","st"])
 if __name__=="__main__": unittest.main(verbosity=1)
