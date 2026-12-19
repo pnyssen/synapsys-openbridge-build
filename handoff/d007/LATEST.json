@@ -1,9 +1,9 @@
 {
- "binding_line": "packet: handoff/d007/HO-1c0ed986fc4217be/MANIFEST.json sha256 5d094813f8ee9851ec1f07b565ec604b15ad36f3d1f0e0fc62bd47bee6b093f1",
+ "binding_line": "packet: handoff/d007/HO-7e4153619cb153b7/MANIFEST.json sha256 7fed86e907d412506cc5a3339d5b3a7f7f8d71606da6fd6a77536217bcf663a1",
  "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md",
- "handoff_id": "HO-1c0ed986fc4217be",
- "manifest_sha256": "5d094813f8ee9851ec1f07b565ec604b15ad36f3d1f0e0fc62bd47bee6b093f1",
+ "handoff_id": "HO-7e4153619cb153b7",
+ "manifest_sha256": "7fed86e907d412506cc5a3339d5b3a7f7f8d71606da6fd6a77536217bcf663a1",
  "owner": "d007",
- "prev_pointer_sha256": "9817f9e6322ef7c1d77e234f706ba79e03b0d61ebc54286777680f659647bfc8",
- "seq": 7
+ "prev_pointer_sha256": "dea40217fb5f38190aab06f57ce37f95d750afe9100d30b6905bc9b933c4e12d",
+ "seq": 8
 }

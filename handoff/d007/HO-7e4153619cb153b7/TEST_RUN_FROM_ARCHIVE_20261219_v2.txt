@@ -1,0 +1,9 @@
+Ran 31 tests in 0.009s
+
+OK
+parity ok 5
+node sim ok
+mutants killed 10/10
+promotion mutants killed 14/14
+write methods in added nodes: []
+RESULT PASS changed_originals=0

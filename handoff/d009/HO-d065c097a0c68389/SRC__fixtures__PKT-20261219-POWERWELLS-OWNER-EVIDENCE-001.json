@@ -1,0 +1,7 @@
+{
+ "id": "PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001",
+ "goal": "Recover PowerWells owner evidence for PW399, 396, 394; only unresolved requests to authorised PowerWells owner.",
+ "target_lane": "Existing PowerWells Context owner/liaison and technical delivery owner via Mesh Worker",
+ "expected_return": "MESH_QUEUE/RETURNS/PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001--return.md",
+ "_note": "field subset copied verbatim from MESH_QUEUE/INBOX/PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001.json (read 2026-12-19)"
+}

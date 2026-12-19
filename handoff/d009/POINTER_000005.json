@@ -1,0 +1,9 @@
+{
+ "binding_line": "packet: handoff/d009/HO-d065c097a0c68389/MANIFEST.json sha256 e2fc59ae5c66b4a20d3f9cde1a890c5196e4b17a0b9653fd41b891df119e7134",
+ "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md",
+ "handoff_id": "HO-d065c097a0c68389",
+ "manifest_sha256": "e2fc59ae5c66b4a20d3f9cde1a890c5196e4b17a0b9653fd41b891df119e7134",
+ "owner": "d009",
+ "prev_pointer_sha256": "54524f158e44065d8e74243157454fa5ae6a7ac52a85e7012c8a63b145c84af9",
+ "seq": 5
+}
