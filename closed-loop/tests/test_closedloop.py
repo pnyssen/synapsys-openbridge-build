@@ -241,6 +241,13 @@ class A(unittest.TestCase):
         e, ex, adv, j = mk(); self.assertEqual(e.handoff("H3", "D009", "abc", Carrier(), "WO-H"), "CONSUMED")
         r = j.of("H3", "HANDOFF_CONSUMED")[0]; self.assertEqual(r["attestation"]["identity"], "id-d009")
 
+    def test_d007_empty_registry_identity_and_unattested_completion_metric(self):
+        e, ex, adv, j = mk(); e.registry = {"D009": ""}; c = Carrier()
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+        self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
+        j.append("HX", "HANDOFF_CONSUMED", receipt={"sha256": "abc"})   # injected: receipt but no attestation
+        self.assertEqual(e.metrics()["false_handoff_completions"], 1)
+
     def test_a05_unavailable_evidence_stays_unresolved(self):
         e, ex, adv, j = mk(ex=Exec(observe_fail=99)); t = tx(); decide(e, t)
         with self.assertRaises(Boundary): e.run(t)
