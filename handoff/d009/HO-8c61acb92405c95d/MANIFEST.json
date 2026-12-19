@@ -1,0 +1,26 @@
+{
+ "brief_sha256": "e37598201843e4a8c1728eaee163a54980b3e01bcad59d126587eed3fc00e76e",
+ "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 9123,
+   "name": "ADDITIVE_PATCH.json",
+   "sha256": "2493e56c46276a1a21c1680ae5feecd3a1d6f4d9541012168d4308162f1b8453"
+  },
+  {
+   "bytes": 5639,
+   "name": "CR_D007_SC09_INBOX_ROUTE_STATE.md",
+   "sha256": "d8559442cf7909ada005d9ab5756cadb4273011bc2c383db00d85168cba3563f"
+  },
+  {
+   "bytes": 8975,
+   "name": "sc09_restore_src.tgz",
+   "sha256": "63df5e8ca89b7dc5b89c9cb6e01821aeb345922b0045655360155059ad2009de"
+  }
+ ],
+ "handoff_id": "HO-8c61acb92405c95d",
+ "note": "SC-09 INBOX route-state CR 2026-12-19; candidate, non-authorising",
+ "owner": "d009",
+ "return_binding_line": null
+}

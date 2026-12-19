@@ -1,0 +1,22 @@
+/home/claude/synapsys-openbridge-build/sc09-restore/tests/test_classifier.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/synapsys-openbridge-build/sc09-restore/tests/../fixtures/PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001.json' mode='r' encoding='utf-8'>
+  pk = [json.load(open(os.path.join(FX, f))) for f in sorted(os.listdir(FX)) if f.startswith("PKT-")]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_unaddressed (test_classifier.T.test_unaddressed) ... ok
+test_unknown_executor_not_worker (test_classifier.T.test_unknown_executor_not_worker) ... ok
+test_worker_prefix (test_classifier.T.test_worker_prefix) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+parity ok 5
+node sim ok
+KILLED   /^\s*EXECUTOR
+KILLED   returnStatus===200?'RETURN_PRESENT_UNCONSUMED'
+KILLED   WORKER_LANES.includes(lane))cls='WORKER_ACTIONABLE
+KILLED   else if(lane===null&&hint)cls='ROUTE_WAITING_UNMAR
+KILLED   returnStatus===404?'RETURN_PENDING':'RETURN_UNVERI
+KILLED   else cls='ROUTE_WAITING';
+KILLED   ['d002','d007','d009']
+mutants killed 7/7

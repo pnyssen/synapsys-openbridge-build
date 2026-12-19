@@ -1,0 +1,25 @@
+// Runs the three Code-node sources exactly as stored in the patched workflow, against a $-shim and the real packet fields.
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const wf=JSON.parse(fs.readFileSync(process.argv[2]));const src=n=>wf.nodes.find(x=>x.name===n).parameters.jsCode;
+const run=async(code,env)=>{const f=new Function('$input','$',`return (async()=>{${code}})()`);return f(env.$input,env.$);};
+const FX=path.join(__dirname,'../fixtures');
+(async()=>{
+ const pk=fs.readdirSync(FX).filter(f=>f.startsWith('PKT-')).map(f=>JSON.parse(fs.readFileSync(path.join(FX,f))));
+ const now=new Date().toISOString();
+ const listing={d:{results:[...pk.map(p=>({Name:p.id+'.json',TimeLastModified:now})),{Name:'NOTE-old.md',TimeLastModified:now},{Name:'PKT-old.json',TimeLastModified:'2020-01-01T00:00:00Z'}]}};
+ const sel=await run(src('Select Recent INBOX Packets'),{$input:{first:()=>({json:listing})},$:()=>null});
+ assert.strictEqual(sel.length,5);
+ const bodies=sel.map((s,i)=>({json:{data:JSON.stringify(pk.find(p=>p.id+'.json'===s.json.name))}}));bodies.push({json:{data:'{not json'}});
+ const selWithBad=[...sel,{json:{name:'PKT-bad.json'}}];
+ const parsed=await run(src('Parse INBOX Packet And Return Path'),{$input:{all:()=>bodies},$:(n)=>({all:()=>selWithBad})});
+ assert.strictEqual(parsed.length,6);assert.ok(parsed[5].json.return_path.includes('_INVALID_'));assert.ok(parsed.slice(0,5).every(p=>p.json.return_path.startsWith('MESH_QUEUE/RETURNS/')));
+ const statuses=parsed.map(()=>({json:{statusCode:404}}));
+ const out=await run(src('Classify INBOX Route State'),{$input:{all:()=>statuses},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsed}:{first:()=>({json:{status:'PASS'}})}});
+ const r=out[0].json.inbox_route_state;
+ assert.strictEqual(r.open_packets,6);assert.strictEqual(r.worker_actionable,0);assert.strictEqual(r.route_waiting,5);assert.strictEqual(r.unaddressed,1);assert.strictEqual(r.return_present_unconsumed,0);assert.strictEqual(out[0].json.status,'PASS');
+ // a landed return flips only that packet
+ const st2=parsed.map((_,i)=>({json:{statusCode:i===3?200:404}}));
+ const o2=(await run(src('Classify INBOX Route State'),{$input:{all:()=>st2},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsed}:{first:()=>({json:{}})}}))[0].json.inbox_route_state;
+ assert.strictEqual(o2.return_present_unconsumed,1);
+ console.log('node sim ok');
+})().catch(e=>{console.error(e);process.exit(1)});

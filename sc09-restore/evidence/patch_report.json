@@ -1,0 +1,24 @@
+{
+ "prestate_nodes": 48,
+ "poststate_nodes": 54,
+ "added_nodes": [
+  "List Open INBOX Packets",
+  "Select Recent INBOX Packets",
+  "Read INBOX Packet",
+  "Parse INBOX Packet And Return Path",
+  "Check Expected Return Exact Path",
+  "Classify INBOX Route State"
+ ],
+ "existing_nodes_changed": [],
+ "existing_connections_changed": [],
+ "added_connections": [
+  "Check Expected Return Exact Path",
+  "List Open INBOX Packets",
+  "Parse INBOX Packet And Return Path",
+  "Read INBOX Packet",
+  "Select Recent INBOX Packets",
+  "Verify Live Navigator Cycle"
+ ],
+ "no_new_credentials": true,
+ "write_methods_in_new_nodes": []
+}
