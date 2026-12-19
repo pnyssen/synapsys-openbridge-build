@@ -130,6 +130,7 @@ def publish_to_sink(sink, owner, hid, folder_files, mb, seq_hint=None):
     """One sink: data files, SHA256SUMS, MANIFEST last, verify, then pointer. Idempotent: an already-committed identical handoff gets no new pointer."""
     base = f"handoff/{owner}/{hid}"
     for n, b in sorted(folder_files.items()): _write_verified(sink, f"{base}/{n}", b)
+    _write_verified(sink, base + ".BINDING.txt", (binding_line(owner, hid, sha(mb)) + "\n").encode())  # beside the folder: the line an owner pastes first in a return
     _write_verified(sink, base + "/MANIFEST.json", mb)
     ok, man, msha, probs = verify_folder(sink, owner, hid)
     if not ok: raise SinkError("verify failed: " + "; ".join(probs), "integrity")
@@ -139,7 +140,7 @@ def publish_to_sink(sink, owner, hid, folder_files, mb, seq_hint=None):
         ptrs = _pointers(sink, owner); seq = (max(ptrs) if ptrs else 0) + 1
         prev = sha(sink.get(f"handoff/{owner}/{ptrs[max(ptrs)]}")) if ptrs else None
         pb = canon({"owner": owner, "seq": seq, "handoff_id": hid, "manifest_sha256": msha, "prev_pointer_sha256": prev,
-                    "expected_return": man["expected_return"]})
+                    "expected_return": man["expected_return"], "binding_line": binding_line(owner, hid, msha)})
         try: _write_verified(sink, f"handoff/{owner}/POINTER_{seq:06d}.json", pb)
         except Conflict: continue
         if getattr(sink, "replace_ok", False):

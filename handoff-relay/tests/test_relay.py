@@ -27,6 +27,8 @@ class T(unittest.TestCase):
         r = self.pub(); self.assertEqual(r["status"], "PUBLISHED")
         for s in (self.gh, self.wm): self.assertTrue(H.verify_folder(s, "d002", r["handoff_id"])[0])
         L = H.resolve_latest("d002", [self.gh, self.wm], self.st); self.assertEqual((L["status"], L["seq"], L["handoff_id"]), ("OK", 1, r["handoff_id"]))
+        self.assertEqual(self.gh.get(f"handoff/d002/{r['handoff_id']}.BINDING.txt"), (r["binding_line"] + "\n").encode())
+        self.assertEqual(json.loads(self.gh.get("handoff/d002/POINTER_000001.json"))["binding_line"], r["binding_line"])
         self.assertTrue(r["binding_line"].startswith("packet: handoff/d002/HO-")); self.assertIsNotNone(self.gh.get("handoff/d002/LATEST.json")); self.assertIsNone(self.wm.get("handoff/d002/LATEST.json"))
 
     def test_f1_sink_403_other_sink_carries_then_reconcile(self):

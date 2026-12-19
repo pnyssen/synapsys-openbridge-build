@@ -1,0 +1,1 @@
+packet: handoff/powerwells/HO-2add928b82a10aab/MANIFEST.json sha256 76551a6e65bc56859ab47b23979169d2bc0a57db141a640efc6bae17ce9acd0b
