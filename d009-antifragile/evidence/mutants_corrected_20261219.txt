@@ -1,0 +1,18 @@
+killed   engagement.py fcntl.flock(lock, fcntl.LOCK_EX)
+killed   engagement.py             d = self.d                                      
+killed   engagement.py if scope["work_object"] not in self.entitled: return "REJECT
+killed   engagement.py if self.entitled is None: return "REJECT_NO_RIGHTS_RECORD"
+killed   engagement.py os.replace(tmp, self.p)
+killed   engagement.py if d["spent"] + self.cost > self.budget
+killed   engagement.py if key in d["ids"]: return "DUPLICATE_NOOP"
+killed   mesh_events.py elif p["scope"]["release_class"] not in RELEASE_CLASSES_ACTI
+killed   mesh_events.py ready.sort(key=lambda r: r[:3])
+killed   mesh_events.py if n >= per_run_max:
+killed   mesh_events.py "RC-06","RC-08"
+killed   mesh_events.py if not trig: out.append(dict(packet=fn, decision="NO_TRIGGER
+killed   learning_bridge.py rt.get("executed") is True and rt.get("key") == key_of(ctl, 
+killed   learning_bridge.py rt.get("executed") is True and rt.get("key") == key_of(ctl, 
+killed   learning_bridge.py "pass" if r.returncode == 0 else "fail"
+killed   learning_bridge.py "status": "tested" if passed else "candidate"
+killed   learning_bridge.py "executed": False, "result": "not_run"
+mutants 17 killed 17 survived 0

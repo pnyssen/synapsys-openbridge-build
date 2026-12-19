@@ -7,11 +7,12 @@ def pkt(i, **kw):
        "scope":{"allowed":[],"excluded":[],"release_class":"RC-00"},"expected_return":"RETURNS/x.md","priority":"WATCH","created":"2026-12-19T00:00Z"}
     p.update(kw); return p
 ok=lambda path: H("b")
+ENT={"CTX-X"}|{"C%d"%i for i in range(10)}|{"CTX-"+v for v in ("Verify","challenge","implements_candidate","verify")}
 class T(unittest.TestCase):
     def setUp(s): s.d=tempfile.mkdtemp()
     def tearDown(s): shutil.rmtree(s.d)
     def run_(s, packets, returns=(), lookup=ok, **kw):
-        return M.scan_contract(packets, list(returns), lookup, s.d+"/st", s.d+"/o", kw.pop("budget",50), kw.pop("auth",True), 1_000_000, **kw)
+        return M.scan_contract(packets, list(returns), lookup, s.d+"/st", s.d+"/o", kw.pop("budget",50), kw.pop("auth",True), 1_000_000, entitled_contexts=kw.pop("ent",ENT), **kw)
     def test_malformed_reported_not_executed(s):
         for bad in (dict(priority="HIGH"), dict(sources=[]), dict(sources=[{"path":"x","sha256":"zz"}]), dict(scope={}), dict(verb="Bogus")):
             r=s.run_([("p.json",pkt("1",**bad))], verbs={"verify"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER",bad)

@@ -1,0 +1,3 @@
+commit 279c399 T09 two contenders same prestate: ADMITTED ADMITTED
+commit 279c399 T11 foreign context auth=True: ADMITTED
+commit 279c399 T18 unseen defect never retested: executed=True result=pass

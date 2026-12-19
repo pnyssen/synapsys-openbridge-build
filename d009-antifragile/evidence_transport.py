@@ -23,6 +23,7 @@ def _w(p,b):
     with open(p,"wb") as f: f.write(b)
 def _r(p):
     with open(p,"rb") as f: return f.read()
+def _eid(*a): return hashlib.sha256(repr(a).encode()).hexdigest()[:16]
 def sha(b): return hashlib.sha256(b).hexdigest()
 
 def github_pinned(pin):
@@ -110,7 +111,7 @@ class Transport:
                     failure_mechanism=kind, evidence=str(e)[:200], affected_scope=pin.name,
                     corrective_owner="D009-transport", correction="fallback to next route + demote route",
                     regression_test="tests/test_incident_regression.py", recurrence=self.stats[r.name]["fail"],
-                    operator_effort="none", economic_impact="avoided steward transfer",
+                    operator_effort="none", economic_impact="avoided steward transfer", event_id=_eid(r.name, kind, str(e), self.clock()),
                     propagation_targets=["Mesh Queue Worker","D007 packet template"], ts=time.time()))
         return dict(status="ALL_ROUTES_FAILED", attempts=attempts, seconds=self.clock()-t0,
                     next="escalate last-resort verified attachment; not a Work Object HOLD for other evidence")

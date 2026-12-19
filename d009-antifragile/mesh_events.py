@@ -23,8 +23,8 @@ def classify(pkt, delay_hours=24):
     if isinstance(pkt.get("assurance_age_hours"), (int,float)) and pkt["assurance_age_hours"] > delay_hours: t.append("assurance_delay")
     return t
 
-def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREFIX):
-    adm = Admission(state_dir, budget_units); out = []
+def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREFIX, entitled_contexts=None):
+    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts); out = []
     for fn in sorted(os.listdir(packet_dir)):
         if not fn.endswith(".json"): continue
         try:
@@ -54,6 +54,9 @@ verify evidences challenged_by filter route balance requires consumes execute en
 transform compound successor_of package member_of implements_candidate""".split())
 TRUE_FORMS = frozenset("derive parent challenge succeed join".split())
 VERBS_DEFAULT = GOVERNED_27 | TRUE_FORMS
+# Release classes ACTIVE for assurance engagement, from MESH_QUEUE/CURRENT.md: RC-00..RC-06 and RC-08 APPROVED;
+# RC-07 is APPROVED-PENDING-ENFORCEMENT, not ACTIVE, so it is excluded. Anything else is an unknown class: HOLD (contract).
+RELEASE_CLASSES_ACTIVE = frozenset(["RC-00","RC-01","RC-02","RC-03","RC-04","RC-05","RC-06","RC-08"])
 REQUIRED = ("id","from","verb","goal","context","oba_test","sources","scope","expected_return","priority","created")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
@@ -67,6 +70,7 @@ def validate_packet(p, verbs=VERBS_DEFAULT):
             not isinstance(s, dict) or not s.get("path") or not HEX64.match(str(s.get("sha256",""))) for s in p["sources"]):
         e.append("sources need path and sha256")
     if not isinstance(p["scope"], dict) or not p["scope"].get("release_class"): e.append("scope.release_class missing")
+    elif p["scope"]["release_class"] not in RELEASE_CLASSES_ACTIVE: e.append("unknown or inactive release class")
     return e
 
 def signals(p, returns, sha_lookup, now_epoch, delay_hours=24, created_epoch=None):
@@ -85,18 +89,22 @@ def signals(p, returns, sha_lookup, now_epoch, delay_hours=24, created_epoch=Non
     return t
 
 def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units, authenticated, now_epoch,
-                  per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None):
-    """packets: list of (filename, dict). Contract rule 9: max 5 packets per run. Outputs requests only."""
-    adm = Admission(state_dir, budget_units); out = []; taken = 0
+                  per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None, entitled_contexts=None):
+    """packets: list of (filename, dict). Contract rule 9: max 5 packets per run. Outputs requests only.
+    Only packets that actually carry a trigger consume a run slot (an idle WATCH packet cannot displace a Hot one);
+    candidates are ordered NOW before WATCH, then packet id. Governed UIQ/WA ordering is NOT bound here."""
+    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts); out = []; ready = []
     for fn, p in packets:
         if not isinstance(p, dict) or not str(p.get("goal","")).startswith(prefix):
             out.append(dict(packet=fn, decision="IGNORED_NOT_ADDRESSED")); continue
         defects = validate_packet(p, verbs)
         if defects: out.append(dict(packet=fn, decision="REPORT_MALFORMED_TO_WORKER", defects=defects)); continue
-        if taken >= per_run_max: out.append(dict(packet=fn, decision="DEFERRED_RUN_CAP")); continue
-        taken += 1
         trig = signals(p, returns, sha_lookup, now_epoch, created_epoch=(created_epochs or {}).get(p["id"]))
         if not trig: out.append(dict(packet=fn, decision="NO_TRIGGER")); continue
+        ready.append((0 if p["priority"] == "NOW" else 1, str(p["id"]), fn, p, trig))
+    ready.sort(key=lambda r: r[:3])
+    for n, (_, _, fn, p, trig) in enumerate(ready):
+        if n >= per_run_max: out.append(dict(packet=fn, decision="DEFERRED_RUN_CAP")); continue
         for t in trig:
             out.append(dict(packet=fn, trigger=t, decision=adm.admit({"trigger": t}, authenticated,
                 {"work_object": p["context"], "evidence_pins": [s["sha256"] for s in p["sources"]]})))

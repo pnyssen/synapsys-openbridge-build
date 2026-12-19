@@ -76,18 +76,18 @@ class E(unittest.TestCase):
         s.put("d.json",dict(base,work_object="WO2",supersedes="x"))
         s.put("e.json",base)                                                          # no trigger
         out=s.d+"/outbox.jsonl"
-        r=mesh_events.scan(s.p,s.d+"/stt",out,budget_units=3,authenticated=True)
+        r=mesh_events.scan(s.p,s.d+"/stt",out,budget_units=3,authenticated=True,entitled_contexts={"WO1","WO2","W"})
         dec={(x["packet"],x.get("trigger")):x["decision"] for x in r}
         s.assertEqual(dec[("a.json","hot_work_object")],"ADMITTED"); s.assertEqual(dec[("a.json","repeated_failure")],"ADMITTED")
         s.assertEqual(dec[("b.json",None)],"IGNORED_NOT_ADDRESSED"); s.assertEqual(dec[("c.json",None)],"SKIP_MALFORMED")
         s.assertEqual(dec[("d.json","corrected_return")],"ADMITTED"); s.assertEqual(dec[("e.json",None)],"NO_TRIGGER")
-        r2=mesh_events.scan(s.p,s.d+"/stt",out,3,True)                                 # re-scan: idempotent
+        r2=mesh_events.scan(s.p,s.d+"/stt",out,3,True,entitled_contexts={"WO1","WO2","W"})                                 # re-scan: idempotent
         s.assertTrue(all(x["decision"]!="ADMITTED" for x in r2))
         s.assertEqual(len(_r(out).decode().splitlines()),len(r)+len(r2))
     def test_unauthenticated_scan_admits_nothing_and_budget_holds(s):
         s.put("a.json",{"goal":"EXECUTOR: d009 x","work_object":"W","evidence_pins":["p"],"hot":True,"failures":2,"material_defect":True})
-        r=mesh_events.scan(s.p,s.d+"/s1",s.d+"/o",5,False); s.assertTrue(all(x["decision"]=="REJECT_UNAUTHENTICATED" for x in r))
-        r=mesh_events.scan(s.p,s.d+"/s2",s.d+"/o",2,True); s.assertEqual([x["decision"] for x in r].count("HELD_BUDGET"),1)
+        r=mesh_events.scan(s.p,s.d+"/s1",s.d+"/o",5,False,entitled_contexts={"W"}); s.assertTrue(all(x["decision"]=="REJECT_UNAUTHENTICATED" for x in r))
+        r=mesh_events.scan(s.p,s.d+"/s2",s.d+"/o",2,True,entitled_contexts={"W"}); s.assertEqual([x["decision"] for x in r].count("HELD_BUDGET"),1)
 
 class L(unittest.TestCase):
     def test_bridge_into_existing_register_passes_existing_checker(s):
@@ -98,9 +98,13 @@ class L(unittest.TestCase):
         try:
             t=Transport([Route("wm_exact_bytes",lambda p:(_ for _ in ()).throw(RouteError("HTTP 403","connector"))),Route("gh",lambda p:RET,weight=1)],d+"/st",d+"/rt")
             t.acquire(PIN,wo="WO-V20-D009",ctx="CTX-SYNAPSYS"); t2=Transport([Route("wm_exact_bytes",lambda p:(_ for _ in ()).throw(RouteError("HTTP 403","connector")))],d+"/st",d+"/rt3"); t2.acquire(Pin("x",sha(b"x"),1))
+            rt=learning_bridge.run_retest(learning_bridge.key_of("evidence_route:wm_exact_bytes","connector"),
+                [sys.executable,"-I",H+"/test_wiring.py","R.test_wm_bad_base64_and_missing_drop_and_403"])
+            s.assertTrue(rt["executed"] and rt["result"]=="pass",rt)
             delta=learning_bridge.build_delta(_r(d+"/st/learning.jsonl").decode(),base,prior,16,"E-D009-TRANSPORT",
                 {"path":WM,"sha256":PIN.sha256,"bytes":PIN.size},
-                {"service_ref":"SC-09","secondary":["GV-EVI-005"],"method_pattern_refs":[],"owner_assignment":"PROPOSED","action_owner":"D009 transport owner; D007 release"})
+                {"service_ref":"SC-09","secondary":["GV-EVI-005"],"method_pattern_refs":[],"owner_assignment":"PROPOSED","action_owner":"D009 transport owner; D007 release"},
+                retests={rt["key"]:rt})
         finally: shutil.rmtree(d)
         s.assertEqual(len(delta["add_defects"]),1)      # same (control, mechanism) merged, no duplicate register entry
         s.assertEqual(chk.check(reg),[])                # baseline clean

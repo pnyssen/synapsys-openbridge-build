@@ -72,13 +72,13 @@ class T(unittest.TestCase):
 
 class A(unittest.TestCase):
     def test_admission(s):
-        d=tempfile.mkdtemp(); a=Admission(d,budget_units=2)
+        d=tempfile.mkdtemp(); a=Admission(d,budget_units=2,entitled_contexts={"WO1"})
         sc={"work_object":"WO1","evidence_pins":["a"]}; ev={"trigger":"missing_evidence"}
         s.assertEqual(a.admit(ev,False,sc),"REJECT_UNAUTHENTICATED")
         s.assertEqual(a.admit({"trigger":"x"},True,sc),"REJECT_UNKNOWN_TRIGGER")
         s.assertEqual(a.admit(ev,True,{}),"REJECT_NO_SCOPE")
         s.assertEqual(a.admit(ev,True,sc),"ADMITTED")
-        s.assertEqual(Admission(d,2).admit(ev,True,sc),"DUPLICATE_NOOP")   # durable across restart
+        s.assertEqual(Admission(d,2,entitled_contexts={"WO1"}).admit(ev,True,sc),"DUPLICATE_NOOP")   # durable across restart
         s.assertEqual(a.admit({"trigger":"material_defect"},True,sc),"ADMITTED")
         s.assertEqual(a.admit({"trigger":"repeated_failure"},True,sc),"HELD_BUDGET")
 if __name__=="__main__": unittest.main(verbosity=2)

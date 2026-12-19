@@ -1,0 +1,40 @@
+test_admission (__main__.A.test_admission) ... ok
+test_all_routes_fail_is_not_hold_and_names_next (__main__.T.test_all_routes_fail_is_not_hold_and_names_next) ... ok
+test_antifragile_second_traversal_improves (__main__.T.test_antifragile_second_traversal_improves)
+Traversal 1 pays the 403; learning demotes the route; traversal 2 (fresh runtime, same state) ... ok
+test_corrupt_runtime_copy_recovered (__main__.T.test_corrupt_runtime_copy_recovered) ... ok
+test_idempotent_no_duplicate_effect (__main__.T.test_idempotent_no_duplicate_effect) ... ok
+test_incident_all_four_materialised_after_403 (__main__.T.test_incident_all_four_materialised_after_403) ... ok
+test_route_unavailable_skipped (__main__.T.test_route_unavailable_skipped) ... ok
+test_wrong_bytes_rejected_not_materialised (__main__.T.test_wrong_bytes_rejected_not_materialised) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.339s
+
+OK
+test_event_source (__main__.E.test_event_source) ... ok
+test_unauthenticated_scan_admits_nothing_and_budget_holds (__main__.E.test_unauthenticated_scan_admits_nothing_and_budget_holds) ... ok
+test_bridge_into_existing_register_passes_existing_checker (__main__.L.test_bridge_into_existing_register_passes_existing_checker) ... ok
+test_carrier_with_credential_delivers_and_wrong_bytes_rejected (__main__.R.test_carrier_with_credential_delivers_and_wrong_bytes_rejected) ... ok
+test_carrier_without_credential_is_skipped_not_anonymous (__main__.R.test_carrier_without_credential_is_skipped_not_anonymous) ... ok
+test_crash_mid_materialise_leaves_no_partial_runtime_file (__main__.R.test_crash_mid_materialise_leaves_no_partial_runtime_file) ... ok
+test_ledger_weights_follow_route_ledger_rule (__main__.R.test_ledger_weights_follow_route_ledger_rule) ... ok
+test_wm_bad_base64_and_missing_drop_and_403 (__main__.R.test_wm_bad_base64_and_missing_drop_and_403) ... ok
+test_wm_exact_bytes_route_succeeds (__main__.R.test_wm_exact_bytes_route_succeeds) ... ok
+test_wm_response_inconsistencies_rejected_even_if_bytes_would_verify (__main__.R.test_wm_response_inconsistencies_rejected_even_if_bytes_would_verify) ... ok
+test_wm_tampered_bytes_rejected_then_fallback (__main__.R.test_wm_tampered_bytes_rejected_then_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.094s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.017s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.122s
+
+OK
