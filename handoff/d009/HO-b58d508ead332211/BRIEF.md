@@ -1,0 +1,1 @@
+EXECUTOR: d009. Independent assurance of the Goal persistence invariant per D009_TEST_BRIEF.md. Run the offline suites first, then challenge; native acceptance is not possible until D007 releases G1 to G3. Answer with the packet: header line.

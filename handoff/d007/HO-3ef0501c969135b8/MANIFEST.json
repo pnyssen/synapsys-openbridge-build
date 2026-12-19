@@ -1,0 +1,31 @@
+{
+ "brief_sha256": "671dc231fbc4677197ecc6d2be9d490d152c802a6c7932a8e2b9d14742d9d294",
+ "expected_return": "MESH_QUEUE/RETURNS/RETURN_D007_GOAL_PERSISTENCE_RELEASE_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 3011,
+   "name": "D007_CHANGE_REQUEST.md",
+   "sha256": "dba66f63e7a7fc7333ca79da89c3d691ddbd0c0b693afb114f3b5c8c2e1d5eec"
+  },
+  {
+   "bytes": 531,
+   "name": "PINNED_REFERENCES.json",
+   "sha256": "61d7987c8efc220ea63879b99c1374a1d5b4c6a37d57abd5da9a6549bb30b368"
+  },
+  {
+   "bytes": 4160,
+   "name": "README.md",
+   "sha256": "d51b3d27ab2ab28bc430cdf77fc935b52603538ca42db02e326f73622b17de30"
+  },
+  {
+   "bytes": 2591,
+   "name": "WORKER_CANDIDATE_CONTRACT.md",
+   "sha256": "17b9dad07ee0b1892439e2ecfdf7c05393201b33d28e498905c13f473bcf4a23"
+  }
+ ],
+ "handoff_id": "HO-3ef0501c969135b8",
+ "note": "goal persistence invariant; candidate, non-authorising",
+ "owner": "d007",
+ "return_binding_line": null
+}
