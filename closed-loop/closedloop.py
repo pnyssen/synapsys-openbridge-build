@@ -66,11 +66,12 @@ class Tx:
 
 class Engine:
     def __init__(self, journal, source, executors, owners, assurance, advancer, clock,
-                 retries=3, return_deadline=300, poll=30, native=False):
+                 retries=3, return_deadline=300, poll=30, native=False, registry=None):
         self.j, self.source, self.executors, self.owners = journal, source, executors, owners
         self.assurance, self.advancer, self.clock = assurance, advancer, clock
         self.retries, self.return_deadline, self.poll = retries, return_deadline, poll
         self.native = native  # A12: fixtures never report native cycles
+        self.registry = registry or {}  # recipient -> authenticated execution identity (carrier-side)
 
     # 1. decisions: attributable, verified, never fabricated, idempotent
     def record_decision(self, tx, actor, text, source_ref, scope, decided_at=None):
@@ -196,28 +197,47 @@ class Engine:
         self.j.append(tx.id, "WO_ADVANCED", wo=tx.wo)
         return "ACCEPTED"
 
-    # F01: a handoff is complete only on recipient consumption evidence (SC-09 carrier port)
-    def handoff(self, tx_id, recipient, packet_sha, carrier):
+    # F01: a handoff is complete only on recipient consumption evidence (SC-09 carrier port).
+    # D007 interim: the return must bind exact packet, Work Object and processing evidence, and the
+    # recipient is attested by the carrier's authenticated execution identity against the registry,
+    # never by a name inside the payload.
+    def _verify_consumption(self, tx_id, recipient, packet_sha, wo, hid, carrier, r):
+        if not r or r.get("sha256") != packet_sha or r.get("wo") != wo or not r.get("processing_evidence"):
+            return "receipt does not bind packet sha, Work Object and processing evidence"
+        want = self.registry.get(recipient)
+        if not want:
+            return "recipient not in entitled registry"
+        att = carrier.attest(hid, r)
+        if not att or att.get("identity") != want or att.get("dispatch_id") != hid:
+            return "carrier attestation missing or not bound to registry identity and dispatch"
+        return None
+
+    def handoff(self, tx_id, recipient, packet_sha, carrier, wo):
         if self.j.has(tx_id, "HANDOFF_CONSUMED"):
             self.j.append(tx_id, "DUPLICATE_HANDOFF_SUPPRESSED")
             return "CONSUMED"
+        if recipient not in self.registry:
+            raise Boundary("handoff recipient", self.owners.get("carrier", "D007 SC-09 carrier"),
+                           f"register {recipient} execution identity in the entitled recipient registry",
+                           "recipient present in registry")
         if not self.j.has(tx_id, "HANDOFF_DISPATCHED"):
             hid = self._retry(tx_id, "dispatch", lambda: carrier.dispatch(tx_id, recipient, packet_sha))
-            self.j.append(tx_id, "HANDOFF_DISPATCHED", recipient=recipient, sha256=packet_sha, handoff_id=hid)
+            self.j.append(tx_id, "HANDOFF_DISPATCHED", recipient=recipient, sha256=packet_sha, wo=wo, handoff_id=hid)
         hid = self.j.of(tx_id, "HANDOFF_DISPATCHED")[0]["handoff_id"]
         waited = 0
         while waited <= self.return_deadline:
             r = self._retry(tx_id, "consumption", lambda: carrier.consumption(hid))
-            if r and r.get("recipient") == recipient and r.get("sha256") == packet_sha:
-                self.j.append(tx_id, "HANDOFF_CONSUMED", receipt=r)
+            why = self._verify_consumption(tx_id, recipient, packet_sha, wo, hid, carrier, r) if r else None
+            if r and why is None:
+                self.j.append(tx_id, "HANDOFF_CONSUMED", receipt=r, attestation=carrier.attest(hid, r))
                 return "CONSUMED"
             if r:
-                self.j.append(tx_id, "HANDOFF_RECEIPT_REJECTED", receipt=r)
+                self.j.append(tx_id, "HANDOFF_RECEIPT_REJECTED", receipt=r, reason=why)
             self.clock.sleep(self.poll)
             waited += self.poll
         raise Boundary("handoff consumption", self.owners.get("carrier", "D007 SC-09 carrier"),
-                       f"inspect carrier delivery of {hid} to {recipient}; no consumption receipt",
-                       "consumption receipt with matching recipient and sha256")
+                       f"inspect carrier delivery of {hid} to {recipient}; no attested consumption receipt",
+                       "receipt binding packet sha, Work Object, processing evidence and carrier attestation")
 
     def run_queue(self, txs):
         """Continue after acceptance or boundary without manual NEXT."""
@@ -252,7 +272,7 @@ class Engine:
             "manual_relays": 0,
             "duplicate_applies": sum(max(0, n - 1) for n in applies.values()),
             "duplicates_suppressed": k.count("DUPLICATE_EXECUTION_SUPPRESSED") + k.count("DUPLICATE_DECISION_SUPPRESSED") + k.count("DUPLICATE_HANDOFF_SUPPRESSED"),
-            "false_handoff_completions": sum(1 for e in self.j.entries if e["kind"] == "HANDOFF_CONSUMED" and not e.get("receipt")),
+            "false_handoff_completions": sum(1 for e in self.j.entries if e["kind"] == "HANDOFF_CONSUMED" and not (e.get("receipt") and e.get("attestation"))),
             "unsupported_completion_claims": unsupported,
             "accepted": len(accepted),
             "full_accepted": sum(1 for e in accepted if e.get("level") == "FULL"),

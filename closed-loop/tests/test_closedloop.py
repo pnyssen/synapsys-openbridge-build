@@ -50,7 +50,7 @@ def mk(tmp=None, src=None, ex=None, assure=True, execs=True, journal=None):
     ex = ex or Exec()
     adv = Adv()
     e = Engine(j, src or Source(), {"loader_repin": ex} if execs else {}, {"loader_repin": "D007 native runtime"},
-               Assure(assure), adv, c)
+               Assure(assure), adv, c, registry={"D009": "id-d009"})
     return e, ex, adv, j
 
 def tx(n="T1", wo="WO-1", ref=REF):
@@ -165,34 +165,47 @@ class T(unittest.TestCase):
             with self.assertRaises(Boundary): e.run(t)
         self.assertEqual(len(j.of("T1", "APPROVAL_CONSUMED")), 1)
 
+GOOD = {"sha256": "abc", "wo": "WO-H", "processing_evidence": {"ref": "RET-1"}}
+
 class Carrier:
     def __init__(s, mode="ok"): s.mode, s.sent = mode, 0
     def dispatch(s, tx, rcpt, sha): s.sent += 1; return "H-%s" % tx
     def consumption(s, hid):
-        if s.mode == "ok": return {"recipient": "D009", "sha256": "abc"}
-        if s.mode == "wrong_sha": return {"recipient": "D009", "sha256": "zzz"}
-        if s.mode == "wrong_rcpt": return {"recipient": "other", "sha256": "abc"}
-        return None
+        m = s.mode
+        if m == "none": return None
+        r = dict(GOOD)
+        if m == "wrong_sha": r["sha256"] = "zzz"
+        if m == "wrong_wo": r["wo"] = "WO-OTHER"
+        if m == "no_evidence": r.pop("processing_evidence")
+        if m == "hash_only": r = {"sha256": "abc"}
+        if m == "payload_name_only": r["recipient"] = "D009"
+        return r
+    def attest(s, hid, receipt):
+        m = s.mode
+        if m in ("no_attest", "payload_name_only", "hash_only"): return None
+        if m == "wrong_identity": return {"identity": "id-other", "dispatch_id": hid}
+        if m == "wrong_dispatch": return {"identity": "id-d009", "dispatch_id": "H-other"}
+        return {"identity": "id-d009", "dispatch_id": hid}
 
 class H(unittest.TestCase):
     def test_f01_consumed_completes_once(self):
         e, ex, adv, j = mk(); c = Carrier()
-        self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED")
-        self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+        self.assertEqual(e.handoff("H1", "D009", "abc", c, "WO-H"), "CONSUMED")
+        self.assertEqual(e.handoff("H1", "D009", "abc", c, "WO-H"), "CONSUMED"); self.assertEqual(c.sent, 1)
         self.assertEqual(len(j.of("H1", "HANDOFF_CONSUMED")), 1)
         self.assertEqual(e.metrics()["false_handoff_completions"], 0)
 
     def test_f01_no_consumption_is_boundary_not_completion(self):
-        for mode in ("none", "wrong_sha", "wrong_rcpt"):
+        for mode in ("none", "wrong_sha", "wrong_wo", "no_evidence", "hash_only", "payload_name_only", "no_attest", "wrong_identity", "wrong_dispatch"):
             e, ex, adv, j = mk(); c = Carrier(mode)
-            with self.assertRaises(Boundary) as b: e.handoff("H1", "D009", "abc", c)
+            with self.assertRaises(Boundary) as b: e.handoff("H1", "D009", "abc", c, "WO-H")
             self.assertIn("consumption", b.exception.operation)
             self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
 
     def test_f01_dispatch_retry_after_boundary_does_not_resend(self):
         e, ex, adv, j = mk(); c = Carrier("none")
-        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
-        c.mode = "ok"; self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+        c.mode = "ok"; self.assertEqual(e.handoff("H1", "D009", "abc", c, "WO-H"), "CONSUMED"); self.assertEqual(c.sent, 1)
 
 class A(unittest.TestCase):
     """D009 A01-A12 offline test requirements (not executed assurance)."""
@@ -202,10 +215,31 @@ class A(unittest.TestCase):
         self.assertEqual((c.exception.operation, ex.applies), ("approval", 0)); self.assertFalse(adv.done)
 
     def test_a04_ambiguous_receipts_cannot_complete(self):
-        for rcpt in ({"recipient": "D009"}, {"sha256": "abc"}, {"recipient": "D009", "sha256": None}):
+        for rcpt in ({"processing_evidence": {"r": 1}}, {"sha256": "abc"}, {"sha256": "abc", "wo": "WO-H", "processing_evidence": {}}, {"sha256": None, "wo": "WO-H", "processing_evidence": {"r": 1}}):
             e, ex, adv, j = mk(); c = Carrier(); c.consumption = lambda h, r=rcpt: r
-            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
             self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
+
+    def test_d007_recipient_attestation_comes_from_carrier_not_payload(self):
+        e, ex, adv, j = mk(); c = Carrier("payload_name_only")   # payload names D009, carrier attests nobody
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+        self.assertIn("attestation", j.of("H1", "HANDOFF_RECEIPT_REJECTED")[0]["reason"])
+        e, ex, adv, j = mk(); c = Carrier("wrong_identity")
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+
+    def test_d007_hash_or_file_existence_alone_is_not_consumption(self):
+        e, ex, adv, j = mk(); c = Carrier("hash_only")
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+        self.assertIn("processing evidence", j.of("H1", "HANDOFF_RECEIPT_REJECTED")[0]["reason"])
+
+    def test_d007_receipt_bound_to_work_object_and_registry(self):
+        e, ex, adv, j = mk(); c = Carrier("wrong_wo")
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
+        e, ex, adv, j = mk(); c = Carrier()
+        with self.assertRaises(Boundary) as b: e.handoff("H2", "UNREGISTERED", "abc", c, "WO-H")
+        self.assertEqual(b.exception.operation, "handoff recipient"); self.assertEqual(c.sent, 0)
+        e, ex, adv, j = mk(); self.assertEqual(e.handoff("H3", "D009", "abc", Carrier(), "WO-H"), "CONSUMED")
+        r = j.of("H3", "HANDOFF_CONSUMED")[0]; self.assertEqual(r["attestation"]["identity"], "id-d009")
 
     def test_a05_unavailable_evidence_stays_unresolved(self):
         e, ex, adv, j = mk(ex=Exec(observe_fail=99)); t = tx(); decide(e, t)
@@ -214,7 +248,7 @@ class A(unittest.TestCase):
 
     def test_a06_delivery_is_not_consumption(self):
         e, ex, adv, j = mk(); c = Carrier("none")
-        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
         self.assertTrue(j.has("H1", "HANDOFF_DISPATCHED")); self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
 
     def test_a07_unverified_return_never_full(self):
@@ -239,9 +273,9 @@ class A(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "j.jsonl"); c = Carrier("none")
             e, ex, adv, j = mk(tmp=p)
-            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+            with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c, "WO-H")
             e2, _, _, j2 = mk(tmp=p); c.mode = "ok"
-            self.assertEqual(e2.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+            self.assertEqual(e2.handoff("H1", "D009", "abc", c, "WO-H"), "CONSUMED"); self.assertEqual(c.sent, 1)
 
     def test_a12_fixture_cycles_are_never_native(self):
         e, ex, adv, j = mk()
