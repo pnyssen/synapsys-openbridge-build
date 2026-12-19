@@ -47,14 +47,21 @@ def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREF
 
 # ---- Contract-bound scanner (MESH_QUEUE_CONTRACT_v2 packet shape; sha256 of contract not pinned here) ----
 import re
+# Governed 27 verbs, transcribed 2026-12-19 from FOUNDATION_INDEX_v5 row N1 (candidate; its CSV governs if they differ;
+# the contract-named source MESH_QUEUE/LENS/HANDOVER_QUEUE.json was not read). CSV forms plus true-verb forms (V1).
+GOVERNED_27 = frozenset("""sense map derives_from capture validates supersedes composes instantiates parent_of
+verify evidences challenged_by filter route balance requires consumes execute engage commit seize
+transform compound successor_of package member_of implements_candidate""".split())
+TRUE_FORMS = frozenset("derive parent challenge succeed join".split())
+VERBS_DEFAULT = GOVERNED_27 | TRUE_FORMS
 REQUIRED = ("id","from","verb","goal","context","oba_test","sources","scope","expected_return","priority","created")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 
-def validate_packet(p, verbs=None):
+def validate_packet(p, verbs=VERBS_DEFAULT):
     """Returns list of defects. Contract: malformed packet -> Worker files HOLD; this lane only reports."""
     e = [f"missing {k}" for k in REQUIRED if k not in p]
     if e: return e
-    if verbs is not None and p["verb"] not in verbs: e.append("verb not in governed 27")
+    if verbs is not None and str(p["verb"]).lower() not in {v.lower() for v in verbs}: e.append("verb not in governed 27")
     if p["priority"] not in ("NOW","WATCH"): e.append("priority not NOW|WATCH")
     if not isinstance(p["sources"], list) or not p["sources"] or any(
             not isinstance(s, dict) or not s.get("path") or not HEX64.match(str(s.get("sha256",""))) for s in p["sources"]):
@@ -78,7 +85,7 @@ def signals(p, returns, sha_lookup, now_epoch, delay_hours=24, created_epoch=Non
     return t
 
 def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units, authenticated, now_epoch,
-                  per_run_max=5, verbs=None, prefix=PREFIX, created_epochs=None):
+                  per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None):
     """packets: list of (filename, dict). Contract rule 9: max 5 packets per run. Outputs requests only."""
     adm = Admission(state_dir, budget_units); out = []; taken = 0
     for fn, p in packets:

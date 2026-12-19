@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import mesh_events as M
 H=lambda s: hashlib.sha256(s.encode()).hexdigest()
 def pkt(i, **kw):
-    p={"id":i,"from":"chatgpt","verb":"Assure","goal":"EXECUTOR: d009 assure","context":"CTX-X","oba_test":{},"sources":[{"path":"a/b.md","sha256":H("b")}],
+    p={"id":i,"from":"chatgpt","verb":"verify","goal":"EXECUTOR: d009 assure","context":"CTX-X","oba_test":{},"sources":[{"path":"a/b.md","sha256":H("b")}],
        "scope":{"allowed":[],"excluded":[],"release_class":"RC-00"},"expected_return":"RETURNS/x.md","priority":"WATCH","created":"2026-12-19T00:00Z"}
     p.update(kw); return p
 ok=lambda path: H("b")
@@ -14,17 +14,22 @@ class T(unittest.TestCase):
         return M.scan_contract(packets, list(returns), lookup, s.d+"/st", s.d+"/o", kw.pop("budget",50), kw.pop("auth",True), 1_000_000, **kw)
     def test_malformed_reported_not_executed(s):
         for bad in (dict(priority="HIGH"), dict(sources=[]), dict(sources=[{"path":"x","sha256":"zz"}]), dict(scope={}), dict(verb="Bogus")):
-            r=s.run_([("p.json",pkt("1",**bad))], verbs={"Assure"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER",bad)
+            r=s.run_([("p.json",pkt("1",**bad))], verbs={"verify"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER",bad)
         p=pkt("1"); del p["expected_return"]; s.assertEqual(s.run_([("p",p)])[0]["decision"],"REPORT_MALFORMED_TO_WORKER")
     def test_hot_and_missing_evidence_and_defect_triggers(s):
         r=s.run_([("p",pkt("7",priority="NOW"))], returns=[{"packet_id":"7","status":"FAIL"},{"packet_id":"7","status":"HOLD"}], lookup=lambda p:None)
         s.assertEqual({x["trigger"] for x in r},{"hot_work_object","missing_evidence","material_defect","repeated_failure"})
         s.assertTrue(all(x["decision"]=="ADMITTED" for x in r))
+    def test_default_verb_list_is_governed_27(s):
+        from mesh_events import GOVERNED_27, VERBS_DEFAULT
+        s.assertEqual(len(GOVERNED_27),27)
+        for v in ("Verify","challenge","implements_candidate"): s.assertEqual(s.run_([("p",pkt("1",verb=v,priority="NOW"))])[0]["decision"],"ADMITTED",v)
+        for v in ("Assure","bogus",""): s.assertEqual(s.run_([("p",pkt("1",verb=v))])[0]["decision"],"REPORT_MALFORMED_TO_WORKER",v)
     def test_single_failure_is_defect_not_repeated(s):
         r=s.run_([("p",pkt("5"))], returns=[{"packet_id":"5","status":"FAIL"}]); s.assertEqual([x["trigger"] for x in r],["material_defect"])
     def test_missing_core_fields_do_not_crash_batch(s):
         a=pkt("6"); del a["verb"]; del a["sources"]
-        r=s.run_([("a",a),("b",pkt("7",priority="NOW"))], verbs={"Assure"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER"); s.assertEqual(r[1]["decision"],"ADMITTED")
+        r=s.run_([("a",a),("b",pkt("7",priority="NOW"))], verbs={"verify"}); s.assertEqual(r[0]["decision"],"REPORT_MALFORMED_TO_WORKER"); s.assertEqual(r[1]["decision"],"ADMITTED")
     def test_hash_mismatch_is_missing_evidence_not_trusted(s):
         r=s.run_([("p",pkt("8"))], lookup=lambda p:H("tampered")); s.assertEqual([x["trigger"] for x in r],["missing_evidence"])
     def test_assurance_delay_only_without_d009_return(s):
