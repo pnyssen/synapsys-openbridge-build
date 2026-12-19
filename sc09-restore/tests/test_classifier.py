@@ -21,6 +21,6 @@ class T(unittest.TestCase):
     def test_prefix_must_be_at_start(self):
         self.assertEqual(classify({"id": "x", "goal": "see EXECUTOR: worker"})["class"], "UNADDRESSED")
     def test_unknown_executor_not_worker(self):
-        self.assertEqual(classify({"id": "x", "goal": "EXECUTOR: zzz"})["class"], "ROUTE_WAITING")
+        self.assertEqual(classify({"id": "x", "goal": "EXECUTOR: zzz"})["class"], "AMBIGUOUS")
 if __name__ == "__main__":
     unittest.main()

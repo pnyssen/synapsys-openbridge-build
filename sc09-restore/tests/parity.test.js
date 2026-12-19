@@ -9,6 +9,10 @@ assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: worker go'},200).c
 assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: worker go'},200).return_state,'RETURN_PRESENT_UNCONSUMED');
 assert.strictEqual(ctx.classifyPacket({id:'x',goal:'see EXECUTOR: worker'},0).class,'UNADDRESSED');
 assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: worker'},500).return_state,'RETURN_UNVERIFIED');
-assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: zzz'},404).class,'ROUTE_WAITING');
+assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: zzz'},404).class,'AMBIGUOUS');
 assert.strictEqual(ctx.classifyPacket({id:'x',goal:'do',target_lane:'D009 seat'},404).target_hint,'d009');
+assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: d009',target_lane:'D007 seat'},404).class,'AMBIGUOUS');
+assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: worker',target_lane:'D007'},404).class,'AMBIGUOUS');
+assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: worker'},200,{unreadable:true}).class,'UNREADABLE');
+assert.strictEqual(ctx.classifyPacket({id:'x',goal:'EXECUTOR: d009'},404,{returnPathInvalid:true}).return_state,'RETURN_UNVERIFIED');
 console.log('parity ok',n);

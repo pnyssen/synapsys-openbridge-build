@@ -14,12 +14,15 @@ const FX=path.join(__dirname,'../fixtures');
  const parsed=await run(src('Parse INBOX Packet And Return Path'),{$input:{all:()=>bodies},$:(n)=>({all:()=>selWithBad})});
  assert.strictEqual(parsed.length,6);assert.ok(parsed[5].json.return_path.includes('_INVALID_'));assert.ok(parsed.slice(0,5).every(p=>p.json.return_path.startsWith('MESH_QUEUE/RETURNS/')));
  const statuses=parsed.map(()=>({json:{statusCode:404}}));
- const out=await run(src('Classify INBOX Route State'),{$input:{all:()=>statuses},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsed}:{first:()=>({json:{status:'PASS'}})}});
+ const out=await run(src('Classify INBOX Route State'),{$input:{all:()=>statuses},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsed}:(n==='List Open INBOX Packets'?{first:()=>({json:listing})}:{first:()=>({json:{status:'PASS'}})})});
  const r=out[0].json.inbox_route_state;
- assert.strictEqual(r.open_packets,6);assert.strictEqual(r.worker_actionable,0);assert.strictEqual(r.route_waiting,5);assert.strictEqual(r.unaddressed,1);assert.strictEqual(r.return_present_unconsumed,0);assert.strictEqual(out[0].json.status,'PASS');
+ assert.strictEqual(r.open_packets,6);assert.strictEqual(r.worker_actionable,0);assert.strictEqual(r.route_waiting,5);assert.strictEqual(r.ambiguous,0);assert.strictEqual(r.unaddressed,0);assert.strictEqual(r.unreadable,1);assert.strictEqual(r.listing_state,'LISTED');assert.strictEqual(r.evidence_complete,false);assert.strictEqual(r.rows[5].return_state,'RETURN_UNVERIFIED');assert.strictEqual(r.return_present_unconsumed,0);assert.strictEqual(out[0].json.status,'PASS');
  // a landed return flips only that packet
  const st2=parsed.map((_,i)=>({json:{statusCode:i===3?200:404}}));
  const o2=(await run(src('Classify INBOX Route State'),{$input:{all:()=>st2},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsed}:{first:()=>({json:{}})}}))[0].json.inbox_route_state;
  assert.strictEqual(o2.return_present_unconsumed,1);
+ // A05: a failed listing is UNRESOLVED, never an empty inbox
+ const o3=(await run(src('Classify INBOX Route State'),{$input:{all:()=>[]},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>[]}:(n==='List Open INBOX Packets'?{first:()=>({json:{error:{httpCode:'503'}}})}:{first:()=>({json:{}})})}))[0].json.inbox_route_state;
+ assert.strictEqual(o3.listing_state,'UNRESOLVED');assert.strictEqual(o3.evidence_complete,false);
  console.log('node sim ok');
 })().catch(e=>{console.error(e);process.exit(1)});
