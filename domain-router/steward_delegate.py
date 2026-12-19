@@ -76,7 +76,7 @@ def evaluate(req, grant, state=None):
     return "DECIDED_ALLOW", ["R09_WITHIN_GRANT:" + cls], "within delegated class, reversible, no protected effect, no Steward-only tag"
 
 
-def decide(req, grant, ratification, revocations, now, chain, state=None):
+def decide(req, grant, ratification, revocations, now, chain, state=None, extra=None):
     """Evaluate, then record. Outcome is a decision only in DECIDE mode; otherwise it is a recommendation (would_be). Appends to chain."""
     state = state if state is not None else {"decisions_today": 0}
     m, mwhy = mode(grant, ratification, revocations, now)
@@ -92,6 +92,8 @@ def decide(req, grant, ratification, revocations, now, chain, state=None):
            "acts_as": "AGENTIC_STEWARD on behalf of Phil (Steward)", "authority_note": "no authority created; decision exists only inside the ratified grant"}
     if final == "ESCALATE_STEWARD":
         rec["steward_card"] = card(req, rules, why)
+    if extra:
+        rec.update({k: v for k, v in extra.items() if k not in rec})   # runtime fields bound into the hashed record
     return append(chain, rec)
 
 
