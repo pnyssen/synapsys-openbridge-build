@@ -1,0 +1,40 @@
+{
+ "live_rows": 33,
+ "root_relative_path": 0,
+ "bounded_retry_two_failed_attempts": 27,
+ "hash_or_sha256": 9,
+ "parent_listing_before_absence": 0,
+ "search_miss_not_absence": 3,
+ "event_record": 0,
+ "enforced": 0,
+ "observed_working": 0,
+ "rows_with_zero_runs": [
+  "SB-03",
+  "SA-06",
+  "GV-TEC-002",
+  "SC-07",
+  "SC-08",
+  "SM-02",
+  "SC-10",
+  "GV-GOV-005",
+  "SM-03",
+  "SC-12",
+  "SC-13"
+ ],
+ "rows_without_overlay_70": [
+  "SC-06",
+  "GV-GOV-005",
+  "SC-12",
+  "SC-13"
+ ],
+ "rows_without_method": [
+  "SC-06",
+  "PPP-DI-001",
+  "SC-08",
+  "SM-02",
+  "GV-GOV-005",
+  "SM-03",
+  "SC-12",
+  "SC-13"
+ ]
+}

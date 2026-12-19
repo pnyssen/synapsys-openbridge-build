@@ -114,6 +114,11 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(F.classify("Session terminated"), F.TRANSIENT)
         self.assertEqual(F.classify("HTTP 404"), F.NOTFOUND)
         self.assertEqual(F.classify("xyz"), F.UNCLASSIFIED)
+    def test_observed_2026_12_19_gaps_now_classified(self):   # regression for the 12 Odoo MCP errors and the sp_search 403
+        self.assertEqual(F.classify("Request-sent"), F.TRANSPORT_STATE)
+        self.assertEqual(F.classify("Idle"), F.TRANSPORT_STATE)
+        self.assertEqual(F.classify("Client error '403 Forbidden' for url"), F.PERMISSION)
+        self.assertEqual(F.RECOVERY[F.PERMISSION], "change_route_no_retry")
 
 def ev(**kw):
     base = dict(attempted_outcome="a", actual_result="SUCCESS", tool="t", source="s", identity="claude_code", first_attempt_success=True, ts="2026-12-19T12:00:00Z")
