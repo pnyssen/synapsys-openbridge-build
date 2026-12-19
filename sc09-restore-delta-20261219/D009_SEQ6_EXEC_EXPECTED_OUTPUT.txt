@@ -1,0 +1,63 @@
+A01 fixtures/PKT-20261219-AVALIRA-OWNER-EVIDENCE-001.json OK
+A01 fixtures/PKT-20261219-D002-PW399-METHOD-KIND-001.json OK
+A01 fixtures/PKT-20261219-D007-PW399-RELEASE-INQUIRY-001.json OK
+A01 fixtures/PKT-20261219-D009-PW399-CHALLENGE-001.json OK
+A01 fixtures/PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001.json OK
+A01 gate_route_classifier.py OK
+A01 n8n/ADDITIVE_PATCH.json OK
+A01 promotion_gate.py OK
+A01 tests/nodes_sim.test.js OK
+A01 tests/parity.test.js OK
+A01 tests/run_mutants.py OK
+A01 tests/run_promotion_mutants.py OK
+A01 tests/test_a03_a09.py OK
+A01 tests/test_classifier.py OK
+A01 tests/test_promotion_gate.py OK
+A01 classify_core.js extracted from the patched Classify node OK
+A02 patch adds 6 nodes OK
+A02 http nodes GET only, no body OK
+A02 credential only lt9ruoIiqiwvA2Hf OK
+A02 all nodes onError continueRegularOutput OK
+A02 connections are one chain from Verify Live Navigator Cycle, nothing after Classify OK
+A02 export comparison NOT_RUN (no EXPORT path set)
+UT test_a03_a09.A03.test_no_class_implies_acceptance PASS
+UT test_a03_a09.A03.test_sensor_is_get_only_and_terminal PASS
+UT test_a03_a09.A04.test_executor_target_conflict PASS
+UT test_a03_a09.A04.test_second_prefix_ignored PASS
+UT test_a03_a09.A04.test_summary_counts_ambiguous_apart PASS
+UT test_a03_a09.A04.test_unknown_executor_ambiguous PASS
+UT test_a03_a09.A04.test_unreadable_never_routed PASS
+UT test_a03_a09.A04.test_worker_prefix_with_owner_target_not_actionable PASS
+UT test_a03_a09.A07A08.test_return_at_other_packets_path_ignored PASS
+UT test_a03_a09.A07A08.test_same_return_bytes_cannot_serve_other_packet PASS
+UT test_a03_a09.A07A08.test_unavailable_read_is_not_promotion PASS
+UT test_classifier.T.test_prefix_must_be_at_start PASS
+UT test_classifier.T.test_real_five_packets PASS
+UT test_classifier.T.test_unaddressed PASS
+UT test_classifier.T.test_unknown_executor_not_worker PASS
+UT test_classifier.T.test_worker_prefix PASS
+UT test_promotion_gate.T.test_10_crash_after_claim_resumes_once PASS
+UT test_promotion_gate.T.test_11_crash_after_effect_no_second_effect PASS
+UT test_promotion_gate.T.test_12_two_runs_one_claim PASS
+UT test_promotion_gate.T.test_13_corrupt_receipt_fails_closed PASS
+UT test_promotion_gate.T.test_14_oversize PASS
+UT test_promotion_gate.T.test_15_context_missing_or_not_entitled PASS
+UT test_promotion_gate.T.test_16_expiry_and_no_clock PASS
+UT test_promotion_gate.T.test_17_same_return_other_context_is_a_different_claim PASS
+UT test_promotion_gate.T.test_1_correct_binding_promotes_one PASS
+UT test_promotion_gate.T.test_2_wrong_hash PASS
+UT test_promotion_gate.T.test_3_wrong_path PASS
+UT test_promotion_gate.T.test_4_replay PASS
+UT test_promotion_gate.T.test_5_duplicate_return_contained PASS
+UT test_promotion_gate.T.test_6_partial_file PASS
+UT test_promotion_gate.T.test_7_missing_header PASS
+UT test_promotion_gate.T.test_7b_binding_for_other_packet PASS
+UT test_promotion_gate.T.test_8_untrusted_content_contained PASS
+UT test_promotion_gate.T.test_9_max_one_per_run PASS
+UT total 34
+JS parity PASS rc=0 parity ok 5
+JS node sim PASS rc=0 node sim ok
+MUT classifier PASS rc=0 mutants killed 10/10
+MUT promotion PASS rc=0 promotion mutants killed 18/18
+NOT_INCLUDED sensor mutants (need the prestate export and build_patch), native n8n, native Worker, A10 to A12
+OUTPUT_SHA256 a9c3147e9826bd1dc3b35819e1ee7de68edce0865d8d02ab21877c84abf3045d
