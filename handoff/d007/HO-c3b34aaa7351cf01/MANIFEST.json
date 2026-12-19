@@ -1,0 +1,26 @@
+{
+ "brief_sha256": "ede1f1bf053becdf0b618cc441e98e74b75bda35a8913c64ca1556d322e23f0c",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_INBOX_ROUTE_STATE_CR_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 9123,
+   "name": "ADDITIVE_PATCH.json",
+   "sha256": "2493e56c46276a1a21c1680ae5feecd3a1d6f4d9541012168d4308162f1b8453"
+  },
+  {
+   "bytes": 6225,
+   "name": "CR_D007_SC09_INBOX_ROUTE_STATE.md",
+   "sha256": "c0adc5d25a9737db1cfe3c2679e3f22f9bb23ca0a94f25ba486255297c2b23b2"
+  },
+  {
+   "bytes": 8975,
+   "name": "sc09_restore_src.tgz",
+   "sha256": "63df5e8ca89b7dc5b89c9cb6e01821aeb345922b0045655360155059ad2009de"
+  }
+ ],
+ "handoff_id": "HO-c3b34aaa7351cf01",
+ "note": "SC-09 INBOX route-state CR 2026-12-19; candidate, non-authorising",
+ "owner": "d007",
+ "return_binding_line": null
+}
