@@ -23,6 +23,16 @@ class RealCases(unittest.TestCase):
     def test_case3_hold_without_attempts(self):
         r = check_return("Part D - Combined release: HOLD"); self.assertFalse(r["accepted"]); self.assertIn("HOLD_WITHOUT_ATTEMPTS", r["codes"])
 
+class ImplicitStops(unittest.TestCase):
+    def test_prose_stop_without_token_is_gated(self):  # the seat wording: no status token at all
+        for t in ("I cannot retrieve the file, so I am reporting a boundary.", "The connector was unable to read the path.", "The file is unavailable."):
+            r = check_return(t); self.assertFalse(r["accepted"], t); self.assertIn("NO_LEDGER_BLOCK", r["codes"])
+    def test_prose_stop_with_full_ledger_accepted(self):
+        t = "I could not retrieve the file after retries." + led([E(), E(attempt=2, ts="2026-12-19T12:00:05Z"), E(tool="ms.read", route="alternate", ts="2026-12-19T12:00:10Z", error="HTTP 403")])
+        self.assertTrue(check_return(t)["accepted"])
+    def test_ordinary_prose_not_gated(self):
+        self.assertTrue(check_return("Retrieved the file; bytes and sha256 match. Review complete and filed.")["accepted"])
+
 class Accepts(unittest.TestCase):
     def test_no_stop_claim_not_gated(self):
         self.assertTrue(check_return("Reviewed and filed. All parts PASS.")["accepted"])

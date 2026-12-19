@@ -22,12 +22,16 @@ def _ts(s):
     except Exception:
         return None
 
+IMPLICIT = re.compile(r"\b(cannot|can't|can not|could not|couldn't|unable to|failed to|not able to)\s+(retrieve|read|access|fetch|reach|file|write|open)\b|\b(reporting|report) (a )?boundary\b|\b(is|are|was|were) (currently )?(unavailable|inaccessible)\b", re.I)
+
 def claims(text):
     """Stop claims made as status tokens: a token on its own, or after 'status:'/'disposition:'/'result:' or bold/heading."""
     found = set()
     for tok in STOP_CLAIMS:
         if re.search(r"(?<![A-Za-z_])" + tok + r"(?![A-Za-z_])", text):
             found.add(tok)
+    if IMPLICIT.search(text):
+        found.add("UNAVAILABLE")  # a stop stated in prose is gated like the token
     return sorted(found)
 
 def parse_ledger(text):

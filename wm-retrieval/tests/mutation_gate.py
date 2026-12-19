@@ -11,6 +11,7 @@ M = [("alt tried check removed", 'if not alt and not str((d or {}).get("alternat
  ("ts regression unchecked", 'if prev_ts and t < prev_ts:', 'if False:'),
  ("hold_basis owner not required", 'and str(hold_basis.get("owner", "")).strip() and', 'and True and'),
  ("stop w/o ledger allowed", 'reject.append("STOP_WITHOUT_ATTEMPTS")', 'pass'),
+ ("implicit prose stops ungated", 'if IMPLICIT.search(text):', 'if False:'),
  ("hold_basis excuses retrieval stop", 'non_tool_hold = (cl == ["HOLD"] and', 'non_tool_hold = (True and')]
 killed = 0
 for name, a, b in M:
