@@ -1,0 +1,7 @@
+{
+ "id": "PKT-20261219-D002-PW399-METHOD-KIND-001",
+ "goal": "Resolve PW399 baseline qualification and Context kind by the actual D002 owner; apply to 396/394 where justified.",
+ "target_lane": "D002 via existing Mesh Queue Worker relay",
+ "expected_return": "MESH_QUEUE/RETURNS/PKT-20261219-D002-PW399-METHOD-KIND-001--return.md",
+ "_note": "field subset copied verbatim from MESH_QUEUE/INBOX/PKT-20261219-D002-PW399-METHOD-KIND-001.json (read 2026-12-19)"
+}

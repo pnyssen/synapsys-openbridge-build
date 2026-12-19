@@ -1,0 +1,7 @@
+{
+ "id": "PKT-20261219-D009-PW399-CHALLENGE-001",
+ "goal": "EXECUTOR: d009 \u2014 independently challenge PW399 v0.2 and owner-routing correction; identify residual release blockers in one return.",
+ "target_lane": "D009 independent assurance via existing Mesh Queue Worker",
+ "expected_return": "MESH_QUEUE/RETURNS/PKT-20261219-D009-PW399-CHALLENGE-001--return.md",
+ "_note": "field subset copied verbatim from MESH_QUEUE/INBOX/PKT-20261219-D009-PW399-CHALLENGE-001.json (read 2026-12-19)"
+}
