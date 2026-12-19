@@ -14,7 +14,10 @@ Closes the D007 findings for grant SDG-20261219-001 (runtime binding, revocation
 * IDEMPOTENCE: a repeated request_id returns the first record (no second decision, no second count); the same id with different
   content is refused. A replay is a HISTORICAL RECEIPT, never current authority: current authority (fresh revocation read, ratification,
   grant sha, validity window) is re-checked first; if it fails the replay is refused (REFUSED_REPLAY_NOT_CURRENT) and the historical
-  record is returned only nested as `historical_receipt` with executable=False.
+  record is returned only nested as `historical_receipt` with executable=False. A replay NEVER appends to the chain.
+* REFUSAL SHAPE (decided 2026-12-19): every value returned by `invoke` carries an explicit `executable` bool. A FRESH request that is refused or
+  escalated is a decision and IS audited (one appended record, executable=False); a REPLAY refusal and an audit-custody failure append nothing.
+  `gate(record)` returns {"executable", "reason"}; `authorise_execution` keeps the (ok, why) tuple.
 * EXECUTION GATE: `authorise_execution(record)` is the one check an executor must pass at the moment of effect: the record must be in the
   verified, anchored chain and current authority must hold now. A receipt alone never authorises execution.
 
@@ -248,7 +251,7 @@ class Runtime:
         if ok and r.get("grant_sha256") != grant["_sha256"]:
             ok, why = False, "historical receipt was issued under a different grant file"
         if ok:
-            return dict(r, replayed=True, historical=True, executable=True, authority_checked_at=now)
+            return dict(r, replayed=True, historical=True, executable=bool(r.get("executable") is True and r.get("outcome") == "DECIDED_ALLOW"), authority_checked_at=now)
         return {"outcome": "REFUSED_REPLAY_NOT_CURRENT", "replayed": True, "executable": False, "unrecorded": True, "at": now,
                 "reason": "current authority does not hold: " + why, "runtime": RUNTIME_ID,
                 "historical_receipt": dict(r, executable=False)}
@@ -270,9 +273,14 @@ class Runtime:
         except Exception as e:
             return False, "gate error (fail closed): " + str(e)[:80]
 
+    def gate(self, record):
+        """Explicit-shape execution gate: {"executable": bool, "reason": str}. executable is True only when authorise_execution passes now."""
+        ok, why = self.authorise_execution(record)
+        return {"executable": bool(ok), "reason": why}
+
     def _unrecorded(self, why, now):
         return {"outcome": "REFUSED_AUDIT_CUSTODY", "unrecorded": True, "at": now, "reason": why, "runtime": RUNTIME_ID,
-                "action": "no decision; D007/Steward must repair custody (restore chain or anchors); nothing is appended"}
+                "executable": False, "action": "no decision; D007/Steward must repair custody (restore chain or anchors); nothing is appended"}
 
     def _record(self, req, grant, rat, revs, now, chain, forced=None):
         gid = grant["grant_id"]
@@ -285,8 +293,11 @@ class Runtime:
                     "request_sha256": sha(json.dumps(req, sort_keys=True, separators=(",", ":"))), "domain": req.get("domain"),
                     "summary": str(req.get("summary", ""))[:200], "evaluation": forced[0], "outcome": forced[0], "rules": [forced[1]], "reason": forced[2],
                     "acts_as": "AGENTIC_STEWARD on behalf of Phil (Steward)", "authority_note": "no authority created", **extra}
+            base["executable"] = False
             rec = S.append(trial, base)
         else:
+            probe = S.decide(req, grant, rat, revs, now, list(trial), {"decisions_today": count}, extra)
+            extra["executable"] = (probe.get("mode") == "DECIDE" and probe.get("outcome") == "DECIDED_ALLOW")
             rec = S.decide(req, grant, rat, revs, now, trial, {"decisions_today": count}, extra)
         # anchor FIRST (create-only); if it fails nothing is appended and nothing is released
         prev_raw = self.anchors.read_all()
@@ -299,4 +310,4 @@ class Runtime:
             return self._unrecorded("anchor write failed, decision not released: " + str(e)[:80], now)
         with open(self.audit_path, "ab") as f:
             f.write((json.dumps(rec, sort_keys=True) + "\n").encode()); f.flush(); os.fsync(f.fileno())
-        return rec
+        return rec   # `executable` is inside the hashed record: True only for a fresh DECIDED_ALLOW under DECIDE

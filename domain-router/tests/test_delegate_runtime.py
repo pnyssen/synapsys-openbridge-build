@@ -232,3 +232,23 @@ def test_gate_fails_closed_when_grant_unreadable(env):
     r = env.call(); env.grant.b = OSError("x"); ok, why = env.rt.authorise_execution(r); assert ok is False and "fail closed" in why
 def test_gate_refuses_record_with_valid_hash_but_altered_fields(env):
     r = env.call(); f = dict(r, domain="D001"); assert env.rt.authorise_execution(f)[0] is False
+
+# explicit return shape and append policy (decided 2026-12-19 after D009 source review)
+def test_every_return_has_explicit_executable_bool(env):
+    outs = [env.call(1), env.call(2, invoker="nobody"), env.call(3, touches=["spend"]), env.call(1)]
+    env.rev.b = REVOKE; outs += [env.call(1), env.call(4)]
+    for o in outs: assert isinstance(o["executable"], bool)
+    assert [o["executable"] for o in outs[:3]] == [True, False, False]
+def test_fresh_refusal_appends_exactly_one_audited_record_not_executable(env):
+    env.rev.b = REVOKE; n = len(env.rt.chain()); r = env.call(); assert r["executable"] is False and len(env.rt.chain()) == n + 1
+def test_replay_refusal_appends_nothing(env):
+    env.call(); env.rev.b = REVOKE; n = len(env.rt.chain()); r = env.call(); assert r["executable"] is False and len(env.rt.chain()) == n
+def test_replay_of_refused_record_never_executable(env):
+    env.call(1, invoker="nobody"); r = env.call(1, invoker="nobody"); assert r["replayed"] is True and r["executable"] is False
+def test_custody_failure_not_executable_and_appends_nothing(env):
+    env.call(); lines_ = lines(env); open(env.rt.audit_path, "wb").write(lines_[0][:-5] + b"x\n"); r = env.call(2)
+    assert r["executable"] is False and r["unrecorded"] is True
+def test_gate_shape_explicit(env):
+    r = env.call(); g = env.rt.gate(r); assert g["executable"] is True and isinstance(g["reason"], str)
+    env.rev.b = REVOKE; g = env.rt.gate(r); assert g["executable"] is False and "revoked" in g["reason"]
+    assert env.rt.gate(None)["executable"] is False
