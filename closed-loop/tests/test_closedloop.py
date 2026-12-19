@@ -152,5 +152,17 @@ class T(unittest.TestCase):
         m = e.metrics()
         self.assertEqual((m["accepted"], m["steward_boundaries"], m["manual_relays"], m["duplicate_applies"], m["unsupported_completion_claims"]), (2, 0, 0, 0, 0))
 
+    def test13_assurance_fail_verdict_blocks(self):
+        e, ex, adv, j = mk(); t = tx(); decide(e, t)
+        e.assurance.verdict = lambda tx: {"lane": "D009", "independent": True, "verdict": "FAIL"}
+        with self.assertRaises(Boundary): e.run(t)
+        self.assertEqual(ex.applies, 0)
+
+    def test14_approval_consumed_once_across_boundary_resume(self):
+        e, ex, adv, j = mk(assure=False); t = tx(); decide(e, t)
+        for _ in range(2):
+            with self.assertRaises(Boundary): e.run(t)
+        self.assertEqual(len(j.of("T1", "APPROVAL_CONSUMED")), 1)
+
 if __name__ == "__main__":
     unittest.main()
