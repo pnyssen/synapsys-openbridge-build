@@ -1,0 +1,19 @@
+Task277 host script v3: producer mutation check (offline, fake docker; mutants applied to COPIES only; producer evidence, not independent assurance)
+Each mutant removes one control from task277_host_intervention_v3.sh and is run against the v3 new runner and the preserved v2 runner.
+KILLED  m01 skip neutralisation readback (count must be 0)
+KILLED  m07 bundle failure ignored (exit stays 0)
+KILLED  m08 unresolved T0 predicate treated as PASS
+KILLED  m09 T0 collection treated as qualification PASS
+KILLED  m11 G2 COMPLETE ignores functional filestore result
+KILLED  m12 rollback behaviour comparison skipped
+KILLED  m13 blind probe accepted (upgraded equals baseline)
+KILLED  m14 no neutralisation re-application before native tests
+KILLED  m15 restored filestore not mounted into scratch Odoo
+KILLED  m16 rolled-back start errors ignored
+KILLED  m04 scan error treated as clean (killed after adding v3_c02_scanner_error_fails_closed)
+KILLED  m05 archive checksum verification removed (killed after adding v3_c03_archive_content_tampered)
+SURVIVED m02 non-numeric neutralisation count allowed: equivalent, the following "= 0" comparison still rejects an empty value (redundant layer)
+SURVIVED m03 canary survival check removed: redundant, the scan of the evidence directory also matches the canary line
+SURVIVED m06 empty-manifest guard removed: redundant, the file-count comparison also rejects it
+SURVIVED m10 bad/missing attachment counts ignored: redundant, ok == sampled is also required
+Negative control: the new runner against the v2 script passes 1 of 27 scenarios (the run before 2 scenarios were added).

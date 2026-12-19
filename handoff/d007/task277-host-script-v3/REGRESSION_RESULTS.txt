@@ -1,0 +1,51 @@
+script: task277_host_intervention_v3.sh sha256 ac9076b1ddbf5b3313d6378b13c217e628e90c4a784d197a53418a6e720b4d16
+== existing v2 runner (14) ==
+PASS  happy_path
+PASS  no_filestore_mount
+PASS  empty_filestore_dir
+PASS  filestore_restore_corrupt
+PASS  restore_fails
+PASS  restore_readback_differs
+PASS  upgrade_fails
+PASS  tests_fail
+PASS  rollback_fails
+PASS  isolation_breached
+PASS  scratch_name_exists
+PASS  scratch_not_owned
+PASS  credential_leak_in_logs
+PASS  backup_fails
+SUMMARY: pass=14 fail=0
+== new v3 runner ==
+PASS  v3_happy_all_gates_pass
+PASS  v3_c01_payment_provider_neutralised
+PASS  v3_c01_neutralise_update_fails
+PASS  v3_c01_residual_active_integration
+PASS  v3_c01_readback_unverifiable
+PASS  v3_c01_payment_provider_residual
+PASS  v3_c02_pem_jwt_aws_redacted
+PASS  v3_c02_redactor_error_blocks_bundle
+PASS  v3_c02_canary_survives_blocks_bundle
+PASS  v3_c02_scanner_error_fails_closed
+PASS  v3_c03_manifest_generation_fails
+PASS  v3_c03_manifest_silently_empty
+PASS  v3_c03_archive_creation_fails
+PASS  v3_c03_archive_corrupt_detected
+PASS  v3_c03_archive_content_tampered
+PASS  v3_c04_predicate_mismatch
+PASS  v3_c04_missing_evidence_unresolved
+PASS  v3_c04_no_module_evidence_unresolved
+PASS  v3_c04_collection_incomplete
+PASS  v3_c05_attachments_unreadable_bad
+PASS  v3_c05_attachments_missing
+PASS  v3_c05_no_attachments_cannot_demonstrate
+PASS  v3_c05_orm_probe_fails
+PASS  v3_c05_no_filestore_functional_incomplete
+PASS  v3_c06_structural_ok_functional_differs
+PASS  v3_c06_probe_blind_not_accepted
+PASS  v3_c06_rolledback_app_will_not_start
+PASS  v3_c06_rolledback_app_logs_errors
+PASS  v3_c06_structural_rollback_fails
+SUMMARY(v3 new): pass=29 fail=0
+RUN_ALL: ALL PASS
+bash -n script: OK
+run at 2026-12-19T07:20:09Z producer environment, fake docker only; native host behaviour not verified
