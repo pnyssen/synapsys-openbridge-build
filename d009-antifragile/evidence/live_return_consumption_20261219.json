@@ -1,0 +1,35 @@
+[
+ {
+  "id": "PKT-20261214-CHG799-D009-T1T4-POSITIVE",
+  "status": "RETURN_PRESENT_VERIFIED",
+  "verdict_first": "PASS",
+  "verdict_last": "PASS",
+  "report_status": "D009_ASSURANCE_COMPLETE",
+  "flags": [
+   "PASS_WITHOUT_EXECUTION_STATEMENT"
+  ]
+ },
+ {
+  "id": "PKT-20261214-CHG799-D009-T2T3-NEGATIVE",
+  "status": "RETURN_PRESENT_VERIFIED",
+  "verdict_first": "HOLD",
+  "verdict_last": "HOLD",
+  "report_status": "NOT_REVIEWED",
+  "flags": [
+   "VERDICT_WITHOUT_REVIEW",
+   "NO_CLOSING_VERDICT",
+   "EXPECTED_HASH_PLACEHOLDER"
+  ]
+ },
+ {
+  "id": "PKT-20261215-D009-TASK275-V20-SIGNING-ASSURANCE-001",
+  "status": "BYTES_VERIFIED_BY_sp_read_bytes_ONLY_EXCERPT_PARSED",
+  "bytes": 20699,
+  "sha256": "a9aa13272ff6335befbd24c3fb7588376a0771c0c0e9235bd99b10a0c1aba25b",
+  "flags": [
+   "COMPLETION_LABEL_OVERSTATES"
+  ],
+  "report_status": "D009_ASSURANCE_COMPLETE",
+  "verdict_last": "HOLD"
+ }
+]

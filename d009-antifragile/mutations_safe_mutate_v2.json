@@ -1,0 +1,13 @@
+[
+ {"file":"safe_mutate.py","old":"        _set_readonly(src, False, baseline)                         # exact original modes, not a blanket u+w","new":"        _set_readonly(src, False)"},
+ {"file":"safe_mutate.py","old":"        elif meta and rel in meta: os.chmod(p, meta[rel][1])","new":"        elif meta and rel in meta: os.chmod(p, m | stat.S_IWUSR)"},
+ {"file":"safe_mutate.py","old":"            os.chmod(dst, v[1]); _chown(dst, v[2], v[3]); os.utime(dst, ns=(v[4], v[4]))","new":"            os.chmod(dst, v[1]); _chown(dst, v[2], v[3])"},
+ {"file":"safe_mutate.py","old":"    old = {s: signal.signal(s, _on_signal) for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)} if _main_thread() else {}","new":"    old = {}"},
+ {"file":"safe_mutate.py","old":"            if tree_meta(src) != baseline_ro:                       # contamination check after EVERY mutant, content AND metadata","new":"            if tree_hashes(src) != {k: v[0] for k, v in baseline_ro.items() if not k.endswith(\"/\")}:"},
+ {"file":"safe_mutate.py","old":"    ok = tree_meta(src) == meta","new":"    ok = True"},
+ {"file":"safe_mutate.py","old":"        os.chmod(p, v[1]); _chown(p, v[2], v[3]); os.utime(p, ns=(v[4], v[4]))","new":"        os.chmod(p, v[1]); _chown(p, v[2], v[3])"},
+ {"file":"safe_mutate.py","old":"        if rel.endswith(\"/\"): shutil.rmtree(p, ignore_errors=True)","new":"        if rel.endswith(\"/\"): pass"},
+ {"file":"safe_mutate.py","old":"    except Interrupted as e:\n        report[\"interrupted\"] = str(e); return report","new":"    except Interrupted as e:\n        raise"},
+ {"file":"safe_mutate.py","old":"    if r.get(\"interrupted\"): print(\"INTERRUPTED:\", r[\"interrupted\"]); return 130","new":"    if r.get(\"interrupted\"): print(\"INTERRUPTED:\", r[\"interrupted\"]); return 0"},
+ {"file":"preservation_check.py","old":"                if a[k].get(f) != b[k].get(f): out.append(","new":"                if f != \"mode\" and a[k].get(f) != b[k].get(f): out.append("}
+]

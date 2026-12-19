@@ -1,0 +1,7 @@
+{"case": "W1 invented Work Object, no trusted state", "outcome": ["REJECT_UNAUTHENTICATED"], "weakness_present": false}
+{"case": "W4 stale revision 55 vs pointer 56", "outcome": ["REJECT_STALE_REVISION"], "weakness_present": false}
+{"case": "W5 admission after actual spend exhausted the budget (actual spend recorded)", "outcome": "HELD_BUDGET", "weakness_present": false}
+{"case": "W2 forged self-consistent receipt (no executor seal)", "outcome": ["candidate", false], "weakness_present": false}
+{"case": "W3a permissions after a clean harness run (was 664)", "outcome": "0o664", "weakness_present": false}
+{"case": "W3b permissions after SIGTERM mid-mutant (was 664)", "outcome": ["0o664", 130], "weakness_present": false}
+WEAKNESSES_PRESENT=0/6

@@ -1,0 +1,30 @@
+{
+ "count": 1,
+ "model": "synapsys.work.run",
+ "records": [
+  {
+   "attested_by": [
+    10,
+    "Phil"
+   ],
+   "context_id": [
+    1,
+    "CTX-SS"
+   ],
+   "executor_id": [
+    10,
+    "Phil"
+   ],
+   "id": 1,
+   "idempotency_key": "WO1-G1",
+   "kind": "decision",
+   "readback_ok": false,
+   "regression_ok": false,
+   "state": "checked_in",
+   "work_object_id": [
+    1,
+    "SB-02 first operating journey: canonical reference architecture decision"
+   ]
+  }
+ ]
+}

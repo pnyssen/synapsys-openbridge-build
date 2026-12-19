@@ -1,0 +1,8 @@
+{
+ "allowance": null,
+ "reserve_percent": 15,
+ "schema": "token-ledger-v1",
+ "state": "UNKNOWN",
+ "state_reason": "no meter reading yet",
+ "worker_used": null
+}

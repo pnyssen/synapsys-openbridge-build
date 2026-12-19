@@ -1,0 +1,94 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "5553e70868b7bfb8a247642a93fbc12b959b48b03fe2189bf3bb8112e6efbd65",
+ "files": 78,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "safe_mutate.py",
+   "old": "        _set_readonly(src, False, baseline)                         # ",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 2,
+   "file": "safe_mutate.py",
+   "old": "        elif meta and rel in meta: os.chmod(p, meta[rel][1])",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 3,
+   "file": "safe_mutate.py",
+   "old": "            os.chmod(dst, v[1]); _chown(dst, v[2], v[3]); os.utime(dst",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 4,
+   "file": "safe_mutate.py",
+   "old": "    old = {s: signal.signal(s, _on_signal) for s in (signal.SIGTERM, s",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 5,
+   "file": "safe_mutate.py",
+   "old": "            if tree_meta(src) != baseline_ro:                       # ",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 6,
+   "file": "safe_mutate.py",
+   "old": "    ok = tree_meta(src) == meta",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 7,
+   "file": "safe_mutate.py",
+   "old": "        os.chmod(p, v[1]); _chown(p, v[2], v[3]); os.utime(p, ns=(v[4]",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 8,
+   "file": "safe_mutate.py",
+   "old": "        if rel.endswith(\"/\"): shutil.rmtree(p, ignore_errors=True)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 9,
+   "file": "safe_mutate.py",
+   "old": "    except Interrupted as e:\n        report[\"interrupted\"] = str(e); r",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 10,
+   "file": "safe_mutate.py",
+   "old": "    if r.get(\"interrupted\"): print(\"INTERRUPTED:\", r[\"interrupted\"]); ",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 11,
+   "file": "preservation_check.py",
+   "old": "                if a[k].get(f) != b[k].get(f): out.append(",
+   "status": "KILLED",
+   "rc": 1
+  }
+ ],
+ "contaminated": false,
+ "interrupted": null,
+ "work": "/tmp/safemut_zef1dmjl",
+ "baseline_rc": 0,
+ "final_tree_id": "5553e70868b7bfb8a247642a93fbc12b959b48b03fe2189bf3bb8112e6efbd65",
+ "source_unchanged": true,
+ "killed": 11,
+ "survived": 0,
+ "invalid": 0,
+ "infra": 0
+}

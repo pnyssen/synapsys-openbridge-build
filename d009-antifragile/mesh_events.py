@@ -92,7 +92,7 @@ def work_object_id(p):
     """Work Object identity for idempotency. The handover envelope key is parent_work_object_id (CURRENT.md HANDOVER INDEX);
     if a packet carries none, fall back to the packet id (so distinct packets never collapse; an exact replay still does).
     With a trusted work_object_contexts registry the claimed id must exist there and belong to the packet's Context."""
-    return p.get("parent_work_object_id") or p["id"]
+    return p.get("work_object_id") or p.get("parent_work_object_id") or p["id"]
 
 def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units, authenticated, now_epoch,
                   per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None, entitled_contexts=None, work_object_contexts=None):
@@ -116,4 +116,34 @@ def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units,
                 {"context": p["context"], "work_object": work_object_id(p), "evidence_pins": [s["sha256"] for s in p["sources"]]})))
     with open(outbox, "a") as f:
         for r in out: f.write(json.dumps(dict(r, ts=time.time()), sort_keys=True)+"\n")
+    return out
+
+def scan_operational(packets, returns, sha_lookup, state_dir, outbox, budget_units, tokens, trusted, now_epoch,
+                     per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None, ttl=600):
+    """OPERATIONAL scan (SUPPLEMENT04 consolidated delta). Same addressing, validation, triggers and run cap as scan_contract, but
+    admission goes through Admission.admit_operational: signed token (tokens[packet_id], issued by the credential holder), a fresh
+    trusted-state read, registry Work Object, Context entitlement of the actor, revision pointer, known spend, D007 release
+    reference for protected classes. No trusted state => no operational admission. UIQ is an ORDINAL tie-break only (stale or
+    absent UIQ is reported and ignored). Writes only the outbox; the Worker consumes it."""
+    adm = Admission(state_dir, budget_units); out = []; ready = []
+    ui = trusted.uiq_status() if trusted is not None else "UIQ_ABSENT"
+    for fn, p in packets:
+        if not isinstance(p, dict) or not str(p.get("goal", "")).startswith(prefix):
+            out.append(dict(packet=fn, decision="IGNORED_NOT_ADDRESSED")); continue
+        defects = validate_packet(p, verbs)
+        if defects: out.append(dict(packet=fn, decision="REPORT_MALFORMED_TO_WORKER", defects=defects)); continue
+        trig = signals(p, returns, sha_lookup, now_epoch, created_epoch=(created_epochs or {}).get(p["id"]))
+        if not trig: out.append(dict(packet=fn, decision="NO_TRIGGER")); continue
+        rank = trusted.uiq_rank(p.get("uiq_ref")) if trusted is not None else None
+        ready.append((0 if p["priority"] == "NOW" else 1, 10**6 if rank is None else rank, str(p["id"]), fn, p, trig))
+    ready.sort(key=lambda r: r[:3])
+    for n, (_, _, _, fn, p, trig) in enumerate(ready):
+        if n >= per_run_max: out.append(dict(packet=fn, decision="DEFERRED_RUN_CAP")); continue
+        sc = {"context": p["context"], "work_object": work_object_id(p), "evidence_pins": [s["sha256"] for s in p["sources"]],
+              "state_revision": p.get("state_revision"), "state_sha256": p.get("state_sha256"), "packet_id": p["id"],
+              "release_class": p["scope"]["release_class"], "d007_release_ref": p["scope"].get("d007_release_ref")}
+        for t in trig:
+            out.append(dict(packet=fn, trigger=t, uiq=ui, decision=adm.admit_operational({"trigger": t}, tokens.get(p["id"]), sc, trusted, now_epoch, ttl=ttl)))
+    with open(outbox, "a") as f:
+        for r in out: f.write(json.dumps(dict(r, ts=time.time()), sort_keys=True) + "\n")
     return out

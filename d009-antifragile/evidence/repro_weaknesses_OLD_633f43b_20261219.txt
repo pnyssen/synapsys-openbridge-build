@@ -1,0 +1,7 @@
+{"case": "W1 invented Work Object, no trusted state", "outcome": ["ADMITTED"], "weakness_present": true}
+{"case": "W4 stale revision 55 vs pointer 56", "outcome": ["ADMITTED"], "weakness_present": true}
+{"case": "W5 admission after actual spend exhausted the budget (no actual-spend input exists; count only)", "outcome": "ADMITTED", "weakness_present": true}
+{"case": "W2 forged self-consistent receipt (no executor seal)", "outcome": ["tested", true], "weakness_present": true}
+{"case": "W3a permissions after a clean harness run (was 664)", "outcome": "0o644", "weakness_present": true}
+{"case": "W3b permissions after SIGTERM mid-mutant (was 664)", "outcome": ["0o444", -15], "weakness_present": true}
+WEAKNESSES_PRESENT=6/6

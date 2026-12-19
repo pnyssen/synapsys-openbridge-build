@@ -1,0 +1,14 @@
+EXCERPT ONLY (first 14 header lines and the final line of the real return; full bytes verified by sp_read_bytes: 20699 B, sha256 a9aa13272ff6335befbd24c3fb7588376a0771c0c0e9235bd99b10a0c1aba25b, equals the Worker QUEUE_GATE record). Decoded from the same sp_read_bytes response.
+# RETURN_D009_TASK275_V20_SIGNING_ASSURANCE_20261215_v1
+
+status: D009_ASSURANCE_COMPLETE
+verdict: HOLD
+authority: NON_AUTHORISING_ASSURANCE_ONLY
+processor_provider: OpenAI API
+processor_model: gpt-5.5-2026-04-23
+engine: n8n D009 Independent Assurance v2 (OpenAI primary), execution 531399
+filed_at_utc: 2026-12-15T11:44:58.635Z
+...
+- Executed test counts by this review: executed: 0, passed: 0, failed: 0, skipped: 0 (Test 5)
+...
+verdict: HOLD

@@ -1,0 +1,27 @@
+{
+ "count": 1,
+ "model": "synapsys.work.object",
+ "records": [
+  {
+   "acceptor_id": false,
+   "code": "WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001",
+   "context_id": [
+    1,
+    "CTX-SS"
+   ],
+   "eligible": true,
+   "execution_state": "decision_recorded",
+   "expected_return": "Steward-accepted architecture decision for WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001",
+   "id": 1,
+   "importance": false,
+   "name": "SB-02 first operating journey: canonical reference architecture decision",
+   "quality": false,
+   "state_revision": 0,
+   "state_sha256": false,
+   "status": "open",
+   "uiq": "- / - / -",
+   "urgency": false,
+   "write_date": "2026-12-06 01:58:40"
+  }
+ ]
+}

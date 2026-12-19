@@ -1,0 +1,25 @@
+{
+ "count": 2,
+ "model": "synapsys.context",
+ "records": [
+  {
+   "code": "CTX-BASIN",
+   "id": 2,
+   "member_ids": [],
+   "partner_id": false,
+   "steward_user_id": false,
+   "write_date": "2026-11-27 14:27:38"
+  },
+  {
+   "code": "CTX-SS",
+   "id": 1,
+   "member_ids": [],
+   "partner_id": false,
+   "steward_user_id": [
+    10,
+    "Phil"
+   ],
+   "write_date": "2026-11-30 23:46:55"
+  }
+ ]
+}

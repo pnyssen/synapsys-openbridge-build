@@ -1,0 +1,2227 @@
+[
+ {
+  "budget": 10,
+  "expected": [
+   "ADMITTED_OPERATIONAL"
+  ],
+  "key_present": true,
+  "name": "ok",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "ADMITTED_OPERATIONAL"
+  ],
+  "key_present": true,
+  "name": "member",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 77,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_TRUSTED_STATE"
+  ],
+  "key_present": true,
+  "name": "state_none",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": true,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_AUTH_KEY"
+  ],
+  "key_present": false,
+  "name": "no_key",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_UNAUTHENTICATED"
+  ],
+  "key_present": true,
+  "name": "bad_key",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "other-key-0000000000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_UNAUTHENTICATED"
+  ],
+  "key_present": true,
+  "name": "expired",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799995000,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_UNAUTHENTICATED"
+  ],
+  "key_present": true,
+  "name": "future",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1800000100,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_TOKEN_SCOPE_MISMATCH"
+  ],
+  "key_present": true,
+  "name": "token_pkt",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "OTHER",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_TOKEN_SCOPE_MISMATCH"
+  ],
+  "key_present": true,
+  "name": "token_wo",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-2"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_TOKEN_SCOPE_MISMATCH"
+  ],
+  "key_present": true,
+  "name": "token_rev",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 55,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:STALE_OR_UNDATED_READ"
+  ],
+  "key_present": true,
+  "name": "stale_read",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 5000,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_WORK_OBJECT_REGISTRY"
+  ],
+  "key_present": true,
+  "name": "no_registry",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": null
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_CONTEXT_ENTITLEMENT_RECORD"
+  ],
+  "key_present": true,
+  "name": "no_ctx",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": null,
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_REVISION_POINTER"
+  ],
+  "key_present": true,
+  "name": "no_ptr",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": null,
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_CAPSULE_REVISION"
+  ],
+  "key_present": true,
+  "name": "no_capsule",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": null,
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_TRUSTED_STATE:NO_SPEND_RECORD"
+  ],
+  "key_present": true,
+  "name": "no_spend",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": null,
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_WORK_OBJECT_UNKNOWN"
+  ],
+  "key_present": true,
+  "name": "wo_unknown",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-9"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-9"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_WORK_OBJECT_NOT_ELIGIBLE"
+  ],
+  "key_present": true,
+  "name": "closed",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "done"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_WORK_OBJECT_NOT_ELIGIBLE"
+  ],
+  "key_present": true,
+  "name": "ineligible",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": false,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_WORK_OBJECT_CONTEXT_MISMATCH"
+  ],
+  "key_present": true,
+  "name": "ctx_mismatch",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-X",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_ACTOR_NOT_ENTITLED"
+  ],
+  "key_present": true,
+  "name": "not_entitled",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 99,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_ACTOR_NOT_ENTITLED"
+  ],
+  "key_present": true,
+  "name": "no_actor",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-X",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-X",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": null,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_STALE_REVISION"
+  ],
+  "key_present": true,
+  "name": "stale_rev",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 55,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 55,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_STALE_REVISION"
+  ],
+  "key_present": true,
+  "name": "stale_sha",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_REVISION_CONFLICT"
+  ],
+  "key_present": true,
+  "name": "rev_conflict",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 51,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "HELD_SPEND_UNKNOWN"
+  ],
+  "key_present": true,
+  "name": "spend_unknown",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": null,
+    "state": "UNKNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "HELD_NEEDS_D007_RELEASE"
+  ],
+  "key_present": true,
+  "name": "protected_no_release",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-02",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "ADMITTED_OPERATIONAL"
+  ],
+  "key_present": true,
+  "name": "protected_with_release",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "d007_release_ref": {
+    "path": "p",
+    "sha256": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+   },
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-02",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_SCOPE"
+  ],
+  "key_present": true,
+  "name": "no_scope_pins",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "ADMITTED_OPERATIONAL",
+   "DUPLICATE_NOOP"
+  ],
+  "key_present": true,
+  "name": "replay",
+  "now": 1800000000,
+  "repeat": true,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 0,
+  "expected": [
+   "HELD_BUDGET"
+  ],
+  "key_present": true,
+  "name": "budget_zero",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 56,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-1"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 56,
+   "work_object": "WO-1"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "ADMITTED_OPERATIONAL"
+  ],
+  "key_present": true,
+  "name": "other_wo_pointer",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": 7,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-2"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": 7,
+   "work_object": "WO-2"
+  }
+ },
+ {
+  "budget": 10,
+  "expected": [
+   "REJECT_NO_REVISION"
+  ],
+  "key_present": true,
+  "name": "other_wo_no_rev",
+  "now": 1800000000,
+  "repeat": false,
+  "scope": {
+   "context": "CTX-SS",
+   "evidence_pins": [
+    "e"
+   ],
+   "packet_id": "P1",
+   "release_class": "RC-00",
+   "state_revision": null,
+   "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+   "work_object": "WO-2"
+  },
+  "state": {
+   "capsule_rev": "C182",
+   "contexts": {
+    "CTX-SS": {
+     "members": [
+      77
+     ],
+     "steward_user": 10
+    },
+    "CTX-X": {
+     "members": [],
+     "steward_user": null
+    }
+   },
+   "pointer": {
+    "revision": 56,
+    "state_sha256": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+    "work_object": "WO-1"
+   },
+   "read_age": 10,
+   "spend": {
+    "remaining": 100,
+    "state": "KNOWN"
+   },
+   "work_objects": {
+    "WO-1": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    },
+    "WO-2": {
+     "context": "CTX-SS",
+     "eligible": true,
+     "odoo_state_revision": 0,
+     "status": "open"
+    }
+   }
+  },
+  "state_none": false,
+  "token": {
+   "actor_user": 10,
+   "issued_at": 1799999995,
+   "key": "conformance-key-0000000000000000",
+   "packet_id": "P1",
+   "state_revision": null,
+   "work_object": "WO-2"
+  }
+ }
+]

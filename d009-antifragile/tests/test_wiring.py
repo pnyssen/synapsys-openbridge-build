@@ -99,7 +99,7 @@ class L(unittest.TestCase):
             t=Transport([Route("wm_exact_bytes",lambda p:(_ for _ in ()).throw(RouteError("HTTP 403","connector"))),Route("gh",lambda p:RET,weight=1)],d+"/st",d+"/rt")
             t.acquire(PIN,wo="WO-V20-D009",ctx="CTX-SYNAPSYS"); t2=Transport([Route("wm_exact_bytes",lambda p:(_ for _ in ()).throw(RouteError("HTTP 403","connector")))],d+"/st",d+"/rt3"); t2.acquire(Pin("x",sha(b"x"),1))
             rt=learning_bridge.run_retest(learning_bridge.key_of("evidence_route:wm_exact_bytes","connector"),
-                [sys.executable,"-I",H+"/test_wiring.py","R.test_wm_bad_base64_and_missing_drop_and_403"])
+                [sys.executable,"-I",H+"/test_wiring.py","R.test_wm_bad_base64_and_missing_drop_and_403"],candidate_tree_id="t"*64,signing_key=b"k"*32)
             s.assertTrue(rt["executed"] and rt["result"]=="pass",rt)
             delta=learning_bridge.build_delta(_r(d+"/st/learning.jsonl").decode(),base,prior,16,"E-D009-TRANSPORT",
                 {"path":WM,"sha256":PIN.sha256,"bytes":PIN.size},

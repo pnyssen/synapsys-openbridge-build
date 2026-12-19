@@ -87,17 +87,17 @@ class RunCap(unittest.TestCase):                   # T02, adjacent fix in the sa
         finally: shutil.rmtree(d)
 
 class LearningTruth(unittest.TestCase):            # defect 3 (T18) + SUPPLEMENT04 receipt identity
-    BASE="a"*64; ART="c"*64; CASE="tests/test_wiring.py::R.test_wm_bad_base64_and_missing_drop_and_403"
+    KEY=b"k"*32; TREE="t"*64; BASE="a"*64; ART="c"*64; CASE="tests/test_wiring.py::R.test_wm_bad_base64_and_missing_drop_and_403"
     def rec(s,ctl,mech,wo="WO",eid=None,ts=100.0,evd="new fixture defect"):
         return {"work_object":wo,"context":"C","failed_control":ctl,"failure_mechanism":mech,"evidence":evd,"affected_scope":"x","event_id":eid or "ev-"+mech,"ts":ts}
     def lines(s,*recs): return "\n".join(json.dumps(r) for r in recs)
     def delta(s, text, retests=None, art=None, case=None):
         return learning_bridge.build_delta(text,s.BASE,s.BASE,20,"E-X",{"path":"p","sha256":"b"*64,"bytes":1},
             {"service_ref":"SC-09","secondary":[],"method_pattern_refs":[],"owner_assignment":"PROPOSED","action_owner":"o"},
-            retests=retests,artifact_sha256=art if art is not None else s.ART,case=case if case is not None else s.CASE)["add_defects"][0]
+            retests=retests,artifact_sha256=art if art is not None else s.ART,case=case if case is not None else s.CASE,receipt_key=s.KEY,candidate_tree_id=s.TREE)["add_defects"][0]
     def receipt(s,text,ctl,mech,argv=None,art=None,case=None):
         ev,wo=learning_bridge.events_for(text,ctl,mech); key=learning_bridge.key_of(ctl,mech)
-        return learning_bridge.run_retest(key,argv or [sys.executable,"-c","print('regression ran')"],binding=learning_bridge.binding_of(ev,wo,art or s.ART,case or s.CASE))
+        return learning_bridge.run_retest(key,argv or [sys.executable,"-c","print('regression ran')"],binding=learning_bridge.binding_of(ev,wo,art or s.ART,case or s.CASE),candidate_tree_id=s.TREE,signing_key=s.KEY)
     def test_d009_unseen_defect_is_pending_never_pass(s):
         d=s.delta(s.lines(s.rec("evidence_route:new_route","novel_mechanism")))
         rt=d["original_failure_retest"]; s.assertEqual((rt["executed"],rt["result"],d["status"]),(False,"not_run","candidate"))

@@ -1,0 +1,4 @@
+trusted_state evidence_class=OPERATIONAL_READ problems=[] uiq=UIQ_STALE(built C171, capsule C182) raw_sha={'work_object': 'f280124b15ae', 'context': 'c6a0621a6858', 'pointer': '9652a648e68b', 'gate': 'c2410d412ced', 'ledger': '594c4a65d1c8', 'uiq': '72f35be30f78'}
+actor = Context steward (Odoo user 10)                                         -> HELD_SPEND_UNKNOWN
+actor = a D009 executor identity (no Odoo user entitled; id 99 is illustrative) -> REJECT_ACTOR_NOT_ENTITLED
+(packet goal is 'RECONCILE_ARCHITECTURE_STATE_V56': not addressed 'EXECUTOR: d009', so scan_operational would IGNORE it; evaluation above is a dry run of the admission decision only. Nothing written to queue/ledger/capsule.)
