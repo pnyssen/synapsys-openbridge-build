@@ -1,0 +1,104 @@
+# Task277 v3.2 producer regression console (raw). Script sha256 5c14c094e810b4af297d9bb2748636bf3966ffb0cb35235e86af74af997a1cec
+# Not independent assurance. Fake docker + host shims only; never run on the real host.
+# Noise disclosed: 'grep: calls.log' lines in two v3 a01 tests and a 'Terminated' line in a09 (as in v3/v3.1); all tests PASS.
+== v2 runner (14) ==
+PASS  happy_path
+PASS  no_filestore_mount
+PASS  empty_filestore_dir
+PASS  filestore_restore_corrupt
+PASS  restore_fails
+PASS  restore_readback_differs
+PASS  upgrade_fails
+PASS  tests_fail
+PASS  rollback_fails
+PASS  isolation_breached
+PASS  scratch_name_exists
+PASS  scratch_not_owned
+PASS  credential_leak_in_logs
+PASS  backup_fails
+SUMMARY: pass=14 fail=0
+== v3 runner (36) ==
+PASS  v3_happy_all_gates_pass
+PASS  v3_c01_payment_provider_neutralised
+PASS  v3_c01_neutralise_update_fails
+PASS  v3_c01_residual_active_integration
+PASS  v3_c01_readback_unverifiable
+PASS  v3_c01_payment_provider_residual
+PASS  v3_c02_pem_jwt_aws_redacted
+PASS  v3_c02_redactor_error_blocks_bundle
+PASS  v3_c02_canary_survives_blocks_bundle
+PASS  v3_c02_scanner_error_fails_closed
+PASS  v3_c03_manifest_generation_fails
+PASS  v3_c03_manifest_silently_empty
+PASS  v3_c03_archive_creation_fails
+PASS  v3_c03_archive_corrupt_detected
+PASS  v3_c03_archive_content_tampered
+PASS  v3_c04_predicate_mismatch
+PASS  v3_c04_missing_evidence_unresolved
+PASS  v3_c04_no_module_evidence_unresolved
+PASS  v3_c04_collection_incomplete
+PASS  v3_c05_attachments_unreadable_bad
+PASS  v3_c05_attachments_missing
+PASS  v3_c05_no_attachments_cannot_demonstrate
+PASS  v3_c05_orm_probe_fails
+PASS  v3_c05_no_filestore_functional_incomplete
+PASS  v3_c06_structural_ok_functional_differs
+PASS  v3_c06_probe_blind_not_accepted
+PASS  v3_c06_rolledback_app_will_not_start
+PASS  v3_c06_rolledback_app_logs_errors
+PASS  v3_c06_structural_rollback_fails
+PASS  v3_a02_live_untouched_success
+PASS  v3_a02_live_untouched_neutralise_fail
+PASS  v3_a02_live_untouched_functional_fail
+grep: /tmp/tmp.J5jUdcDSiC/calls.log: No such file or directory
+PASS  v3_a01_package_hash_mismatch_rejected
+grep: /tmp/tmp.VQ6otNrBhQ/calls.log: No such file or directory
+PASS  v3_a01_collector_hash_mismatch_rejected
+PASS  v3_a08_foreign_evidence_not_bundled
+Terminated
+PASS  v3_a09_interrupt_cleans_owned_no_pass_claim
+SUMMARY(v3 new): pass=36 fail=0
+== v3.1 runner (22) ==
+PASS  v31_c02_multiline_pem_block_removed
+PASS  v31_c02_truncated_pem_removed_to_eof
+PASS  v31_c02_all_leak_kinds_together
+PASS  v31_c03_sidecar_write_failure_detected
+PASS  v31_c04_incomplete_override_cannot_qualify
+PASS  v31_c04_empty_override_cannot_qualify
+PASS  v31_c04_duplicate_predicate_id_rejected
+PASS  v31_c04_override_without_source_identity_rejected
+PASS  v31_c04_empty_regex_rejected
+PASS  v31_c04_unknown_id_and_missing_p08_rejected
+PASS  v31_c04_complete_valid_override_qualifies
+PASS  v31_c04_p05_uninstallable_is_not_uninstalled
+PASS  v31_c04_p08_postgres_prefix_not_exact
+PASS  v31_c05_live_addons_never_mounted_restored_copy_used
+PASS  v31_c05_live_addons_changed_during_run_detected
+PASS  v31_c05_restored_addons_copy_differs_from_live
+PASS  v31_c06_rollback_db_gets_own_restored_filestore
+PASS  v31_c06_rollback_filestore_restore_differs
+PASS  v31_c06_rollback_zero_attachments_sampled_fails
+PASS  v31_c06_rollback_bad_attachment_fails
+PASS  v31_c06_rollback_total_differs_from_baseline
+PASS  v31_c06_rollback_probe_without_attachment_line_fails
+SUMMARY(v3.1 new): pass=22 fail=0
+== v3.2 runner ==
+PASS  v32_c04_swapped_consistent_lines_between_ids_rejected
+PASS  v32_c04_eight_ids_describing_one_fact_rejected
+PASS  v32_c04_p07_consistent_but_bound_to_wrong_source_rejected
+PASS  v32_c04_p03_consistent_but_bound_to_p04_key_rejected
+PASS  v32_c04_correctly_bound_override_still_qualifies
+PASS  v32_c04_missing_explicit_override_fails_closed
+PASS  v32_c04_empty_variable_override_fails_closed
+PASS  v32_c04_directory_as_override_fails_closed
+PASS  v32_c04_zero_byte_override_fails_closed
+PASS  v32_c04_no_override_variable_uses_defaults
+PASS  v32_c02_putty_key_block_removed_following_line_kept
+PASS  v32_c02_all_key_formats_together
+SUMMARY(v3.2 new): pass=12 fail=0
+RUN_ALL_V32: ALL PASS
+== inventory test ==
+PASS  inv_happy_path_complete_hashed_mode600
+PASS  inv_no_module_rows_is_incomplete_no_file
+PASS  inv_missing_output_dir_refused
+SUMMARY(inventory): pass=3 fail=0

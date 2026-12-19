@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Test for t0_inventory_readonly.sh with the fake docker. Usage: bash run_inventory_test.sh <ABSOLUTE inventory script> <fake_docker.sh>
+S="$1"; FD="$2"; PASS=0; FAILN=0
+t(){ local name="$1" fl="$2" want="$3" chk="$4"; local T; T=$(mktemp -d); mkdir -p "$T/bin" "$T/out"; cp "$FD" "$T/bin/docker"; chmod +x "$T/bin/docker"
+  : > "$T/calls.log"; ( cd "$T" && FT="$T" FAKE_FAIL="$fl" PATH="$T/bin:$PATH" bash "$S" "${OUTARG:-$T/out}" > "$T/stdout.txt" 2> "$T/stderr.txt" ); local rc=$? ok=1 why=""
+  [ "$rc" = "$want" ] || { ok=0; why="$why exit=$rc want=$want;"; }
+  # read-only: only ps, inspect, and exec psql SELECT / printenv; never anything else
+  while IFS= read -r l; do case "$l" in "ps "*|"inspect "*) ;; "exec "*) echo "$l" | grep -qiE '(drop|alter|insert|update|delete|truncate|create |pg_dump|copy )' && { ok=0; why="$why mutating exec: $l;"; } ;; *) ok=0; why="$why unexpected docker call: $l;";; esac; done < "$T/calls.log"
+  grep -qE 'Config\.Env|Config\.Cmd|range \.Config' "$T/calls.log" && { ok=0; why="$why inspected Env/Cmd;"; }
+  [ -s "$T/forbidden.log" ] && { ok=0; why="$why FORBIDDEN:$(head -1 "$T/forbidden.log");"; }
+  eval "$chk"; [ $ok = 1 ] && { PASS=$((PASS+1)); echo "PASS  $name"; } || { FAILN=$((FAILN+1)); echo "FAIL  $name :$why"; }; rm -rf "$T"; }
+CHK_OK='f=$(ls "$T"/out/t0_inventory_*.txt 2>/dev/null | head -1); [ -n "$f" ] || { ok=0; why="$why no file;"; }
+ [ -n "$f" ] && { [ "$(stat -c %a "$f")" = 600 ] || { ok=0; why="$why mode;"; }
+ for k in "IMAGE odoo=odoo:20.0-20261112" "IMAGE postgres=postgres:16" "IMAGEID odoo=sha256:" "IMAGEID postgres=sha256:" "MODULE synapsys=20.0.2.10.0 installed" "MODULE synapsys_mesh=20.0.0.7.0 installed" "MODULE synapsys_migration_load=" "MODULE synapsys_v19_reference=" "MODULE synapsys_base=" "MODULE synapsys_platform="; do grep -qF -- "$k" "$f" || { ok=0; why="$why missing[$k];"; }; done
+ body=$(grep -v "^INVENTORY_SHA256=" "$f"); h=$(printf "%s\n" "$body" | sha256sum | cut -d" " -f1); grep -q "^INVENTORY_SHA256=$h" "$f" || { ok=0; why="$why hash line wrong;"; }
+ grep -qiE "password|secret|token" "$f" && { ok=0; why="$why credential-like text in output;"; } }'
+CHK_NONE='ls "$T"/out/t0_inventory_*.txt >/dev/null 2>&1 && { ok=0; why="$why file left after failure;"; }; ls "$T"/out/*.body* >/dev/null 2>&1 && { ok=0; why="$why temp left;"; }'
+t inv_happy_path_complete_hashed_mode600 "" 0 "$CHK_OK"
+t inv_no_module_rows_is_incomplete_no_file "t0_empty" 3 "$CHK_NONE"
+OUTARG=/nonexistent_dir_t277 t inv_missing_output_dir_refused "" 2 "true"
+echo "SUMMARY(inventory): pass=$PASS fail=$FAILN"; [ $FAILN = 0 ]

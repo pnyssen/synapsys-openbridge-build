@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# t0_inventory_readonly.sh v1 (Task277 v3.2 package). READ-ONLY module and image inventory for D007 reconciliation of P01-P04 and P07 (and P05/P06/P08).
+# Does only: docker ps, docker inspect -f (image names and ids; NEVER Env/Cmd), and ONE psql SELECT on ir_module_module. No writes to the DB, containers, volumes or addons.
+# Does not read or print credentials. Output file is created mode 0600 and never overwritten. The custodian returns the file; D007 reconciles it against the authoritative prestate.
+# Usage: bash t0_inventory_readonly.sh [output-dir]   (env: DB=synapsys_v20, ODOO_CT, PG_CT override container names)
+set -u -o pipefail
+DB="${DB:-synapsys_v20}"; OUTD="${1:-.}"; [ -d "$OUTD" ] || { echo "output dir missing: $OUTD" >&2; exit 2; }
+ODOO_CT="${ODOO_CT:-$(docker ps --format '{{.Names}} {{.Image}}' | awk '$2 ~ /^odoo:/{print $1; exit}')}"
+PG_CT="${PG_CT:-$(docker ps --format '{{.Names}} {{.Image}}' | awk '$2 ~ /^postgres:/{print $1; exit}')}"
+[ -n "$ODOO_CT" ] && [ -n "$PG_CT" ] || { echo "cannot identify odoo/postgres containers (set ODOO_CT and PG_CT)" >&2; exit 2; }
+PGUSER=$(docker exec "$PG_CT" printenv POSTGRES_USER 2>/dev/null); PGUSER="${PGUSER:-postgres}"
+STAMP=$(date -u +%Y%m%dT%H%M%SZ); F="$OUTD/t0_inventory_${STAMP}_$$.txt"
+[ -e "$F" ] && { echo "refusing to overwrite $F" >&2; exit 2; }
+( umask 077; : > "$F" ) || { echo "cannot create $F" >&2; exit 2; }
+B="$F.body"; ( umask 077; : > "$B" )
+{
+ echo "INVENTORY_VERSION=1 DB=$DB utc=$STAMP host=$(hostname 2>/dev/null)"
+ echo "ODOO_CT=$ODOO_CT PG_CT=$PG_CT"
+ echo "IMAGE odoo=$(docker inspect -f '{{.Config.Image}}' "$ODOO_CT")"
+ echo "IMAGE postgres=$(docker inspect -f '{{.Config.Image}}' "$PG_CT")"
+ echo "IMAGEID odoo=$(docker inspect -f '{{.Image}}' "$ODOO_CT")"
+ echo "IMAGEID postgres=$(docker inspect -f '{{.Image}}' "$PG_CT")"
+ docker exec -i "$PG_CT" psql -U "$PGUSER" -d "$DB" -Atc "select name||'='||coalesce(latest_version,'-')||' '||state from ir_module_module where name in ('synapsys','synapsys_mesh','synapsys_migration_load','synapsys_v19_reference','synapsys_base','synapsys_platform') order by name" | sed 's/^/MODULE /'
+} > "$B" 2>"$B.err"; rc=$?
+if [ $rc != 0 ] || ! grep -q '^MODULE ' "$B"; then echo "INVENTORY_INCOMPLETE rc=$rc (see $B.err); nothing was written to live" >&2; cat "$B.err" >&2; rm -f "$B" "$B.err" "$F"; exit 3; fi
+H=$(sha256sum "$B" | cut -d' ' -f1)
+{ cat "$B"; echo "INVENTORY_SHA256=$H (sha256 of the lines above this one)"; } > "$F"; rm -f "$B" "$B.err"; chmod 600 "$F"
+echo "WROTE $F"; echo "INVENTORY_SHA256=$H"; sha256sum "$F"

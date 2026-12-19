@@ -1,0 +1,53 @@
+--- v31/task277_host_intervention_v3_1.sh	2026-12-19 15:12:39.395178697 +0000
++++ v32/task277_host_intervention_v3_2.sh	2026-12-19 16:20:19.680373436 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# TASK277 HOST QUALIFICATION SCRIPT v3.1 (D007 custodian / Philip Nyssen; run ON the Hostinger VPS 1536619)
++# TASK277 HOST QUALIFICATION SCRIPT v3.2 (D007 custodian / Philip Nyssen; run ON the Hostinger VPS 1536619)
+ # Supersedes v2 (sha b8e9fb38...9e52). Corrects D007 review defects C01-C06. WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001, CHG-2026-795 (no new CR).
+ # CANDIDATE. Offline-tested against a fake docker only. NOT cleared by D007. Do not run before D007 clearance.
+ # GUARANTEES (v2 controls retained)
+@@ -7,6 +7,9 @@
+ #  * Scratch is a SEPARATE throwaway Postgres container on a private --internal docker network. Every scratch resource is created
+ #    by this run, labelled t277.run=<RUN>, name-checked against live, and removed only if owned.
+ #  * Live credentials are never read or copied. Scratch uses a random password in a 0600 env-file removed on exit.
++# v3.2 CORRECTION (D007 re-review HOLD): C04 each mandatory predicate ID is bound to its fixed source and key (P01 modules synapsys=, P02 synapsys_mesh=, P03 synapsys_migration_load=,
++#  P04 synapsys_v19_reference=, P05 synapsys_base=, P06 synapsys_platform=, P07 images odoo=, P08 images postgres=), so eight IDs cannot describe the same fact; an EXPLICIT T0_PREDICATES_FILE
++#  that is missing, unreadable, not a regular file or empty fails closed (no fallback to the defaults).
+ # v3.1 CORRECTIONS (D007 Chat 2 R4 HOLD, 2026-12-19): C02 complete multiline private-key removal (BEGIN..END, truncated BEGIN..EOF) with a multiline canary;
+ #  C03 sidecar write failure is detected; C04 exactly P01-P08, each once, valid fields, override must carry '# source:'; P05/P06 'uninstalled' only, P08 exact postgres:16;
+ #  C05 baseline, upgrade overlay and rollback use an isolated RESTORED addons copy verified against the live tree, and the live tree is re-hashed at the end;
+@@ -127,7 +130,7 @@
+   else g2="NOT_ESTABLISHED (db backup=${G[BACKUP_DB]} addons=${G[BACKUP_ADDONS]} db restore=${G[RESTORE_DB]})"; fi
+   for g in $GATES; do [ "$g" = EVIDENCE_BUNDLE ] && continue; case "${G[$g]}" in PASS) ;; INCOMPLETE) hasinc=1 ;; *) hasfail=1 ;; esac; done
+   if [ "$hasfail" = 1 ]; then overall=FAIL; code=3; elif [ "$hasinc" = 1 ]; then overall=INCOMPLETE; code=4; fi
+-  { echo "RUN=$RUN host=$(hostname) at=$(date -u +%FT%TZ) script=v3.1"; for g in $GATES; do [ "$g" = EVIDENCE_BUNDLE ] && continue; echo "GATE $g=${G[$g]}"; done
++  { echo "RUN=$RUN host=$(hostname) at=$(date -u +%FT%TZ) script=v3.2"; for g in $GATES; do [ "$g" = EVIDENCE_BUNDLE ] && continue; echo "GATE $g=${G[$g]}"; done
+     echo "GATE EVIDENCE_BUNDLE=SEALED_BY_SHA256SUMS (archive verified after creation; see printed line and .result sidecar)"
+     echo "G2_RECOVERY=$g2"; echo "QUALIFICATION_EVIDENCE=$overall (evidence only: not release, install or acceptance; D007 releases, D009 judges)"; } > "$OUT/RESULT.txt"
+   cat "$OUT/RESULT.txt"
+@@ -225,7 +228,10 @@
+ lpg -d "$DB" -Atc "$T0Q" > "$OUT/p1_t0_modules.txt" 2>>"$LOG" || : > "$OUT/p1_t0_modules.txt"
+ printf 'odoo=%s\npostgres=%s\n' "$ODOO_IMAGE" "$PG_IMAGE" > "$OUT/p1_t0_images.txt"
+ PRED="$OUT/p1_t0_predicates_used.txt"
+-if [ -n "${T0_PREDICATES_FILE:-}" ] && [ -f "$T0_PREDICATES_FILE" ]; then cp "$T0_PREDICATES_FILE" "$PRED"; echo "# override file sha256 $(sha256sum "$T0_PREDICATES_FILE" | cut -d' ' -f1)" >> "$LOG"
++PRED_OVR_ERR=0
++if [ "${T0_PREDICATES_FILE+x}" = x ]; then   # an override was EXPLICITLY requested (even if empty): never fall back to the defaults
++  if [ -n "$T0_PREDICATES_FILE" ] && [ -f "$T0_PREDICATES_FILE" ] && [ -r "$T0_PREDICATES_FILE" ] && [ -s "$T0_PREDICATES_FILE" ] && cp "$T0_PREDICATES_FILE" "$PRED"; then echo "# override file sha256 $(sha256sum "$T0_PREDICATES_FILE" | cut -d' ' -f1)" >> "$LOG"
++  else : > "$PRED"; PRED_OVR_ERR=1; fi
+ else cat > "$PRED" <<'EOP'
+ # source: producer default from the D007 prestate supplement as recorded by the producer; not independently reconciled
+ P01|modules|synapsys=|^synapsys=20\.0\.2\.10\.0 installed$
+@@ -241,9 +247,11 @@
+ T0PF=0; T0PU=0; : > "$OUT/p1_t0_predicate_results.txt"
+ # C04: exactly P01-P08, each once, valid source/key/regex; an override must name its source. Anything else FAILS qualification.
+ PRED_ERR=0; PRED_SEEN=" "; PRED_SRC=""
++pbind(){ case "$1" in P01) echo "modules|synapsys=";; P02) echo "modules|synapsys_mesh=";; P03) echo "modules|synapsys_migration_load=";; P04) echo "modules|synapsys_v19_reference=";; P05) echo "modules|synapsys_base=";; P06) echo "modules|synapsys_platform=";; P07) echo "images|odoo=";; P08) echo "images|postgres=";; *) echo "none";; esac; }
++if [ "$PRED_OVR_ERR" = 1 ]; then PRED_ERR=1; echo "EXPLICIT_OVERRIDE_UNUSABLE: T0_PREDICATES_FILE='${T0_PREDICATES_FILE-}' is not a readable, non-empty regular file; the default predicates were NOT used" >> "$OUT/p1_t0_predicate_results.txt"; fi
+ while IFS='|' read -r pid psrc pkey prx; do
+   case "$pid" in '') continue;; '# source:'*) PRED_SRC="${pid#'# source:'}"; PRED_SRC="${PRED_SRC# }"; continue;; '#'*) continue;; esac
+-  if ! [[ "$pid" =~ ^P0[1-8]$ ]] || { [ "$psrc" != modules ] && [ "$psrc" != images ]; } || [ -z "$pkey" ] || [ -z "$prx" ] || [[ "$PRED_SEEN" == *" $pid "* ]]; then PRED_ERR=1; echo "INVALID_OR_DUPLICATE predicate line id=$pid source=$psrc" >> "$OUT/p1_t0_predicate_results.txt"; else PRED_SEEN="$PRED_SEEN$pid "; fi
++  if ! [[ "$pid" =~ ^P0[1-8]$ ]] || { [ "$psrc" != modules ] && [ "$psrc" != images ]; } || [ -z "$pkey" ] || [ -z "$prx" ] || [[ "$PRED_SEEN" == *" $pid "* ]] || [ "$psrc|$pkey" != "$(pbind "$pid")" ]; then PRED_ERR=1; echo "INVALID_DUPLICATE_OR_UNBOUND predicate line id=$pid source=$psrc key=$pkey (required binding: $(pbind "$pid"))" >> "$OUT/p1_t0_predicate_results.txt"; else PRED_SEEN="$PRED_SEEN$pid "; fi
+ done < "$PRED"
+ for need in P01 P02 P03 P04 P05 P06 P07 P08; do [[ "$PRED_SEEN" == *" $need "* ]] || { PRED_ERR=1; echo "MISSING_PREDICATE $need" >> "$OUT/p1_t0_predicate_results.txt"; }; done
+ [ -n "$PRED_SRC" ] || { PRED_ERR=1; echo "NO_SOURCE_IDENTITY (predicate file needs a '# source: <identity>' line)" >> "$OUT/p1_t0_predicate_results.txt"; }

@@ -1,0 +1,8 @@
+Task277 v3.2 mutation checks (producer; v3.2 targeted runner run_regression_v32.sh, 12 tests, run against each mutant of task277_host_intervention_v3_2.sh)
+m12_no_binding            removes the ID-to-source/key binding condition          KILLED by 4 tests (swapped consistent lines, eight IDs one fact, P07 wrong source, P03 bound to P04 key)
+m13_empty_var_falls_back  uses ${VAR:+x} so an empty T0_PREDICATES_FILE falls back  KILLED by 1 test (empty variable override fails closed)
+m15_no_putty_redaction    disables the PuTTY block regex                          KILLED by 2 tests (putty block removed; all key formats together)
+m16_p07_binding_wrong     binds P07 to images|postgres=                           KILLED by 4 tests (valid override qualifies, defaults qualify, 2 PuTTY tests which need PASS)
+m17_override_error_ignored sets PRED_ERR=0 on an unusable explicit override        SURVIVED: equivalent. The unusable override leaves an empty predicate set, and MISSING_PREDICATE P01-P08 still sets FAIL (defence in depth). Retained as two independent guards.
+Result: 4 of 5 killed, 1 equivalent survivor. Earlier v3.1 mutants (11 of 12) are in CANDIDATE_TASK277_V3_1_MUTATION_RESULTS_20261219_v1.txt.
+Round-1 note: the first swap test changed only keys, so evidence alone failed it and the binding mutant m12 was killed only by the eight-IDs test; the tests were rewritten so key and regex swap together, and m12 is now killed by 4 tests.
