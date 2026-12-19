@@ -12,7 +12,11 @@ Closes the D007 findings for grant SDG-20261219-001 (runtime binding, revocation
   production) BEFORE the audit line is appended and the decision released. Tampering, truncation, whole-chain replacement, a deleted or
   unreadable anchor store, or an anchor ahead of the chain all fail closed with no decision.
 * IDEMPOTENCE: a repeated request_id returns the first record (no second decision, no second count); the same id with different
-  content is refused.
+  content is refused. A replay is a HISTORICAL RECEIPT, never current authority: current authority (fresh revocation read, ratification,
+  grant sha, validity window) is re-checked first; if it fails the replay is refused (REFUSED_REPLAY_NOT_CURRENT) and the historical
+  record is returned only nested as `historical_receipt` with executable=False.
+* EXECUTION GATE: `authorise_execution(record)` is the one check an executor must pass at the moment of effect: the record must be in the
+  verified, anchored chain and current authority must hold now. A receipt alone never authorises execution.
 
 Fail closed means: no DECIDED_ALLOW is ever returned unless every check passed in this invocation.
 """
@@ -209,7 +213,7 @@ class Runtime:
                     if r.get("request_id") == rid:
                         same = r["request_sha256"] == sha(json.dumps(req, sort_keys=True, separators=(",", ":")))
                         if same:
-                            return dict(r, replayed=True)
+                            return self._replay(r, grant, now)
                         return self._record(req, grant, None, [], now, chain, forced=("REFUSED", "R10_REQUEST_ID_REUSED", "request_id reused with different content"))
             # fresh revocation read (inside the lock, before deciding); fail closed
             try:
@@ -224,6 +228,47 @@ class Runtime:
                 return self._record(req if isinstance(req, dict) else {"domain": None, "summary": "malformed request"}, grant, rat, revs, now, chain,
                                     forced=("REFUSED", "R11_INVOKER_OR_REQUEST_ID", "invoker not allow-listed or request_id missing"))
             return self._record(req, grant, rat, revs, now, chain)
+
+    def _current_authority(self, grant, now):
+        """Fresh read of revocation and ratification; (ok, why). Unreadable or malformed revocation source fails closed."""
+        gid = grant["grant_id"]
+        try:
+            revs, _ok = parse_revocations(self.rev_src.read(), gid)
+        except Exception as e:
+            return False, "revocation source unreadable (fail closed): " + str(e)[:60]
+        try:
+            rat = json.loads(self.rat_src.read())
+        except Exception:
+            return False, "ratification unreadable"
+        m, why = S.mode(grant, rat, revs, self.clock())
+        return (m == "DECIDE"), why
+
+    def _replay(self, r, grant, now):
+        ok, why = self._current_authority(grant, now)
+        if ok and r.get("grant_sha256") != grant["_sha256"]:
+            ok, why = False, "historical receipt was issued under a different grant file"
+        if ok:
+            return dict(r, replayed=True, historical=True, executable=True, authority_checked_at=now)
+        return {"outcome": "REFUSED_REPLAY_NOT_CURRENT", "replayed": True, "executable": False, "unrecorded": True, "at": now,
+                "reason": "current authority does not hold: " + why, "runtime": RUNTIME_ID,
+                "historical_receipt": dict(r, executable=False)}
+
+    def authorise_execution(self, record):
+        """Execution gate. Returns (ok, why). The record must be a DECIDED_ALLOW present in the verified, anchored chain, and current
+        authority must hold now (fresh read). Fails closed on every error."""
+        try:
+            with self._lock():
+                graw = self.grant_src.read(); grant = parse_grant(graw)
+                chain, why = self._verified_chain(grant["grant_id"])
+                if chain is None:
+                    return False, "audit custody failed: " + why
+                if not isinstance(record, dict) or not any(c.get("record_sha256") == record.get("record_sha256") and c == {k: v for k, v in record.items() if k in c} and c.get("outcome") == "DECIDED_ALLOW" for c in chain):
+                    return False, "record is not a DECIDED_ALLOW in the verified chain"
+                if record.get("grant_sha256") != grant["_sha256"]:
+                    return False, "record issued under a different grant file"
+                return self._current_authority(grant, self.clock())
+        except Exception as e:
+            return False, "gate error (fail closed): " + str(e)[:80]
 
     def _unrecorded(self, why, now):
         return {"outcome": "REFUSED_AUDIT_CUSTODY", "unrecorded": True, "at": now, "reason": why, "runtime": RUNTIME_ID,

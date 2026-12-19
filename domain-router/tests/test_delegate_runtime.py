@@ -177,3 +177,58 @@ def test_earlier_anchor_rewritten_with_same_head_breaks_next_link(env):
     for i in range(3): env.call(i)
     p = env.anchors._p(1); d = json.load(open(p)); d["at"] = "2026-12-19T13:00:01Z"; open(p, "w").write(json.dumps(d, sort_keys=True, separators=(",", ":")) + "\n")
     assert env.call(9)["outcome"] == "REFUSED_AUDIT_CUSTODY"
+
+
+# replay must not outrank current authority (D009/seat review 2026-12-19: four-case fixture)
+REVOKE = (json.dumps({"grant_id": "SDG-20261219-001", "revoked_by": "Phil"}) + "\n").encode()
+
+def test_replay_normal_returns_previous_decision(env):
+    a = env.call(); b = env.call()
+    assert b["replayed"] is True and b["outcome"] == "DECIDED_ALLOW" and b["executable"] is True and b["record_sha256"] == a["record_sha256"]
+def test_replay_after_revocation_refused(env):
+    env.call(); env.rev.b = REVOKE; b = env.call()
+    assert b["outcome"] == "REFUSED_REPLAY_NOT_CURRENT" and b["executable"] is False and b["historical_receipt"]["executable"] is False
+    assert "revoked" in b["reason"] and len(env.rt.chain()) == 1
+def test_replay_with_unreadable_revocation_fails_closed(env):
+    env.call(); env.rev.b = OSError("gone"); b = env.call()
+    assert b["outcome"] == "REFUSED_REPLAY_NOT_CURRENT" and b["executable"] is False
+def test_replay_with_malformed_revocation_fails_closed(env):
+    env.call(); env.rev.b = b"not json\n"; assert env.call()["outcome"] == "REFUSED_REPLAY_NOT_CURRENT"
+def test_fresh_request_after_revocation_refused(env):
+    env.call(1); env.rev.b = REVOKE; assert env.call(2)["outcome"] == "RECOMMEND_ONLY"
+def test_replay_after_unrevoke_works_again(env):
+    env.call(); env.rev.b = REVOKE; env.call(); env.rev.b = b""; assert env.call()["outcome"] == "DECIDED_ALLOW"
+def test_replay_with_unreadable_ratification_refused(env):
+    env.call(); env.rat.b = OSError("x"); assert env.call()["outcome"] == "REFUSED_REPLAY_NOT_CURRENT"
+def test_replay_outside_validity_window_refused(env):
+    env.call(); env.now[0] = "2027-02-01T00:00:00Z"; assert env.call()["outcome"] == "REFUSED_REPLAY_NOT_CURRENT"
+def test_replay_under_changed_grant_refused(env):
+    env.call(); g = json.loads(GRANT); g["note"] = "changed"; nb = json.dumps(g).encode()
+    env.grant.b = nb; env.rat.b = rat_for(R.parse_grant(nb)); assert env.call()["outcome"] == "REFUSED_REPLAY_NOT_CURRENT"
+def test_replay_still_refuses_reused_id_with_other_content(env):
+    env.call(); env.rev.b = REVOKE; assert env.call(summary="other")["rules"] == ["R10_REQUEST_ID_REUSED"]
+
+# execution gate
+def test_gate_passes_current_decision(env):
+    r = env.call(); assert env.rt.authorise_execution(r)[0] is True
+def test_gate_refuses_after_revocation(env):
+    r = env.call(); env.rev.b = REVOKE; ok, why = env.rt.authorise_execution(r); assert ok is False and "revoked" in why
+def test_gate_refuses_unreadable_revocation(env):
+    r = env.call(); env.rev.b = OSError("x"); assert env.rt.authorise_execution(r)[0] is False
+def test_gate_refuses_forged_or_unchained_record(env):
+    r = env.call(); f = dict(r, outcome="DECIDED_ALLOW", record_sha256="0" * 64); assert env.rt.authorise_execution(f)[0] is False
+    assert env.rt.authorise_execution({"outcome": "DECIDED_ALLOW"})[0] is False and env.rt.authorise_execution(None)[0] is False
+def test_gate_refuses_non_allow_record(env):
+    r = env.call(invoker="nobody"); assert env.rt.authorise_execution(r)[0] is False
+def test_gate_refuses_when_custody_broken(env):
+    r = env.call(); os.remove(env.rt.audit_path); assert env.rt.authorise_execution(r)[0] is False
+def test_gate_refuses_replayed_nested_receipt_after_revocation(env):
+    env.call(); env.rev.b = REVOKE; b = env.call(); assert env.rt.authorise_execution(b["historical_receipt"])[0] is False
+def test_gate_refuses_old_record_after_grant_swap_with_matching_ratification(env):
+    r = env.call(); g = json.loads(GRANT); g["note"] = "changed"; nb = json.dumps(g).encode()
+    env.grant.b = nb; env.rat.b = rat_for(R.parse_grant(nb)); ok, why = env.rt.authorise_execution(r)
+    assert ok is False
+def test_gate_fails_closed_when_grant_unreadable(env):
+    r = env.call(); env.grant.b = OSError("x"); ok, why = env.rt.authorise_execution(r); assert ok is False and "fail closed" in why
+def test_gate_refuses_record_with_valid_hash_but_altered_fields(env):
+    r = env.call(); f = dict(r, domain="D001"); assert env.rt.authorise_execution(f)[0] is False
