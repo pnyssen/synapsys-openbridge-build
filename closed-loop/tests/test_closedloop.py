@@ -178,6 +178,7 @@ class H(unittest.TestCase):
         e, ex, adv, j = mk(); c = Carrier()
         self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED")
         self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+        self.assertEqual(len(j.of("H1", "HANDOFF_CONSUMED")), 1)
         self.assertEqual(e.metrics()["false_handoff_completions"], 0)
 
     def test_f01_no_consumption_is_boundary_not_completion(self):
