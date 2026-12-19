@@ -1,0 +1,123 @@
+{
+ "observed_only": {
+  "accepted_outcomes_per_dollar": {
+   "n": 0,
+   "needed": 5,
+   "note": "needs cost_usd on events; none recorded unless metered",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "autonomous_recovery_rate": {
+   "n": 0,
+   "needed": 5,
+   "note": "denominator = events that did not succeed first attempt",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "cross_environment_variance": {
+   "n": 1,
+   "needed": 2,
+   "note": "environments with >= 3 events each",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "events": 5,
+  "first_attempt_success_rate": {
+   "n": 5,
+   "needed": 5,
+   "note": "",
+   "value": 1.0
+  },
+  "grades_included": [
+   "OBSERVED"
+  ],
+  "manual_interventions_per_outcome": {
+   "n": 5,
+   "needed": 5,
+   "note": "",
+   "value": 0.0
+  },
+  "mean_time_to_recovery_ms": {
+   "n": 0,
+   "needed": 3,
+   "note": "",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "recurring_known_defects": {
+   "n": 5,
+   "needed": 5,
+   "note": "failure events whose mechanism had already occurred",
+   "value": 0
+  },
+  "unclassified_failures": {
+   "n": 5,
+   "needed": 5,
+   "note": "",
+   "value": 0
+  },
+  "verified_improvements_per_failure": {
+   "n": 4,
+   "needed": 1,
+   "note": "CLOSED mechanisms / registered mechanisms",
+   "value": 0.0
+  }
+ },
+ "observed_plus_recorded": {
+  "accepted_outcomes_per_dollar": {
+   "n": 0,
+   "needed": 5,
+   "note": "needs cost_usd on events; none recorded unless metered",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "autonomous_recovery_rate": {
+   "n": 4,
+   "needed": 5,
+   "note": "denominator = events that did not succeed first attempt",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "cross_environment_variance": {
+   "n": 1,
+   "needed": 2,
+   "note": "environments with >= 3 events each",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "events": 9,
+  "first_attempt_success_rate": {
+   "n": 9,
+   "needed": 5,
+   "note": "",
+   "value": 0.5555555555555556
+  },
+  "grades_included": [
+   "OBSERVED",
+   "RECORDED"
+  ],
+  "manual_interventions_per_outcome": {
+   "n": 7,
+   "needed": 5,
+   "note": "",
+   "value": 0.2857142857142857
+  },
+  "mean_time_to_recovery_ms": {
+   "n": 0,
+   "needed": 3,
+   "note": "",
+   "value": "INSUFFICIENT_EVIDENCE"
+  },
+  "recurring_known_defects": {
+   "n": 9,
+   "needed": 5,
+   "note": "failure events whose mechanism had already occurred",
+   "value": 0
+  },
+  "unclassified_failures": {
+   "n": 9,
+   "needed": 5,
+   "note": "",
+   "value": 0
+  },
+  "verified_improvements_per_failure": {
+   "n": 4,
+   "needed": 1,
+   "note": "CLOSED mechanisms / registered mechanisms",
+   "value": 0.0
+  }
+ }
+}
