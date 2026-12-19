@@ -8,6 +8,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+A = "goal_persistence/adapter.py"
 C, S, H, G = ("goal_persistence/checker.py", "goal_persistence/sim.py", "goal_persistence/handoff.py",
               "goal_persistence/gate.py")
 M = [
@@ -55,6 +56,12 @@ M = [
  (G, 'if isinstance(nat, dict) and nat.get("status") == "PASS" and all(nat.get(f) for f in NATIVE_FIELDS):',
      'if r.get("offline_fixture") == "PASS":', "offline satisfies gate"),
  (G, 'bool(d007_release_ref) and bool(d009_return_ref)', 'True', "gate ignores D007/D009"),
+ (A, '"complete": "closure_unverified"', '"complete": "active"', "adapter trusts register 'complete'"),
+ (A, '"sha256": h["manifest_sha256"]}', '"sha256": "0" * 64}', "adapter invents dispatch receipt"),
+ (A, 'and returned[h["expected_return"]] == p["sha256"]:', ':', "adapter ignores consumed sha"),
+ (A, 'auth = r.get("x_authority_state") or None', 'auth = "X"', "adapter invents authority"),
+ (A, '"enabled": t.get("enabled"), "verified": t.get("verified")}', '"enabled": True, "verified": True}', "adapter assumes trigger verified"),
+ (A, 'if t.get("work_object") in code_to_goal:', 'if True:', "adapter maps triggers to unknown goals"),
 ]
 
 

@@ -1,0 +1,515 @@
+{
+ "note": "Query was x_status not in [complete], limit 60, order id desc: archived rows and rows beyond that page are not included; 'complete' rows (20+) are excluded and unverified.",
+ "source": "Odoo legacy x_ss_work_object_register read-only search_read, 2026-12-19 ~04:25Z; fields reduced; free text omitted (operational data stays in Odoo)",
+ "work_objects": [
+  {
+   "id": 163,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN_D009_COMPLETE_STAKEHOLDER_ROADMAP_PREFLIGHT_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-NAVIGATOR-COMPLETE-STAKEHOLDER-ROADMAP-MVP-001"
+  },
+  {
+   "id": 161,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 41,
+   "x_expected_return_ref": "RETURN_D007_CHG_2027_045_AI_RUNTIME_CONFORMANCE_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001"
+  },
+  {
+   "id": 155,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 3,
+   "x_expected_return_ref": "RETURN_D007_D009_V08_BOOTSTRAP_CONSUMPTION_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-CANONICAL-REFERENCE-ENVIRONMENT-MIGRATION-001"
+  },
+  {
+   "id": 122,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 3,
+   "x_expected_return_ref": "RETURN_SERVICE_CATALOGUE_STRUCTURAL_AUDIT_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-SERVICE-CATALOGUE-STRUCTURAL-AUDIT-001"
+  },
+  {
+   "id": 120,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 2,
+   "x_expected_return_ref": "RETURN_COLLABORATOR_AI_SERVICE_ACCESS_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-COLLABORATOR-AI-SERVICE-ACCESS-001"
+  },
+  {
+   "id": 119,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 2,
+   "x_expected_return_ref": "RETURN_MESH_EVIDENCE_SUBSTRATE_INTEGRITY_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-MESH-EVIDENCE-SUBSTRATE-INTEGRITY-001"
+  },
+  {
+   "id": 118,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVALIRA"
+   ],
+   "x_current_state_revision": 2,
+   "x_expected_return_ref": "RETURN_AVALIRA_CAPITAL_RELEASE_READINESS_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-AVALIRA-CAPITAL-RELEASE-READINESS-001"
+  },
+  {
+   "id": 112,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 6,
+   "x_expected_return_ref": "RETURN_PORTAL_ACCURACY_INVARIANT_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-DELIVER-PORTAL-RELIABILITY-001"
+  },
+  {
+   "id": 111,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 149,
+   "x_expected_return_ref": "RETURN_PORTAL_ACCURACY_INVARIANT_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001"
+  },
+  {
+   "id": 97,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 13,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-NAVIGATOR-RELEASE-ORCHESTRATION-001"
+  },
+  {
+   "id": 93,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVALIRA"
+   ],
+   "x_current_state_revision": 13,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVALIRA-ENTERPRISE-ARCHITECTURE-001"
+  },
+  {
+   "id": 90,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-WORKSEC"
+   ],
+   "x_current_state_revision": 7,
+   "x_expected_return_ref": "RETURN_WORKSEC_EXTERNAL_CHALLENGE_EVIDENCE_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-D005-WORKSEC-QRM-001"
+  },
+  {
+   "id": 83,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 77,
+   "x_expected_return_ref": "FIRST_EXACT_QUALIFYING_RESIDUAL_CHILD_RETURN",
+   "x_status": "active",
+   "x_work_object_code": "WO-SC09-CROSS-THREAD-GOAL-COMPLETION-001"
+  },
+  {
+   "id": 81,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA-SYN-ICD"
+   ],
+   "x_current_state_revision": 2,
+   "x_expected_return_ref": "Steward commercial-risk decision",
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-SYN-ICD-003"
+  },
+  {
+   "id": 80,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA-SYN-ICD"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "Executed CBC-AVA instrument",
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-SYN-ICD-002"
+  },
+  {
+   "id": 79,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG12-ECOSYSTEM-ADOPTION",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPM-MG12"
+  },
+  {
+   "id": 78,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG06-GTM-VALIDATION",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPG-MG06"
+  },
+  {
+   "id": 77,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG05-VALUE-CASE",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPF-MG05"
+  },
+  {
+   "id": 76,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG04-OFFERING",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPE-MG04"
+  },
+  {
+   "id": 75,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG03-INDUSTRY-VALIDATION",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPD-MG03"
+  },
+  {
+   "id": 74,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG02-CAPABILITY-NEED",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPC-MG02"
+  },
+  {
+   "id": 73,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA-SYN-ICD"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "NEXT_QUALIFIED_AVA_LIVE_CASE_SIGNAL",
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-SYN-ICD-001"
+  },
+  {
+   "id": 72,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SP"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN_SP_SITE_TO_REVENUE_PARTNER_ACTIVATION_CONVERSATION_V1_0",
+   "x_status": "active",
+   "x_work_object_code": "WO-SP-SITE-TO-REVENUE-ACTIVATION-001"
+  },
+  {
+   "id": 69,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 8,
+   "x_expected_return_ref": "NEXT_QUALIFIED_IUC_RECEIVING_CONTEXT_SIGNAL",
+   "x_status": "active",
+   "x_work_object_code": "WO-SS-IUC-001"
+  },
+  {
+   "id": 62,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-ACTIONCOACH"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-ACTIONCOACH-QRM-001"
+  },
+  {
+   "id": 60,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-PVA"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN_PVA_FIRST_BINDING_CAPITAL_MILESTONE_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-PVA-PROOF-A-001"
+  },
+  {
+   "id": 59,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPM-MG12"
+  },
+  {
+   "id": 58,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG11-REUSE-CANDIDATE",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPL-MG11"
+  },
+  {
+   "id": 57,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG10-ANTIFRAGILITY",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPK-MG10"
+  },
+  {
+   "id": 56,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPJ-MG09"
+  },
+  {
+   "id": 55,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPI-MG08"
+  },
+  {
+   "id": 54,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG07-DELIVERY-READINESS",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPH-MG07"
+  },
+  {
+   "id": 53,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPG-MG06"
+  },
+  {
+   "id": 52,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPF-MG05"
+  },
+  {
+   "id": 51,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPE-MG04"
+  },
+  {
+   "id": 50,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPD-MG03"
+  },
+  {
+   "id": 49,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-AVA"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-AVA-MSN-WPC-MG02"
+  },
+  {
+   "id": 48,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN_STEWARD_CBC_QI_2025_SUBMISSION_AUTHORITY_V1",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPB-MG01"
+  },
+  {
+   "id": 47,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-CBC"
+   ],
+   "x_current_state_revision": 1,
+   "x_expected_return_ref": "RETURN-CBC-MG00-AUTHORITY-RECONCILIATION",
+   "x_status": "active",
+   "x_work_object_code": "WO-CBC-MSN-WPA-MG00"
+  },
+  {
+   "id": 25,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": false,
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-SANDBOX-SC02-FLOW-PROOF-001"
+  },
+  {
+   "id": 19,
+   "x_authority_state": "(present; text omitted from fixture)",
+   "x_context_id": [
+    0,
+    "CTX-SS"
+   ],
+   "x_current_state_revision": 0,
+   "x_expected_return_ref": false,
+   "x_status": "active",
+   "x_work_object_code": "WO-CAND-GV-NAV-002"
+  },
+  {
+   "id": 167,
+   "x_authority_state": false,
+   "x_context_id": [
+    69,
+    "CTX-POWERWELLS"
+   ],
+   "x_status": "draft",
+   "x_work_object_code": "WO-POWERWELLS-BENEFIT-PATHWAY-001"
+  },
+  {
+   "id": 162,
+   "x_authority_state": "x",
+   "x_context_id": [
+    1,
+    "CTX-SS"
+   ],
+   "x_status": "draft",
+   "x_work_object_code": "WO-SC12-ENGINEERING-ARCHITECTURE-ASSURANCE-PILOT-001"
+  }
+ ]
+}

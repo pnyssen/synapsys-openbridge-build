@@ -1,0 +1,74 @@
+{
+ "adapter_report": {
+  "closure_unverified": [],
+  "expected_return_without_dispatch": [
+   "WO-NAVIGATOR-COMPLETE-STAKEHOLDER-ROADMAP-MVP-001",
+   "WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001",
+   "WO-CANONICAL-REFERENCE-ENVIRONMENT-MIGRATION-001",
+   "WO-SERVICE-CATALOGUE-STRUCTURAL-AUDIT-001",
+   "WO-COLLABORATOR-AI-SERVICE-ACCESS-001",
+   "WO-MESH-EVIDENCE-SUBSTRATE-INTEGRITY-001",
+   "WO-AVALIRA-CAPITAL-RELEASE-READINESS-001",
+   "WO-DELIVER-PORTAL-RELIABILITY-001",
+   "WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001",
+   "WO-D005-WORKSEC-QRM-001",
+   "WO-SC09-CROSS-THREAD-GOAL-COMPLETION-001",
+   "WO-AVA-SYN-ICD-003",
+   "WO-AVA-SYN-ICD-002",
+   "WO-CBC-MSN-WPM-MG12",
+   "WO-CBC-MSN-WPG-MG06",
+   "WO-CBC-MSN-WPF-MG05",
+   "WO-CBC-MSN-WPE-MG04",
+   "WO-CBC-MSN-WPD-MG03",
+   "WO-CBC-MSN-WPC-MG02",
+   "WO-AVA-SYN-ICD-001",
+   "WO-SP-SITE-TO-REVENUE-ACTIVATION-001",
+   "WO-SS-IUC-001",
+   "WO-PVA-PROOF-A-001",
+   "WO-CBC-MSN-WPL-MG11",
+   "WO-CBC-MSN-WPK-MG10",
+   "WO-CBC-MSN-WPH-MG07",
+   "WO-CBC-MSN-WPB-MG01",
+   "WO-CBC-MSN-WPA-MG00"
+  ],
+  "inactive": 2,
+  "lanes_without_lease_registry": true,
+  "source_identities": {
+   "handoffs": 0,
+   "leases": 0,
+   "queue_gate_sha256": "c93bf8ba951ad1be93897b8c494d1d0556fe76f708d43a07a90bfb01157c3d40",
+   "triggers": 0,
+   "work_objects": 43
+  },
+  "unknown": [
+   "no verified Worker/n8n trigger supplied: SCHEDULED cannot be established",
+   "context entitlements not supplied: rights checks skipped",
+   "funding meter UNKNOWN: funding limits not evaluated"
+  ],
+  "waiting_packets_without_delivery": [
+   "PKT-20261219-AVALIRA-OWNER-EVIDENCE-001",
+   "PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001",
+   "PKT-20261219-D007-PW399-RELEASE-INQUIRY-001",
+   "PKT-20261219-D009-PW399-CHALLENGE-001",
+   "PKT-20261219-D002-PW399-METHOD-KIND-001"
+  ]
+ },
+ "as_of": "2026-12-19T04:30:00Z",
+ "finding_codes": {
+  "NO_NEXT_ACTION": 41
+ },
+ "input_state_sha256": "0c964987bba24efca610269819a9d118821e496bf5b6c504191fe58236b54ba8",
+ "scope": "snapshot of 43 Work Objects (partial page, see fixture note)",
+ "statement": "Classification of a SNAPSHOT under the stated unknowns (no triggers, leases, handoffs or boundaries supplied). Not a claim about live runtime behaviour.",
+ "summary": {
+  "active_incomplete": 41,
+  "counts": {
+   "NOT_ACTIVE": 2,
+   "VIOLATION": 41
+  },
+  "invariant_holds": false,
+  "recovery_items": 41,
+  "suppressed_duplicates": 0,
+  "violations": 41
+ }
+}

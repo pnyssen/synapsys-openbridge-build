@@ -31,8 +31,8 @@
      "idem-A1:3"
     ],
     "note": "process 1 hard-exited after effect 2 before checkpoint 2; process 2 read only the state file",
-    "process_1_pid": 1508,
-    "process_2_pid": 1509
+    "process_1_pid": 2142,
+    "process_2_pid": 2143
    },
    "name": "Conversation termination",
    "native_observed": {
@@ -157,7 +157,7 @@
   "AT07": {
    "evidence": {
     "code_unchanged": true,
-    "controller_modules": 8,
+    "controller_modules": 9,
     "new_goal": "G9 progressed via existing cycle",
     "unauthorised_goal_held": "G8"
    },
@@ -239,8 +239,8 @@
  },
  "run_at": "2026-12-19T06:00:00Z",
  "schema": "goal_persistence_acceptance_receipt/v1",
- "source_files": 20,
- "source_manifest_sha256": "9e36ed2173d5b5337a1098296ea1e9605a20e48315f1954e9b850303482e25c2",
+ "source_files": 25,
+ "source_manifest_sha256": "e24c548a069e71f14038c31a539328cfda25a5771c731c71eb788cf8a2840a79",
  "statement": "OFFLINE-FIXTURE ONLY. Not operational until all ten pass on the actual runtime with D007 release and independent D009 assurance.",
  "uid": 0
 }

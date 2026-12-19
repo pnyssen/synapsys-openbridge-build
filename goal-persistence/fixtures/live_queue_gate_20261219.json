@@ -1,0 +1,17 @@
+{
+ "source": "WM MESH_QUEUE/HEALTH/QUEUE_GATE.json 2026-12-19 03:24Z (reduced)",
+ "last_gate_at": "2026-12-19T13:23:37+10:00",
+ "gate_only_runs_since_work": 42,
+ "work_waiting": {
+  "count": 5,
+  "worker_actionable": null,
+  "ids": [
+   "PKT-20261219-AVALIRA-OWNER-EVIDENCE-001",
+   "PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001",
+   "PKT-20261219-D007-PW399-RELEASE-INQUIRY-001",
+   "PKT-20261219-D009-PW399-CHALLENGE-001",
+   "PKT-20261219-D002-PW399-METHOD-KIND-001"
+  ]
+ },
+ "return_consumption": []
+}

@@ -1,5 +1,5 @@
 {
- "killed": 42,
+ "killed": 48,
  "rows": [
   {
    "file": "goal_persistence/checker.py",
@@ -210,8 +210,38 @@
    "file": "goal_persistence/gate.py",
    "mutant": "gate ignores D007/D009",
    "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter trusts register 'complete'",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter invents dispatch receipt",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter ignores consumed sha",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter invents authority",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter assumes trigger verified",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/adapter.py",
+   "mutant": "adapter maps triggers to unknown goals",
+   "result": "KILLED"
   }
  ],
  "survivors": [],
- "total": 42
+ "total": 48
 }
