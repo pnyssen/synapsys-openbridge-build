@@ -16,7 +16,7 @@ BIND = re.compile(r"^packet:\s*(\S+)\s+sha256\s+([0-9a-f]{64})\s*$", re.I)
 
 
 def load_table(path=None):
-    with open(path or os.path.join(HERE, "domain_routing_table_v0.1.json"), encoding="utf-8") as f:
+    with open(path or os.path.join(HERE, "domain_routing_table_v0.2.json"), encoding="utf-8") as f:
         t = json.load(f)
     t["_by"] = {d["code"]: d for d in t["domains"]}
     return t
@@ -81,6 +81,7 @@ def plan(item, table, day="20261219"):
         d = by[domain]
         manifest = sha(pid + stage + domain)
         hops.append({"stage": stage, "domain": domain, "owner_seat": d["owner"]["seat"], "owner_confidence": d["owner"]["confidence"],
+                     "executor_seat": (d.get("working_seat") or {}).get("seat"),
                      "level_on_return": level, "mandatory": mandatory,
                      "expected_return": _ret_path(table, wo, domain, f"{slug}_{stage}", day),
                      "binding_line": table["binding_line"].format(owner=domain.lower(), handoff_id=pid, manifest_sha256=manifest),
@@ -164,8 +165,8 @@ def tick(items, table, read, consumed, now, state=None, stall_main_h=24, stall_o
                     consumed[r["key"]] = p["packet_id"]
                 continue
             if nxt is None and h["mandatory"]:
-                nxt = {"stage": h["stage"], "domain": h["domain"], "owner_seat": h["owner_seat"], "status": r["status"],
-                       "action": f"owner {h['domain']} files return at {h['expected_return']} starting with the binding line",
+                nxt = {"stage": h["stage"], "domain": h["domain"], "owner_seat": h["owner_seat"], "executor_seat": h.get("executor_seat"), "status": r["status"],
+                       "action": f"{h['domain']} working seat files return at {h['expected_return']} starting with the binding line",
                        "binding_line": h["binding_line"]}
             if r["status"] in ("UNBOUND", "BOUND_TO_OTHER", "UNVERIFIED_NOT_RETRIEVED"):
                 blocked.append({"stage": h["stage"], **r})

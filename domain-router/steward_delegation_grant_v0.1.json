@@ -1,0 +1,40 @@
+{
+  "schema": "synapsys.steward_delegation_grant/0.1",
+  "grant_id": "SDG-20261219-001",
+  "status": "CANDIDATE. Not in force until Phil ratifies this exact file by sha256. An AI creates no authority; until ratified the delegate runs in RECOMMEND_ONLY mode (it prepares the decision and its audit record, and decides nothing).",
+  "grantor": "Phil (Steward, D000)",
+  "basis": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z: Steward owns all 12 domains by default; wants agentic capability deciding on his behalf within each domain.",
+  "delegate": "AGENTIC_STEWARD (a role, not a person; runtime to be bound by D007 release; every act is attributed to this grant id)",
+  "domains": ["D000","D001","D002","D003","D004","D005","D006","D007","D008","D009","D010","D011"],
+  "valid_from": "2026-12-19T00:00:00Z",
+  "valid_until": "2027-01-18T00:00:00Z",
+  "revocation": "Phil states 'revoke SDG-20261219-001' in any thread, or a file revocation record with that grant id exists at the exact path; revoked grants decide nothing, immediately.",
+  "delegable_classes": {
+    "DC1_ORDER": "set order and depth of work among eligible items inside a Work Object (urgency, importance, quality; never decides whether a mandatory trigger applies)",
+    "DC2_ROUTE": "choose primary and dependent domains and the working seat for an item; request D007/D009 engagement when a trigger applies",
+    "DC3_OPTION": "choose among options that are all inside approved scope, reversible, and free of protected effects",
+    "DC4_CR_CHANGE": "approve a change inside an already approved change request: change is within the CR's stated scope, reversible, has test evidence, and needs no new right",
+    "DC5_LINEAGE": "defer with trigger, consolidate, or retire a superseded candidate by lineage note (nothing deleted)",
+    "DC6_INTERIM": "name an interim working seat for an item (not an owner appointment)",
+    "DC7_ESCALATE": "package a Steward-only question as one decision card with options and a recommendation"
+  },
+  "steward_only_tags": {
+    "grant_change": "create, widen, narrow, extend or revoke any delegation, including this grant",
+    "authority": "create or alter authority, rights, Context rights, entitlements",
+    "appointment": "appoint or change a domain owner (ownership stays with the Steward until he allocates it)",
+    "instructions": "change project instructions, kernel, seat instruction fields, standing instruction files",
+    "credentials": "credentials, secrets, tokens, keys",
+    "access": "access controls, permissions, branch protection, App scope",
+    "external": "external commitments or messages to anyone outside the project",
+    "spend": "money or funding beyond the cap below",
+    "acceptance": "accepting an Outcome, Benefit or Asset as realised, or advancing PPV",
+    "irreversible": "deletion, force-push, history rewrite, anything not reversible",
+    "own_audit": "altering or deleting audit records or this grant's evidence",
+    "conflict": "any decision about the delegate's own bounds, performance or audit"
+  },
+  "protected_effects": "The delegate never releases a protected effect. It requests D007 release and D009 assurance; D007 releases against existing authority and D009 independently assures.",
+  "limits": {"spend_cap_usd": 0, "max_decisions_per_day": 50, "reversible_only": true, "external_messages": 0},
+  "escalation": {"route": "one consolidated Steward decision card per owner relay (never repeated cards)", "clock": "if a Steward-only question is unanswered 24 h on MAIN_PATH or 72 h otherwise, restate once with the recommended option; never act on silence"},
+  "audit": {"record": "append-only hash-chained JSON lines: grant sha256, request sha256, outcome, rule ids, previous record sha256", "filed": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/RETURNS/ by exact path", "review": "D009 may sample at any time; Steward may read all"},
+  "ratification_required_for_decide_mode": {"needs": "ratification record naming this grant_id, this file's sha256 and a Steward message id", "until_then": "RECOMMEND_ONLY"}
+}

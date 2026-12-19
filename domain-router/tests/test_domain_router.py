@@ -2,7 +2,7 @@ import hashlib, json, os, sys, copy
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import domain_router as R
 
-T = R.load_table()
+T = R.load_table()  # v0.2
 NOW = "2026-12-19T12:00:00Z"
 OLD = "2026-12-17T08:00:00Z"
 CODES = ["D%03d" % i for i in range(12)]
@@ -26,10 +26,15 @@ def test_twelve_domains_match_odoo_roster():
         assert all(x in CODES for x in d["routes_to"])
     assert set(T["tie_break_order"]) == set(CODES) and T["gap_route"] in CODES
 
-def test_owner_gaps_are_recorded_not_invented():
-    gaps = [d["code"] for d in T["domains"] if d["owner"]["confidence"] == "OWNER_GAP"]
-    assert gaps == ["D003", "D008", "D011"]
-    assert all(T["_by"][g]["owner"]["seat"] is None and T["_by"][g]["interim"] for g in gaps)
+def test_steward_owns_all_twelve_with_delegate_and_working_seat():
+    for d in T["domains"]:
+        assert d["owner"]["seat"] == "Steward (Phil)" and d["owner"]["confidence"] == "RULED_DEFAULT"
+        assert d["delegate"]["grant_id"] == "SDG-20261219-001" and "working_seat" in d
+    assert T["steward_ruling"]["message_id"].startswith("cmsg_")
+    assert [d["code"] for d in T["domains"] if d["working_seat"]["confidence"] == "OWNER_GAP"] == ["D003", "D008", "D011"]
+
+def gapped_table(code):
+    t = copy.deepcopy(T); t["_by"][code]["owner"]["confidence"] = "OWNER_GAP"; return t
 
 # classification
 def test_explicit_and_dependents():
@@ -41,9 +46,12 @@ def test_no_match_is_gap_not_forced():
 def test_keyword_primary_and_tiebreak():
     p, d, _ = R.classify({"title": "n8n workflow install release"}, T); assert p == "D007"
     p2, _, _ = R.classify({"title": "retest regression"}, T); assert p2 == "D009"
-def test_d011_items_route_on_own_but_hold_with_gap():
+def test_d011_items_route_on_own_owner_is_steward_no_gap():
     pl = R.plan({"title": "regulatory compliance obligation"}, T)
-    assert pl["primary"] == "D011" and any(h["domain"] == "D011" for h in R.owner_gaps(pl))
+    assert pl["primary"] == "D011" and not R.owner_gaps(pl)
+    assert [h for h in pl["hops"] if h["domain"] == "D011"][0]["owner_seat"] == "Steward (Phil)"
+def test_gap_mechanism_still_works_if_an_owner_is_ever_unset():
+    G = gapped_table("D011"); assert any(h["domain"] == "D011" for h in R.owner_gaps(R.plan({"title": "regulatory compliance obligation"}, G)))
 
 # triggers and plan
 def test_no_trigger_means_no_d007_d009_hop():
@@ -107,8 +115,11 @@ def test_second_tick_does_not_reconsume():
 def test_owner_gap_escalates_only_when_next_hop_is_gapped():
     it = {"title": "regulatory obligation licence", "slug": "reg", "since": OLD}
     pl = R.plan(it, T); files = {h["expected_return"]: ret(h) for h in pl["hops"] if h["stage"] == "S1_INTAKE"}
-    r = R.tick([it], T, store(files), {}, NOW)[0]
+    G = gapped_table("D011")
+    r = R.tick([it], G, store(files), {}, NOW)[0]
     assert r["next"]["domain"] == "D011" and r["owner_gap_on_next"] and "name an owner for D011" in r["escalation"]
+    r2 = R.tick([it], T, store(files), {}, NOW)[0]
+    assert r2["next"]["domain"] == "D011" and not r2["owner_gap_on_next"] and r2["escalation"] is None
 def test_no_escalation_when_owner_known():
     r = R.tick([item()], T, store({}), {}, NOW)[0]; assert r["escalation"] is None
 def test_render_lists_each_item():
