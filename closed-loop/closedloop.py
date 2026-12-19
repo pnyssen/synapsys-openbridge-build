@@ -192,6 +192,29 @@ class Engine:
         self.j.append(tx.id, "WO_ADVANCED", wo=tx.wo)
         return "ACCEPTED"
 
+    # F01: a handoff is complete only on recipient consumption evidence (SC-09 carrier port)
+    def handoff(self, tx_id, recipient, packet_sha, carrier):
+        if self.j.has(tx_id, "HANDOFF_CONSUMED"):
+            self.j.append(tx_id, "DUPLICATE_HANDOFF_SUPPRESSED")
+            return "CONSUMED"
+        if not self.j.has(tx_id, "HANDOFF_DISPATCHED"):
+            hid = self._retry(tx_id, "dispatch", lambda: carrier.dispatch(tx_id, recipient, packet_sha))
+            self.j.append(tx_id, "HANDOFF_DISPATCHED", recipient=recipient, sha256=packet_sha, handoff_id=hid)
+        hid = self.j.of(tx_id, "HANDOFF_DISPATCHED")[0]["handoff_id"]
+        waited = 0
+        while waited <= self.return_deadline:
+            r = self._retry(tx_id, "consumption", lambda: carrier.consumption(hid))
+            if r and r.get("recipient") == recipient and r.get("sha256") == packet_sha:
+                self.j.append(tx_id, "HANDOFF_CONSUMED", receipt=r)
+                return "CONSUMED"
+            if r:
+                self.j.append(tx_id, "HANDOFF_RECEIPT_REJECTED", receipt=r)
+            self.clock.sleep(self.poll)
+            waited += self.poll
+        raise Boundary("handoff consumption", self.owners.get("carrier", "D007 SC-09 carrier"),
+                       f"inspect carrier delivery of {hid} to {recipient}; no consumption receipt",
+                       "consumption receipt with matching recipient and sha256")
+
     def run_queue(self, txs):
         """Continue after acceptance or boundary without manual NEXT."""
         out = {}
@@ -216,7 +239,8 @@ class Engine:
             "boundaries_total": k.count("BOUNDARY"),
             "manual_relays": 0,
             "duplicate_applies": sum(max(0, n - 1) for n in applies.values()),
-            "duplicates_suppressed": k.count("DUPLICATE_EXECUTION_SUPPRESSED") + k.count("DUPLICATE_DECISION_SUPPRESSED"),
+            "duplicates_suppressed": k.count("DUPLICATE_EXECUTION_SUPPRESSED") + k.count("DUPLICATE_DECISION_SUPPRESSED") + k.count("DUPLICATE_HANDOFF_SUPPRESSED"),
+            "false_handoff_completions": sum(1 for e in self.j.entries if e["kind"] == "HANDOFF_CONSUMED" and not e.get("receipt")),
             "unsupported_completion_claims": unsupported,
             "accepted": len(accepted),
             "connector_retries": k.count("CONNECTOR_RETRY"),

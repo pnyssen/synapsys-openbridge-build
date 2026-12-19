@@ -164,5 +164,33 @@ class T(unittest.TestCase):
             with self.assertRaises(Boundary): e.run(t)
         self.assertEqual(len(j.of("T1", "APPROVAL_CONSUMED")), 1)
 
+class Carrier:
+    def __init__(s, mode="ok"): s.mode, s.sent = mode, 0
+    def dispatch(s, tx, rcpt, sha): s.sent += 1; return "H-%s" % tx
+    def consumption(s, hid):
+        if s.mode == "ok": return {"recipient": "D009", "sha256": "abc"}
+        if s.mode == "wrong_sha": return {"recipient": "D009", "sha256": "zzz"}
+        if s.mode == "wrong_rcpt": return {"recipient": "other", "sha256": "abc"}
+        return None
+
+class H(unittest.TestCase):
+    def test_f01_consumed_completes_once(self):
+        e, ex, adv, j = mk(); c = Carrier()
+        self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED")
+        self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+        self.assertEqual(e.metrics()["false_handoff_completions"], 0)
+
+    def test_f01_no_consumption_is_boundary_not_completion(self):
+        for mode in ("none", "wrong_sha", "wrong_rcpt"):
+            e, ex, adv, j = mk(); c = Carrier(mode)
+            with self.assertRaises(Boundary) as b: e.handoff("H1", "D009", "abc", c)
+            self.assertIn("consumption", b.exception.operation)
+            self.assertFalse(j.has("H1", "HANDOFF_CONSUMED"))
+
+    def test_f01_dispatch_retry_after_boundary_does_not_resend(self):
+        e, ex, adv, j = mk(); c = Carrier("none")
+        with self.assertRaises(Boundary): e.handoff("H1", "D009", "abc", c)
+        c.mode = "ok"; self.assertEqual(e.handoff("H1", "D009", "abc", c), "CONSUMED"); self.assertEqual(c.sent, 1)
+
 if __name__ == "__main__":
     unittest.main()
