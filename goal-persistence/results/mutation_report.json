@@ -1,0 +1,217 @@
+{
+ "killed": 42,
+ "rows": [
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "stale heartbeat ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "acceptor may be producer",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "evidence needs no path/sha",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "required evidence not enforced",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "boundary attribution not enforced",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "boundary may hold nothing",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "boundary may name nonexistent work",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "context rights ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "duplicate effect not detected",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "D007 release ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "ledger not consulted",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "trigger unverified ok",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "overdue schedule ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "unverified dependency accepted",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "missing return not detected",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "route attempts unbounded",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "return sha not checked",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "admission without authority",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "orphan Goal undetected",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "boundary may freeze idle work",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "funding limit ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "missing evidence treated as awaiting",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "prerequisites ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "global funding ignored",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/checker.py",
+   "mutant": "boundary does not hold affected work",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "checkpoint validity unchecked",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "effects not idempotent",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "no redeploy on closure",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "consumption not recorded",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "blocked actions run",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "crash swallowed / not isolated",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "run ignores boundary",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "run ignores entitlement",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "run ignores release",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/sim.py",
+   "mutant": "reopen keeps acceptance",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/handoff.py",
+   "mutant": "intake skips sha check",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/handoff.py",
+   "mutant": "intake ignores expiry",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/handoff.py",
+   "mutant": "intake ignores input change",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/handoff.py",
+   "mutant": "intake accepts authority claim",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/handoff.py",
+   "mutant": "intake allows replay",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/gate.py",
+   "mutant": "offline satisfies gate",
+   "result": "KILLED"
+  },
+  {
+   "file": "goal_persistence/gate.py",
+   "mutant": "gate ignores D007/D009",
+   "result": "KILLED"
+  }
+ ],
+ "survivors": [],
+ "total": 42
+}
