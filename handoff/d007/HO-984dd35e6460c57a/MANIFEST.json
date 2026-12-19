@@ -1,0 +1,71 @@
+{
+ "brief_sha256": "8539d39b7615800035e371fc133ed75252b2c6361ab0e28bfbb810622c29616c",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 9123,
+   "name": "ADDITIVE_PATCH.json",
+   "sha256": "2493e56c46276a1a21c1680ae5feecd3a1d6f4d9541012168d4308162f1b8453"
+  },
+  {
+   "bytes": 6225,
+   "name": "CR_D007_SC09_INBOX_ROUTE_STATE.md",
+   "sha256": "c0adc5d25a9737db1cfe3c2679e3f22f9bb23ca0a94f25ba486255297c2b23b2"
+  },
+  {
+   "bytes": 3011,
+   "name": "GP_D007_CHANGE_REQUEST.md",
+   "sha256": "dba66f63e7a7fc7333ca79da89c3d691ddbd0c0b693afb114f3b5c8c2e1d5eec"
+  },
+  {
+   "bytes": 5738,
+   "name": "GP_G3_adapter.py",
+   "sha256": "6ed210813a9b80aa2eb22c8d0d62730de951de0bf067b9336a60dff2865334b6"
+  },
+  {
+   "bytes": 2591,
+   "name": "GP_WORKER_CANDIDATE_CONTRACT.md",
+   "sha256": "17b9dad07ee0b1892439e2ecfdf7c05393201b33d28e498905c13f473bcf4a23"
+  },
+  {
+   "bytes": 2497,
+   "name": "INDEX.md",
+   "sha256": "8539d39b7615800035e371fc133ed75252b2c6361ab0e28bfbb810622c29616c"
+  },
+  {
+   "bytes": 2912,
+   "name": "TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2.md",
+   "sha256": "fd8b10c99a436509f5aeb791726525d8335bae43346fb2fd592ab01cb521d6f1"
+  },
+  {
+   "bytes": 4734,
+   "name": "WORKER_V59_PICKUP_AND_PORTFOLIO_ADDENDUM.md",
+   "sha256": "e56d0d0964d7bdf82cef396de801e2329dc05ebf8740fc09add30b005ff1c631"
+  },
+  {
+   "bytes": 5466,
+   "name": "fake_docker.sh",
+   "sha256": "ccde431d2759f454bf10cd35d0f5f47c4015b63a35adeaeebcdae3f8b8e061ae"
+  },
+  {
+   "bytes": 3515,
+   "name": "run_regression.sh",
+   "sha256": "ae9a724f8fdb7552acf66a77ef466863b37166fc80d22fda6d30170da5172d28"
+  },
+  {
+   "bytes": 8975,
+   "name": "sc09_restore_src.tgz",
+   "sha256": "63df5e8ca89b7dc5b89c9cb6e01821aeb345922b0045655360155059ad2009de"
+  },
+  {
+   "bytes": 19154,
+   "name": "task277_host_intervention_v2.sh",
+   "sha256": "b8e9fb38f683a543bddcebed10c04a506c0f553c387405e93a639adf1dae9e52"
+  }
+ ],
+ "handoff_id": "HO-984dd35e6460c57a",
+ "note": "one combined D007 bundle v3 incl. G1-G3; candidate, non-authorising",
+ "owner": "d007",
+ "return_binding_line": null
+}
