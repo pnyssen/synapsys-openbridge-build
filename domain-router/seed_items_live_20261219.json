@@ -1,0 +1,7 @@
+[
+ {"title":"D002 and D004 corrective rulings","slug":"D002_RULINGS","domain":"D002","use_handoff":true,"since":"2026-12-17T08:00:00Z","work_object":"WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001","acceptor_domain":"D001"},
+ {"title":"D007 V20 native qualification","slug":"D007_NATIVE","domain":"D007","use_handoff":true,"main_path":true,"since":"2026-12-17T08:30:00Z","work_object":"WO-ODOO20-TRANSITION-001","triggers":{"protected_effect":true,"release_claim":true}},
+ {"title":"D009 standalone V20 FFE retest","slug":"D009_RETEST","domain":"D009","use_handoff":true,"since":"2026-12-18T04:30:00Z","work_object":"WO-ODOO20-TRANSITION-001","triggers":{"acceptance_claim":true}},
+ {"title":"PowerWells 399 owner inputs","slug":"PW399_INPUTS","domain":"D006","use_handoff":true,"since":"2026-12-19T03:30:00Z","work_object":"WO-ODOO20-TRANSITION-001"},
+ {"title":"Name owners for D003, D008, D011 and confirm D002, D005","slug":"OWNER_APPOINTMENTS","domain":"D000","since":"2026-12-19T11:40:00Z","needs_ruling":true,"acceptor_domain":"D000"}
+]

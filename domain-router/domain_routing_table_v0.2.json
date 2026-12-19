@@ -1,0 +1,663 @@
+{
+  "schema": "synapsys.domain_routing_table/0.2",
+  "status": "CANDIDATE, non-authorising, offline. Ownership ruling is Phil's own (cited below); delegation bounds are CANDIDATE until Phil ratifies the grant hash. Routing assigns work; it never confers authority.",
+  "as_of": "2026-12-19T12:00:00Z",
+  "sources": {
+    "odoo_v20_synapsys_domain": "read 2026-12-19 via odoo20_search_read: 12/12 rows D000-D011, own/core instruction ids and seat_instruction_sha256 as recorded below (write_date 2026-11-22 00:46:24)",
+    "portfolio_register_v0_2": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/RETURNS/RETURN_CLAUDE_CODE_PORTFOLIO_REGISTER_V0_2_20261219_v1.md (11,096 B, sha256 93999f22...26f6)",
+    "all_domain_baseline": "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/RETURNS/RETURN_NAVIGATOR_ALL_DOMAIN_CROSS_THREAD_RECONCILIATION_BASELINE_20261217_v1.md",
+    "domain_routing_skill": "domain-routing candidate v0.2 registry D000-D010 (closed; lacks D011) and tie-break D001>D007>D006>D009>D003>others",
+    "pinned_handoffs": "05_AI_RETURNS_HASHED/20261219_RET_GEN_claude-code-open-owner-briefs-pinned-handoff-pointers_v0.1.md"
+  },
+  "tie_break_order": [
+    "D001",
+    "D007",
+    "D006",
+    "D009",
+    "D003",
+    "D002",
+    "D004",
+    "D005",
+    "D008",
+    "D010",
+    "D011",
+    "D000"
+  ],
+  "gap_route": "D001",
+  "return_root": "05_AI_RETURNS_HASHED/{work_object}/RETURNS/",
+  "return_name": "RETURN_{domain}_{slug}_{yyyymmdd}_v{n}.md",
+  "binding_line": "packet: handoff/{owner}/{handoff_id}/MANIFEST.json sha256 {manifest_sha256}",
+  "authority_classes": {
+    "CONTROL": "Steward authority; originates rights, rules on release classes and open owners",
+    "RULE": "rules on semantics, policy, method, canon",
+    "BUILD": "builds and tests candidates under embedded controls",
+    "RELEASE": "releases protected effects against existing authority (D007 only)",
+    "ASSURE": "independent challenge and retest (D009 only)",
+    "CONTEXT": "applies Mesh capability inside a Context Work Object; owns Context content",
+    "OBSERVE": "orientation and decision support; no authority"
+  },
+  "domains": [
+    {
+      "code": "D000",
+      "name": "Stewards",
+      "class": "CONTROL",
+      "responsibility": "Stewardship, constitutional authority, delegation, escalation, continuity",
+      "instruction": {
+        "own_canon": null,
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "edb383d21526419735b55979961bc51f06b8bf470039b0910c47cb036b3bf07a",
+        "note": "own instruction not linked; legitimate for D000, shares sha with D002 (identical seat text, to be confirmed)"
+      },
+      "keywords": [
+        "steward",
+        "delegation",
+        "escalat",
+        "authority grant",
+        "ruling needed",
+        "owner appointment"
+      ],
+      "inbox_return": "RETURN_D000_{slug}",
+      "routes_to": [
+        "D001"
+      ],
+      "only_for": "owner appointments, release-class rulings, rights, anything only the entitled human can decide",
+      "working_seat": {
+        "seat": "Phil (Steward)",
+        "runtime": "human",
+        "confidence": "VERIFIED_RECORD",
+        "evidence": "Odoo D000 row; project instructions: authority originates with entitled human"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D001",
+      "name": "Enterprise Governance Model",
+      "class": "RULE",
+      "responsibility": "Governance, decisions, authority boundaries, PPV, containment rule; default route for any item that fits no domain",
+      "instruction": {
+        "own_canon": "D001 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "19aea03471efb62f8cd94233aa93c6af3a070c334aa23de8ef9f36b2043f1ee8"
+      },
+      "keywords": [
+        "governance",
+        "decision",
+        "authority boundary",
+        "ppv",
+        "containment",
+        "gate rule",
+        "gap"
+      ],
+      "inbox_return": "RETURN_D001_{slug}",
+      "routes_to": [
+        "D000",
+        "D007"
+      ],
+      "working_seat": {
+        "seat": "ChatGPT Hub / Navigator (D001/Steward lane)",
+        "runtime": "chatgpt",
+        "confidence": "MODERATE",
+        "evidence": "CLAUDE.md AI Lane Roles names ChatGPT Hub (D001/Steward); register v0.2 P03 names Hub/Navigator as register writer"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D002",
+      "name": "Methodology Stack",
+      "class": "RULE",
+      "responsibility": "Registered methods (D002-XXX), Product Registry, SC-04, semantic and Method rulings (SEM11, KDX, FPV)",
+      "instruction": {
+        "own_canon": null,
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "edb383d21526419735b55979961bc51f06b8bf470039b0910c47cb036b3bf07a",
+        "note": "own instruction not linked; baseline says requires source-owner reconciliation"
+      },
+      "keywords": [
+        "method",
+        "d002-",
+        "sem11",
+        "kdx",
+        "fpv",
+        "product registry",
+        "service binding",
+        "semantic"
+      ],
+      "inbox_return": "RETURN_D002_{slug}",
+      "routes_to": [
+        "D004",
+        "D007"
+      ],
+      "handoff": {
+        "id": "HO-9c1e06af757d2424",
+        "manifest_sha256": "d9f8a8d82cabe9e184458b39ced1d3ee20206e41c0c9ddbba44ef3185118bcf6",
+        "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D002_D004_CORRECTIVE_RULINGS_20261219_v1.md"
+      },
+      "working_seat": {
+        "seat": "ChatGPT D002 seat",
+        "runtime": "chatgpt",
+        "confidence": "UNCERTAIN",
+        "evidence": "register v0.2 P05: 'UNCERTAIN, the 15 Nov record named Phil'; handoff HO-9c1e06af757d2424 published, no return observed"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D003",
+      "name": "Market Engagement",
+      "class": "CONTEXT",
+      "responsibility": "Signals, opportunity validation, conversion-signal routing, pipeline",
+      "instruction": {
+        "own_canon": "D003 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "3fbd2e37449102a4a067570a92b40209cb8d9f93a41d1d2907d833d366e79b71"
+      },
+      "keywords": [
+        "market",
+        "opportunity",
+        "pipeline",
+        "signal",
+        "conversion",
+        "offering",
+        "prospect"
+      ],
+      "inbox_return": "RETURN_D003_{slug}",
+      "routes_to": [
+        "D006",
+        "D004"
+      ],
+      "working_seat": {
+        "seat": null,
+        "runtime": null,
+        "confidence": "OWNER_GAP",
+        "evidence": "no seat or return path recorded in any file read this cycle; Odoo row carries a lane profile only"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D004",
+      "name": "Value Chains",
+      "class": "RULE",
+      "responsibility": "Asset classification, intervention profiles, chain structure, architecture pointer and register writing",
+      "instruction": {
+        "own_canon": "D004 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "935d233f8d12c39d353682ec2518d969560903a2413a2c848d4d485f173bf2c8"
+      },
+      "keywords": [
+        "value chain",
+        "chain",
+        "asset class",
+        "intervention",
+        "architecture pointer",
+        "register writer",
+        "oba"
+      ],
+      "inbox_return": "RETURN_D004_{slug}",
+      "routes_to": [
+        "D002",
+        "D006"
+      ],
+      "working_seat": {
+        "seat": "ChatGPT Hub / Navigator (register writer)",
+        "runtime": "chatgpt",
+        "confidence": "MODERATE",
+        "evidence": "register v0.2 P03: D004 seat is register writer per capsule; who writes is Phil's call (open past 72h)"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D005",
+      "name": "Partnerships",
+      "class": "CONTEXT",
+      "responsibility": "Partner agreements, authority boundaries, platform partnerships, external collaborator controls",
+      "instruction": {
+        "own_canon": "D005 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "82779451371fbfbbfb3fcfa000251aad1d9766c57a575def0707050b905cb2d8"
+      },
+      "keywords": [
+        "partner",
+        "agreement",
+        "membrane",
+        "external collaborator",
+        "collaborator"
+      ],
+      "inbox_return": "RETURN_D005_{slug}",
+      "routes_to": [
+        "D006",
+        "D001"
+      ],
+      "working_seat": {
+        "seat": "ChatGPT D005 thread (existence only)",
+        "runtime": "chatgpt",
+        "confidence": "UNVERIFIED",
+        "evidence": "WM file 20261102--chatgpt-d005--service-fractal-thread-delta--v1.md shows a D005 thread existed on 2026-11-02; no current return path"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D006",
+      "name": "Client Portfolios",
+      "class": "CONTEXT",
+      "responsibility": "Portfolios and programmes, Context Work Objects, programme gates, delivery phases; owns Context content (PowerWells 399, Avalira)",
+      "instruction": {
+        "own_canon": "D006 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "a83f2c0cdf8f1408bdfb359e1233aecceb312ada4c8c030927fcb93705992802"
+      },
+      "keywords": [
+        "portfolio",
+        "programme",
+        "context owner",
+        "powerwells",
+        "avalira",
+        "journey",
+        "beneficiary",
+        "baseline"
+      ],
+      "inbox_return": "RETURN_D006_{slug}",
+      "routes_to": [
+        "D007",
+        "D009"
+      ],
+      "handoff": {
+        "id": "HO-2add928b82a10aab",
+        "manifest_sha256": "76551a6e65bc56859ab47b23979169d2bc0a57db141a640efc6bae17ce9acd0b",
+        "expected_return": "05_AI_RETURNS_HASHED/RETURN_POWERWELLS_OWNER_INPUTS_PW399_20261219_v1.md"
+      },
+      "working_seat": {
+        "seat": "Context owners per Work Object (PowerWells 399 owner inputs; Avalira acceptor Steve Hartley, role unverified)",
+        "runtime": "mixed",
+        "confidence": "PARTIAL",
+        "evidence": "register v0.2 P10/P11; handoff HO-2add928b82a10aab; Avalira steward-inputs record e375f919...3515"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D007",
+      "name": "Scaling Platforms",
+      "class": "RELEASE",
+      "responsibility": "Odoo fields, N8N workflows, access controls, tests, system config; releases protected effects against existing authority; delivery to the host",
+      "instruction": {
+        "own_canon": "D007 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "ed1a736104ac4268cc9679fa87875f8a0edf66f9c30ecce26b66f62784f4b5cf"
+      },
+      "keywords": [
+        "odoo",
+        "n8n",
+        "workflow",
+        "install",
+        "release",
+        "schema",
+        "acl",
+        "host",
+        "deploy",
+        "worker",
+        "carrier",
+        "cr "
+      ],
+      "inbox_return": "RETURN_D007_{slug}",
+      "routes_to": [
+        "D009",
+        "D006"
+      ],
+      "handoff": {
+        "id": "HO-ecf9dbcd917aa41e",
+        "manifest_sha256": "961a0ddb9274aa1c596106df6c777e3a9c0c25e6eed8d56c014ab6937a6681c3",
+        "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_V20_NATIVE_QUALIFICATION_CORRECTIVE_20261219_v1.md"
+      },
+      "working_seat": {
+        "seat": "D007 Systems seat",
+        "runtime": "chatgpt",
+        "confidence": "VERIFIED_PRACTICE",
+        "evidence": "seat reads WM by exact path (seat-wm-access, 2026-12-19 09:46Z); start file D007_START_20261219_v2.md 16571 B 5e009940...1c4f; handoff HO-ecf9dbcd917aa41e"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D008",
+      "name": "Synaptic Interface",
+      "class": "BUILD",
+      "responsibility": "Portal, user-facing delivery, intake routing, Navigator and portal views",
+      "instruction": {
+        "own_canon": "D008 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "e4b0cfa31e99125671007e67dd744fdb514d089fde48182bda85db0530a5e134"
+      },
+      "keywords": [
+        "portal",
+        "interface",
+        "view",
+        "navigator home",
+        "intake",
+        "screen",
+        "ui"
+      ],
+      "inbox_return": "RETURN_D008_{slug}",
+      "routes_to": [
+        "D007",
+        "D009"
+      ],
+      "working_seat": {
+        "seat": null,
+        "runtime": null,
+        "confidence": "OWNER_GAP",
+        "evidence": "no seat recorded; portal reliability work ran in Claude Code and D007 threads (WO-DELIVER-PORTAL-RELIABILITY-001)"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D009",
+      "name": "Assurance Systems",
+      "class": "ASSURE",
+      "responsibility": "Independent challenge, retest and acceptance evidence; PPV gate confirmation",
+      "instruction": {
+        "own_canon": "D009 LANE PROFILE v2",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "6bf5b0a87ca052ef9cfb5f13b05374e9b3906c840374edd5a6c5c673fcafd235"
+      },
+      "keywords": [
+        "assurance",
+        "retest",
+        "challenge",
+        "independent",
+        "acceptance",
+        "mutation",
+        "regression",
+        "verdict"
+      ],
+      "inbox_return": "RETURN_D009_{slug}",
+      "routes_to": [
+        "D001",
+        "D006"
+      ],
+      "handoff": {
+        "id": "HO-515da1b1d0cd53d6",
+        "manifest_sha256": "d0d06de5f2635913a9abcd076d0d00d73793666e12459b8aac84bcb787a9112c",
+        "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_STANDALONE_V20_FFE_RETEST_20261219_V1.md"
+      },
+      "working_seat": {
+        "seat": "Codex seat as independent principal for S1 and retests (Phil 2026-12-18); challenger seat open",
+        "runtime": "codex",
+        "confidence": "VERIFIED_RULING",
+        "evidence": "Phil chose 2026-12-18 04:30Z; CLAUDE.md names Gemini (D009) as an earlier lane; conflict recorded, not settled here; handoff HO-515da1b1d0cd53d6; start file D009_START_20261219_v2.md 13925 B 2149f314...c25d"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D010",
+      "name": "H'AION",
+      "class": "OBSERVE",
+      "responsibility": "Interpretation, orientation, decision support; Mesh Queue Worker with Navigator orientation (sole writer of capsule, TRACE and queue state)",
+      "instruction": {
+        "own_canon": "D010 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "3ef1342338b288be50392816c17c764455c1f2b862b8291e282cd8b8af060348"
+      },
+      "keywords": [
+        "orientation",
+        "h'aion",
+        "haion",
+        "interpretation",
+        "decision support",
+        "capsule",
+        "queue",
+        "consume"
+      ],
+      "inbox_return": "RETURN_D010_{slug}",
+      "routes_to": [
+        "D001",
+        "D007"
+      ],
+      "working_seat": {
+        "seat": "Mesh Queue Worker (scheduled Claude) with Navigator orientation",
+        "runtime": "claude-scheduled",
+        "confidence": "MODERATE",
+        "evidence": "register v0.2 P08; QUEUE_GATE.json and capsule C183 read 2026-12-19 10:59Z (observation 3)"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    },
+    {
+      "code": "D011",
+      "name": "Regulatory and Methodologies",
+      "class": "RULE",
+      "responsibility": "Regulatory obligations and methodology compliance (as named in Odoo; no charter text read this cycle)",
+      "instruction": {
+        "own_canon": "D011 LANE PROFILE v1",
+        "core": "CORE D000 D001 D002 PROFILE v1",
+        "seat_sha256": "c17ac42c61a874aab85419f69d4ed68c6650ed522e6784e7be39b11b8d4e3bd5"
+      },
+      "keywords": [
+        "regulat",
+        "compliance",
+        "legal",
+        "obligation",
+        "licence",
+        "privacy"
+      ],
+      "inbox_return": "RETURN_D011_{slug}",
+      "routes_to": [
+        "D001"
+      ],
+      "working_seat": {
+        "seat": null,
+        "runtime": null,
+        "confidence": "OWNER_GAP",
+        "evidence": "Odoo registers D011 with a lane profile, but the domain-routing skill registry is closed at D000-D010 and refuses D011; conflict open"
+      },
+      "owner": {
+        "seat": "Steward (Phil)",
+        "runtime": "human",
+        "confidence": "RULED_DEFAULT",
+        "evidence": "Steward ruling cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K 2026-12-19T11:27:42Z"
+      },
+      "delegate": {
+        "capability": "AGENTIC_STEWARD",
+        "grant_id": "SDG-20261219-001",
+        "scope": "decision classes in grant; Steward-only list excluded",
+        "mode": "RECOMMEND_ONLY until ratified"
+      },
+      "working_seat_note": "executing/working seat of record (who builds or releases or assures); it does not own the domain"
+    }
+  ],
+  "chain_template": [
+    {
+      "stage": "S1_INTAKE",
+      "who": "D001 route (Navigator)",
+      "level": "candidate",
+      "mandatory": true
+    },
+    {
+      "stage": "S2_BUILD",
+      "who": "owner domain via Claude Code lane under embedded controls",
+      "level": "tested",
+      "mandatory": true
+    },
+    {
+      "stage": "S3_OWNER_RULING",
+      "who": "primary domain owner",
+      "level": "filed",
+      "mandatory": false,
+      "when": "semantic, source, authority or Method question"
+    },
+    {
+      "stage": "S4_RELEASE",
+      "who": "D007",
+      "level": "released",
+      "mandatory": false,
+      "when": "protected effect, change beyond approved CR, authority/rights/risk/evidence change, or release claim"
+    },
+    {
+      "stage": "S5_EXECUTE",
+      "who": "custodian or Worker under the release",
+      "level": "installed",
+      "mandatory": false,
+      "when": "S4 occurred"
+    },
+    {
+      "stage": "S6_ASSURE",
+      "who": "D009",
+      "level": "tested_independent",
+      "mandatory": false,
+      "when": "release or acceptance claim, or D007 asks"
+    },
+    {
+      "stage": "S7_CONSUME",
+      "who": "Worker (sole state writer)",
+      "level": "consumed",
+      "mandatory": true
+    },
+    {
+      "stage": "S8_ACCEPT",
+      "who": "named acceptor",
+      "level": "accepted",
+      "mandatory": true
+    }
+  ],
+  "supersedes": "domain_routing_table_v0.1.json sha256 5beb328c0b3fc4af445410e7245570cd817b947a933b0f0893ad7c65dfb37e51 (lineage kept)",
+  "steward_ruling": {
+    "by": "Phil (Steward)",
+    "at": "2026-12-19T11:27:42Z",
+    "message_id": "cmsg_011aTYbWFsK9qXNtqGipB49YY8pCZdX6AujGVmTNRZjV5K",
+    "text": "The steward is the owner of every single one of these until we allocate it otherwise. The point is to have agentic capability that decides on my behalf within each domain; ownership is not an excuse to hand decisions to someone else."
+  },
+  "delegation": {
+    "grant_file": "steward_delegation_grant_v0.1.json",
+    "capability": "AGENTIC_STEWARD",
+    "engine": "steward_delegate.py",
+    "mode_until_ratified": "RECOMMEND_ONLY",
+    "audit": "hash-chained decision records"
+  }
+}
