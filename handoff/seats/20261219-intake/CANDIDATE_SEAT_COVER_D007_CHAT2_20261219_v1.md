@@ -1,0 +1,19 @@
+D007 COVER, CHAT 2, SEAT-OP-V1 (candidate, non-authorising). Work Object WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001. Nothing runs on the VPS host.
+Retrieval rule for this file and every file named in it: path is relative to the Working Memory root SynapSys-Control/11_WORKING_MEMORY/ (do not include the root). Use SynapSys V2 sp_read_bytes; on "session terminated", timeout, 5xx or empty reply retry once, then use Microsoft SharePoint read_resource once, then record both errors in the ledger. NOT_FOUND only after sp_list of the parent folder. A search miss is not absence. Check bytes and sha256; a difference is HASH_MISMATCH (report both).
+
+YOUR TASK FILE (read it after step 1 of the rules below, then follow it step by step; its STEP numbers 0 to 9 are your step ids, steps_total=10):
+05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/SEAT_START_20261219/D007_START_CHAT2_TASK277_STEPS_20261219_v2.md  9306 B  sha256 b4db949400023363d3d4c623a27bc9bf04cdd2f19532e42b525749f40cd940ec (read back from SharePoint 2026-12-19 14:2xZ by sp_read_bytes)
+YOUR RETURN FILE (create at once, rewrite after every step): 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_CHAT2_TASK277_V3_STEPS_20261219_v1.md ; first line exactly: task277: commit f29d81fa347cecdc01e0e0851ee4d07f2c018f9d SHA256SUMS 3ace987e63df5acdce07238d23de5d4bfdaba1ff80a4223e72a77bd442db7f4d
+Chat 1 is separate; ignore it.
+
+[SEAT-OP-V1] SEAT OPERATING RULES (candidate text, non-authorising; Steward agrees exact text and sha256 before it becomes standing)
+1. FIRST ACTION, before any read: create your return file (path in your task) holding the binding line and the line "RETURN_END steps_done=0 steps_total=<N> stopped_at=1". Rewrite the whole file after every step. If you cannot write, keep the same text in chat, label it NOT_FILED, and put the failed write in the ledger.
+2. One step at a time, in the order given. Write each as: STEP <id> | DONE|PARTIAL|NOT_RUN|FAILED | one line.
+3. NOT_RUN, FAILED and PARTIAL are results of attempts, never decisions. Make the tool call first. Record every attempt in the ONE fenced block named attempt-ledger (JSON: {"ledger":[{tool,path,attempt,route,result,error,ts,step}]}): two tries on the primary route, then one on the alternate. A step that needs a failed step's output is "NOT_RUN dep=<id>"; every later step is still attempted.
+4. Do hard steps first: sandbox, code and transfer steps come before optional reading and re-verification. Process a kit ONE PART AT A TIME: read the part, save it, run it, then read the next. Never read all parts first.
+5. "Not completed", "incomplete" and "no connector blocker observed" are not reasons to stop. They mean continue.
+6. HOLD is only valid with a hold_basis object in the ledger block: {"kind":"RELEASE_REQUIRED" or "AUTHORITY_REQUIRED","owner":...,"effect":...}. Defects you find are results, not a reason to stop.
+7. The last line of your return is: RETURN_END steps_done=<n> steps_total=<N> stopped_at=none. If you must yield (budget or tool limit), write YIELD and the reason, and end with stopped_at=<next step id>; the Steward resumes you with "RESUME STEP <id>". A yield is allowed. A silent stop is not.
+8. Nothing here confers release, authority, acceptance or PPV movement.
+
+Seat note for this chat: your code sandbox has not been tested by the Steward's side. In STEP 4 make the first sandbox call within your first five actions after STEP 1 (a one-line python3 print and a file write) and record it in the ledger with "step":"4". If the sandbox call fails twice, STEP 4, 5 and 6 are "NOT_RUN" with that ledger evidence, and STEPS 7 to 9 still happen. At STEP 9 a "DECISION: HOLD" needs the hold_basis object (owner D007 or the script producer, effect "custodian run of task277_host_intervention_v3.sh"), and "DECISION: CLEAR" must still be followed by RETURN_END.
