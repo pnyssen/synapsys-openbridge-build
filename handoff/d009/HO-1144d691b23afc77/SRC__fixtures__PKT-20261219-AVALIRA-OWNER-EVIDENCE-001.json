@@ -1,0 +1,7 @@
+{
+ "id": "PKT-20261219-AVALIRA-OWNER-EVIDENCE-001",
+ "goal": "Resolve Avalira evidence-only residuals without reopening settled scope: authority and 11 measurements.",
+ "target_lane": "Existing Avalira Context owner and D002 method owner via Mesh Worker",
+ "expected_return": "MESH_QUEUE/RETURNS/PKT-20261219-AVALIRA-OWNER-EVIDENCE-001--return.md",
+ "_note": "field subset copied verbatim from MESH_QUEUE/INBOX/PKT-20261219-AVALIRA-OWNER-EVIDENCE-001.json (read 2026-12-19)"
+}

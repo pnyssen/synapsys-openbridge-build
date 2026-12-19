@@ -1,0 +1,15 @@
+## python3 -I -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 20 tests in 0.007s
+
+OK
+## node tests/parity.test.js
+parity ok 5
+## python3 -I tests/run_mutants.py
+mutants killed 7/7
+## python3 -I tests/run_promotion_mutants.py
+promotion mutants killed 14/14
+## build_patch + nodes_sim
+node sim ok
+## verify_patch_vs_export
+RESULT PASS changed_originals=0

@@ -1,0 +1,246 @@
+{
+ "_note": "Additive patch for n8n workflow RKm9SGtRU0elNB2B (prestate versionId 0a9a1741-033f-41c1-bca5-c8135ec5bc30, export sha256 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae). Append nodes; add the connections; change nothing else.",
+ "connections": {
+  "Check Expected Return Exact Path": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "Classify INBOX Route State",
+      "type": "main"
+     }
+    ]
+   ]
+  },
+  "List Open INBOX Packets": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "Select Recent INBOX Packets",
+      "type": "main"
+     }
+    ]
+   ]
+  },
+  "Parse INBOX Packet And Return Path": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "Check Expected Return Exact Path",
+      "type": "main"
+     }
+    ]
+   ]
+  },
+  "Read INBOX Packet": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "Parse INBOX Packet And Return Path",
+      "type": "main"
+     }
+    ]
+   ]
+  },
+  "Select Recent INBOX Packets": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "Read INBOX Packet",
+      "type": "main"
+     }
+    ]
+   ]
+  },
+  "Verify Live Navigator Cycle": {
+   "main": [
+    [
+     {
+      "index": 0,
+      "node": "List Open INBOX Packets",
+      "type": "main"
+     }
+    ]
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "credentials": {
+    "microsoftSharePointOAuth2Api": {
+     "id": "lt9ruoIiqiwvA2Hf",
+     "name": "W18_SP_WorkingMemory_Audit_Read"
+    }
+   },
+   "id": "09d3edd4-b0fa-5839-8f48-598dba70b689",
+   "name": "List Open INBOX Packets",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "authentication": "predefinedCredentialType",
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/json;odata=verbose"
+      }
+     ]
+    },
+    "method": "GET",
+    "nodeCredentialType": "microsoftSharePointOAuth2Api",
+    "options": {
+     "response": {
+      "fullResponse": false,
+      "neverError": true,
+      "responseFormat": "json"
+     }
+    },
+    "sendBody": false,
+    "sendHeaders": true,
+    "specifyHeaders": "keypair",
+    "url": "=\"https://synapsysgroup.sharepoint.com/sites/SynapSys/_api/web/GetFolderByServerRelativeUrl('/sites/SynapSys/Shared%20Documents/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/INBOX')/Files?$select=Name,TimeLastModified&$orderby=TimeLastModified%20desc&$top=25\""
+   },
+   "position": [
+    3100,
+    -40
+   ],
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2
+  },
+  {
+   "id": "d922ca00-e61a-5620-8ebf-f239dda4a634",
+   "name": "Select Recent INBOX Packets",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "jsCode": "// \"Select Recent INBOX Packets\": newest PKT-*.json files within 72h, max 10.\nconst files=($input.first().json?.d?.results)||($input.first().json?.value)||[];\nconst cut=Date.now()-72*3600*1000;\nconst pick=files.filter(f=>/^PKT-[A-Za-z0-9._-]+\\.json$/.test(String(f.Name||''))&&Date.parse(f.TimeLastModified)>=cut).slice(0,10);\nreturn pick.map(f=>({json:{name:f.Name}}));\n",
+    "language": "javaScript",
+    "mode": "runOnceForAllItems"
+   },
+   "position": [
+    3340,
+    -40
+   ],
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2
+  },
+  {
+   "credentials": {
+    "microsoftSharePointOAuth2Api": {
+     "id": "lt9ruoIiqiwvA2Hf",
+     "name": "W18_SP_WorkingMemory_Audit_Read"
+    }
+   },
+   "id": "35cef2d6-367f-5c8c-ab7a-48260c85c98e",
+   "name": "Read INBOX Packet",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "authentication": "predefinedCredentialType",
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/json;odata=verbose"
+      }
+     ]
+    },
+    "method": "GET",
+    "nodeCredentialType": "microsoftSharePointOAuth2Api",
+    "options": {
+     "response": {
+      "fullResponse": false,
+      "neverError": true,
+      "outputPropertyName": "data",
+      "responseFormat": "text"
+     }
+    },
+    "sendBody": false,
+    "sendHeaders": true,
+    "specifyHeaders": "keypair",
+    "url": "={{ \"https://synapsysgroup.sharepoint.com/sites/SynapSys/_api/web/GetFileByServerRelativeUrl('/sites/SynapSys/Shared%20Documents/SynapSys-Control/11_WORKING_MEMORY/MESH_QUEUE/INBOX/\"+$json.name+\"')/$value\" }}"
+   },
+   "position": [
+    3580,
+    -40
+   ],
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2
+  },
+  {
+   "id": "235d3ee8-3ceb-59d5-a75a-a51683a8b4c6",
+   "name": "Parse INBOX Packet And Return Path",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "jsCode": "// \"Parse INBOX Packet And Return Path\": parse each packet body; fail closed to an UNADDRESSED row, never throw.\nconst out=[];\nconst names=$('Select Recent INBOX Packets').all();\n$input.all().forEach((it,i)=>{let p={};try{p=JSON.parse(String(it.json.data||''))}catch(e){p={id:names[i]?.json?.name||null,goal:'',expected_return:''}}\n const rp=String(p.expected_return||'');\n const ok=/^(MESH_QUEUE|05_AI_RETURNS_HASHED)\\/[A-Za-z0-9._\\/-]{3,300}$/.test(rp)&&!rp.includes('..');\n out.push({json:{packet:p,return_path:ok?rp:'MESH_QUEUE/RETURNS/_INVALID_RETURN_PATH_'}});});\nreturn out;\n",
+    "language": "javaScript",
+    "mode": "runOnceForAllItems"
+   },
+   "position": [
+    3820,
+    -40
+   ],
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2
+  },
+  {
+   "credentials": {
+    "microsoftSharePointOAuth2Api": {
+     "id": "lt9ruoIiqiwvA2Hf",
+     "name": "W18_SP_WorkingMemory_Audit_Read"
+    }
+   },
+   "id": "f236a389-5019-51f0-8943-defe3e9f7d30",
+   "name": "Check Expected Return Exact Path",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "authentication": "predefinedCredentialType",
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "Accept",
+       "value": "application/json;odata=verbose"
+      }
+     ]
+    },
+    "method": "GET",
+    "nodeCredentialType": "microsoftSharePointOAuth2Api",
+    "options": {
+     "response": {
+      "fullResponse": true,
+      "neverError": true,
+      "outputPropertyName": "data",
+      "responseFormat": "text"
+     }
+    },
+    "sendBody": false,
+    "sendHeaders": true,
+    "specifyHeaders": "keypair",
+    "url": "={{ \"https://synapsysgroup.sharepoint.com/sites/SynapSys/_api/web/GetFileByServerRelativeUrl('/sites/SynapSys/Shared%20Documents/SynapSys-Control/11_WORKING_MEMORY/\"+$json.return_path+\"')?$select=Name,Length\" }}"
+   },
+   "position": [
+    4060,
+    -40
+   ],
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2
+  },
+  {
+   "id": "cb9c9a30-d5be-50a2-b83c-428be5649cf4",
+   "name": "Classify INBOX Route State",
+   "onError": "continueRegularOutput",
+   "parameters": {
+    "jsCode": "// Pure core of the read-only INBOX route-state branch. Mirrors gate_route_classifier.py (parity-tested).\nconst OWNER_LANES = ['d002','d004','d007','d009','hub','evolve','claude_code'];\nconst WORKER_LANES = ['worker','mesh_queue_worker','claude_worker'];\nfunction laneOf(goal){const m=/^\\s*EXECUTOR:\\s*([A-Za-z0-9_]+)/.exec(String(goal||''));return m?m[1].toLowerCase():null;}\nfunction targetHint(p){const t=String(p.target_lane||'').toLowerCase();for(const k of ['d002','d007','d009']){if(new RegExp('\\\\b'+k+'\\\\b').test(t))return k;}return t.includes('owner')?'context_owner':null;}\nfunction classifyPacket(p,returnStatus){\n  const lane=laneOf(p.goal),hint=targetHint(p);let cls;\n  if(WORKER_LANES.includes(lane))cls='WORKER_ACTIONABLE';\n  else if(OWNER_LANES.includes(lane))cls='ROUTE_WAITING';\n  else if(lane===null&&hint)cls='ROUTE_WAITING_UNMARKED';\n  else if(lane===null)cls='UNADDRESSED';\n  else cls='ROUTE_WAITING';\n  // returnStatus: HTTP status of an exact-path read of expected_return (never a RETURNS listing). 200 = present (consumption is the Worker's), 404 = pending.\n  const ret=returnStatus===200?'RETURN_PRESENT_UNCONSUMED':(returnStatus===404?'RETURN_PENDING':'RETURN_UNVERIFIED');\n  return {id:p.id||null,executor:lane,target_hint:hint,class:cls,return_state:ret,expected_return:p.expected_return||null};\n}\n\n// Code node \"Classify INBOX Route State\" (runOnceForAllItems). Read-only: no writes, no state change, no authority.\nconst parsed=$('Parse INBOX Packet And Return Path').all();\nconst statuses=$input.all();\nconst rows=parsed.map((it,i)=>{const s=statuses[i]?.json||{};const code=Number(s.statusCode!==undefined?s.statusCode:(s.error?.httpCode||0));return classifyPacket(it.json.packet,code);});\nconst count=(f)=>rows.filter(f).length;\nconst base=$('Verify Live Navigator Cycle').first().json;\nreturn [{json:{...base,inbox_route_state:{checked_at:new Date().toISOString(),open_packets:rows.length,worker_actionable:count(r=>r.class==='WORKER_ACTIONABLE'),route_waiting:count(r=>r.class.startsWith('ROUTE_WAITING')),unaddressed:count(r=>r.class==='UNADDRESSED'),return_present_unconsumed:count(r=>r.return_state==='RETURN_PRESENT_UNCONSUMED'),rows,note:'read-only route visibility; consumption and acceptance are not performed here'}}}];\n",
+    "language": "javaScript",
+    "mode": "runOnceForAllItems"
+   },
+   "position": [
+    4300,
+    -40
+   ],
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2
+  }
+ ]
+}

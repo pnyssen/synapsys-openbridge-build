@@ -1,0 +1,7 @@
+{
+ "id": "PKT-20261219-D007-PW399-RELEASE-INQUIRY-001",
+ "goal": "Obtain D007 disposition for existing PW399 candidate and exact release prerequisites, without creating or executing a release.",
+ "target_lane": "D007 platform release owner via existing Mesh Queue Worker relay",
+ "expected_return": "MESH_QUEUE/RETURNS/PKT-20261219-D007-PW399-RELEASE-INQUIRY-001--return.md",
+ "_note": "field subset copied verbatim from MESH_QUEUE/INBOX/PKT-20261219-D007-PW399-RELEASE-INQUIRY-001.json (read 2026-12-19)"
+}

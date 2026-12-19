@@ -1,0 +1,54 @@
+export sha256 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae MATCH 231501 bytes
+nodes before 48 after 54 versionId 0a9a1741-033f-41c1-bca5-c8135ec5bc30 active True
+Every 5 Minutes                                  d438c9d2a7f9b49e UNCHANGED
+Manual Cycle Webhook                             d93d4230d72df849 UNCHANGED
+List Current State Files                         7f65920383ece21c UNCHANGED
+Select Latest State File                         0b1feb3a8b95159a UNCHANGED
+Load Current Navigator State                     cdccae2521362cd2 UNCHANGED
+Read Active Odoo Work                            a52149b259c7a499 UNCHANGED
+Compile Three-Step Fractal and Portfolio         b7fa369c94bf3cd5 UNCHANGED
+Resolve Through Common Gate                      ec91a7ccc2922278 UNCHANGED
+Validate Gate and Home                           1a7f5de7e12138b8 UNCHANGED
+Write Odoo Navigator Home                        c2d16e677da017f6 UNCHANGED
+Read Back Odoo Navigator Home                    2532a00466fbc26e UNCHANGED
+Build Common Navigator Home Projection           e8de9e8c8901598c UNCHANGED
+Write Common Navigator Home Projection           e5da5e6509591f34 UNCHANGED
+Read Back Common Navigator Home Projection       bb7c94bcfc7b0b9b UNCHANGED
+Verify Live Navigator Cycle                      35373a67dccf8324 UNCHANGED
+Write Current Work Object NEXT                   cdcb26323b0817bf UNCHANGED
+Read Current Work Object NEXT                    d952e605802df610 UNCHANGED
+Verify Current Work Object NEXT                  4351b52712808edb UNCHANGED
+Read Existing Home Run Projection                b87c2a18a811e80d UNCHANGED
+Preserve Exact Home Run Projection               89779f13177d5e2c UNCHANGED
+Write Current Run Decision Projection            6c9f0abfff5b5a0d UNCHANGED
+Read Current Run Decision Projection             1a54a50e1465e632 UNCHANGED
+Verify Current Run Decision Projection           b56057ea7ee2c8c7 UNCHANGED
+Read Governed 27 Verb Reference                  1f68da9a85db4103 UNCHANGED
+Bind Governed 27 Verb                            b41dff42a0ca1719 UNCHANGED
+Prepare Fail-Closed Projection Guard             eb4151e076ef5425 UNCHANGED
+Mark Current Work Projection Stale               797674490d594bb4 UNCHANGED
+Mark Navigator Home Projection Stale             694fc1e61fbb577e UNCHANGED
+Normalize Cycle Request                          2eb2e5cfc5ba47cd UNCHANGED
+List Durable Gate Receipts                       824e0ba3a15925a6 UNCHANGED
+Select Current Durable Gate Receipt              26f6bfb9dcc2a139 UNCHANGED
+Read Current Durable Gate Receipt                af968e05f9702e3e UNCHANGED
+IF Read Only Runtime Proof Preflight             f263f98d64aca53f UNCHANGED
+IF Read Only Runtime Proof After Verb Bind       97c54fdf539ef466 UNCHANGED
+Build Read Only Runtime Proof Receipt            fdd725435b834e82 UNCHANGED
+Read Navigator Home Controller                   7035a744bc802ea1 UNCHANGED
+Read Active Benefit Register                     adf2e17f1fcd2b28 UNCHANGED
+Read Current Board Contexts                      96044fac1f905e52 UNCHANGED
+Read Adopted Control Pointer                     b34d010a83ee8255 UNCHANGED
+Verify Adopted State Identity                    4bf6b9cab0b02687 UNCHANGED
+Recheck Adopted Control Pointer                  52b50177de93b3d1 UNCHANGED
+Admission Gate Before Protected Writes           ea58f7305947913d UNCHANGED
+Read Adopted State Raw Bytes                     f4fecb5eb2333315 UNCHANGED
+IF Matched Child Return Requested                52581654d3949c36 UNCHANGED
+Read Exact Subordinate Return                    2b12a0dffc4207af UNCHANGED
+Validate Matched Subordinate Return              0143ed560949308f UNCHANGED
+ECQ-001 Capacity Membrane v0.3 - Read Only       f7b92b0bdf08e9ff UNCHANGED
+D007 Slice A — Pointer Source Fault Terminal     873fed222eb93cc0 UNCHANGED
+added: ['List Open INBOX Packets', 'Select Recent INBOX Packets', 'Read INBOX Packet', 'Parse INBOX Packet And Return Path', 'Check Expected Return Exact Path', 'Classify INBOX Route State']
+existing connection entries changed: [] | connection entries added: ['Check Expected Return Exact Path', 'List Open INBOX Packets', 'Parse INBOX Packet And Return Path', 'Read INBOX Packet', 'Select Recent INBOX Packets', 'Verify Live Navigator Cycle']
+write methods in added nodes: []
+RESULT PASS changed_originals=0

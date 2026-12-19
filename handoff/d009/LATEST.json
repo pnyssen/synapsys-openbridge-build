@@ -1,9 +1,9 @@
 {
- "binding_line": "packet: handoff/d009/HO-9fb775a6d996e627/MANIFEST.json sha256 45538a6b589df89808fc5ffed1b3b94bed5ce6ca72470e99d931f0bc5de974cd",
+ "binding_line": "packet: handoff/d009/HO-1144d691b23afc77/MANIFEST.json sha256 a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886",
  "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md",
- "handoff_id": "HO-9fb775a6d996e627",
- "manifest_sha256": "45538a6b589df89808fc5ffed1b3b94bed5ce6ca72470e99d931f0bc5de974cd",
+ "handoff_id": "HO-1144d691b23afc77",
+ "manifest_sha256": "a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886",
  "owner": "d009",
- "prev_pointer_sha256": "84acc10b2a79a190cddbcbe7dbe6c46500853cf113ec94718aa658253254064d",
- "seq": 3
+ "prev_pointer_sha256": "de19311a9afd9a8f653777e41f3c1c7fbaa3bac003a5df27fc3382f142439b38",
+ "seq": 4
 }
