@@ -8,7 +8,7 @@ PATCH = json.load(open(os.path.join(HERE, "..", "n8n", "ADDITIVE_PATCH.json"))) 
 MP = "handoff/d009/HO-0123456789abcdef"; MS = "a" * 64
 def body(): return ("packet: %s/MANIFEST.json sha256 %s\nverdict\n" % (MP, MS)).encode()
 def pkt(d, **kw):
-    p = {"id": "PKT-A", "manifest_path": MP + "/MANIFEST.json", "manifest_sha256": MS, "expected_return": "MESH_QUEUE/RETURNS/A.md", "alternates": [], "bytes": len(d), "sha256": sha(d)}; p.update(kw); return p
+    p = {"id": "PKT-A", "manifest_path": MP + "/MANIFEST.json", "manifest_sha256": MS, "expected_return": "MESH_QUEUE/RETURNS/A.md", "alternates": [], "bytes": len(d), "sha256": sha(d), "context": "CTX-A"}; p.update(kw); return p
 
 class A03(unittest.TestCase):   # observation cannot independently cause protected effects
     def test_sensor_is_get_only_and_terminal(self):
@@ -34,11 +34,11 @@ class A04(unittest.TestCase):   # ambiguous or incomplete route evidence cannot 
         s = summarize([{"id": "a", "goal": "EXECUTOR: zz"}, {"id": "b", "goal": "EXECUTOR: d009"}]); self.assertEqual((s["ambiguous"], s["route_waiting"], s["worker_actionable"]), (1, 1, 0))
 
 class A07A08(unittest.TestCase):   # unverified returns never FULL; evidence not attributable across packets
-    def setUp(self): self.l = Ledger(tempfile.mkdtemp()); self.e = Effect(); self.run = {}
+    def setUp(self): self.l = Ledger(tempfile.mkdtemp()); self.e = Effect(); self.run = {"entitled_contexts": ["CTX-A"]}
     def test_same_return_bytes_cannot_serve_other_packet(self):
         d = body(); a = decide(pkt(d), {"MESH_QUEUE/RETURNS/A.md": d}, self.l, self.run, self.e); self.assertEqual(a["decision"], "PROMOTE")
         other = pkt(d, id="PKT-B", manifest_sha256="b" * 64, expected_return="MESH_QUEUE/RETURNS/B.md")
-        b = decide(other, {"MESH_QUEUE/RETURNS/B.md": d}, self.l, {}, self.e); self.assertEqual(b["reason"], "BINDING_MISMATCH"); self.assertEqual(len(self.e.applied), 1)
+        b = decide(other, {"MESH_QUEUE/RETURNS/B.md": d}, self.l, {"entitled_contexts": ["CTX-A"]}, self.e); self.assertEqual(b["reason"], "BINDING_MISMATCH"); self.assertEqual(len(self.e.applied), 1)
     def test_return_at_other_packets_path_ignored(self):
         d = body(); r = decide(pkt(d), {"MESH_QUEUE/RETURNS/B.md": d}, self.l, self.run, self.e); self.assertEqual(r["reason"], "NO_RETURN_AT_NAMED_PATH"); self.assertEqual(self.e.applied, [])
     def test_unavailable_read_is_not_promotion(self):

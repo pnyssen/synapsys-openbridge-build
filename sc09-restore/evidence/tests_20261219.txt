@@ -1,22 +1,16 @@
-/home/claude/synapsys-openbridge-build/sc09-restore/tests/test_classifier.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/claude/synapsys-openbridge-build/sc09-restore/tests/../fixtures/PKT-20261219-POWERWELLS-OWNER-EVIDENCE-001.json' mode='r' encoding='utf-8'>
-  pk = [json.load(open(os.path.join(FX, f))) for f in sorted(os.listdir(FX)) if f.startswith("PKT-")]
-ResourceWarning: Enable tracemalloc to get the object allocation traceback
-ok
-test_unaddressed (test_classifier.T.test_unaddressed) ... ok
-test_unknown_executor_not_worker (test_classifier.T.test_unknown_executor_not_worker) ... ok
-test_worker_prefix (test_classifier.T.test_worker_prefix) ... ok
-
+# sc09-restore seq 9 test run 2026-12-19T12:49:27Z
+$ python3 -I -m unittest discover -s tests
 ----------------------------------------------------------------------
-Ran 5 tests in 0.003s
+Ran 34 tests in 0.006s
 
 OK
+$ node tests/parity.test.js
 parity ok 5
+$ node tests/nodes_sim.test.js patched.json
 node sim ok
-KILLED   /^\s*EXECUTOR
-KILLED   returnStatus===200?'RETURN_PRESENT_UNCONSUMED'
-KILLED   WORKER_LANES.includes(lane))cls='WORKER_ACTIONABLE
-KILLED   else if(lane===null&&hint)cls='ROUTE_WAITING_UNMAR
-KILLED   returnStatus===404?'RETURN_PENDING':'RETURN_UNVERI
-KILLED   else cls='ROUTE_WAITING';
-KILLED   ['d002','d007','d009']
-mutants killed 7/7
+$ run_mutants.py
+mutants killed 10/10
+$ run_promotion_mutants.py
+promotion mutants killed 18/18
+$ run_sensor_mutants.py
+sensor mutants killed 5/5

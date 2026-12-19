@@ -7,6 +7,7 @@ M = [('>= 1: return {"decision": "NO_PROMOTE", "reason": "MAX_ONE', '>= 2: retur
  ('if st == "NONE" and not ledger.claim(key)', 'if False'), ('named = [packet["expected_return"], *packet.get("alternates", [])]', 'named = list(present)'),
  ('if len(data) > MAX_BYTES', 'if False and len(data) > MAX_BYTES'), ('if key in self.applied: return False', 'pass'),
  ('os.replace(t, self._p(k, "done"))', 'open(self._p(k, "done"), "w").write("{")'), ('run["promoted"] = run.get("promoted", 0) + 1', 'pass'),
+ ('if not ctx or ctx not in run.get("entitled_contexts", ())', 'if False'), ('if run["now"] > vu', 'if False'), ('if not run.get("now"): return', 'if False: return'), ('key = sha((ctx + "|" +', 'key = sha(("" + "|" +'),
  ('"duplicates_contained": [p for p in hits[1:]]', '"duplicates_contained": []')]
 k = 0
 for a, b in M:

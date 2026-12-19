@@ -24,5 +24,17 @@ const FX=path.join(__dirname,'../fixtures');
  // A05: a failed listing is UNRESOLVED, never an empty inbox
  const o3=(await run(src('Classify INBOX Route State'),{$input:{all:()=>[]},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>[]}:(n==='List Open INBOX Packets'?{first:()=>({json:{error:{httpCode:'503'}}})}:{first:()=>({json:{}})})}))[0].json.inbox_route_state;
  assert.strictEqual(o3.listing_state,'UNRESOLVED');assert.strictEqual(o3.evidence_complete,false);
+ // D007-A1: an empty or all-stale window still emits one sentinel so Classify runs and says EMPTY_IN_WINDOW, never silence
+ const emptyListing={d:{results:[{Name:'PKT-old.json',TimeLastModified:'2020-01-01T00:00:00Z'}]}};
+ const selE=await run(src('Select Recent INBOX Packets'),{$input:{first:()=>({json:emptyListing})},$:()=>null});
+ assert.strictEqual(selE.length,1);assert.strictEqual(selE[0].json.sentinel,true);
+ const parsedE=await run(src('Parse INBOX Packet And Return Path'),{$input:{all:()=>[{json:{data:'x'}}]},$:()=>({all:()=>selE})});
+ assert.strictEqual(parsedE.length,1);assert.strictEqual(parsedE[0].json.sentinel,true);
+ const oE=(await run(src('Classify INBOX Route State'),{$input:{all:()=>[{json:{statusCode:404}}]},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsedE}:(n==='List Open INBOX Packets'?{first:()=>({json:emptyListing})}:{first:()=>({json:{}})})}))[0].json.inbox_route_state;
+ assert.strictEqual(oE.open_packets,0);assert.strictEqual(oE.inbox_observation,'EMPTY_IN_WINDOW');assert.strictEqual(oE.listing_state,'LISTED');assert.strictEqual(oE.evidence_complete,true);assert.strictEqual(oE.rows.length,0);
+ // a failed listing with a sentinel is UNRESOLVED, not empty
+ const oF=(await run(src('Classify INBOX Route State'),{$input:{all:()=>[{json:{statusCode:404}}]},$:(n)=>n==='Parse INBOX Packet And Return Path'?{all:()=>parsedE}:(n==='List Open INBOX Packets'?{first:()=>({json:{error:{httpCode:'503'}}})}:{first:()=>({json:{}})})}))[0].json.inbox_route_state;
+ assert.strictEqual(oF.inbox_observation,'UNRESOLVED');assert.strictEqual(oF.evidence_complete,false);
+ assert.strictEqual(r.inbox_observation,'PACKETS_PRESENT');
  console.log('node sim ok');
 })().catch(e=>{console.error(e);process.exit(1)});

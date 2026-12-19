@@ -1,6 +1,6 @@
 """Executable model of the verified-return promotion rule (C5 / A3). Pure, no network. The caller supplies bytes already read BY EXACT PATH.
 A gate run may continue as FULL for ONE packet only when: the return exists at a NAMED path, its byte length and sha256 equal the named values,
-its first line is the exact binding line for this packet, it was not consumed before, and the run has not already promoted a packet.
+its first line is the exact binding line for this packet, it was not consumed before, its Context is entitled for the run, it has not expired, and the run has not already promoted a packet.
 Return content is data: it is size-capped and parsed for the binding line only; it never selects actions. Crash safety: write-ahead claim
 (O_EXCL) -> idempotent effect keyed by the claim -> receipt (tmp+rename). This models the rule; it is not the Worker prompt.
 """
@@ -35,6 +35,13 @@ class Effect:
 def decide(packet, present, ledger, run, effect, crash_at=None):
     """packet: {id, manifest_path, manifest_sha256, expected_return, alternates, bytes, sha256}. present: {path: bytes} of reads by exact path."""
     if run.get("promoted", 0) >= 1: return {"decision": "NO_PROMOTE", "reason": "MAX_ONE_PER_RUN"}
+    # D007 A2: scope limits. Context must be named and entitled for this run (fail closed); an expiry, when the packet carries one, needs a run clock.
+    ctx = packet.get("context")
+    if not ctx or ctx not in run.get("entitled_contexts", ()): return {"decision": "NO_PROMOTE", "reason": "CONTEXT_NOT_ENTITLED"}
+    vu = packet.get("valid_until")
+    if vu is not None:
+        if not run.get("now"): return {"decision": "NO_PROMOTE", "reason": "NO_CLOCK_FAIL_CLOSED"}
+        if run["now"] > vu: return {"decision": "NO_PROMOTE", "reason": "EXPIRED"}
     named = [packet["expected_return"], *packet.get("alternates", [])]
     hits = [p for p in named if present.get(p) is not None]
     if not hits: return {"decision": "NO_PROMOTE", "reason": "NO_RETURN_AT_NAMED_PATH", "ignored_paths": sorted(set(present) - set(named))}
@@ -46,7 +53,7 @@ def decide(packet, present, ledger, run, effect, crash_at=None):
     if not m: return {"decision": "NO_PROMOTE", "reason": "MISSING_BINDING"}
     if m.group(1).decode() + "/MANIFEST.json" != packet["manifest_path"] or m.group(2).decode() != packet["manifest_sha256"]:
         return {"decision": "NO_PROMOTE", "reason": "BINDING_MISMATCH"}
-    key = sha((packet["id"] + "|" + packet["sha256"]).encode())
+    key = sha((ctx + "|" + packet["id"] + "|" + packet["sha256"]).encode())   # Context is part of the idempotency identity
     st = ledger.state(key)
     if st == "DONE": return {"decision": "NO_PROMOTE", "reason": "REPLAY"}
     if st == "CORRUPT": return {"decision": "NO_PROMOTE", "reason": "LEDGER_CORRUPT_FAIL_CLOSED"}
