@@ -1,0 +1,5 @@
+test_incident_regression: OK
+test_wiring: OK
+test_contract_binding: OK
+test_d009_defects: OK
+test_safe_mutate: OK (skipped=1)

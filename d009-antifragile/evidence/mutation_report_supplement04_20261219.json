@@ -1,0 +1,183 @@
+{
+ "source": "/home/claude/synapsys-openbridge-build/d009-antifragile",
+ "baseline_tree_id": "b44f827c7727c9e27eddf12a246bf5911c2e437e92ff168c305d627b156b3349",
+ "files": 43,
+ "mutants": [
+  {
+   "n": 1,
+   "file": "engagement.py",
+   "old": "fcntl.flock(lock, fcntl.LOCK_EX)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 2,
+   "file": "engagement.py",
+   "old": "            d = self.d                                                ",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 3,
+   "file": "engagement.py",
+   "old": "if self.entitled is None: return \"REJECT_NO_RIGHTS_RECORD\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 4,
+   "file": "engagement.py",
+   "old": "os.replace(tmp, self.p)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 5,
+   "file": "engagement.py",
+   "old": "if d[\"spent\"] + self.cost > self.budget",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 6,
+   "file": "engagement.py",
+   "old": "if key in d[\"ids\"]: return \"DUPLICATE_NOOP\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 7,
+   "file": "mesh_events.py",
+   "old": "elif p[\"scope\"][\"release_class\"] not in RELEASE_CLASSES_ACTIVE",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 8,
+   "file": "mesh_events.py",
+   "old": "ready.sort(key=lambda r: r[:3])",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 9,
+   "file": "mesh_events.py",
+   "old": "if n >= per_run_max:",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 10,
+   "file": "mesh_events.py",
+   "old": "\"RC-06\",\"RC-08\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 11,
+   "file": "mesh_events.py",
+   "old": "if not trig: out.append(dict(packet=fn, decision=\"NO_TRIGGER\")); conti",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 12,
+   "file": "learning_bridge.py",
+   "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 13,
+   "file": "learning_bridge.py",
+   "old": "rt.get(\"executed\") is True and rt.get(\"key\") == key_of(ctl, mech)",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 14,
+   "file": "learning_bridge.py",
+   "old": "\"pass\" if r.returncode == 0 else \"fail\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 15,
+   "file": "learning_bridge.py",
+   "old": "\"status\": \"tested\" if passed else \"candidate\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 16,
+   "file": "learning_bridge.py",
+   "old": "\"executed\": False, \"result\": \"not_run\"",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 17,
+   "file": "engagement.py",
+   "old": "scope[\"context\"], scope[\"work_object\"], sorted",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 18,
+   "file": "engagement.py",
+   "old": "if scope[\"context\"] not in self.entitled: return \"REJECT_CONTEXT_NOT_E",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 19,
+   "file": "engagement.py",
+   "old": "if self.registry[scope[\"work_object\"]] != scope[\"context\"]: return \"RE",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 20,
+   "file": "engagement.py",
+   "old": "if scope[\"work_object\"] not in self.registry: return \"REJECT_WORK_OBJE",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 21,
+   "file": "learning_bridge.py",
+   "old": "and rt.get(\"binding\") == want",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 22,
+   "file": "learning_bridge.py",
+   "old": "and float(rt.get(\"executed_at\") or 0) >= g[\"last_ts\"]",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 23,
+   "file": "learning_bridge.py",
+   "old": "\"artifact_sha256\": artifact_sha256, \"case\": case}",
+   "status": "KILLED",
+   "rc": 1
+  },
+  {
+   "n": 24,
+   "file": "mesh_events.py",
+   "old": "return p.get(\"parent_work_object_id\") or p[\"id\"]",
+   "status": "KILLED",
+   "rc": 1
+  }
+ ],
+ "contaminated": false,
+ "baseline_rc": 0,
+ "final_tree_id": "b44f827c7727c9e27eddf12a246bf5911c2e437e92ff168c305d627b156b3349",
+ "source_unchanged": true,
+ "killed": 24,
+ "survived": 0,
+ "invalid": 0,
+ "infra": 0
+}

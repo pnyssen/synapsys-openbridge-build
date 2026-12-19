@@ -23,8 +23,8 @@ def classify(pkt, delay_hours=24):
     if isinstance(pkt.get("assurance_age_hours"), (int,float)) and pkt["assurance_age_hours"] > delay_hours: t.append("assurance_delay")
     return t
 
-def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREFIX, entitled_contexts=None):
-    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts); out = []
+def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREFIX, entitled_contexts=None, work_object_contexts=None):
+    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts, work_object_contexts=work_object_contexts); out = []
     for fn in sorted(os.listdir(packet_dir)):
         if not fn.endswith(".json"): continue
         try:
@@ -37,7 +37,7 @@ def scan(packet_dir, state_dir, outbox, budget_units, authenticated, prefix=PREF
         trig = classify(pkt) or []
         if not trig: out.append(dict(packet=fn, decision="NO_TRIGGER")); continue
         for t in trig:
-            d = adm.admit({"trigger": t}, authenticated, {"work_object": pkt.get("work_object"),
+            d = adm.admit({"trigger": t}, authenticated, {"context": pkt.get("context") or pkt.get("work_object"), "work_object": pkt.get("work_object"),
                           "evidence_pins": pkt.get("evidence_pins")})
             out.append(dict(packet=fn, trigger=t, decision=d))
     with open(outbox, "a") as f:
@@ -88,12 +88,18 @@ def signals(p, returns, sha_lookup, now_epoch, delay_hours=24, created_epoch=Non
             and (now_epoch - created_epoch) / 3600.0 > delay_hours: t.append("assurance_delay")
     return t
 
+def work_object_id(p):
+    """Work Object identity for idempotency. The handover envelope key is parent_work_object_id (CURRENT.md HANDOVER INDEX);
+    if a packet carries none, fall back to the packet id (so distinct packets never collapse; an exact replay still does).
+    With a trusted work_object_contexts registry the claimed id must exist there and belong to the packet's Context."""
+    return p.get("parent_work_object_id") or p["id"]
+
 def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units, authenticated, now_epoch,
-                  per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None, entitled_contexts=None):
+                  per_run_max=5, verbs=VERBS_DEFAULT, prefix=PREFIX, created_epochs=None, entitled_contexts=None, work_object_contexts=None):
     """packets: list of (filename, dict). Contract rule 9: max 5 packets per run. Outputs requests only.
     Only packets that actually carry a trigger consume a run slot (an idle WATCH packet cannot displace a Hot one);
     candidates are ordered NOW before WATCH, then packet id. Governed UIQ/WA ordering is NOT bound here."""
-    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts); out = []; ready = []
+    adm = Admission(state_dir, budget_units, entitled_contexts=entitled_contexts, work_object_contexts=work_object_contexts); out = []; ready = []
     for fn, p in packets:
         if not isinstance(p, dict) or not str(p.get("goal","")).startswith(prefix):
             out.append(dict(packet=fn, decision="IGNORED_NOT_ADDRESSED")); continue
@@ -107,7 +113,7 @@ def scan_contract(packets, returns, sha_lookup, state_dir, outbox, budget_units,
         if n >= per_run_max: out.append(dict(packet=fn, decision="DEFERRED_RUN_CAP")); continue
         for t in trig:
             out.append(dict(packet=fn, trigger=t, decision=adm.admit({"trigger": t}, authenticated,
-                {"work_object": p["context"], "evidence_pins": [s["sha256"] for s in p["sources"]]})))
+                {"context": p["context"], "work_object": work_object_id(p), "evidence_pins": [s["sha256"] for s in p["sources"]]})))
     with open(outbox, "a") as f:
         for r in out: f.write(json.dumps(dict(r, ts=time.time()), sort_keys=True)+"\n")
     return out

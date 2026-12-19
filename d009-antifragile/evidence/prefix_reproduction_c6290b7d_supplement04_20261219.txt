@@ -1,0 +1,3 @@
+D009 T11/T09 distinct WOs, same Context+evidence: ADMITTED DUPLICATE_NOOP (WO identity not expressible in this version)
+D009 T18 receipt from incident-a applied to incident-a: True pass | to incident-b: True pass
+FIXED exit-127 runner: rc=4 (4=baseline_failed, never KILLED) c77eb7a8127a9bf6a5a737e3702265a9e6ee3d247041",  "source_unchanged": true,  "contaminated": false,  "killed": 0,  "survived": 0,  "invalid": 0,  "infra": 0 } BASELINE_FAILED: unmutated copy exited 127 

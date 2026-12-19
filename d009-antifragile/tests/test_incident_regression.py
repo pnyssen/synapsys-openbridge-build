@@ -73,7 +73,7 @@ class T(unittest.TestCase):
 class A(unittest.TestCase):
     def test_admission(s):
         d=tempfile.mkdtemp(); a=Admission(d,budget_units=2,entitled_contexts={"WO1"})
-        sc={"work_object":"WO1","evidence_pins":["a"]}; ev={"trigger":"missing_evidence"}
+        sc={"context":"WO1","work_object":"WO-1","evidence_pins":["a"]}; ev={"trigger":"missing_evidence"}
         s.assertEqual(a.admit(ev,False,sc),"REJECT_UNAUTHENTICATED")
         s.assertEqual(a.admit({"trigger":"x"},True,sc),"REJECT_UNKNOWN_TRIGGER")
         s.assertEqual(a.admit(ev,True,{}),"REJECT_NO_SCOPE")

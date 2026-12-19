@@ -11,11 +11,6 @@
  },
  {
   "file": "engagement.py",
-  "old": "if scope[\"work_object\"] not in self.entitled: return \"REJECT_CONTEXT_NOT_ENTITLED\"",
-  "new": "pass"
- },
- {
-  "file": "engagement.py",
   "old": "if self.entitled is None: return \"REJECT_NO_RIGHTS_RECORD\"",
   "new": "pass"
  },
@@ -83,5 +78,45 @@
   "file": "learning_bridge.py",
   "old": "\"executed\": False, \"result\": \"not_run\"",
   "new": "\"executed\": True, \"result\": \"pass\""
+ },
+ {
+  "file": "engagement.py",
+  "old": "scope[\"context\"], scope[\"work_object\"], sorted",
+  "new": "scope[\"context\"], sorted"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if scope[\"context\"] not in self.entitled: return \"REJECT_CONTEXT_NOT_ENTITLED\"",
+  "new": "pass"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if self.registry[scope[\"work_object\"]] != scope[\"context\"]: return \"REJECT_WORK_OBJECT_CONTEXT_MISMATCH\"",
+  "new": "pass"
+ },
+ {
+  "file": "engagement.py",
+  "old": "if scope[\"work_object\"] not in self.registry: return \"REJECT_WORK_OBJECT_UNKNOWN\"",
+  "new": "pass"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "and rt.get(\"binding\") == want",
+  "new": "and True"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "and float(rt.get(\"executed_at\") or 0) >= g[\"last_ts\"]",
+  "new": "and True"
+ },
+ {
+  "file": "learning_bridge.py",
+  "old": "\"artifact_sha256\": artifact_sha256, \"case\": case}",
+  "new": "\"artifact_sha256\": artifact_sha256}"
+ },
+ {
+  "file": "mesh_events.py",
+  "old": "return p.get(\"parent_work_object_id\") or p[\"id\"]",
+  "new": "return p[\"context\"]"
  }
 ]
