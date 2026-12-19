@@ -1,0 +1,17 @@
+test_admission (__main__.A.test_admission) ... /home/claude/synapsys-openbridge-build/d009-antifragile/engagement.py:12: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp07vhzki3/admissions.json' mode='r' encoding='utf-8'>
+  self.d = json.load(open(self.p))  if os.path.exists(self.p) else {"spent":0,"ids":{}}
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_all_routes_fail_is_not_hold_and_names_next (__main__.T.test_all_routes_fail_is_not_hold_and_names_next) ... ok
+test_antifragile_second_traversal_improves (__main__.T.test_antifragile_second_traversal_improves)
+Traversal 1 pays the 403; learning demotes the route; traversal 2 (fresh runtime, same state) ... ok
+test_corrupt_runtime_copy_recovered (__main__.T.test_corrupt_runtime_copy_recovered) ... ok
+test_idempotent_no_duplicate_effect (__main__.T.test_idempotent_no_duplicate_effect) ... ok
+test_incident_all_four_materialised_after_403 (__main__.T.test_incident_all_four_materialised_after_403) ... ok
+test_route_unavailable_skipped (__main__.T.test_route_unavailable_skipped) ... ok
+test_wrong_bytes_rejected_not_materialised (__main__.T.test_wrong_bytes_rejected_not_materialised) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.397s
+
+OK
