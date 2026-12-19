@@ -1,0 +1,123 @@
+#PART 3/5 body_sha256=3701994f941a5353bfa2e0f1d30851a36a1ea025596d3e9244b725c6582f9381
+#FILE sc09-restore/n8n/build_patch.py 4275 3bc8eb4e1ed5e68d8a40c2812b0b1d717ba769fb9488c01cbd2ceabf428b6665
+"""Build the additive workflow patch from a prestate export and prove it changes nothing that exists.
+usage: build_patch.py PRESTATE_EXPORT.json OUT_PATCHED.json OUT_REPORT.json"""
+import copy, hashlib, json, os, sys, uuid
+H = os.path.dirname(os.path.abspath(__file__))
+pre = json.load(open(sys.argv[1]))
+rd = lambda f: open(os.path.join(H, f)).read()
+SP = "https://synapsysgroup.sharepoint.com/sites/SynapSys/_api/web/"
+WM = "/sites/SynapSys/Shared%20Documents/SynapSys-Control/11_WORKING_MEMORY/"
+CRED = {"microsoftSharePointOAuth2Api": {"id": "lt9ruoIiqiwvA2Hf", "name": "W18_SP_WorkingMemory_Audit_Read"}}  # existing read-only credential, reused
+def nid(name): return str(uuid.uuid5(uuid.NAMESPACE_URL, "sc09-restore/" + name))  # deterministic ids
+def http(name, url, pos, text=True, status=False):
+    resp = {"response": {"fullResponse": False, "neverError": True, "responseFormat": "json" if not text else "text"}}
+    if text: resp["response"]["outputPropertyName"] = "data"
+    if status: resp = {"response": {"fullResponse": True, "neverError": True, "responseFormat": "text", "outputPropertyName": "data"}}
+    return {"id": nid(name), "name": name, "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": pos, "onError": "continueRegularOutput",
+            "credentials": CRED, "parameters": {"authentication": "predefinedCredentialType", "nodeCredentialType": "microsoftSharePointOAuth2Api", "method": "GET",
+            "url": url, "sendBody": False, "sendHeaders": True, "specifyHeaders": "keypair", "headerParameters": {"parameters": [{"name": "Accept", "value": "application/json;odata=verbose"}]}, "options": resp}}
+def code(name, js, pos, once=True):
+    return {"id": nid(name), "name": name, "type": "n8n-nodes-base.code", "typeVersion": 2, "position": pos, "onError": "continueRegularOutput",
+            "parameters": {"jsCode": js, "language": "javaScript", "mode": "runOnceForAllItems" if once else "runOnceForEachItem"}}
+core = rd("classify_core.js")
+new = [
+ http("List Open INBOX Packets", "=" + json.dumps(SP + "GetFolderByServerRelativeUrl('" + WM + "MESH_QUEUE/INBOX')/Files?$select=Name,TimeLastModified&$orderby=TimeLastModified%20desc&$top=25"), [3100, -40], text=False),
+ code("Select Recent INBOX Packets", rd("select_parse.js"), [3340, -40]),
+ http("Read INBOX Packet", "={{ \"" + SP + "GetFileByServerRelativeUrl('" + WM + "MESH_QUEUE/INBOX/\"+$json.name+\"')/$value\" }}", [3580, -40], text=True),
+ code("Parse INBOX Packet And Return Path", rd("parse_packet.js"), [3820, -40]),
+ http("Check Expected Return Exact Path", "={{ \"" + SP + "GetFileByServerRelativeUrl('" + WM + "\"+$json.return_path+\"')?$select=Name,Length\" }}", [4060, -40], text=True, status=True),
+ code("Classify INBOX Route State", core + "\n" + rd("node_wrapper.js"), [4300, -40]),
+]
+out = copy.deepcopy(pre); out["nodes"] += new
+chain = [n["name"] for n in new]
+c = out["connections"]; assert "Verify Live Navigator Cycle" not in c  # terminal in prestate
+c["Verify Live Navigator Cycle"] = {"main": [[{"node": chain[0], "type": "main", "index": 0}]]}
+for a, b in zip(chain, chain[1:]): c[a] = {"main": [[{"node": b, "type": "main", "index": 0}]]}
+json.dump(out, open(sys.argv[2], "w"), indent=1, sort_keys=True)
+# proof: originals untouched
+H1 = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
+pre_nodes = {n["name"]: H1(n) for n in pre["nodes"]}; post_nodes = {n["name"]: H1(n) for n in out["nodes"]}
+changed = [k for k in pre_nodes if pre_nodes[k] != post_nodes.get(k)]
+conn_changed = [k for k in pre["connections"] if pre["connections"][k] != out["connections"].get(k)]
+rep = {"prestate_nodes": len(pre_nodes), "poststate_nodes": len(post_nodes), "added_nodes": chain, "existing_nodes_changed": changed,
+       "existing_connections_changed": conn_changed, "added_connections": sorted(set(out["connections"]) - set(pre["connections"])),
+       "no_new_credentials": all(n.get("credentials") == CRED for n in new if n.get("credentials")), "write_methods_in_new_nodes": [n["name"] for n in new if n["parameters"].get("method") not in (None, "GET")]}
+assert not changed and not conn_changed and not rep["write_methods_in_new_nodes"]
+json.dump(rep, open(sys.argv[3], "w"), indent=1); print(json.dumps(rep, indent=1))
+
+#ENDFILE sc09-restore/n8n/build_patch.py
+#FILE sc09-restore/n8n/classify_core.js 1327 051cd16ca39a7c7b619937feab1745bb51cb73d022a559910a1d3cc443ef577f
+// Pure core of the read-only INBOX route-state branch. Mirrors gate_route_classifier.py (parity-tested).
+const OWNER_LANES = ['d002','d004','d007','d009','hub','evolve','claude_code'];
+const WORKER_LANES = ['worker','mesh_queue_worker','claude_worker'];
+function laneOf(goal){const m=/^\s*EXECUTOR:\s*([A-Za-z0-9_]+)/.exec(String(goal||''));return m?m[1].toLowerCase():null;}
+function targetHint(p){const t=String(p.target_lane||'').toLowerCase();for(const k of ['d002','d007','d009']){if(new RegExp('\\b'+k+'\\b').test(t))return k;}return t.includes('owner')?'context_owner':null;}
+function classifyPacket(p,returnStatus){
+  const lane=laneOf(p.goal),hint=targetHint(p);let cls;
+  if(WORKER_LANES.includes(lane))cls='WORKER_ACTIONABLE';
+  else if(OWNER_LANES.includes(lane))cls='ROUTE_WAITING';
+  else if(lane===null&&hint)cls='ROUTE_WAITING_UNMARKED';
+  else if(lane===null)cls='UNADDRESSED';
+  else cls='ROUTE_WAITING';
+  // returnStatus: HTTP status of an exact-path read of expected_return (never a RETURNS listing). 200 = present (consumption is the Worker's), 404 = pending.
+  const ret=returnStatus===200?'RETURN_PRESENT_UNCONSUMED':(returnStatus===404?'RETURN_PENDING':'RETURN_UNVERIFIED');
+  return {id:p.id||null,executor:lane,target_hint:hint,class:cls,return_state:ret,expected_return:p.expected_return||null};
+}
+
+#ENDFILE sc09-restore/n8n/classify_core.js
+#FILE sc09-restore/n8n/node_wrapper.js 935 6af88df63aaa200a1d900ac48aa7f6bf4799d3fcf8f0f7ddf4d5ada8ef09a4a3
+// Code node "Classify INBOX Route State" (runOnceForAllItems). Read-only: no writes, no state change, no authority.
+const parsed=$('Parse INBOX Packet And Return Path').all();
+const statuses=$input.all();
+const rows=parsed.map((it,i)=>{const s=statuses[i]?.json||{};const code=Number(s.statusCode!==undefined?s.statusCode:(s.error?.httpCode||0));return classifyPacket(it.json.packet,code);});
+const count=(f)=>rows.filter(f).length;
+const base=$('Verify Live Navigator Cycle').first().json;
+return [{json:{...base,inbox_route_state:{checked_at:new Date().toISOString(),open_packets:rows.length,worker_actionable:count(r=>r.class==='WORKER_ACTIONABLE'),route_waiting:count(r=>r.class.startsWith('ROUTE_WAITING')),unaddressed:count(r=>r.class==='UNADDRESSED'),return_present_unconsumed:count(r=>r.return_state==='RETURN_PRESENT_UNCONSUMED'),rows,note:'read-only route visibility; consumption and acceptance are not performed here'}}}];
+
+#ENDFILE sc09-restore/n8n/node_wrapper.js
+#FILE sc09-restore/n8n/parse_packet.js 582 5e949d9065c12f7216422a4b8070b10d34129f9f6b4dca547e44115f23656e45
+// "Parse INBOX Packet And Return Path": parse each packet body; fail closed to an UNADDRESSED row, never throw.
+const out=[];
+const names=$('Select Recent INBOX Packets').all();
+$input.all().forEach((it,i)=>{let p={};try{p=JSON.parse(String(it.json.data||''))}catch(e){p={id:names[i]?.json?.name||null,goal:'',expected_return:''}}
+ const rp=String(p.expected_return||'');
+ const ok=/^(MESH_QUEUE|05_AI_RETURNS_HASHED)\/[A-Za-z0-9._\/-]{3,300}$/.test(rp)&&!rp.includes('..');
+ out.push({json:{packet:p,return_path:ok?rp:'MESH_QUEUE/RETURNS/_INVALID_RETURN_PATH_'}});});
+return out;
+
+#ENDFILE sc09-restore/n8n/parse_packet.js
+#FILE sc09-restore/n8n/select_parse.js 371 5a9b1f49695ca1835cfca7afd177d69b6fbf180c0941f7bd6a119ccbe4086d47
+// "Select Recent INBOX Packets": newest PKT-*.json files within 72h, max 10.
+const files=($input.first().json?.d?.results)||($input.first().json?.value)||[];
+const cut=Date.now()-72*3600*1000;
+const pick=files.filter(f=>/^PKT-[A-Za-z0-9._-]+\.json$/.test(String(f.Name||''))&&Date.parse(f.TimeLastModified)>=cut).slice(0,10);
+return pick.map(f=>({json:{name:f.Name}}));
+
+#ENDFILE sc09-restore/n8n/select_parse.js
+#FILE sc09-restore/n8n/verify_patch_vs_export.py 1877 dd1ed0fda786dd466430eec8454e47265f1848a0e2e9beecc75d7ba715878687
+"""A01: independent node-by-node comparison. usage: verify_patch_vs_export.py PRESTATE_EXPORT.json ADDITIVE_PATCH.json
+Recomputes the export sha256, applies the patch in memory, and shows each original node's hash before and after plus every connection change."""
+import copy, hashlib, json, sys
+EXPECT = "3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae"
+raw = open(sys.argv[1], "rb").read(); got = hashlib.sha256(raw).hexdigest()
+print("export sha256", got, "MATCH" if got == EXPECT else "MISMATCH(expected %s)" % EXPECT, len(raw), "bytes")
+pre = json.loads(raw); patch = json.load(open(sys.argv[2])); post = copy.deepcopy(pre)
+post["nodes"] += patch["nodes"]; assert all(k not in post["connections"] for k in patch["connections"]) or True
+for k, v in patch["connections"].items(): post["connections"][k] = v
+H = lambda o: hashlib.sha256(json.dumps(o, sort_keys=True).encode()).hexdigest()
+a = {n["name"]: H(n) for n in pre["nodes"]}; b = {n["name"]: H(n) for n in post["nodes"]}
+print("nodes before", len(a), "after", len(b), "versionId", pre.get("versionId"), "active", pre.get("active"))
+bad = 0
+for n in pre["nodes"]:
+    same = a[n["name"]] == b[n["name"]]; bad += not same
+    print("%-48s %s %s" % (n["name"][:48], a[n["name"]][:16], "UNCHANGED" if same else "CHANGED"))
+print("added:", [n["name"] for n in patch["nodes"]])
+cc = [k for k in pre["connections"] if pre["connections"][k] != post["connections"].get(k)]
+print("existing connection entries changed:", cc, "| connection entries added:", sorted(set(post["connections"]) - set(pre["connections"])))
+print("write methods in added nodes:", [n["name"] for n in patch["nodes"] if n["parameters"].get("method") not in (None, "GET")])
+print("RESULT", "PASS" if got == EXPECT and not bad and not cc else "FAIL", "changed_originals=%d" % bad)
+sys.exit(0 if got == EXPECT and not bad and not cc else 1)
+
+#ENDFILE sc09-restore/n8n/verify_patch_vs_export.py
+#ENDPART 3/5

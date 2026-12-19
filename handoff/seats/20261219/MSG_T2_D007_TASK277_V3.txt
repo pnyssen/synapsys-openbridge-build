@@ -1,0 +1,77 @@
+packet: handoff/d007/task277-host-script-v3/SHA256SUMS sha256 d7752a986e1863247bffe8ea39180dbef70d4430e760851d530662e8e341053a
+
+TO: D007 (release seat). TRANSFER T2 of 3. FROM: Claude Code lane for the Steward (Phil).
+Candidate material. Non-authorising. Nothing here is applied, installed or released. This message needs no attachment and no Working Memory access; every path below is a public URL pinned to a commit.
+
+ASK: review Task277 host script v3 against your six defects C01-C06 and return a verdict per defect. This message does NOT ask for, or authorise, a custodian run on the host. A run needs your separate clearance, the custodian, and the inputs below.
+Pin: repo pnyssen/synapsys-openbridge-build, branch claude/project-thread-rfucud, commit 09ebe872ec30c97c16a0341a43358d060d1ff274
+
+STEP 1 - fetch and verify (copy-paste):
+git clone https://github.com/pnyssen/synapsys-openbridge-build.git sb && cd sb
+git checkout 09ebe872ec30c97c16a0341a43358d060d1ff274
+test "$(git rev-parse HEAD)" = "09ebe872ec30c97c16a0341a43358d060d1ff274" && echo PIN_OK
+cd handoff/d007/task277-host-script-v3
+sha256sum -c SHA256SUMS
+sha256sum SHA256SUMS               # must print d7752a986e1863247bffe8ea39180dbef70d4430e760851d530662e8e341053a
+bash -n task277_host_intervention_v3.sh && echo SYNTAX_OK
+cat CLOSURE_MATRIX.md V2_TO_V3_CHANGES.md CUSTODIAN_PREREQUISITES.md
+
+Expected: PIN_OK; SHA256SUMS lines all OK; SYNTAX_OK.
+
+STEP 2 - files (path, bytes, sha256, URL):
+- handoff/d007/task277-host-script-v3/CLOSURE_MATRIX.md
+  bytes 3635  sha256 ef1f55135cd5943279220cbcbab4b2a8c883410b8c5d843c76a89ceaf2d62530
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/CLOSURE_MATRIX.md
+- handoff/d007/task277-host-script-v3/CUSTODIAN_PREREQUISITES.md
+  bytes 4767  sha256 5962b26575846ab217e98bcd564d819831f5265e8aaab95fe502610650f71773
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/CUSTODIAN_PREREQUISITES.md
+- handoff/d007/task277-host-script-v3/MUTATION_RESULTS.txt
+  bytes 1617  sha256 56d41c29db334aa8ed9d0febb46d8e7152f5334ff55d49dfcc3573001b04e49d
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/MUTATION_RESULTS.txt
+- handoff/d007/task277-host-script-v3/REGRESSION_RESULTS.txt
+  bytes 1816  sha256 e355ed116471fa07aea96c3e48a7296a7e64df76ff188eb85f47e86c36d4320b
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/REGRESSION_RESULTS.txt
+- handoff/d007/task277-host-script-v3/SHA256SUMS
+  bytes 949  sha256 d7752a986e1863247bffe8ea39180dbef70d4430e760851d530662e8e341053a
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/SHA256SUMS
+- handoff/d007/task277-host-script-v3/V2_TO_V3_CHANGES.md
+  bytes 3113  sha256 4b629e29d6af772bbe0619e24f366fc0898bb2f6ebc868355ce3f9bdccb793af
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/V2_TO_V3_CHANGES.md
+- handoff/d007/task277-host-script-v3/fake_docker.sh
+  bytes 8979  sha256 a610afbabbec3771b89545c847c5e25cafdb0c049a22636b6ea456cff425a53b
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/fake_docker.sh
+- handoff/d007/task277-host-script-v3/run_all.sh
+  bytes 540  sha256 57f492ab420df48ba124d27caa4a2037a27d456a3ae3e58cb9cfe85343c6c9db
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/run_all.sh
+- handoff/d007/task277-host-script-v3/run_regression.sh
+  bytes 3515  sha256 ae9a724f8fdb7552acf66a77ef466863b37166fc80d22fda6d30170da5172d28
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/run_regression.sh
+- handoff/d007/task277-host-script-v3/run_regression_v3.sh
+  bytes 9363  sha256 12633f6453560ec3a85e319bfbdbaf9e24fe5b626d4510b067e4dccae4c1a711
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/run_regression_v3.sh
+- handoff/d007/task277-host-script-v3/t0_collect_v2.sh
+  bytes 3074  sha256 01d68776a953cc44a370e56ebbd8942147dd552eab10643d5f4ad5f7c7092413
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/t0_collect_v2.sh
+- handoff/d007/task277-host-script-v3/task277_host_intervention_v3.sh
+  bytes 33214  sha256 ac9076b1ddbf5b3313d6378b13c217e628e90c4a784d197a53418a6e720b4d16
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/09ebe872ec30c97c16a0341a43358d060d1ff274/handoff/d007/task277-host-script-v3/task277_host_intervention_v3.sh
+
+STEP 3 - what to decide (from CLOSURE_MATRIX.md in the folder): C01 neutralisation required and verified before each scratch Odoo start; C02 sensitive evidence redaction with canary; C03 bundle integrity and exit status; C04 T0 collection vs T0 qualification (predicates P01-P08 are the producer's record: confirm or replace via T0_PREDICATES_FILE); C05 filestore functional check; C06 rollback functional comparison. Closure here = implemented and exercised against a fake docker only; v3 has never run on the host.
+
+OPTIONAL replay (needs two inputs NOT in the repo): synapsys_v20_cumulative_20261217.zip sha256 ae2ad30f59dc94922ec809a4f00617c5f852a5f3f9d576ecb1c1b2c6146b8411 (1,774,040 B; held in the Steward's project files, deliberately not published in this public repo) and t0_collect_v2.sh (in the folder). If you do not hold the zip, report the replay as NOT_RUN and review statically; committed REGRESSION_RESULTS.txt and MUTATION_RESULTS.txt are the producer's own results, not independent.
+  bash run_all.sh "$PWD/task277_host_intervention_v3.sh" /path/to/synapsys_v20_cumulative_20261217.zip "$PWD/t0_collect_v2.sh"   # producer reports 14 preserved + 29 new scenarios
+
+RETURN PROTOCOL (exact)
+1. Produce ONE return file named: RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md
+2. Its FIRST LINE must be exactly (copy it, do not paraphrase):
+packet: handoff/d007/task277-host-script-v3/SHA256SUMS sha256 d7752a986e1863247bffe8ea39180dbef70d4430e760851d530662e8e341053a
+3. Include one section per item below, each heading containing the item id, each with a one-word verdict
+   (ACCEPT, HOLD, REJECT or NOT_RUN), the evidence you actually used, and any named residual: C01, C02, C03, C04, C05, C06
+4. Intended Working Memory path: 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md
+5. After saving, if you can run a shell, run: sha256sum RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md ; then end your chat reply with one line:
+   RETURN_FILE: RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md sha256 <64 hex> bytes <n>
+   If you cannot run a shell, end with: RETURN_FILE: RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md sha256 NOT_COMPUTED, and put the full return text in your reply.
+   (The intake checker recomputes the hash from the bytes; a claimed hash that does not match is reported MISMATCH.)
+6. Do not claim anything is released, installed, applied or independently assured by reading it. Say NOT_RUN for anything you did not execute.
+
+Honest limits: host assumptions 1-8 in CUSTODIAN_PREREQUISITES.md are unverified; CHG-2026-795 scope approval, D009 signer and D007 release are separate and open; U5 0 of 7.

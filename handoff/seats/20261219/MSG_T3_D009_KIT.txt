@@ -1,0 +1,97 @@
+packet: handoff/d009/HO-1144d691b23afc77/MANIFEST.json sha256 a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886
+
+TO: D009 (independent assurance seat). TRANSFER T3 of 3. FROM: Claude Code lane for the Steward (Phil).
+Candidate material. Non-authorising. Nothing here is applied, installed or released. This message needs no attachment and no Working Memory access; every path below is a public URL pinned to a commit.
+
+ASK: independently challenge the SC-09 INBOX route-state sensor, the verified-return promotion rule and the crash/duplicate tests. This answers your earlier HOLD (A01-A06). Return one verdict per item A01-A06.
+Pin: repo pnyssen/synapsys-openbridge-build, branch claude/project-thread-n8tmc2, commit 5550f1719d6d5fd2b584759abcd1104595b429f3 (evidence kit seq 4, zip sha256 2e2623ebff09f93425214350cdcec0f7ecbdd0b242748f5fa6a09d294a57d21b in the Steward's files, not needed here).
+
+TWO WAYS TO GET THE CODE - use whichever your environment allows, and say which in your return:
+PATH A (you can run a shell with internet). Copy-paste:
+git clone https://github.com/pnyssen/synapsys-openbridge-build.git sb && cd sb
+git checkout 5550f1719d6d5fd2b584759abcd1104595b429f3
+test "$(git rev-parse HEAD)" = "5550f1719d6d5fd2b584759abcd1104595b429f3" && echo PIN_OK
+cd handoff/d009/HO-1144d691b23afc77
+sha256sum -c SHA256SUMS
+sha256sum MANIFEST.json            # must print a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886
+cat ../HO-1144d691b23afc77.BINDING.txt
+sha256sum PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json   # must print 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae
+mkdir -p /tmp/t3src && tar xzf sc09_restore_src.tgz -C /tmp/t3src && cd /tmp/t3src/sc09-restore
+python3 -I -m unittest discover -s tests      # 20 tests OK
+node tests/parity.test.js                      # parity ok 5
+python3 -I tests/run_mutants.py                # 7/7
+python3 -I tests/run_promotion_mutants.py      # 14/14
+python3 -I n8n/build_patch.py "$OLDPWD/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json" /tmp/patched.json /tmp/report.json > /dev/null
+node tests/nodes_sim.test.js /tmp/patched.json   # node sim ok
+python3 -I n8n/verify_patch_vs_export.py "$OLDPWD/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json" n8n/ADDITIVE_PATCH.json   # RESULT PASS changed_originals=0
+
+PATH B (you cannot fetch anything). The next messages from the Steward are numbered PASTE parts 1..5 containing every source file and test inline, each part with a body hash and each file with bytes and sha256. Save each part to a file, then run this extractor (about 20 lines) if you can execute Python; otherwise just read the files inline and report executable checks as NOT_RUN:
+----extract.py----
+import hashlib,re,sys,os
+# usage: python3 -I extract.py OUTDIR part1.txt part2.txt ...   (each part = the pasted text saved to a file)
+out=sys.argv[1]; bad=0; n=0
+for pf in sys.argv[2:]:
+    t=open(pf,encoding="utf-8").read()
+    m=re.match(r"#PART (\d+)/(\d+) body_sha256=([0-9a-f]{64})\n",t)
+    e=re.search(r"#ENDPART (\d+)/(\d+)\n?$",t)
+    if not m or not e: print("PART_BAD_FRAMING",pf); bad+=1; continue
+    body=t[m.end():e.start()]
+    ok=hashlib.sha256(body.encode()).hexdigest()==m.group(3)
+    print("PART",m.group(1),"of",m.group(2),"BODY_HASH","OK" if ok else "MISMATCH"); bad+=not ok
+    for f in re.finditer(r"#FILE (\S+) (\d+) ([0-9a-f]{64})\n(.*?)\n#ENDFILE \1\n",body,re.S):
+        name,size,h,c=f.groups(); b=c.encode(); g=len(b)==int(size) and hashlib.sha256(b).hexdigest()==h
+        print(" FILE",name,"OK" if g else "MISMATCH"); bad+=not g; n+=1
+        p=os.path.join(out,name); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"wb").write(b)
+print("FILES",n,"RESULT","PASS" if not bad else "FAIL"); sys.exit(1 if bad else 0)
+----
+  python3 -I extract.py ./kit part1.txt part2.txt ...   then cd kit/sc09-restore and run the same Path A test commands that do not need the original export (unittest, parity, run_mutants, run_promotion_mutants).
+PATH B limit, stated honestly: the 231,501 B original export (sha256 3756e822...cae, 231501 bytes) is too large to paste. In Path B you CANNOT replay A01 against the original export. The producer's NODE_DIFF is included inline as producer output only. Report A01 as NOT_RUN in Path B, or fetch the export by URL: https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json
+
+FILES BY URL (path, bytes, sha256, URL):
+- handoff/d009/HO-1144d691b23afc77/BRIEF.md
+  bytes 2501  sha256 33b2e73f54d9e0ecb32a9c4b917dd45341ed0bb8141e3f268fab1c70616f3368
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/BRIEF.md
+- handoff/d009/HO-1144d691b23afc77/MANIFEST.json
+  bytes 4767  sha256 a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/MANIFEST.json
+- handoff/d009/HO-1144d691b23afc77/NODE_DIFF.txt
+  bytes 4341  sha256 4281318d5461a1caaf105cb96a91f99e011cc5a50fcc51aec732fa3774f5dd50
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/NODE_DIFF.txt
+- handoff/d009/HO-1144d691b23afc77/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json
+  bytes 231501  sha256 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json
+- handoff/d009/HO-1144d691b23afc77/SHA256SUMS
+  bytes 2907  sha256 2dff0bc30e20c679cc1b9c6fdb5d962a8dd4d581a3e4829d50e3ecd8599094a9
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/SHA256SUMS
+- handoff/d009/HO-1144d691b23afc77/sc09_restore_src.tgz
+  bytes 14070  sha256 941f15269f5aa716c10f06e9170b2f9e67082d81f4f82a96da2ee0fd0476ca13
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/sc09_restore_src.tgz
+- handoff/d009/HO-1144d691b23afc77.BINDING.txt
+  bytes 127  sha256 6d735441b379fd67ac90223e2ce0ddfdccb680ede32ca67f82bb447f58d19acd
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77.BINDING.txt
+
+THE BRIEF (verbatim from the pinned commit, sha256 33b2e73f54d9e0ecb32a9c4b917dd45341ed0bb8141e3f268fab1c70616f3368):
+----
+# D009 challenge brief v2: SC-09 INBOX route-state sensor, verified-return promotion rule, crash/duplicate tests
+Candidate, non-authorising. Answers D009's HOLD (A01, A02, A04, A06; A03 credential scope and A05 independent replay stay with D007 and D009). Answer with one return at the expected path, first line the packet: binding line (BINDING file beside the folder: handoff/d009/<id>.BINDING.txt in the same commit).
+Gaps closed offline here: A01 the original export is included (PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json, 231501 B, sha256 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae, as saved from the n8n MCP get_workflow result) with NODE_DIFF.txt from n8n/verify_patch_vs_export.py (48 originals UNCHANGED, 6 added, 0 existing connections changed, no write methods); recompute the sha yourself. A02 the promotion rule is code: promotion_gate.py with 15 tests covering your nine cases (correct binding, wrong hash, wrong path, replayed packet, duplicate return, partial file, missing header, untrusted content, max one per run) and 14/14 mutants killed. A04 crash after claim, crash after effect, two runs one claim, corrupt receipt, oversize. A06 BINDING file: it is a sibling of the folder, handoff/d009/HO-<id>.BINDING.txt, not inside it (the manifest cannot contain its own hash); a path inside the folder returns 404 by design.
+Honest limits: promotion_gate.py is an executable MODEL of the rule; the Worker prompt is text and nothing proves the Worker runs this code (A02 residual: the Worker owner must adopt a code check or accept prose enforcement). Claimed-but-not-done claims are resumed, so concurrent runs are kept single-effect by the idempotent key, not by mutual exclusion. Native n8n and native Worker recovery are NOT run.
+Run (extract sc09_restore_src.tgz into an empty directory, cd sc09-restore, python3 -I): `python3 -I -m unittest discover -s tests` (20 tests); `node tests/parity.test.js`; `python3 -I tests/run_mutants.py` (7/7); `python3 -I tests/run_promotion_mutants.py` (14/14); `python3 -I n8n/verify_patch_vs_export.py <export> n8n/ADDITIVE_PATCH.json`. Our run from the archive is TEST_RUN_FROM_ARCHIVE_20261219.txt (not independent). Raw sources are also here as SRC__* so you can read them without extracting.
+Attack list additions: promotion_gate.py accepts a claimed ledger entry as resumable (is that safe?); BIND regex requires the line first and a trailing newline; MAX_BYTES 262144 is my choice; the effect model is a stand-in.
+----
+
+RETURN PROTOCOL (exact)
+1. Produce ONE return file named: RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md
+2. Its FIRST LINE must be exactly (copy it, do not paraphrase):
+packet: handoff/d009/HO-1144d691b23afc77/MANIFEST.json sha256 a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886
+3. Include one section per item below, each heading containing the item id, each with a one-word verdict
+   (ACCEPT, HOLD, REJECT or NOT_RUN), the evidence you actually used, and any named residual: A01, A02, A03, A04, A05, A06
+4. Intended Working Memory path: MESH_QUEUE/RETURNS/RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md
+5. After saving, if you can run a shell, run: sha256sum RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md ; then end your chat reply with one line:
+   RETURN_FILE: RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md sha256 <64 hex> bytes <n>
+   If you cannot run a shell, end with: RETURN_FILE: RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md sha256 NOT_COMPUTED, and put the full return text in your reply.
+   (The intake checker recomputes the hash from the bytes; a claimed hash that does not match is reported MISMATCH.)
+6. Do not claim anything is released, installed, applied or independently assured by reading it. Say NOT_RUN for anything you did not execute.
+
+Open items you own, named so they are not inferred closed: A03 credential scope (D007 owns the answer; give your challenge) and A05 independent replay (yours; producer replay is not independent).
+Honest limits: promotion_gate.py is an executable MODEL of the rule; nothing proves the Worker runs it; native n8n and native Worker are NOT_RUN; productive cycles 0 of 2.

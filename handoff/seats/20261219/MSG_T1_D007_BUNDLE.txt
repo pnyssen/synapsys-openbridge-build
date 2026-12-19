@@ -1,0 +1,102 @@
+packet: handoff/d007/HO-984dd35e6460c57a/MANIFEST.json sha256 cddadd6fcec6bd81f7ed4b8cec44ceff8710f5019c4bff91da740811b0b0dfee
+
+TO: D007 (release seat). TRANSFER T1 of 3. FROM: Claude Code lane for the Steward (Phil).
+Candidate material. Non-authorising. Nothing here is applied, installed or released. This message needs no attachment and no Working Memory access; every path below is a public URL pinned to a commit.
+
+ASK: review one combined bundle and return one verdict per part. You release nothing by reviewing; any protected effect stays yours to release separately.
+Pin: repo pnyssen/synapsys-openbridge-build, branch claude/project-thread-n8tmc2, commit fd6433b1dd33fc9356908b128ca1ad47187f28a9
+
+STEP 1 - fetch and verify (copy-paste):
+git clone https://github.com/pnyssen/synapsys-openbridge-build.git sb && cd sb
+git checkout fd6433b1dd33fc9356908b128ca1ad47187f28a9
+test "$(git rev-parse HEAD)" = "fd6433b1dd33fc9356908b128ca1ad47187f28a9" && echo PIN_OK
+cd handoff/d007/HO-984dd35e6460c57a
+sha256sum -c SHA256SUMS
+sha256sum MANIFEST.json            # must print cddadd6fcec6bd81f7ed4b8cec44ceff8710f5019c4bff91da740811b0b0dfee
+cat ../HO-984dd35e6460c57a.BINDING.txt
+mkdir -p /tmp/t1src && tar xzf sc09_restore_src.tgz -C /tmp/t1src && cd /tmp/t1src/sc09-restore
+python3 -I -m unittest discover -s tests
+node tests/parity.test.js
+python3 -I tests/run_mutants.py
+# nodes_sim needs the original n8n export (not in this bundle; hash 3756e822...cae). Fetch it by pinned URL from the D009 kit commit and re-check the hash:
+curl -fsSL -o /tmp/prestate.json https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/5550f1719d6d5fd2b584759abcd1104595b429f3/handoff/d009/HO-1144d691b23afc77/PRESTATE_EXPORT_RKm9SGtRU0elNB2B_0a9a1741.json
+sha256sum /tmp/prestate.json       # must print 3756e82204bb1b80a601350eb97339d7f75e8710a4a4a8a8d291998318293cae
+python3 -I n8n/build_patch.py /tmp/prestate.json /tmp/patched.json /tmp/report.json > /dev/null
+node tests/nodes_sim.test.js /tmp/patched.json   # node sim ok
+
+Expected results: PIN_OK; every line OK; MANIFEST sha as stated; unit tests OK; parity ok; mutants killed 7/7; node sim ok. If any differs, stop and return MISMATCH with the line that differed.
+
+STEP 2 - files (path, bytes, sha256, URL):
+- handoff/d007/HO-984dd35e6460c57a/ADDITIVE_PATCH.json
+  bytes 9123  sha256 2493e56c46276a1a21c1680ae5feecd3a1d6f4d9541012168d4308162f1b8453
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/ADDITIVE_PATCH.json
+- handoff/d007/HO-984dd35e6460c57a/BRIEF.md
+  bytes 2497  sha256 8539d39b7615800035e371fc133ed75252b2c6361ab0e28bfbb810622c29616c
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/BRIEF.md
+- handoff/d007/HO-984dd35e6460c57a/CR_D007_SC09_INBOX_ROUTE_STATE.md
+  bytes 6225  sha256 c0adc5d25a9737db1cfe3c2679e3f22f9bb23ca0a94f25ba486255297c2b23b2
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/CR_D007_SC09_INBOX_ROUTE_STATE.md
+- handoff/d007/HO-984dd35e6460c57a/GP_D007_CHANGE_REQUEST.md
+  bytes 3011  sha256 dba66f63e7a7fc7333ca79da89c3d691ddbd0c0b693afb114f3b5c8c2e1d5eec
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/GP_D007_CHANGE_REQUEST.md
+- handoff/d007/HO-984dd35e6460c57a/GP_G3_adapter.py
+  bytes 5738  sha256 6ed210813a9b80aa2eb22c8d0d62730de951de0bf067b9336a60dff2865334b6
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/GP_G3_adapter.py
+- handoff/d007/HO-984dd35e6460c57a/GP_WORKER_CANDIDATE_CONTRACT.md
+  bytes 2591  sha256 17b9dad07ee0b1892439e2ecfdf7c05393201b33d28e498905c13f473bcf4a23
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/GP_WORKER_CANDIDATE_CONTRACT.md
+- handoff/d007/HO-984dd35e6460c57a/MANIFEST.json
+  bytes 2231  sha256 cddadd6fcec6bd81f7ed4b8cec44ceff8710f5019c4bff91da740811b0b0dfee
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/MANIFEST.json
+- handoff/d007/HO-984dd35e6460c57a/SHA256SUMS
+  bytes 1186  sha256 9758a491c78f5589a9b2ef60eb64976ca64d119e5227a8921c6a0b0d234fec2b
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/SHA256SUMS
+- handoff/d007/HO-984dd35e6460c57a/TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2.md
+  bytes 2912  sha256 fd8b10c99a436509f5aeb791726525d8335bae43346fb2fd592ab01cb521d6f1
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2.md
+- handoff/d007/HO-984dd35e6460c57a/WORKER_V59_PICKUP_AND_PORTFOLIO_ADDENDUM.md
+  bytes 4734  sha256 e56d0d0964d7bdf82cef396de801e2329dc05ebf8740fc09add30b005ff1c631
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/WORKER_V59_PICKUP_AND_PORTFOLIO_ADDENDUM.md
+- handoff/d007/HO-984dd35e6460c57a/fake_docker.sh
+  bytes 5466  sha256 ccde431d2759f454bf10cd35d0f5f47c4015b63a35adeaeebcdae3f8b8e061ae
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/fake_docker.sh
+- handoff/d007/HO-984dd35e6460c57a/run_regression.sh
+  bytes 3515  sha256 ae9a724f8fdb7552acf66a77ef466863b37166fc80d22fda6d30170da5172d28
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/run_regression.sh
+- handoff/d007/HO-984dd35e6460c57a/sc09_restore_src.tgz
+  bytes 8975  sha256 63df5e8ca89b7dc5b89c9cb6e01821aeb345922b0045655360155059ad2009de
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/sc09_restore_src.tgz
+- handoff/d007/HO-984dd35e6460c57a/task277_host_intervention_v2.sh
+  bytes 19154  sha256 b8e9fb38f683a543bddcebed10c04a506c0f553c387405e93a639adf1dae9e52
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a/task277_host_intervention_v2.sh
+- handoff/d007/HO-984dd35e6460c57a.BINDING.txt
+  bytes 127  sha256 2339f046c35ecf690b684ac66a11a489919d01ef2652d63abffe67513fa56f1d
+  https://raw.githubusercontent.com/pnyssen/synapsys-openbridge-build/fd6433b1dd33fc9356908b128ca1ad47187f28a9/handoff/d007/HO-984dd35e6460c57a.BINDING.txt
+
+STEP 3 - the bundle brief (verbatim from the pinned commit, BRIEF.md sha256 8539d39b7615800035e371fc133ed75252b2c6361ab0e28bfbb810622c29616c):
+----
+# One D007 handoff bundle (Phil: "Yes, one bundle"), 2026-12-19. Candidate, non-authorising, nothing applied.
+Single expected return: 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md
+Answer with one return, first line the packet: binding line given in this folder's BINDING file, then one section per part, each with its own verdict and any named residual.
+Part 1 - n8n INBOX route-state sensor CR with C5 authority: CR_D007_SC09_INBOX_ROUTE_STATE.md (6225 B, sha256 c0adc5d25a9737db1cfe3c2679e3f22f9bb23ca0a94f25ba486255297c2b23b2), ADDITIVE_PATCH.json (2493e56c...b8453), sc09_restore_src.tgz (63df5e8c...009de). Prestate export sha 3756e822...cae, rollback versionId 0a9a1741. D009 challenges it in parallel (separate handoff).
+Part 2 - Worker v5.9 addendum (pickup clause, route classification, verified-return promotion, PORTFOLIO_STATE and portfolio_ref): WORKER_V59_PICKUP_AND_PORTFOLIO_ADDENDUM.md. Spec by path+sha256 6359043b...afd46. Merged G1/G2 from the Goal persistence thread (copies GP_D007_CHANGE_REQUEST.md dba66f63...5eec, GP_WORKER_CANDIDATE_CONTRACT.md 17b9dad0...3a23). G3 read-only adapter included as GP_G3_adapter.py (pnyssen/synapsys-openbridge-build claude/project-thread-7al2j2 commit b46251b41e621abcc3b6c112bdf87bbeba37d04f, sha256 6ed210813a9b80aa2eb22c8d0d62730de951de0bf067b9336a60dff2865334b6, recomputed here; imports only its own canon helpers, no I/O or credentials; WM return 3556fe2e...f44f cited by that thread, not read here). That thread reports 57 tests, 48/48 mutants, native 0; not re-run here. Known G3 input gap: the register has no trigger, lease, verified-dispatch or boundary fields; the n8n sensor in Part 1 cannot supply per-Work-Object trigger or lease data (it reads INBOX packets only), so that needs a separate owner decision.
+Part 3 - Task277 host script v2 review and custodian run packet: TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2.md (identical bytes to WM RETURNS/CANDIDATE_TASK277_D007_REVIEW_AND_CUSTODIAN_RUN_PACKET_V2_20261219_v1.md, 2912 B, sha256 fd8b10c99a436509f5aeb791726525d8335bae43346fb2fd592ab01cb521d6f1). Review copies: task277_host_intervention_v2.sh (b8e9fb38...9e52), fake_docker.sh (ccde431d...61ae), run_regression.sh (ae9a724f...2d28); the correction return (302a1eea...0b78) stays by WM path. Custodian run only after D007 clears v2; not by this lane.
+Not claimed: no native execution; U5 still 0/7; productive cycles 0 of 2.
+----
+
+NOTE on Part 3: Task277 host script v2 is superseded by v3, which is reviewed under transfer T2 (separate message). Review Part 3 for lineage only; do not clear v2 for a custodian run.
+
+RETURN PROTOCOL (exact)
+1. Produce ONE return file named: RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md
+2. Its FIRST LINE must be exactly (copy it, do not paraphrase):
+packet: handoff/d007/HO-984dd35e6460c57a/MANIFEST.json sha256 cddadd6fcec6bd81f7ed4b8cec44ceff8710f5019c4bff91da740811b0b0dfee
+3. Include one section per item below, each heading starting 'Part 1', 'Part 2', 'Part 3', each with a one-word verdict
+   (ACCEPT, HOLD, REJECT or NOT_RUN), the evidence you actually used, and any named residual: Part 1, Part 2, Part 3
+4. Intended Working Memory path: 05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md
+5. After saving, if you can run a shell, run: sha256sum RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md ; then end your chat reply with one line:
+   RETURN_FILE: RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md sha256 <64 hex> bytes <n>
+   If you cannot run a shell, end with: RETURN_FILE: RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md sha256 NOT_COMPUTED, and put the full return text in your reply.
+   (The intake checker recomputes the hash from the bytes; a claimed hash that does not match is reported MISMATCH.)
+6. Do not claim anything is released, installed, applied or independently assured by reading it. Say NOT_RUN for anything you did not execute.
+
+Honest limits: producer tests are offline only; native n8n, native Worker and host execution are NOT_RUN; productive cycles 0 of 2; Task277 U5 0 of 7.

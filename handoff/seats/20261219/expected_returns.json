@@ -1,0 +1,36 @@
+{
+ "schema": "seat-expected-returns/1",
+ "repo": "pnyssen/synapsys-openbridge-build",
+ "transfers": {
+  "T1": {
+   "seat": "D007",
+   "subject": "SC-09 and Worker v5.9 combined bundle HO-984dd35e6460c57a",
+   "commit": "fd6433b1dd33fc9356908b128ca1ad47187f28a9",
+   "branch": "claude/project-thread-n8tmc2",
+   "return_name": "RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md",
+   "return_wm_path": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_SC09_WORKER_TASK277_BUNDLE_20261219_v1.md",
+   "packet_line": "packet: handoff/d007/HO-984dd35e6460c57a/MANIFEST.json sha256 cddadd6fcec6bd81f7ed4b8cec44ceff8710f5019c4bff91da740811b0b0dfee",
+   "required_sections": ["Part 1", "Part 2", "Part 3"]
+  },
+  "T2": {
+   "seat": "D007",
+   "subject": "Task277 host script v3 review (custodian run NOT authorised by this message)",
+   "commit": "09ebe872ec30c97c16a0341a43358d060d1ff274",
+   "branch": "claude/project-thread-rfucud",
+   "return_name": "RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md",
+   "return_wm_path": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_TASK277_HOST_SCRIPT_V3_REVIEW_20261219_v1.md",
+   "packet_line": "packet: handoff/d007/task277-host-script-v3/SHA256SUMS sha256 d7752a986e1863247bffe8ea39180dbef70d4430e760851d530662e8e341053a",
+   "required_sections": ["C01", "C02", "C03", "C04", "C05", "C06"]
+  },
+  "T3": {
+   "seat": "D009",
+   "subject": "SC-09 INBOX route-state evidence kit seq 4 HO-1144d691b23afc77",
+   "commit": "5550f1719d6d5fd2b584759abcd1104595b429f3",
+   "branch": "claude/project-thread-n8tmc2",
+   "return_name": "RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md",
+   "return_wm_path": "MESH_QUEUE/RETURNS/RETURN_D009_SC09_INBOX_ROUTE_STATE_CHALLENGE_20261219_v1.md",
+   "packet_line": "packet: handoff/d009/HO-1144d691b23afc77/MANIFEST.json sha256 a257f9ecdfa392d3b9cc50dd0d48d3e583ede2c2808f612f146dee9653655886",
+   "required_sections": ["A01", "A02", "A03", "A04", "A05", "A06"]
+  }
+ }
+}
