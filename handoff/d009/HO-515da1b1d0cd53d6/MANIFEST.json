@@ -1,0 +1,29 @@
+{
+ "brief_sha256": "ace3da51eed7ea88e7bf26d8834256426620d22e1e9feaf0d125917bd45466a7",
+ "expected_return": "MESH_QUEUE/RETURNS/RETURN_D009_STANDALONE_V20_FFE_RETEST_20261219_V1.md",
+ "expected_return_alternates": [
+  "MESH_QUEUE/RETURNS/RETURN_D009_STANDALONE_V20_FFE_ACCEPTANCE_20261217_v1.md",
+  "05_AI_RETURNS_HASHED/WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001/RETURNS/RETURN_D009_INTEGRATED_RELEASE_ASSURANCE_20261214_v2_SUPPLEMENT05.md"
+ ],
+ "files": [
+  {
+   "bytes": 1348,
+   "name": "PINNED_REFERENCES.json",
+   "sha256": "682c55c5667552ad0d710f6f2271c374886cad84c3d09030d5a96af7d2827620"
+  },
+  {
+   "bytes": 4366,
+   "name": "PW399_V20_OUTCOME_RELEASE_CANDIDATE_v0.2.json",
+   "sha256": "6aa30c5ef53bf133bf50874dd3f2ea1d57d881e8e6294e94e4379dc1fb4228f7"
+  },
+  {
+   "bytes": 1774,
+   "name": "brief_addendum_E_20261217.md",
+   "sha256": "d7e5df0c46a963312f2f03ac2c03e8243bbae763c0a56a2d3368ce7a38abb3df"
+  }
+ ],
+ "handoff_id": "HO-515da1b1d0cd53d6",
+ "note": "open owner brief 2026-12-19; candidate, non-authorising",
+ "owner": "d009",
+ "return_binding_line": null
+}

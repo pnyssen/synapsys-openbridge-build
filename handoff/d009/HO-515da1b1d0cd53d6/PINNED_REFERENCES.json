@@ -1,0 +1,35 @@
+{
+ "note": "Large files pinned by commit; fetch with gh api repos/<repo>/contents/<path>?ref=<commit> and check sha256 before use.",
+ "pins": [
+  {
+   "label": "A d009_standalone_acceptance",
+   "repo": "pnyssen/synapsys-openbridge-build",
+   "branch": "claude/project-thread-n4z9mk",
+   "commit": "00734f9553e320202d942adc334032c61f06d681",
+   "path": "d009-handoff-20261219/d009_standalone_acceptance_20261217.tgz",
+   "bytes": 36355,
+   "sha256": "fec172cf385b9bf15c4ba84ec6415323b3985b096e6eae41a6c7f86f501f9e96",
+   "rehashed_by_publisher": true
+  },
+  {
+   "label": "B d009_package",
+   "repo": "pnyssen/synapsys-openbridge-build",
+   "branch": "claude/project-thread-55zkgr",
+   "commit": "4ecb4494e94d440f06a12761cfebe1bce8abdf15",
+   "path": "d009-handoff/d009_package_20261216_v2.tgz",
+   "bytes": 1295660,
+   "sha256": "46629d98f10e20da2a4913ff884f1cab5e3f86045e28948a6df2cd22c524687d",
+   "rehashed_by_publisher": true
+  },
+  {
+   "label": "C synapsys_v20_cumulative",
+   "repo": "pnyssen/synapsys-openbridge-build",
+   "branch": "claude/project-thread-n4z9mk",
+   "commit": "00734f9553e320202d942adc334032c61f06d681",
+   "path": "d009-handoff-20261219/synapsys_v20_cumulative_20261217.zip",
+   "bytes": 1774040,
+   "sha256": "ae2ad30f59dc94922ec809a4f00617c5f852a5f3f9d576ecb1c1b2c6146b8411",
+   "rehashed_by_publisher": true
+  }
+ ]
+}

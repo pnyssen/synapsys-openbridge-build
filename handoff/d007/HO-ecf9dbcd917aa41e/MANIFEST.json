@@ -1,0 +1,24 @@
+{
+ "brief_sha256": "f6c415b29e35b65da16236f1968d37aacf436f9a3989653474fc3a1ee5e2a136",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_V20_NATIVE_QUALIFICATION_CORRECTIVE_20261219_v1.md",
+ "expected_return_alternates": [
+  "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D007_D009_TRUSTED_STATE_IDENTITY_KEYS_WORK_OBJECTS_20261219_v1.md",
+  "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_ODOO_STEWARD_STATE_REVISION_AND_WORK_OBJECTS_20261219_v1.md"
+ ],
+ "files": [
+  {
+   "bytes": 4366,
+   "name": "PW399_V20_OUTCOME_RELEASE_CANDIDATE_v0.2.json",
+   "sha256": "6aa30c5ef53bf133bf50874dd3f2ea1d57d881e8e6294e94e4379dc1fb4228f7"
+  },
+  {
+   "bytes": 6262,
+   "name": "powerwells_readiness_baseline_and_d007_release_list_20261219.md",
+   "sha256": "7a48d5ab7bd7d66ae84d2df145a4834efeee635a5a6098b02958ce7dc116128b"
+  }
+ ],
+ "handoff_id": "HO-ecf9dbcd917aa41e",
+ "note": "open owner brief 2026-12-19; candidate, non-authorising",
+ "owner": "d007",
+ "return_binding_line": null
+}

@@ -1,0 +1,16 @@
+{
+ "brief_sha256": "f667ff286f556b55a02e6df706b2263b332f4d3d2cd29b70a62ec6fdd3c85d19",
+ "expected_return": "05_AI_RETURNS_HASHED/RETURN_POWERWELLS_OWNER_INPUTS_PW399_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 6262,
+   "name": "powerwells_readiness_baseline_and_d007_release_list_20261219.md",
+   "sha256": "7a48d5ab7bd7d66ae84d2df145a4834efeee635a5a6098b02958ce7dc116128b"
+  }
+ ],
+ "handoff_id": "HO-2add928b82a10aab",
+ "note": "open owner brief 2026-12-19; candidate, non-authorising",
+ "owner": "powerwells",
+ "return_binding_line": null
+}

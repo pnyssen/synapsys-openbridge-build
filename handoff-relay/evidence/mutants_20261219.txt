@@ -1,0 +1,47 @@
+[
+ {
+  "mutant": "no write-time verification (readback + folder verify)",
+  "killed": true
+ },
+ {
+  "mutant": "overwrite on conflict",
+  "killed": true
+ },
+ {
+  "mutant": "no idempotent pointer",
+  "killed": true
+ },
+ {
+  "mutant": "chain break ignored",
+  "killed": true
+ },
+ {
+  "mutant": "secret check off",
+  "killed": true
+ },
+ {
+  "mutant": "failure weight not halved",
+  "killed": true
+ },
+ {
+  "mutant": "resolver trusts lowest/first",
+  "killed": true
+ },
+ {
+  "mutant": "unbound return accepted",
+  "killed": true
+ },
+ {
+  "mutant": "wrong packet hash accepted",
+  "killed": true
+ },
+ {
+  "mutant": "duplicate consumed twice",
+  "killed": true
+ },
+ {
+  "mutant": "retrieval error read as pending",
+  "killed": true
+ }
+]
+MUTANTS_KILLED 11/11

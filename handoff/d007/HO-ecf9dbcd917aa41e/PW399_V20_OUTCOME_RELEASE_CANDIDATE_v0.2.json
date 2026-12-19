@@ -1,0 +1,90 @@
+{
+  "status": "CANDIDATE_NOT_RELEASED",
+  "authority": "NON_AUTHORISING; D007 releases, Phil authorises, D009 assures",
+  "work_object": "WO-ODOO20-TRANSITION-001 under WO-NAVIGATOR-AUTONOMOUS-GOAL-PORTFOLIO-CONTROL-001",
+  "target_instance": "V20 synapsys_v20 (dev). Never V19.",
+  "observed_prestate_2026_12_17": {
+    "synapsys.context": [
+      {
+        "id": 1,
+        "code": "CTX-SS"
+      },
+      {
+        "id": 2,
+        "code": "CTX-BASIN"
+      }
+    ],
+    "synapsys.outcome_count": 0
+  },
+  "finding": "V20 has no PowerWells Context, so the Outcome cannot be created until a Context exists. Two ordered writes, one release.",
+  "steps": [
+    {
+      "n": 1,
+      "op": "create",
+      "model": "synapsys.context",
+      "values": {
+        "name": "CTX-POWERWELLS",
+        "code": "CTX-POWERWELLS"
+      },
+      "notes": "kind left unset (unruled; D002 rules Context kind, K-? not assumed). V19 Context 69 (CTX-POWERWELLS) is the source Context for PowerWells; mapping recorded in the Outcome note, not asserted as a V20 id."
+    },
+    {
+      "n": 2,
+      "op": "create",
+      "model": "synapsys.outcome",
+      "values": {
+        "name": "PowerWells 399 Resilience: Lawital critical loads supplied during outage",
+        "context_id": "<id returned by step 1>",
+        "v19_model": "x_ss_benefit_register",
+        "definition": "Lawital (Vanuatu) critical loads, the 5 centres and the streetlights, stay supplied during a grid or fuel outage.",
+        "measure": "Hours of required critical-load supply achieved during a real outage window, from PowerWells telemetry or an outage log.",
+        "target": "At least 90 percent of required hours supplied (target from the 9 Dec 2026 pilot note; not yet ruled by PowerWells).",
+        "acceptance_condition": "Accepted by PowerWells Foundation Limited (acceptor named by PowerWells; second officer not yet named) on an independently measured outage window; independent measurer named and re-checked by D009.",
+        "baseline": "GAP: no observed baseline. Phil to supply (named gap, not estimated).",
+        "baseline_observed": false,
+        "evidence_link": "05_AI_RETURNS_HASHED PowerWells D009 bundle: PW_PURSUIT_FINDINGS_AND_PILOT_RECOMMENDATION_20261209_v1.md; PW_ACCEPTANCE_RECORD_FINAL_ONE_PAGE_20261209_v1.md",
+        "lifecycle": "candidate",
+        "ppv": "potential",
+        "observed": false,
+        "note": "Source V19 x_ss_benefit_register id 399 (PW-BEN-012), owner user 5 (interim coordinator), acceptance party partner 115, PPV potential, last write 2026-12-02. V19 Context 69 (CTX-POWERWELLS), verified live 2026-12-17 on Benefit 399 x_context_id. Ceiling: Delivered; Realised not claimable until a named independent measurer and D009 re-check (acceptance record 9 Dec). ActionAid Vanuatu is a delivery partner, not independent (errata 16 Dec).",
+        "v19_id": 399
+      }
+    }
+  ],
+  "named_gaps": [
+    "observed baseline and cohort (Phil)",
+    "independent measurer",
+    "second PowerWells officer",
+    "Context kind ruling (D002)",
+    "target 90 percent confirmed by PowerWells",
+    "benefit, chain, asset links (V20 benefits 0, chains 0; a later release)"
+  ],
+  "must_not": [
+    "set baseline_observed or observed true",
+    "set ppv above potential",
+    "write V19",
+    "claim Realised"
+  ],
+  "prerequisites": [
+    "D007 release naming this file sha256",
+    "pre-write backup/snapshot per V20 fast path",
+    "D009 challenge of this package"
+  ],
+  "readback": [
+    "context count 3, new record code CTX-POWERWELLS",
+    "outcome count 1 with every value above equal",
+    "baseline_observed false, observed false, ppv potential"
+  ],
+  "negative_tests": [
+    "outcome count 0 or 2 after run = FAIL",
+    "any V19 write = FAIL",
+    "baseline_observed true = FAIL"
+  ],
+  "rollback": "unlink the created outcome then the created context by the ids returned (no other records reference them); readback counts return to 0 outcomes and 2 contexts.",
+  "v0_2_corrections": [
+    "source Context is V19 69 CTX-POWERWELLS (was 68), verified live on Benefit 399",
+    "position removed: it holds Internal/Membrane/External perspective, not the record type; left unset until ruled",
+    "v19_id 399 added (field exists on synapsys.outcome)"
+  ],
+  "supersedes": "v0.1 sha256 ee673447b1ed87478b8a7f18dd09904d5dbecd6e35f473a2652e3c8a3eaabef2"
+}

@@ -1,0 +1,9 @@
+{
+ "binding_line": "packet: handoff/powerwells/HO-2add928b82a10aab/MANIFEST.json sha256 76551a6e65bc56859ab47b23979169d2bc0a57db141a640efc6bae17ce9acd0b",
+ "expected_return": "05_AI_RETURNS_HASHED/RETURN_POWERWELLS_OWNER_INPUTS_PW399_20261219_v1.md",
+ "handoff_id": "HO-2add928b82a10aab",
+ "manifest_sha256": "76551a6e65bc56859ab47b23979169d2bc0a57db141a640efc6bae17ce9acd0b",
+ "owner": "powerwells",
+ "prev_pointer_sha256": null,
+ "seq": 1
+}

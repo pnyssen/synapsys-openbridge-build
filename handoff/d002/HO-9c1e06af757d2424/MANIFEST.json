@@ -1,0 +1,26 @@
+{
+ "brief_sha256": "8a89e10e65efd7e5eea32eab3f74b9964c82af1735c5cecabea6f59eacd26685",
+ "expected_return": "05_AI_RETURNS_HASHED/WO-SYNAPSYS-CANONICAL-REFERENCE-ARCHITECTURE-001/RETURNS/RETURN_D002_D004_CORRECTIVE_RULINGS_20261219_v1.md",
+ "expected_return_alternates": [],
+ "files": [
+  {
+   "bytes": 2475,
+   "name": "avalira_step_3_3_steward_inputs_record_20261218.md",
+   "sha256": "e375f919ccf55402a0c3a35aeb4fe480f18942441ca03e472a4599ae917f3515"
+  },
+  {
+   "bytes": 3126,
+   "name": "owner_routed_asks_and_navigator_disposition_20261219.md",
+   "sha256": "2373b0e22057ad346ae5f6e89fd222b21586b2c7e4ab75641a0a7a94a59b2e7e"
+  },
+  {
+   "bytes": 6262,
+   "name": "powerwells_readiness_baseline_and_d007_release_list_20261219.md",
+   "sha256": "7a48d5ab7bd7d66ae84d2df145a4834efeee635a5a6098b02958ce7dc116128b"
+  }
+ ],
+ "handoff_id": "HO-9c1e06af757d2424",
+ "note": "open owner brief 2026-12-19; candidate, non-authorising",
+ "owner": "d002",
+ "return_binding_line": null
+}
