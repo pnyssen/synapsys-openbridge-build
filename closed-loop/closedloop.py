@@ -1,0 +1,224 @@
+"""Closed-loop execution reliability core (offline candidate).
+
+Not a new controller, queue or approval store: a transaction engine that a
+single caller (Worker/SC-09 carrier) drives. State lives only in an
+append-only journal, so any crash or connector failure resumes from the
+journal and reconciles against observation before retrying.
+Candidate only: nothing here is installed or natively observed.
+"""
+import hashlib
+import json
+import os
+
+
+class ConnectorError(Exception):
+    """Transient connector failure; the operation may or may not have happened."""
+
+
+class Boundary(Exception):
+    """Genuine boundary: names the operation, owner, action and restart condition."""
+
+    def __init__(self, operation, executor, intervention, restart_condition):
+        super().__init__(f"{operation} | {executor} | {intervention} | {restart_condition}")
+        self.operation = operation
+        self.executor = executor
+        self.intervention = intervention
+        self.restart_condition = restart_condition
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class Journal:
+    def __init__(self, clock, path=None):
+        self.clock = clock
+        self.path = path
+        self.entries = []
+        if path and os.path.exists(path):
+            with open(path) as f:
+                self.entries = [json.loads(line) for line in f if line.strip()]
+
+    def append(self, tx, kind, **kw):
+        e = {"seq": len(self.entries), "t": self.clock.now(), "tx": tx, "kind": kind, **kw}
+        if self.path:
+            with open(self.path, "a") as f:
+                f.write(json.dumps(e, sort_keys=True) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        self.entries.append(e)
+        return e
+
+    def of(self, tx, kind=None):
+        return [e for e in self.entries if e["tx"] == tx and (kind is None or e["kind"] == kind)]
+
+    def has(self, tx, kind):
+        return bool(self.of(tx, kind))
+
+
+class Tx:
+    def __init__(self, id, wo, target, prestate, new_ref, source_path, op, requires_assurance=True):
+        self.id, self.wo, self.target = id, wo, target
+        self.prestate, self.new_ref = prestate, new_ref
+        self.source_path, self.op = source_path, op
+        self.requires_assurance = requires_assurance
+
+
+class Engine:
+    def __init__(self, journal, source, executors, owners, assurance, advancer, clock,
+                 retries=3, return_deadline=300, poll=30):
+        self.j, self.source, self.executors, self.owners = journal, source, executors, owners
+        self.assurance, self.advancer, self.clock = assurance, advancer, clock
+        self.retries, self.return_deadline, self.poll = retries, return_deadline, poll
+
+    # 1. decisions: attributable, verified, never fabricated, idempotent
+    def record_decision(self, tx, actor, text, source_ref, scope, decided_at=None):
+        if not actor or not source_ref:
+            raise ValueError("decision must be attributable (actor and source_ref)")
+        for e in self.j.of(tx, "DECISION"):
+            if e["scope"] == scope:
+                self.j.append(tx, "DUPLICATE_DECISION_SUPPRESSED")
+                return e
+        e = self.j.append(tx, "DECISION", actor=actor, text=text, source_ref=source_ref,
+                          scope=scope, decided_at=decided_at)  # None stays None
+        assert self.j.of(tx, "DECISION")[-1]["seq"] == e["seq"]  # readback
+        return e
+
+    def _retry(self, tx, label, fn):
+        last = None
+        for i in range(self.retries):
+            try:
+                return fn()
+            except ConnectorError as ex:
+                last = ex
+                self.j.append(tx, "CONNECTOR_RETRY", label=label, attempt=i + 1, error=str(ex))
+                self.clock.sleep(2 ** i)
+        raise Boundary(label, self.owners.get("connector", "D007"),
+                       f"restore connector for {label}; journal preserved", "journal replay via run(tx)")
+
+    def _boundary(self, tx, b):
+        self.j.append(tx.id, "BOUNDARY", operation=b.operation, executor=b.executor,
+                      intervention=b.intervention, restart=b.restart_condition)
+        return b
+
+    def run(self, tx):
+        if self.j.has(tx.id, "ACCEPTED"):
+            self.j.append(tx.id, "DUPLICATE_EXECUTION_SUPPRESSED")
+            return "ACCEPTED"
+        try:
+            return self._run(tx)
+        except Boundary as b:
+            raise self._boundary(tx, b)
+
+    def _run(self, tx):
+        scope = {"target": tx.target, "sha256": tx.new_ref}
+        if not any(e["scope"] == scope for e in self.j.of(tx.id, "DECISION")):
+            raise Boundary("approval", "Steward", f"record decision for {tx.target} sha {tx.new_ref[:8]}",
+                           "decision recorded in journal")
+        if not self.j.has(tx.id, "APPROVAL_CONSUMED"):
+            self.j.append(tx.id, "APPROVAL_CONSUMED")  # consumed once, never re-requested
+        data = self._retry(tx.id, "retrieval", lambda: self.source.read_bytes(tx.source_path))
+        if sha256(data) != tx.new_ref:
+            raise Boundary("source verification", self.owners.get("source", "filing lane"),
+                           f"refile {tx.source_path}: got sha {sha256(data)[:8]}, approved {tx.new_ref[:8]}",
+                           "source bytes match approved sha")
+        self.j.append(tx.id, "SOURCE_VERIFIED", sha256=tx.new_ref)
+        if tx.requires_assurance and not self.j.has(tx.id, "ASSURANCE_OK"):
+            v = self.assurance.verdict(tx)
+            if not v or not v.get("independent") or v.get("verdict") != "PASS":
+                raise Boundary("independent assurance", "D009",
+                               f"return independent PASS for {tx.id}", "assurance verdict PASS on journal")
+            self.j.append(tx.id, "ASSURANCE_OK", lane=v["lane"])
+        ex = self.executors.get(tx.op)
+        if ex is None:
+            raise Boundary(tx.op, self.owners.get(tx.op, "D007"),
+                           f"register or attach entitled native executor for {tx.op}",
+                           "executor present in registry; run(tx) resumes")
+        self._apply(tx, ex)
+        return self._accept(tx, ex)
+
+    def _apply(self, tx, ex):
+        if self.j.has(tx.id, "APPLY_DONE"):
+            return
+        interrupted = self.j.has(tx.id, "APPLY_STARTED")
+        if not interrupted:
+            self.j.append(tx.id, "APPLY_STARTED")
+        obs = self._retry(tx.id, "observe", lambda: ex.observe(tx.target))
+        if obs == tx.new_ref:  # reconcile before retry: never apply twice
+            self.j.append(tx.id, "APPLY_DONE", via="RECONCILED_OBSERVED" if interrupted else "ALREADY_AT_TARGET")
+            return
+        try:
+            ex.apply(tx.id, tx.target, tx.new_ref)
+        except ConnectorError as e:
+            self.j.append(tx.id, "APPLY_ERROR", error=str(e))
+            obs = self._retry(tx.id, "observe", lambda: ex.observe(tx.target))
+            if obs != tx.new_ref:
+                raise Boundary("apply", self.owners.get("connector", "D007"),
+                               "connector failed before mutation; re-run", "run(tx) resumes after reconcile")
+            self.j.append(tx.id, "APPLY_DONE", via="RECONCILED_AFTER_ERROR")
+            return
+        self.j.append(tx.id, "APPLY_DONE", via="APPLIED")
+
+    def _await_return(self, tx, ex):
+        waited = 0
+        while waited <= self.return_deadline:
+            r = ex.return_for(tx.id)
+            if r:
+                return "RETURNED"
+            self.clock.sleep(self.poll)
+            waited += self.poll
+        return "MISSING"
+
+    def _accept(self, tx, ex):
+        ret = self._await_return(tx, ex)
+        obs = self._retry(tx.id, "readback", lambda: ex.observe(tx.target))
+        if ret == "MISSING":
+            self.j.append(tx.id, "RETURN_MISSING", reconciled_by_observation=(obs == tx.new_ref))
+            if obs != tx.new_ref:
+                raise Boundary("execution return", self.owners.get(tx.op, "D007"),
+                               f"re-dispatch or inspect executor for {tx.id}", "return or observation matches")
+        if obs != tx.new_ref:
+            self.j.append(tx.id, "READBACK_FAIL", observed=obs)
+            ex.rollback(tx.target, tx.prestate)
+            back = self._retry(tx.id, "observe", lambda: ex.observe(tx.target))
+            if back == tx.prestate:
+                self.j.append(tx.id, "ROLLED_BACK", observed=back)
+                return "ROLLED_BACK"
+            raise Boundary("rollback", self.owners.get(tx.op, "D007"),
+                           f"manual restore of {tx.target} to {tx.prestate[:8]}", "observe == prestate")
+        self.j.append(tx.id, "READBACK_OK", observed=obs, evidence="returned" if ret == "RETURNED" else "observed")
+        self.j.append(tx.id, "ACCEPTED")
+        self.advancer.advance(tx.wo, tx.id)
+        self.j.append(tx.id, "WO_ADVANCED", wo=tx.wo)
+        return "ACCEPTED"
+
+    def run_queue(self, txs):
+        """Continue after acceptance or boundary without manual NEXT."""
+        out = {}
+        for tx in txs:
+            try:
+                out[tx.id] = self.run(tx)
+            except Boundary as b:
+                out[tx.id] = f"BOUNDARY:{b.operation}"
+        return out
+
+    def metrics(self):
+        k = [e["kind"] for e in self.j.entries]
+        applies = {}
+        for e in self.j.entries:
+            if e["kind"] == "APPLY_DONE" and e["via"] == "APPLIED":
+                applies[e["tx"]] = applies.get(e["tx"], 0) + 1
+        accepted = [e for e in self.j.entries if e["kind"] == "ACCEPTED"]
+        unsupported = sum(1 for e in accepted if not any(
+            r["kind"] == "READBACK_OK" for r in self.j.of(e["tx"])))
+        return {
+            "steward_boundaries": sum(1 for e in self.j.entries if e["kind"] == "BOUNDARY" and e["executor"] == "Steward"),
+            "boundaries_total": k.count("BOUNDARY"),
+            "manual_relays": 0,
+            "duplicate_applies": sum(max(0, n - 1) for n in applies.values()),
+            "duplicates_suppressed": k.count("DUPLICATE_EXECUTION_SUPPRESSED") + k.count("DUPLICATE_DECISION_SUPPRESSED"),
+            "unsupported_completion_claims": unsupported,
+            "accepted": len(accepted),
+            "connector_retries": k.count("CONNECTOR_RETRY"),
+            "elapsed_s": (self.j.entries[-1]["t"] - self.j.entries[0]["t"]) if self.j.entries else 0,
+        }

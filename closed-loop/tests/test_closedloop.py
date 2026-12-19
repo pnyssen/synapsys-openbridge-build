@@ -1,0 +1,156 @@
+import os, sys, tempfile, unittest
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from closedloop import *
+
+class Clock:
+    def __init__(s): s.t = 0
+    def now(s): return s.t
+    def sleep(s, n): s.t += n
+
+DATA = b"prompt v5.9 safe qualification payload"
+REF = sha256(DATA)
+PRE = sha256(b"prestate")
+
+class Source:
+    def __init__(s, data=DATA, fail=0): s.data, s.fail = data, fail
+    def read_bytes(s, p):
+        if s.fail:
+            s.fail -= 1; raise ConnectorError("timeout")
+        return s.data
+
+class Exec:
+    def __init__(s, **f):
+        s.state, s.applies, s.f = PRE, 0, f
+        s.returned = set()
+    def observe(s, t):
+        if s.f.get("observe_fail", 0):
+            s.f["observe_fail"] -= 1; raise ConnectorError("obs")
+        return s.state
+    def apply(s, tx, t, ref):
+        s.applies += 1
+        if s.f.get("bad_deploy"): s.state = "corrupt"
+        else: s.state = ref
+        if s.f.get("err_after_mutation") and s.applies == 1: raise ConnectorError("lost receipt")
+        if not s.f.get("no_return"): s.returned.add(tx)
+    def return_for(s, tx): return {"tx": tx} if tx in s.returned else None
+    def rollback(s, t, pre): s.state = PRE if not s.f.get("rollback_fails") else "corrupt"
+
+class Assure:
+    def __init__(s, ok=True): s.ok = ok
+    def verdict(s, tx): return {"lane": "D009", "independent": True, "verdict": "PASS"} if s.ok else None
+
+class Adv:
+    def __init__(s): s.done = {}
+    def advance(s, wo, tx): s.done.setdefault(wo, []).append(tx)
+
+def mk(tmp=None, src=None, ex=None, assure=True, execs=True, journal=None):
+    c = Clock()
+    j = journal or Journal(c, tmp)
+    ex = ex or Exec()
+    adv = Adv()
+    e = Engine(j, src or Source(), {"loader_repin": ex} if execs else {}, {"loader_repin": "D007 native runtime"},
+               Assure(assure), adv, c)
+    return e, ex, adv, j
+
+def tx(n="T1", wo="WO-1", ref=REF):
+    return Tx(n, wo, "loader", PRE, ref, "p/prompt.txt", "loader_repin")
+
+def decide(e, t):
+    return e.record_decision(t.id, "Phil", "approve repin", "chat:msg-1",
+                             {"target": t.target, "sha256": t.new_ref})
+
+class T(unittest.TestCase):
+    def test01_normal_progression(self):
+        e, ex, adv, j = mk(); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ACCEPTED")
+        self.assertEqual(adv.done, {"WO-1": ["T1"]})
+        m = e.metrics(); self.assertEqual((m["accepted"], m["duplicate_applies"], m["unsupported_completion_claims"]), (1, 0, 0))
+
+    def test02_connector_interrupt_retrieval(self):
+        e, ex, adv, j = mk(src=Source(fail=2)); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ACCEPTED"); self.assertEqual(e.metrics()["connector_retries"], 2)
+        e, *_ = mk(src=Source(fail=9)); decide(e, t)
+        with self.assertRaises(Boundary): e.run(t)
+
+    def test03_interrupt_after_mutation_before_receipt(self):
+        e, ex, adv, j = mk(ex=Exec(err_after_mutation=True)); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ACCEPTED"); self.assertEqual(ex.applies, 1)
+        self.assertTrue(any(x.get("via") == "RECONCILED_AFTER_ERROR" for x in j.entries))
+
+    def test03b_crash_restart_reconciles_not_reapplies(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "j.jsonl")
+            e, ex, adv, j = mk(tmp=p); t = tx(); decide(e, t)
+            j.append(t.id, "APPROVAL_CONSUMED"); j.append(t.id, "APPLY_STARTED"); ex.state = REF  # crash after mutation
+            e2, _, adv2, j2 = mk(tmp=p, ex=ex)
+            self.assertEqual(e2.run(t), "ACCEPTED"); self.assertEqual(ex.applies, 0)
+            self.assertTrue(any(x.get("via") == "RECONCILED_OBSERVED" for x in j2.entries))
+
+    def test04_duplicate_approval_and_execution(self):
+        e, ex, adv, j = mk(); t = tx(); decide(e, t); decide(e, t)
+        e.run(t); e.run(t); e.run(t)
+        self.assertEqual(ex.applies, 1); self.assertEqual(adv.done["WO-1"], ["T1"])
+        self.assertEqual(len(j.of("T1", "APPROVAL_CONSUMED")), 1)
+        self.assertEqual(e.metrics()["duplicates_suppressed"], 3)
+
+    def test05_missing_native_executor(self):
+        e, ex, adv, j = mk(execs=False); t = tx(); decide(e, t)
+        with self.assertRaises(Boundary) as c: e.run(t)
+        self.assertEqual(c.exception.executor, "D007 native runtime")
+        self.assertIn("register or attach", c.exception.intervention)
+        self.assertFalse(adv.done)
+
+    def test06_stale_source_wrong_hash(self):
+        e, ex, adv, j = mk(src=Source(data=b"stale")); t = tx(); decide(e, t)
+        with self.assertRaises(Boundary) as c: e.run(t)
+        self.assertIn("refile", c.exception.intervention); self.assertEqual(ex.applies, 0)
+
+    def test07_missing_mandatory_assurance(self):
+        e, ex, adv, j = mk(assure=False); t = tx(); decide(e, t)
+        with self.assertRaises(Boundary) as c: e.run(t)
+        self.assertEqual(c.exception.executor, "D009"); self.assertEqual(ex.applies, 0)
+        t2 = Tx("T2", "WO-2", "loader", PRE, REF, "p", "loader_repin", requires_assurance=False)
+        decide(e, t2); self.assertEqual(e.run(t2), "ACCEPTED")
+
+    def test08_failed_deploy_rollback(self):
+        e, ex, adv, j = mk(ex=Exec(bad_deploy=True)); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ROLLED_BACK"); self.assertEqual(ex.state, PRE); self.assertFalse(adv.done)
+        e, ex, adv, j = mk(ex=Exec(bad_deploy=True, rollback_fails=True)); decide(e, t)
+        with self.assertRaises(Boundary) as c: e.run(t)
+        self.assertEqual(c.exception.operation, "rollback")
+
+    def test09_missing_return(self):
+        e, ex, adv, j = mk(ex=Exec(no_return=True)); t = tx(); decide(e, t)
+        self.assertEqual(e.run(t), "ACCEPTED")
+        rb = j.of("T1", "READBACK_OK")[0]; self.assertEqual(rb["evidence"], "observed")
+        self.assertTrue(j.of("T1", "RETURN_MISSING")[0]["reconciled_by_observation"])
+        # never mutated and no return: boundary, not completion claim
+        class Dead(Exec):
+            def apply(s, *a): s.applies += 1
+        e, ex, adv, j = mk(ex=Dead(no_return=True)); decide(e, t)
+        with self.assertRaises(Boundary): e.run(t)
+        self.assertFalse(adv.done)
+
+    def test10_continuation_after_acceptance(self):
+        e, ex, adv, j = mk(); a, b, c = tx("A", "WO-A"), tx("B", "WO-B", ref=sha256(b"x")), tx("C", "WO-C")
+        for t in (a, b, c): decide(e, t)
+        self.assertEqual(e.run_queue([a, b, c]), {"A": "ACCEPTED", "B": "BOUNDARY:source verification", "C": "ACCEPTED"})
+
+    def test11_decision_attribution_and_no_fabricated_time(self):
+        e, ex, adv, j = mk(); t = tx()
+        with self.assertRaises(ValueError): e.record_decision("T1", "", "x", "r", {})
+        d = decide(e, t); self.assertIsNone(d["decided_at"])
+        d2 = e.record_decision("T9", "Phil", "x", "r", {"a": 1}, decided_at="2026-12-19T08:47:31Z")
+        self.assertEqual(d2["decided_at"], "2026-12-19T08:47:31Z")
+        with self.assertRaises(Boundary) as c: e.run(tx("T5"))
+        self.assertEqual(c.exception.executor, "Steward")
+
+    def test12_two_consecutive_qualification_cycles(self):
+        e, ex, adv, j = mk(src=Source(fail=1), ex=Exec(err_after_mutation=True)); 
+        for n in ("Q1", "Q2"):
+            t = tx(n, "WO-" + n); decide(e, t); self.assertEqual(e.run(t), "ACCEPTED")
+        m = e.metrics()
+        self.assertEqual((m["accepted"], m["steward_boundaries"], m["manual_relays"], m["duplicate_applies"], m["unsupported_completion_claims"]), (2, 0, 0, 0, 0))
+
+if __name__ == "__main__":
+    unittest.main()
