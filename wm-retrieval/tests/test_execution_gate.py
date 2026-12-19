@@ -85,6 +85,7 @@ class Rejects(unittest.TestCase):
     def test_hold_basis_does_not_excuse_retrieval_stop(self):
         t = "HOLD UNAVAILABLE" + led([], hold_basis={"kind": "RELEASE_REQUIRED", "owner": "D007", "effect": "x"})
         self.assertIn("STOP_WITHOUT_ATTEMPTS", check_return(t)["codes"])
+        self.assertIn("HOLD_WITHOUT_ATTEMPTS", check_return(t)["codes"])  # a hold_basis never excuses a mixed retrieval stop
     def test_claims_not_matched_inside_words(self):
         self.assertEqual(claims("ON_HOLD_LIST and HOLDING and UNAVAILABLE_X"), [])
 if __name__ == "__main__":

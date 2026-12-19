@@ -13,11 +13,14 @@ M = [("alt tried check removed", 'if not alt and not str((d or {}).get("alternat
  ("stop w/o ledger allowed", 'reject.append("STOP_WITHOUT_ATTEMPTS")', 'pass'),
  ("implicit prose stops ungated", 'if IMPLICIT.search(text):', 'if False:'),
  ("hold_basis excuses retrieval stop", 'non_tool_hold = (cl == ["HOLD"] and', 'non_tool_hold = (True and')]
+CMD = [sys.executable, "-I", "-m", "unittest", "discover", "-s", "tests", "-p", "test_execution_gate.py"]
+b = subprocess.run(CMD, cwd=ROOT, capture_output=True, text=True)
+print("BASELINE", "PASS" if b.returncode == 0 else "FAIL (mutant results would be meaningless)"); assert b.returncode == 0, b.stderr[-300:]
 killed = 0
 for name, a, b in M:
     d = tempfile.mkdtemp(); shutil.copytree(ROOT, os.path.join(d, "w"), ignore=shutil.ignore_patterns("__pycache__"))
     p = os.path.join(d, "w", "wm_retrieval", "execution_gate.py"); s = open(p).read()
     assert a in s, name; open(p, "w").write(s.replace(a, b, 1))
-    r = subprocess.run([sys.executable, "-I", "-m", "unittest", "tests.test_execution_gate"], cwd=os.path.join(d, "w"), capture_output=True, text=True)
+    r = subprocess.run(CMD, cwd=os.path.join(d, "w"), capture_output=True, text=True)
     k = r.returncode != 0; killed += k; print(("KILLED  " if k else "SURVIVED"), name); shutil.rmtree(d)
 print(killed, "/", len(M))
